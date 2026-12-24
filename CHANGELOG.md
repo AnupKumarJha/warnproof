@@ -1,0 +1,18 @@
+# Changelog
+
+## 0.1.0, 25 December 2026
+
+The first version.
+
+- Reads CAP 1.2 files and plain text, and explains in plain words when a file is broken.
+- Shows the message on a keypad phone, a smartphone and a cell broadcast, with the exact alphabet, length and cuts.
+- Marks what is missing or contradictory with fourteen checks, each with its rule.
+- Tells the schema of CAP apart from the written rules of the standard, and checks both.
+- Compares "until 23:00" with the end in the file, and the ends of two languages with each other.
+- Repairs: fill the gap, name the area, settle the hours, write the instruction, correct the language code, swap costly
+  characters. The result can be copied, downloaded or printed, always as a draft.
+- Shows how many messages a warning in ten South Asian languages would take with the standard's own alphabet tables.
+- English and Hindi interface, a library, a command line, and a proof page with 94 checks. 84 compare with a value from
+  somebody else's publication and 10 with our own labels, sentences or reading; each row says which.
+- A difference between two languages of one alert is marked on both sheets. Every language tab carries its count, and
+  no sheet says "No problems found" while another language of the same alert has a mark to mend or a question.

@@ -1,0 +1,65 @@
+# What it cannot do, and how it could mislead
+
+**Warnproof is a proofreader, not an approval.** It never says that a warning may go out. If minutes matter, send first
+and correct in an update.
+
+## Never checked
+
+1. Whether the forecast is right.
+2. Whether the place is right.
+3. Whether the advice suits the danger.
+4. Whether a translation is right.
+5. Whether the message will be delivered.
+6. Whether the sender is entitled to send it.
+7. Whether people will understand it.
+
+A digital signature is reported as present and is not verified. A result with no marks means only that fourteen
+mechanical checks found nothing.
+
+## Where it is weak
+
+- **What the phone really shows.** It takes the United States phone text if the file has it, otherwise the headline.
+  Your country's system may do something else. The tool names the field it used, and you can choose another.
+- **Languages.** It judges "what to do" in English and Hindi only, and says `not judged` for the others. Gaps inside a
+  sentence are also looked for in those two only.
+- **It misses things.** Some real instructions are not recognised, some missing words are not found, and a vague place
+  given as a country name or a code passes. The measured rates are in [VALIDATION.md](VALIDATION.md). The error rate of
+  the "who" and "what" checks was not measured.
+- **It marks things that are fine.** A mark is a question to the person who wrote the alert, who knows more than the
+  tool does.
+- **The labels behind the numbers** were made by language models, not by people.
+- **National alphabet tables.** The saving is arithmetic from the standard. The standard says the locking table is meant
+  for use once a national regulator asks for it, we have not sent a message this way, and a phone without the table
+  would show wrong letters. Ask your provider and test on real phones before relying on it. It is never used in the
+  main count.
+- **The rules of CAP that no schema holds.** Checked: characters in the identifier and sender, `-00:00` for UTC, a closed
+  polygon with four points or more, a circle with a radius, addresses for a private alert. Pointed out: an update or
+  cancellation that names no earlier alert, a restricted alert without its restriction. Not checked: whether an
+  identifier is unique, whether an earlier alert exists, whether codes such as SAME or UGC are real, whether a picture
+  or link can be opened, and the hash and size of a file it carries.
+- **Clock times.** "Until 23:00" is compared with the end in the file only if both are in the same time zone or the words
+  name theirs. A file in UTC with words in local time is not compared. "Until tomorrow evening" is not read. A date in
+  the past is asked about in the words only, not in the fields of an old file.
+- **Two languages.** Numbers, blanks and end times are compared, and only when both blocks seem to be about the same
+  place and danger. Otherwise it says that it did not compare them.
+- **Advice taken back.** "No action is required" is asked about when nothing else tells people what to do. A sentence
+  that tells one group to act and another not to can be read wrongly.
+- **Formats.** CAP 1.2 and plain text. CAP 1.0 and 1.1 are named, not checked. National profiles are not checked.
+- **Size.** Files over 8 MB, and texts over 20,000 characters, are refused.
+- **Hindi wording** in the tool is machine-drafted and awaits a native reviewer.
+
+## Misuse to guard against
+
+| Risk                                | What the tool does about it                                                                                                     |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| A clean result is read as "send it" | The best it says is "No problems found by the 11 checks that apply here", with the real count, followed by what was not checked |
+| A forged alert is polished here     | It cannot send. The only status it writes is `Draft`, and the draft's headline says so                                          |
+| A wrong translation is trusted      | It never translates and never calls two versions equal                                                                          |
+| The opening example is traced back  | Names, codes and times are replaced. Its two languages are the original ones and may still hint at where it came from           |
+| An agency is shamed with the counts | The samples carry no names, ranking or country, and are counts of marks, not errors                                             |
+
+## Privacy
+
+The library and command line make no network request and store nothing. What you paste on the site stays in
+your browser: the open tab keeps it, so that a reload does not lose your work, until you close the tab or press "Clear it
+now". On a shared computer, press it. The site has no server that receives text, no cookies and no visitor counting.

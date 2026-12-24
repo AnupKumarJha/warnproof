@@ -1,0 +1,170 @@
+# What was checked, and how to check it again
+
+Everything here was run on 24 and 25 December 2026 on one laptop (Apple M2, Node 24). Nobody who issues warnings, no
+telecommunications engineer and no member of the public has reviewed any of it yet.
+
+## 1. Expected values, most of them published by somebody else (`npm run proof`)
+
+The same list runs in the test suite, on the command line and on the Proof page.
+
+84 of the 94 checks compare with a value from somebody else's publication: printed in it, or counted from it in the way
+the row says. 10 use our own labels, sentences or reading, and say so. 4 of those show stored answers from an earlier
+version of the word lists.
+
+The 10 that are ours: `gap-quiet`, `do-sealed-p`, `do-sealed-r`, `do-held-p`, `do-held-r`, `do-same` and `do-kappa` rest
+on labels made by two language models; `do-short` on sentences we wrote; `do-fcc-none` and `wea-five` on our own reading
+of an official text. The four sealed and first-run checks (`do-sealed-p`, `do-sealed-r`, `do-held-p`, `do-held-r`)
+compare answers that were written down when those runs were made. Your browser shows that record. It does not run the
+word lists of today on those alerts, apart from `do-same`, which does so on the alerts whose words we may publish.
+
+| Group                                                 | Checks | Match | Differ |
+| ----------------------------------------------------- | ------ | ----- | ------ |
+| It reads the format the way the standard does         | 20     | 20    | 0      |
+| It counts messages the way phone networks do          | 28     | 28    | 0      |
+| The tables that make Indian-language messages shorter | 6      | 5     | 1      |
+| It finds blanks                                       | 11     | 11    | 0      |
+| Time and place                                        | 10     | 10    | 0      |
+| Languages                                             | 5      | 5     | 0      |
+| Does it say what to do                                | 11     | 7     | 4      |
+| A real warning with nothing to mend                   | 3      | 3     | 0      |
+| Total                                                 | 94     | 89    | 5      |
+
+The five that differ, none of which was made to pass by changing the expected value:
+
+| Check         | Published                       | Ours | Why                                                                                                                                                                                             |
+| ------------- | ------------------------------- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tab-print`   | 0 characters missing from print | 6    | The current printing of ETSI TS 123 038 has six faults in five single cells and one locking cell (Kannada, Punjabi, Tamil, three in Telugu). We follow the character each cell is meant to hold |
+| `do-sealed-r` | 46 found                        | 45   | "recommended that mariners without the proper experience seek safe harbor"                                                                                                                      |
+| `do-held-p`   | 37 of 37 right                  | 35   | First run on unseen alerts: two finds were wrong                                                                                                                                                |
+| `do-held-r`   | 36 of 36 found                  | 35   | First run on unseen alerts: one was missed                                                                                                                                                      |
+| `do-goo`      | 0 marks                         | 2    | Google's checker accepts "Not Applicable" as an instruction. We do not                                                                                                                          |
+
+## 2. A second opinion on many random inputs
+
+### Message counts, against a program by someone else
+
+```
+npm run build:lib
+npm install --no-save --prefix data/private/twilio sms-segments-calculator@1.3.1
+node research/compare_with_segments_calculator.mjs 100000 1
+node research/compare_with_segments_calculator.mjs 100000 2
+```
+
+200,000 random texts (plain alphabet, two-part characters, one odd character, many scripts and emoji) against
+Twilio's `sms-segments-calculator` 1.3.1: **0 differences** in alphabet or number of parts.
+
+### National tables and cell broadcast, derived a second time
+
+That program knows neither, so `research/compare_national_tables.py` writes the arithmetic again in Python. It takes
+the plain alphabet from the `gsm0338` codec and the national tables from the print of the standard, not from the
+Android source the library uses.
+
+```
+npm run build:lib
+uv run --no-project --with gsm0338 python -I research/compare_national_tables.py --texts 40000 --seed 1
+uv run --no-project --with gsm0338 python -I research/compare_national_tables.py --texts 40000 --seed 2
+```
+
+80,000 random texts in ten languages: **0 differences** in messages with a national table, **0 differences** in
+broadcast pages. The second derivation was written by the same author as the first, which limits what it can catch.
+
+### Does the file pass the CAP 1.2 schema, against libxml2 with the official schema
+
+```
+node scripts/fetch-sources.mjs CAP-v1.2.xsd && npm run build:lib
+uv run --no-project --with lxml python -I research/compare_with_libxml2.py --mutants 6000 --seed 1
+uv run --no-project --with lxml python -I research/compare_with_libxml2.py --mutants 6000 --seed 2
+```
+
+| Files                                                        | Count  | Different verdict | Files whose words were read differently |
+| ------------------------------------------------------------ | ------ | ----------------- | --------------------------------------- |
+| Public test files and the two examples                       | 24     | 0                 | 0                                       |
+| Damaged copies of them, seeds 1 and 2                        | 12,000 | 0                 | 0                                       |
+| Real alerts from two public samples (not in this repository) | 491    | 0                 | 0                                       |
+| Damaged copies of those, seed 3                              | 20,000 | 0                 | 0                                       |
+
+The last two rows need alerts we may not redistribute, so only we can run them as they stand. Give the script a folder
+of your own alerts to repeat the test.
+
+The schema is not the whole standard. The words of CAP 1.2 also forbid spaces in an identifier and `+00:00` for UTC, and
+ask for addresses when an alert is private. The tool checks those apart and says which of the two failed. In the world
+sample 384 of 391 files pass the schema and 302 also keep these rules. Which rules are checked is listed in
+[LIMITS.md](LIMITS.md); libxml2 has no opinion on them.
+
+### The saving from the national table
+
+The 18 official Hindi warnings, blanks filled in, take 97 messages as sent today and 51 with the standard's Hindi
+tables; the flash flood warning goes from 4 to 2 (`npx vitest run tests/phone.test.ts`). This is arithmetic from the
+standard. No message was sent, and no network or phone was tried.
+
+## 3. "Does it say what to do"
+
+This is the one judgement in the tool: word lists for English and Hindi. A guide (`data/labels/GUIDE.md`) and 200
+alerts were fixed first. Two language models labelled them in separate runs, without seeing each other or the rules.
+Rules were written on one half, the other half was run once, and after repairs 71 fresh alerts were labelled, sealed and
+run once.
+
+| Set                                       | Right among those it found | Found among those that have an action | Left out, labellers disagreed | Labellers' kappa |
+| ----------------------------------------- | -------------------------- | ------------------------------------- | ----------------------------- | ---------------- |
+| Development half (107)                    | 46 of 46                   | 46 of 48                              | 3                             | 0.944            |
+| Unseen half (93), first and only fair run | 35 of 37                   | 35 of 36                              | 6                             | 0.868            |
+| Sealed set (71), one run                  | 45 of 45                   | 45 of 46                              | 6                             | 0.804            |
+
+`python3 -I research/label_scores.py` recomputes these from the label files.
+
+Read them with this in mind:
+
+- The labellers were language models, not emergency managers and not the public. **No person has labelled anything.**
+- The person writing the rules had already seen one feed's headlines. The Hindi rules were widened after the first
+  unseen run. The unseen half holds only 6 Hindi items.
+- The sealed set is United States English only.
+- **The word lists were widened on 25 December 2026, after the sealed run.** The scores above are about the lists before
+  that, and are kept as stored answers. A fair score for the wider lists needs a new sealed set, which does not exist yet.
+- Known misses: "recommended that mariners without the proper experience seek safe harbor" is not recognised, and "Take
+  steps now to protect tender plants" counts as general.
+- That is why the tool says "We found no instruction", never "There is no instruction".
+
+### Why the lists were widened, and what was measured
+
+A trial by two reviewing AI agents found that "Evacuate immediately and follow police instructions" was not seen as an
+action, and that an order taken back or only reported could count as one. We wrote 75 short sentences with the
+right answer (`data/labels/sentences.json`, 53 English and 22 Hindi) before touching the lists.
+
+| Lists                    | Right on the 75 sentences | Same answer as before on the labelled alerts |
+| ------------------------ | ------------------------- | -------------------------------------------- |
+| Before                   | 42                        |                                              |
+| Widened, as they are now | 75                        | 271 of 271, of which 151 can be rerun here   |
+
+The 75 are a repair list, not a test on unseen text: the lists were changed until all of them came out right.
+
+## 4. The other checks
+
+- **Blanks in a sentence.** Template slots are exact (1,041 of 1,041 in the official templates). Missing words are
+  harder: the labellers agreed on 3 gaps and the rule finds 1. It looks after place and time words and between list items.
+- **A vague place.** Against the labels, 13 of 13 places it marked were vague, and it found 13 of 22 vague ones. It
+  misses the name of a whole country and codes such as "A5".
+- **Who and what** (WHO-1, WHAT-1) use fixed lists of agency and hazard words. **Their error rate was not measured.**
+- **The end in the words against the file** (WHEN-2). It asks 4 times on the 971 US alerts and 3 times on the world
+  sample. In all 7 the words and the file do name different ends. In 3 of the US ones the words say until when the
+  danger lasts and the file ends about 7 hours sooner, which may be meant: the sender can plan to replace the alert by
+  then. That is why it asks and does not say "to mend". It allows 30 minutes, and stays silent when it cannot tell which
+  time zone the words mean.
+- The rest are exact comparisons of fields, numbers, times and shapes, covered by unit and property tests.
+
+## 5. How often each check fires
+
+`data/snapshot.json` holds counts from three samples of real alerts: one national feed (100), a world sample (391) and
+the US National Weather Service (971). These are counts of marks, **not** error rates: nobody judged each mark.
+`node scripts/snapshot.mjs --check` recomputes them from the same alerts, which are not in this repository.
+
+## 6. Speed
+
+`tests/speed.test.ts` holds the limits: an ordinary alert under 5 ms, a 4.8 MB file under a second. The opening
+example took 0.35 ms per full check on the laptop above. No measurement was made on a phone.
+
+## 7. Not tested at all
+
+- Whether any mark helps a person write a better warning, or a reader act.
+- Any message sent over any network, with or without a national table.
+- What a particular country's system actually puts on the phone.
+- The Hindi wording of the interface, which is machine-drafted and awaits a native reviewer.

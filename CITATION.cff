@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it.
+title: Warnproof
+abstract: Paste a disaster alert and see what reaches a cheap phone, what is missing, and what to fix before you send it.
+type: software
+authors:
+  - given-names: Anup Kumar
+    family-names: Jha
+license: Apache-2.0
+version: 0.1.0
+date-released: 2026-12-25
+repository-code: https://github.com/AnupKumarJha/warnproof
