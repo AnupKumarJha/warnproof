@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+    <identifier>urn:oid:2.49.0.1.840.0.f7eacd726f56a16ad2338be6347bc9a4854a74fb.001.1</identifier>
+    <sender>w-nws.webmaster@noaa.gov</sender>
+    <sent>2026-12-23T16:10:00-05:00</sent>
+    <status>Actual</status>
+    <msgType>Alert</msgType>
+    <source>211803 v2.3.0</source>
+    <scope>Public</scope>
+    <code>IPAWSv1.0</code>
+    <info>
+        <language>en-US</language>
+        <category>Met</category>
+        <event>Flash Flood Warning</event>
+        <responseType>Avoid</responseType>
+        <urgency>Immediate</urgency>
+        <severity>Severe</severity>
+        <certainty>Likely</certainty>
+        <eventCode>
+            <valueName>SAME</valueName>
+            <value>FFW</value>
+        </eventCode>
+        <eventCode>
+            <valueName>NationalWeatherService</valueName>
+            <value>FFW</value>
+        </eventCode>
+        <effective>2026-12-23T16:10:00-05:00</effective>
+        <onset>2026-12-23T16:10:00-05:00</onset>
+        <expires>2026-12-23T19:15:00-05:00</expires>
+        <senderName>NWS Tallahassee FL</senderName>
+        <headline>Flash Flood Warning issued December 23 at 4:10PM EST until December 23 at 7:15PM EST by NWS Tallahassee FL</headline>
+        <description>FFWTAE
+
+The National Weather Service in Tallahassee has issued a
+
+* Flash Flood Warning for...
+Southern Henry County in southeastern Alabama...
+Northeastern Houston County in southeastern Alabama...
+West Central Early County in southwestern Georgia...
+
+* Until 715 PM EST /615 PM CST/.
+
+* At 410 PM EST /310 PM CST/, Doppler radar indicated thunderstorms
+producing heavy rain across the warned area. Between 3 and 5 inches
+of rain have fallen. Additional rainfall amounts of 2 to 4 inches
+are possible in the warned area. Flash flooding is already
+occurring.
+
+HAZARD...Life threatening flash flooding. Thunderstorms producing
+flash flooding.
+
+SOURCE...Radar indicated.
+
+IMPACT...Life threatening flash flooding of creeks and streams,
+urban areas, highways, streets and underpasses.
+
+* Some locations that will experience flash flooding include...
+Headland, Dothan, Taylor, Kinsey, Ashford, Cowarts, Webb, Columbia,
+Avon, Haleburg, Pleasant Plains, Pearce, Barber, Enon, Sigma,
+Smyrna, Grandberry Crossroads, Headland Municipal A/P and Farley
+Nuclear Plant.
+</description>
+        <instruction>Turn around, don't drown when encountering flooded roads. Most flood
+deaths occur in vehicles.
+
+Be aware of your surroundings and do not drive on flooded roads.</instruction>
+        <web>http://www.weather.gov</web>
+        <parameter>
+            <valueName>AWIPSidentifier</valueName>
+            <value>FFWTAE</value>
+        </parameter>
+        <parameter>
+            <valueName>WMOidentifier</valueName>
+            <value>WGUS52 KTAE 232110</value>
+        </parameter>
+        <parameter>
+            <valueName>flashFloodDetection</valueName>
+            <value>RADAR INDICATED</value>
+        </parameter>
+        <parameter>
+            <valueName>flashFloodDamageThreat</valueName>
+            <value>CONSIDERABLE</value>
+        </parameter>
+        <parameter>
+            <valueName>BLOCKCHANNEL</valueName>
+            <value>EAS</value>
+        </parameter>
+        <parameter>
+            <valueName>BLOCKCHANNEL</valueName>
+            <value>NWEM</value>
+        </parameter>
+        <parameter>
+            <valueName>EAS-ORG</valueName>
+            <value>WXR</value>
+        </parameter>
+        <parameter>
+            <valueName>VTEC</valueName>
+            <value>/O.NEW.KTAE.FF.W.0075.261223T2110Z-261224T0015Z/</value>
+        </parameter>
+        <parameter>
+            <valueName>eventEndingTime</valueName>
+            <value>2026-12-23T19:15:00-05:00</value>
+        </parameter>
+        <parameter>
+            <valueName>WEAHandling</valueName>
+            <value>Imminent Threat</value>
+        </parameter>
+        <parameter>
+            <valueName>CMAMtext</valueName>
+            <value>NWS: FLASH FLOOD WARNING this area til 7:15 PM EST. Avoid flooded areas.</value>
+        </parameter>
+        <parameter>
+            <valueName>CMAMlongtext</valueName>
+            <value>National Weather Service: A FLASH FLOOD WARNING is in effect for this area until 7:15 PM EST. This is a dangerous and life-threatening situation. Do not attempt to travel unless you are fleeing an area subject to flooding or under an evacuation order.</value>
+        </parameter>
+        <area>
+            <areaDesc>Henry, AL; Houston, AL; Early, GA</areaDesc>
+            <polygon>31.2,-85.55 31.25,-85.5 31.25,-85.49 31.26,-85.49 31.29,-85.45 31.29,-85.42 31.32,-85.42 31.34,-85.39 31.44,-85.06 31.29,-85.09 31.26,-85.11 31.25,-85.1 31.22,-85.09 31.19,-85.11 31.18,-85.49 31.2,-85.49 31.2,-85.55</polygon>
+            <geocode>
+                <valueName>SAME</valueName>
+                <value>001067</value>
+            </geocode>
+            <geocode>
+                <valueName>SAME</valueName>
+                <value>001069</value>
+            </geocode>
+            <geocode>
+                <valueName>SAME</valueName>
+                <value>013099</value>
+            </geocode>
+            <geocode>
+                <valueName>UGC</valueName>
+                <value>ALC067</value>
+            </geocode>
+            <geocode>
+                <valueName>UGC</valueName>
+                <value>ALC069</value>
+            </geocode>
+            <geocode>
+                <valueName>UGC</valueName>
+                <value>GAC099</value>
+            </geocode>
+        </area>
+    </info>
+    <info>
+        <language>es-US</language>
+        <category>Met</category>
+        <event>Flash Flood Warning</event>
+        <responseType>Avoid</responseType>
+        <urgency>Immediate</urgency>
+        <severity>Severe</severity>
+        <certainty>Likely</certainty>
+        <eventCode>
+            <valueName>SAME</valueName>
+            <value>FFW</value>
+        </eventCode>
+        <eventCode>
+            <valueName>NationalWeatherService</valueName>
+            <value>FFW</value>
+        </eventCode>
+        <effective>2026-12-23T16:10:00-05:00</effective>
+        <onset>2026-12-23T16:10:00-05:00</onset>
+        <expires>2026-12-23T19:15:00-05:00</expires>
+        <senderName>NWS Tallahassee FL</senderName>
+        <headline>Flash Flood Warning issued December 23 at 4:10PM EST until December 23 at 7:15PM EST by NWS Tallahassee FL</headline>
+        <description>FFWTAE
+
+The National Weather Service in Tallahassee has issued a
+
+* Flash Flood Warning for...
+Southern Henry County in southeastern Alabama...
+Northeastern Houston County in southeastern Alabama...
+West Central Early County in southwestern Georgia...
+
+* Until 715 PM EST /615 PM CST/.
+
+* At 410 PM EST /310 PM CST/, Doppler radar indicated thunderstorms
+producing heavy rain across the warned area. Between 3 and 5 inches
+of rain have fallen. Additional rainfall amounts of 2 to 4 inches
+are possible in the warned area. Flash flooding is already
+occurring.
+
+HAZARD...Life threatening flash flooding. Thunderstorms producing
+flash flooding.
+
+SOURCE...Radar indicated.
+
+IMPACT...Life threatening flash flooding of creeks and streams,
+urban areas, highways, streets and underpasses.
+
+* Some locations that will experience flash flooding include...
+Headland, Dothan, Taylor, Kinsey, Ashford, Cowarts, Webb, Columbia,
+Avon, Haleburg, Pleasant Plains, Pearce, Barber, Enon, Sigma,
+Smyrna, Grandberry Crossroads, Headland Municipal A/P and Farley
+Nuclear Plant.
+</description>
+        <instruction>Turn around, don't drown when encountering flooded roads. Most flood
+deaths occur in vehicles.
+
+Be aware of your surroundings and do not drive on flooded roads.</instruction>
+        <web>http://www.weather.gov</web>
+        <parameter>
+            <valueName>AWIPSidentifier</valueName>
+            <value>FFWTAE</value>
+        </parameter>
+        <parameter>
+            <valueName>WMOidentifier</valueName>
+            <value>WGUS52 KTAE 232110</value>
+        </parameter>
+        <parameter>
+            <valueName>flashFloodDetection</valueName>
+            <value>RADAR INDICATED</value>
+        </parameter>
+        <parameter>
+            <valueName>flashFloodDamageThreat</valueName>
+            <value>CONSIDERABLE</value>
+        </parameter>
+        <parameter>
+            <valueName>BLOCKCHANNEL</valueName>
+            <value>EAS</value>
+        </parameter>
+        <parameter>
+            <valueName>BLOCKCHANNEL</valueName>
+            <value>NWEM</value>
+        </parameter>
+        <parameter>
+            <valueName>EAS-ORG</valueName>
+            <value>WXR</value>
+        </parameter>
+        <parameter>
+            <valueName>VTEC</valueName>
+            <value>/O.NEW.KTAE.FF.W.0075.261223T2110Z-261224T0015Z/</value>
+        </parameter>
+        <parameter>
+            <valueName>eventEndingTime</valueName>
+            <value>2026-12-23T19:15:00-05:00</value>
+        </parameter>
+        <parameter>
+            <valueName>WEAHandling</valueName>
+            <value>Imminent Threat</value>
+        </parameter>
+        <parameter>
+            <valueName>CMAMtext</valueName>
+            <value>SNM: AVISO DE INUNDACIONES REPENTINAS hasta 7:15 PM EST. Evite areas inundadas.</value>
+        </parameter>
+        <parameter>
+            <valueName>CMAMlongtext</valueName>
+            <value>Servicio Nacional de Meteorologia: AVISO DE INUNDACIONES REPENTINAS en efecto para esta area hasta las 7:15 PM EST. Esta es una situacion peligrosa y amenaza la vida. No intente viajar a menos que sea para abandonar un area propensa a inundaciones o bajo una orden de desalojo.</value>
+        </parameter>
+        <area>
+            <areaDesc>Henry, AL; Houston, AL; Early, GA</areaDesc>
+            <polygon>31.2,-85.55 31.25,-85.5 31.25,-85.49 31.26,-85.49 31.29,-85.45 31.29,-85.42 31.32,-85.42 31.34,-85.39 31.44,-85.06 31.29,-85.09 31.26,-85.11 31.25,-85.1 31.22,-85.09 31.19,-85.11 31.18,-85.49 31.2,-85.49 31.2,-85.55</polygon>
+            <geocode>
+                <valueName>SAME</valueName>
+                <value>001067</value>
+            </geocode>
+            <geocode>
+                <valueName>SAME</valueName>
+                <value>001069</value>
+            </geocode>
+            <geocode>
+                <valueName>SAME</valueName>
+                <value>013099</value>
+            </geocode>
+            <geocode>
+                <valueName>UGC</valueName>
+                <value>ALC067</value>
+            </geocode>
+            <geocode>
+                <valueName>UGC</valueName>
+                <value>ALC069</value>
+            </geocode>
+            <geocode>
+                <valueName>UGC</valueName>
+                <value>GAC099</value>
+            </geocode>
+        </area>
+    </info>
+</alert>

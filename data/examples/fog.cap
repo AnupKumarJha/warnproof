@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A real alert from a public feed, December 2026. The wording and both languages are unchanged. Names, identifiers and district codes that point to the agency are replaced, the times are moved by one fixed amount and written in UTC, the region part of a language tag is removed, the status is changed from Actual to Exercise, and one link is removed. -->
+<cap:alert xmlns:cap="urn:oasis:names:tc:emergency:cap:1.2">
+<cap:identifier>EXAMPLE-0001</cap:identifier>
+<cap:sender>example-state-disaster-authority</cap:sender>
+<cap:sent>2026-12-10T19:17:00-00:00</cap:sent>
+<cap:status>Exercise</cap:status>
+<cap:msgType>Update</cap:msgType>
+<cap:scope>Public</cap:scope>
+<cap:restriction/>
+<cap:addresses/>
+<cap:note/>
+<cap:references>example-weather-office,EXAMPLE-0000,2026-12-10T19:08:00-00:00</cap:references>
+<cap:incidents/>
+<cap:info>
+<cap:language>en</cap:language>
+<cap:category>Met</cap:category>
+<cap:event>Very Dense Fog</cap:event>
+<cap:urgency>Expected</cap:urgency>
+<cap:severity>Severe</cap:severity>
+<cap:certainty>Possible</cap:certainty>
+<cap:audience>1</cap:audience>
+<cap:effective>2026-12-10T19:00:00-00:00</cap:effective>
+<cap:onset>2026-12-10T19:17:00-00:00</cap:onset>
+<cap:expires>2026-12-11T01:00:00-00:00</cap:expires>
+<cap:headline>Very Dense Fog is possible to occur at a few places over  in next 3 hours.If any emergency call 112.State Disaster Authority</cap:headline>
+<cap:description/>
+<cap:instruction/>
+<cap:contact/>
+<cap:area>
+<cap:areaDesc>4 districts of the State</cap:areaDesc>
+<cap:geocode>
+<cap:valueName>District code</cap:valueName>
+<cap:value>0001</cap:value>
+</cap:geocode>
+<cap:geocode>
+<cap:valueName>District code</cap:valueName>
+<cap:value>0002</cap:value>
+</cap:geocode>
+<cap:geocode>
+<cap:valueName>District code</cap:valueName>
+<cap:value>0003</cap:value>
+</cap:geocode>
+<cap:geocode>
+<cap:valueName>District code</cap:valueName>
+<cap:value>0004</cap:value>
+</cap:geocode>
+<cap:altitude>0</cap:altitude>
+<cap:ceiling>0</cap:ceiling>
+</cap:area>
+</cap:info>
+<cap:info>
+<cap:language>PN</cap:language>
+<cap:category>Met</cap:category>
+<cap:event>Very Dense Fog</cap:event>
+<cap:urgency>Expected</cap:urgency>
+<cap:severity>Severe</cap:severity>
+<cap:certainty>Possible</cap:certainty>
+<cap:audience>1</cap:audience>
+<cap:effective>2026-12-10T19:00:00-00:00</cap:effective>
+<cap:onset>2026-12-10T19:17:00-00:00</cap:onset>
+<cap:expires>2026-12-11T01:00:00-00:00</cap:expires>
+<cap:headline>ਅਗਲੇ 3 ਘੰਟਿਆਂ ਦੌਰਾਨ ਕੁਝ ਥਾਵਾਂ 'ਤੇ ਬਹੁਤ ਸੰਘਣੀ ਧੁੰਦ ਪੈ ਸਕਦੀ ਹੈ। ਕਿਸੇ ਵੀ ਐਮਰਜੈਂਸੀ ਦੀ ਸਥਿਤੀ ਵਿੱਚ 112 'ਤੇ ਕਾਲ ਕਰੋ।</cap:headline>
+<cap:description/>
+<cap:instruction/>
+<cap:contact/>
+<cap:area>
+<cap:areaDesc>4 districts of the State</cap:areaDesc>
+<cap:geocode>
+<cap:valueName>District code</cap:valueName>
+<cap:value>0001</cap:value>
+</cap:geocode>
+<cap:geocode>
+<cap:valueName>District code</cap:valueName>
+<cap:value>0002</cap:value>
+</cap:geocode>
+<cap:geocode>
+<cap:valueName>District code</cap:valueName>
+<cap:value>0003</cap:value>
+</cap:geocode>
+<cap:geocode>
+<cap:valueName>District code</cap:valueName>
+<cap:value>0004</cap:value>
+</cap:geocode>
+<cap:altitude>0</cap:altitude>
+<cap:ceiling>0</cap:ceiling>
+</cap:area>
+</cap:info>
+</cap:alert>

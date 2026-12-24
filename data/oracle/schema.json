@@ -1,0 +1,29 @@
+{
+ "tool": "libxml2 2.14.6 through lxml, with CAP-v1.2.xsd",
+ "schemaSha256": "b7798ef25868b068c97b268bda02d067c7d4ba9373adc5638bf37105804ee723",
+ "taken": "2026-12-24",
+ "valid": {
+  "oasis/a1-homeland-security.cap": true,
+  "oasis/a2-severe-thunderstorm.cap": true,
+  "oasis/a3-earthquake.cap": true,
+  "oasis/a4-amber.cap": true,
+  "google/australia.cap": true,
+  "google/canada.cap": true,
+  "google/canada_errors.cap": true,
+  "google/canada_signed.cap": true,
+  "google/earthquake-iso8859-1.cap": true,
+  "google/earthquake.cap": false,
+  "google/invalid.cap": false,
+  "google/no_optional_fields.cap": false,
+  "google/noaa_errors.cap": false,
+  "google/wcatwc-warning.cap": true,
+  "google/weather.cap": false,
+  "google/xee.cap": false,
+  "wmo/sc-invalid_schema.xml": false,
+  "wmo/sc-no_signature.xml": true,
+  "wmo/sc-valid.xml": true,
+  "wmo/tg-invalid_schema.xml": false,
+  "wmo/tg-no_signature.xml": true,
+  "wmo/tg-valid.xml": true
+ }
+}

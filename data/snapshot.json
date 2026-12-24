@@ -1,0 +1,263 @@
+{
+ "taken": "2026-12-24",
+ "rules": "0.1.0",
+ "samples": [
+  {
+   "id": "one-national-feed",
+   "alerts": 100,
+   "countryCodes": 1,
+   "validStructure": 100,
+   "keepsRules": 100,
+   "languageBlocks": 138,
+   "sixteenBit": 38,
+   "partsMedian": 2,
+   "partsMax": 3,
+   "oneMessage": 66,
+   "marks": {
+    "WHO-1": {
+     "mend": 0,
+     "ask": 83,
+     "note": 0
+    },
+    "WHAT-1": {
+     "mend": 0,
+     "ask": 0,
+     "note": 0
+    },
+    "WHERE-1": {
+     "mend": 5,
+     "ask": 0,
+     "note": 0
+    },
+    "WHERE-2": {
+     "mend": 27,
+     "ask": 0,
+     "note": 24
+    },
+    "WHERE-3": {
+     "mend": 28,
+     "ask": 0,
+     "note": 12
+    },
+    "WHEN-1": {
+     "mend": 0,
+     "ask": 17,
+     "note": 0
+    },
+    "WHEN-2": {
+     "mend": 0,
+     "ask": 8,
+     "note": 0
+    },
+    "DO-1": {
+     "mend": 71,
+     "ask": 0,
+     "note": 0
+    },
+    "DO-2": {
+     "mend": 0,
+     "ask": 28,
+     "note": 13
+    },
+    "LANG-1": {
+     "mend": 6,
+     "ask": 32,
+     "note": 0
+    },
+    "LANG-2": {
+     "mend": 13,
+     "ask": 0,
+     "note": 0
+    },
+    "LANG-3": {
+     "mend": 0,
+     "ask": 0,
+     "note": 62
+    },
+    "PHONE-1": {
+     "mend": 0,
+     "ask": 0,
+     "note": 0
+    },
+    "PHONE-2": {
+     "mend": 0,
+     "ask": 20,
+     "note": 31
+    }
+   },
+   "hindi": {
+    "blocks": 32,
+    "messagesToday": 80,
+    "messagesWithTables": 43
+   }
+  },
+  {
+   "id": "world-sample",
+   "alerts": 391,
+   "countryCodes": 115,
+   "validStructure": 384,
+   "keepsRules": 302,
+   "languageBlocks": 532,
+   "sixteenBit": 130,
+   "partsMedian": 1,
+   "partsMax": 6,
+   "oneMessage": 483,
+   "marks": {
+    "WHO-1": {
+     "mend": 0,
+     "ask": 12,
+     "note": 310
+    },
+    "WHAT-1": {
+     "mend": 0,
+     "ask": 7,
+     "note": 0
+    },
+    "WHERE-1": {
+     "mend": 1,
+     "ask": 0,
+     "note": 0
+    },
+    "WHERE-2": {
+     "mend": 5,
+     "ask": 0,
+     "note": 147
+    },
+    "WHERE-3": {
+     "mend": 0,
+     "ask": 0,
+     "note": 0
+    },
+    "WHEN-1": {
+     "mend": 2,
+     "ask": 184,
+     "note": 0
+    },
+    "WHEN-2": {
+     "mend": 0,
+     "ask": 3,
+     "note": 0
+    },
+    "DO-1": {
+     "mend": 112,
+     "ask": 65,
+     "note": 0
+    },
+    "DO-2": {
+     "mend": 0,
+     "ask": 97,
+     "note": 3
+    },
+    "LANG-1": {
+     "mend": 9,
+     "ask": 0,
+     "note": 2
+    },
+    "LANG-2": {
+     "mend": 0,
+     "ask": 17,
+     "note": 0
+    },
+    "LANG-3": {
+     "mend": 0,
+     "ask": 0,
+     "note": 285
+    },
+    "PHONE-1": {
+     "mend": 0,
+     "ask": 59,
+     "note": 0
+    },
+    "PHONE-2": {
+     "mend": 0,
+     "ask": 11,
+     "note": 35
+    }
+   }
+  },
+  {
+   "id": "us-nws",
+   "alerts": 971,
+   "countryCodes": 1,
+   "validStructure": null,
+   "keepsRules": null,
+   "languageBlocks": 971,
+   "sixteenBit": 0,
+   "partsMedian": 1,
+   "partsMax": 3,
+   "oneMessage": 963,
+   "marks": {
+    "WHO-1": {
+     "mend": 0,
+     "ask": 0,
+     "note": 3
+    },
+    "WHAT-1": {
+     "mend": 0,
+     "ask": 0,
+     "note": 0
+    },
+    "WHERE-1": {
+     "mend": 0,
+     "ask": 0,
+     "note": 0
+    },
+    "WHERE-2": {
+     "mend": 0,
+     "ask": 0,
+     "note": 844
+    },
+    "WHERE-3": {
+     "mend": 0,
+     "ask": 0,
+     "note": 0
+    },
+    "WHEN-1": {
+     "mend": 0,
+     "ask": 28,
+     "note": 0
+    },
+    "WHEN-2": {
+     "mend": 0,
+     "ask": 4,
+     "note": 0
+    },
+    "DO-1": {
+     "mend": 381,
+     "ask": 0,
+     "note": 0
+    },
+    "DO-2": {
+     "mend": 0,
+     "ask": 579,
+     "note": 0
+    },
+    "LANG-1": {
+     "mend": 0,
+     "ask": 0,
+     "note": 0
+    },
+    "LANG-2": {
+     "mend": 0,
+     "ask": 0,
+     "note": 0
+    },
+    "LANG-3": {
+     "mend": 0,
+     "ask": 0,
+     "note": 971
+    },
+    "PHONE-1": {
+     "mend": 0,
+     "ask": 0,
+     "note": 0
+    },
+    "PHONE-2": {
+     "mend": 0,
+     "ask": 1,
+     "note": 7
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "marks": [
+  {
+   "check": "WHERE-2",
+   "weight": "note",
+   "info": 0,
+   "field": "phone",
+   "from": 0,
+   "to": 0,
+   "quote": "Henry, AL; Houston, AL; Early, GA",
+   "why": "the phone text does not name the place"
+  },
+  {
+   "check": "PHONE-2",
+   "weight": "note",
+   "info": 0,
+   "field": "phone",
+   "from": 0,
+   "to": 0,
+   "quote": "",
+   "why": "2 messages"
+  },
+  {
+   "check": "PHONE-2",
+   "weight": "note",
+   "info": 1,
+   "field": "phone",
+   "from": 0,
+   "to": 0,
+   "quote": "",
+   "why": "2 messages"
+  }
+ ],
+ "outcomes": [
+  {
+   "check": "WHO-1",
+   "info": 0,
+   "result": "clear"
+  },
+  {
+   "check": "WHAT-1",
+   "info": 0,
+   "result": "clear"
+  },
+  {
+   "check": "WHERE-1",
+   "info": 0,
+   "result": "clear"
+  },
+  {
+   "check": "WHERE-2",
+   "info": 0,
+   "result": "marked"
+  },
+  {
+   "check": "WHERE-3",
+   "info": 0,
+   "result": "clear"
+  },
+  {
+   "check": "WHEN-1",
+   "info": 0,
+   "result": "clear"
+  },
+  {
+   "check": "WHEN-2",
+   "info": 0,
+   "result": "does not apply"
+  },
+  {
+   "check": "DO-1",
+   "info": 0,
+   "result": "clear"
+  },
+  {
+   "check": "DO-2",
+   "info": 0,
+   "result": "clear"
+  },
+  {
+   "check": "LANG-1",
+   "info": 0,
+   "result": "clear"
+  },
+  {
+   "check": "PHONE-1",
+   "info": 0,
+   "result": "clear"
+  },
+  {
+   "check": "PHONE-2",
+   "info": 0,
+   "result": "marked"
+  },
+  {
+   "check": "WHO-1",
+   "info": 1,
+   "result": "clear"
+  },
+  {
+   "check": "WHAT-1",
+   "info": 1,
+   "result": "clear"
+  },
+  {
+   "check": "WHERE-1",
+   "info": 1,
+   "result": "clear"
+  },
+  {
+   "check": "WHERE-2",
+   "info": 1,
+   "result": "not judged"
+  },
+  {
+   "check": "WHERE-3",
+   "info": 1,
+   "result": "clear"
+  },
+  {
+   "check": "WHEN-1",
+   "info": 1,
+   "result": "clear"
+  },
+  {
+   "check": "WHEN-2",
+   "info": 1,
+   "result": "does not apply"
+  },
+  {
+   "check": "DO-1",
+   "info": 1,
+   "result": "not judged"
+  },
+  {
+   "check": "DO-2",
+   "info": 1,
+   "result": "does not apply"
+  },
+  {
+   "check": "LANG-1",
+   "info": 1,
+   "result": "clear"
+  },
+  {
+   "check": "PHONE-1",
+   "info": 1,
+   "result": "clear"
+  },
+  {
+   "check": "PHONE-2",
+   "info": 1,
+   "result": "marked"
+  }
+ ]
+}
