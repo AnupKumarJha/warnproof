@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.woff2 binary
+*.mp4 binary
+*.onnx binary
+*.bin binary
+data/fixtures/** -text
+data/examples/** -text
