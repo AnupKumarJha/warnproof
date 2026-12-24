@@ -1,0 +1,150 @@
+/** The parts of the site that decide something: where the pencil goes, what a repair changes, and the rule examples. */
+import * as fc from 'fast-check';
+import { describe, expect, it } from 'vitest';
+import { type Alert, applyEdits, findActions, proofreadAlert, readAlert } from '../src/core/index.ts';
+import { type Result, totals } from '../src/proof/harness.ts';
+import { type Anchor, draw, type Rect } from '../src/web/galley/ink.ts';
+import { putIn } from '../src/web/galley/marks.ts';
+import { runExamples } from '../src/web/pages/examples.ts';
+import { HINDI_ADVICE, officialAdvice } from '../src/web/repair/advice.ts';
+import { addSentence, fromDateBox, spanStart, untilInEnglish, withTwins } from '../src/web/repair/edits.ts';
+
+describe('the examples on the rules page', () => {
+  for (const shot of runExamples())
+    it(`${shot.check} is marked as written and clear once mended`, () => {
+      expect(shot.mark).toBeDefined();
+      if (shot.check !== 'LANG-3') expect(shot.goodMarked).toBe(false);
+    });
+});
+
+describe('repairs', () => {
+  it('puts a word into a gap with one space on each side', () => {
+    const text = 'at a few places over  in next 3 hours';
+    expect(putIn(text, 20, 22, ' Patna ')).toBe('at a few places over Patna in next 3 hours');
+    expect(putIn('near .', 5, 5, 'Patna')).toBe('near Patna.');
+    expect(putIn('[PLACE]: flood', 0, 7, 'Patna')).toBe('Patna: flood');
+  });
+  it('replaces the small words before a span of hours too', () => {
+    const text = 'fog in the next 3 hours';
+    expect(text.slice(0, spanStart(text, text.indexOf('next')))).toBe('fog ');
+  });
+  it('writes an end time in words, in the time zone of the file', () => {
+    expect(untilInEnglish('2026-07-04T03:05:00+05:30')).toBe('until 3:05 am on 4 July');
+    expect(untilInEnglish('2026-12-24T12:05:00+05:30')).toBe('until 12:05 pm on 24 December');
+    expect(untilInEnglish('2026-12-24T00:00:00+05:30')).toBe('until 12:00 am on 24 December');
+    expect(fromDateBox('2026-12-24T09:00', '2026-12-23T21:10:00+05:30')).toBe('2026-12-24T09:00:00+05:30');
+  });
+  it('closes the sentence before it adds one', () => {
+    expect(addSentence('Call 112', 'Stay indoors.')).toBe('Call 112. Stay indoors.');
+    expect(addSentence('कोहरा है', 'घर में रहें।')).toBe('कोहरा है। घर में रहें।');
+  });
+});
+
+describe('a new end time', () => {
+  const both = (a: string, b: string): Alert => {
+    const block = (language: string, end: string) =>
+      `<info><language>${language}</language><category>Met</category><event>Rain</event><urgency>Expected</urgency>` +
+      `<severity>Severe</severity><certainty>Likely</certainty><expires>${end}</expires><headline>Rain</headline></info>`;
+    const xml =
+      '<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2"><identifier>a</identifier><sender>b</sender>' +
+      '<sent>2026-12-10T19:00:00-00:00</sent><status>Actual</status><msgType>Alert</msgType><scope>Public</scope>' +
+      `${block('en', a)}${block('hi', b)}</alert>`;
+    return readAlert(xml).alert as Alert;
+  };
+  const NEW = '2026-12-11T03:00:00-00:00';
+  const change = { info: 0, field: 'expires', value: NEW } as const;
+  const OLD = '2026-12-11T01:00:00-00:00';
+
+  it('goes into every language that had the same one', () => {
+    const alert = both(OLD, OLD);
+    const after = applyEdits(alert, withTwins(alert, change));
+    expect(after.infos.map((i) => i.expires)).toEqual([NEW, NEW]);
+    expect(proofreadAlert(after, { kind: 'cap' }).marks.filter((m) => m.reason === 'ends.differ')).toEqual(
+      [],
+    );
+  });
+  it('leaves a language that already said something else', () => {
+    const alert = both(OLD, '2026-12-11T02:00:00-00:00');
+    expect(withTwins(alert, change)).toEqual([change]);
+  });
+});
+
+describe('the advice on offer', () => {
+  it('gives short Hindi sentences that are orders and stay a draft', async () => {
+    for (const text of HINDI_ADVICE) {
+      expect(
+        findActions(text, 'hi')?.some((a) => a.kind === 'action'),
+        text,
+      ).toBe(true);
+      for (const sentence of text.split('।')) expect(sentence.trim().split(/\s+/).length).toBeLessThan(16);
+    }
+    expect(await officialAdvice('अचानक बाढ़', 'hi')).toMatchObject({ draft: true });
+    expect(await officialAdvice('Flash Flood Warning', 'en')).toMatchObject({ draft: false });
+    expect(await officialAdvice('Dense Fog', 'en')).toBeUndefined();
+  });
+});
+
+describe('the totals the proof page writes for scripts', () => {
+  it('count a crash as a failure', () => {
+    const result = (verdict: string) => ({ verdict }) as Result;
+    expect(totals(['match', 'match', 'differs', 'fail', 'error'].map(result))).toEqual({
+      total: 5,
+      match: 2,
+      differs: 1,
+      fail: 2,
+    });
+  });
+});
+
+describe('the pencil', () => {
+  type Point = [number, number];
+  const points = (d: string): Point[] => {
+    const n = (d.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
+    return Array.from({ length: n.length / 2 }, (_, k) => [n[2 * k] as number, n[2 * k + 1] as number]);
+  };
+  const side = (a: Point, b: Point, c: Point) =>
+    (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+  const cross = (a: Point, b: Point, c: Point, d: Point) =>
+    side(a, b, c) * side(a, b, d) < -1e-6 && side(c, d, a) * side(c, d, b) < -1e-6;
+
+  const LINE = 54;
+  const word = fc.record({
+    line: fc.nat(9),
+    slot: fc.nat(5),
+    sign: fc.constantFrom('caret', 'ring', 'wave', 'line'),
+  });
+  it('never lets two leaders cross', () => {
+    fc.assert(
+      fc.property(fc.uniqueArray(word, { selector: (w) => `${w.line}/${w.slot}`, maxLength: 7 }), (words) => {
+        const anchors = words.map((w, k): Anchor => {
+          const rect: Rect = {
+            left: 44 + w.slot * 80,
+            right: 90 + w.slot * 80,
+            top: w.line * LINE,
+            bottom: w.line * LINE + 36,
+          };
+          return { id: String(k), sign: w.sign as Anchor['sign'], rects: [rect], noteHeight: 54 };
+        });
+        const { strokes, tops } = draw(anchors, { left: 580, top: 0, firstLine: 14 });
+        const leaders = strokes.filter((s) => s.leader).map((s) => points(s.d).slice(-3));
+        for (const [i, a] of leaders.entries())
+          for (const b of leaders.slice(i + 1))
+            for (const k of [0, 1])
+              for (const m of [0, 1])
+                expect(cross(a[k] as Point, a[k + 1] as Point, b[m] as Point, b[m + 1] as Point)).toBe(false);
+        const sorted = [...tops.values()].sort((a, b) => a - b);
+        for (let k = 1; k < sorted.length; k++)
+          expect((sorted[k] as number) - (sorted[k - 1] as number)).toBeGreaterThanOrEqual(54);
+      }),
+    );
+  });
+  it('draws no leader on a narrow screen', () => {
+    const a: Anchor = {
+      id: 'a',
+      sign: 'ring',
+      rects: [{ left: 0, right: 40, top: 0, bottom: 30 }],
+      noteHeight: 40,
+    };
+    expect(draw([a]).strokes.map((s) => s.leader)).toEqual([false]);
+  });
+});

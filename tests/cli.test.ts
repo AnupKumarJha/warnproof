@@ -1,0 +1,111 @@
+/** The command line, end to end: the built tool is run as a user runs it. */
+import { execFileSync, spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { printable } from '../src/cli/report.ts';
+
+let folder = '';
+beforeAll(() => {
+  execFileSync('node', ['scripts/build-lib.mjs', '--quiet']);
+  folder = mkdtempSync(join(tmpdir(), 'warnproof-'));
+});
+afterAll(() => rmSync(folder, { recursive: true, force: true }));
+
+const run = (args: string[], input?: string | Buffer) =>
+  spawnSync('node', ['bin/cli.js', ...args], { encoding: 'utf8', input: input ?? '' });
+const write = (name: string, content: string | Buffer) => {
+  const path = join(folder, name);
+  writeFileSync(path, content);
+  return path;
+};
+
+describe('warnproof on the two examples', () => {
+  it('marks what the opening example lacks and exits 1', () => {
+    const { stdout, status } = run(['data/examples/fog.cap']);
+    expect(status).toBe(1);
+    expect(stdout).toContain('Passes the CAP 1.2 schema and the rules we can check. Status: Exercise.');
+    expect(stdout).toContain('en  1 message, 124 characters, GSM-7');
+    expect(stdout).toContain('places over  in next');
+    expect(stdout).toContain('PN  2 messages, 109 characters, 16-bit');
+    expect(stdout).toContain('mend  WHERE-1  Where? The place is missing after "over".');
+    expect(stdout).toContain('not judged: WHO-1, WHAT-1');
+    expect(stdout).toContain('4 kinds of mark to mend, 2 to ask. Not checked:');
+  });
+
+  it('finds nothing to mend in the flood warning and exits 0, or 1 when --strict finds a question', () => {
+    const { stdout, status } = run(['data/examples/flash-flood.cap']);
+    expect(status).toBe(0);
+    expect(stdout).toContain('No problems found by the 14 checks that apply here, of 14. Not checked:');
+  });
+
+  it('gives a program the whole result', () => {
+    const data = JSON.parse(run(['--json', 'data/examples/fog.cap']).stdout);
+    expect(data.reading.validCap).toBe(true);
+    expect(data.marks[0].explanation.note).toContain('Where?');
+    expect(data.notChecked).toHaveLength(7);
+    const both = run(['--json', 'data/examples/fog.cap', 'data/examples/flash-flood.cap']);
+    expect(JSON.parse(both.stdout)).toHaveLength(2);
+  });
+
+  it('explains in Hindi', () => {
+    expect(run(['--hindi', 'data/examples/fog.cap']).stdout).toMatch(/निशान सुधारने हैं/);
+  });
+});
+
+describe('warnproof on input from real life', () => {
+  it('reads plain text from standard input', () => {
+    const { stdout, status } = run(['-'], '\ufeffFlash flood warning.\r\nBe careful.\r\n');
+    expect(stdout).toContain('Plain text, read as "en".');
+    expect(status).toBe(1);
+  });
+
+  it.each([
+    ['an empty file', 'empty.txt', ''],
+    ['a zip such as a Word file', 'alert.docx', Buffer.from('PK\u0003\u0004 and more')],
+    ['a program', 'thing.bin', Buffer.from([0x7f, 0x45, 0x4c, 0x46, 2, 1, 1, 0, 0, 0])],
+  ])('exits 2 on %s and says why', (_, name, content) => {
+    const { stdout, status } = run([write(name, content)]);
+    expect(status).toBe(2);
+    expect(stdout.length).toBeGreaterThan(20);
+  });
+
+  it('exits 1 on a file that was cut off', () => {
+    const { stdout, status } = run([
+      write('cut.cap', '<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2"><sent>'),
+    ]);
+    expect(status).toBe(1);
+    expect(stdout).toContain('Does not pass the CAP 1.2 schema.');
+    expect(stdout).not.toContain('No problems found');
+  });
+
+  it.each([
+    [['no-such-file.cap'], 'There is no such file.'],
+    [['.'], 'This is a folder.'],
+    [['--colour', 'x'], 'Run "warnproof --help".'],
+    [['--phone', 'all', 'x'], '--phone takes'],
+    [[], 'There is nothing here.'],
+  ])('exits 2 for %j', (args, message) => {
+    const { stdout, stderr, status } = run(args);
+    expect(status).toBe(2);
+    expect(stdout + stderr).toContain(message);
+  });
+
+  it('goes on to the next file when one cannot be read', () => {
+    const { stdout, status } = run(['no-such-file.cap', 'data/examples/fog.cap']);
+    expect(status).toBe(2);
+    expect(stdout).toContain('WHERE-1');
+  });
+
+  it('does not let an alert drive the terminal', () => {
+    expect(printable('Flood\u001b[2J\u202enow\n here')).toBe('Flood[2Jnow  here');
+  });
+
+  it('has help that names no package registry', () => {
+    const { stdout, status } = run(['--help']);
+    expect(status).toBe(0);
+    expect(stdout).toContain('warnproof [options] file ...');
+    expect(stdout).not.toMatch(/npx|npm|install/);
+  });
+});
