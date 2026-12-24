@@ -43,6 +43,23 @@ interface Doc {
   origin: ExampleId | 'own';
 }
 
+/**
+ * What the last button did, with the sheet it was pressed on. The words are made when the page is drawn and only while
+ * that very sheet is still up, so they cannot outlive the alert, the repair or the language they are about.
+ */
+interface Told {
+  step: Step;
+  block: number;
+  words: (t: Words, names: readonly string[]) => string;
+}
+
+/** The sheet on which marks were last mended, put away or brought back. Its count is then read out. */
+interface Recount {
+  step: Step;
+  block: number;
+  away: ReadonlySet<string>;
+}
+
 /** What is put away in this tab, so that a reload does not lose somebody's work. */
 interface Work {
   doc: Doc;
@@ -94,8 +111,8 @@ export function App() {
   const [away, setAway] = useState<ReadonlySet<string>>(() => new Set(before?.away));
   const [open, setOpen] = useState<string>();
   const [stuck, setStuck] = useState(false);
-  const [said, setSaid] = useState('');
-  const [counted, setCounted] = useState('');
+  const [told, setTold] = useState<Told>();
+  const [recount, setRecount] = useState<Recount>();
   const [problem, setProblem] = useState('');
   const [draft, setDraft] = useState(before?.draft ?? '');
   const [now] = useState(nowInCap);
@@ -116,8 +133,8 @@ export function App() {
   );
   const mended = useMemo(() => step.mended.filter((m) => concerns(m.mark, block)), [step.mended, block]);
   const outcomes = useMemo(() => proof.outcomes.filter((o) => o.info === block), [proof.outcomes, block]);
-  const leftIn = (k: number, gone = away) =>
-    marksOn(proof.marks, k).filter((m) => m.weight !== 'note' && !gone.has(ids.get(m) as string)).length;
+  const leftIn = (k: number) =>
+    marksOn(proof.marks, k).filter((m) => m.weight !== 'note' && !away.has(ids.get(m) as string)).length;
   const left = leftIn(block);
   const toKnow = marks.filter((m) => m.mark.weight === 'note' && !away.has(m.id)).length;
   const own = doc.origin === 'own';
@@ -139,7 +156,6 @@ export function App() {
     setSource('auto');
     setAway(new Set());
     show(undefined);
-    setSaid('');
     setProblem('');
     setView('sheet');
     scrollTo({ top: 0 });
@@ -230,8 +246,7 @@ export function App() {
     const changes = withTwins(step.alert, change);
     const alert = applyEdits(step.alert, changes);
     const after = check(alert, sender);
-    const twins = changes.slice(1).map((c) => names[c.info] as string);
-    setSaid(twins.length ? t.alsoChanged(twins.join(', ')) : '');
+    const twins = changes.slice(1).map((c) => c.info);
     const newIds = markIds(after.marks);
     const there = new Set(newIds.values());
     const mark = marks.find((m) => m.id === id)?.mark;
@@ -241,10 +256,16 @@ export function App() {
         ? [{ id, mark, inserted, surface }]
         : [];
     const others = step.mended.filter((m) => !there.has(m.id));
-    setSteps([...steps, { alert, mended: [...others, ...settled], sender }]);
+    const next: Step = { alert, mended: [...others, ...settled], sender };
+    setSteps([...steps, next]);
+    setRecount({ step: next, block, away });
+    if (twins.length)
+      setTold({
+        step: next,
+        block,
+        words: (t, names) => t.alsoChanged(twins.map((k) => names[k]).join(', ')),
+      });
     const list = marksOn(after.marks, block).map((mark) => ({ id: newIds.get(mark) as string, mark }));
-    const count = list.filter((m) => m.mark.weight !== 'note' && !away.has(m.id)).length;
-    setCounted(t.marksLeft(count));
     if (there.has(id)) setStuck(true);
     else goTo(following(list, undefined));
   };
@@ -254,8 +275,15 @@ export function App() {
     if (now.has(id)) now.delete(id);
     else now.add(id);
     setAway(now);
-    setCounted(t.marksLeft(leftIn(block, now)));
+    setRecount({ step, block, away: now });
     if (now.has(id)) goTo(following(marks, id, now));
+  };
+
+  const undo = () => {
+    const back = steps.slice(0, -1);
+    setSteps(back);
+    setRecount({ step: back[back.length - 1] as Step, block, away });
+    show(undefined);
   };
 
   /** Pasted text goes back whole, every language of it. From a file, one language at a time is copied. */
@@ -265,8 +293,8 @@ export function App() {
       : draftText(step.alert, block);
   const copy = () =>
     navigator.clipboard.writeText(words()).then(
-      () => setSaid(t.copied),
-      () => setSaid(t.copyFailed),
+      () => setTold({ step, block, words: (t) => t.copied }),
+      () => setTold({ step, block, words: (t) => t.copyFailed }),
     );
   const download = () =>
     plain
@@ -274,6 +302,11 @@ export function App() {
       : save('warnproof-draft.cap', 'application/cap+xml', draftCap(step.alert, { sent: nowInCap() }));
 
   const names = step.alert.infos.map((i) => tabName(i, proof.marks, t, language));
+  const said = told?.step === step && told.block === block ? told.words(t, names) : '';
+  const counted =
+    view === 'sheet' && recount?.step === step && recount.block === block && recount.away === away
+      ? t.marksLeft(left)
+      : '';
   const differ = proof.marks
     .filter((m) => m.reason === 'numbers.differ')
     .map(({ values: v }) => `${v.a}: ${v.onlyA || '–'}   ${v.b}: ${v.onlyB || '–'}`);
@@ -421,13 +454,7 @@ export function App() {
                       {t.print}
                     </button>
                     {steps.length > 1 && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSteps(steps.slice(0, -1));
-                          show(undefined);
-                        }}
-                      >
+                      <button type="button" onClick={undo}>
                         {t.undo}
                       </button>
                     )}

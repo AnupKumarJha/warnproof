@@ -17,3 +17,5 @@ The first version.
 - A difference between two languages of one alert is marked on both sheets, and under both in the command line.
   Every language tab carries its count, and no sheet says "No problems found" while another language of the same alert
   has a mark to mend or a question.
+- The line a screen reader finds under the sheet always counts the alert that is on it. It goes when the alert or the
+  language tab changes, and counts again after an undo.

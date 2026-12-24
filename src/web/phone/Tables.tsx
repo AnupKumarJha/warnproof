@@ -67,15 +67,17 @@ export function Tables({
   t: Words;
 }) {
   const [open, setOpen] = useState(false);
-  const [said, setSaid] = useState('');
+  // Kept with the phone text it is about, so that "Copied" goes when another message is on the screen.
+  const [told, setTold] = useState<{ text: string; copied: boolean }>();
   const today = phone.sms.parts.length;
   // One message leaves 160 characters less the header that names the tables. TS 23.038 prints 155 and 152.
   const room = table.locking && table.single ? 152 : 155;
   const copy = () =>
     navigator.clipboard.writeText(providerNote(phone, table, name)).then(
-      () => setSaid(t.copied.split(',')[0] as string),
-      () => setSaid(t.copyFailed),
+      () => setTold({ text: phone.text, copied: true }),
+      () => setTold({ text: phone.text, copied: false }),
     );
+  const said = told?.text !== phone.text ? '' : told.copied ? t.copied.split(',')[0] : t.copyFailed;
   return (
     <section class="tables">
       <h2>{t.tablesTitle(today, table.parts.length, name)}</h2>
