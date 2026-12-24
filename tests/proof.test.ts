@@ -68,3 +68,31 @@ describe('what the printed tables lack', () => {
       'te single €',
     ]));
 });
+
+describe('words quoted from a warning', () => {
+  const fold = (text: string) => text.replace(/\s+/g, ' ');
+  const quoted = (text: string) => [...text.matchAll(/"([^"]+)"/g)].map((m) => m[1] ?? '');
+  const checks = groups.flatMap((g) => g.checks);
+  const row = (id: string) => checks.find((c) => c.id === id);
+  type Sealed = { a: string[]; b: string[]; rule: string; instruction?: string };
+  const sealed: Sealed[] = JSON.parse(readFileSync('data/labels/sealed-71.json', 'utf8'));
+  const missed = sealed.filter((i) => i.a[0] === 'yes' && i.b[0] === 'yes' && i.rule === 'no');
+
+  it('the one alert the sealed run missed is quoted word for word, on the proof page and in the docs', () => {
+    expect(missed).toHaveLength(1);
+    const source = fold(missed[0]?.instruction ?? '');
+    const docs = readFileSync('docs/VALIDATION.md', 'utf8').split('\n');
+    const quotes = [row('do-sealed-r')?.knownDifference ?? '', ...docs]
+      .flatMap((line) => quoted(line))
+      .filter((q) => q.includes('mariners'));
+    expect(quotes).toHaveLength(3);
+    for (const q of quotes) expect(source).toContain(q);
+  });
+  it('the order quoted from the standard is in its example', () => {
+    const example = fold(
+      readFileSync('data/fixtures/oasis/a2-severe-thunderstorm.cap', 'utf8'),
+    ).toLowerCase();
+    const [words] = quoted(row('do-a2')?.claim ?? '');
+    expect(example).toContain(words?.toLowerCase());
+  });
+});

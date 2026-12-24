@@ -100,7 +100,7 @@ export const actions: Group = {
         46,
         'alerts',
         () => locked().right,
-        'It misses one: "highly recommended that mariners seek safe harbor". The answers are stored as they were. The lists were widened on 25 December 2026, after this run, so these two scores are about the lists before that.',
+        'It misses one: "highly recommended that mariners without the proper experience seek safe harbor". The answers are stored as they were. The lists were widened on 25 December 2026, after this run, so these two scores are about the lists before that.',
       ),
     ),
     kept(
