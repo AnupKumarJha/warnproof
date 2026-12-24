@@ -5,6 +5,7 @@ import { useLanguage } from '../i18n.ts';
 import { PrinterMarks, Shell } from '../Shell.tsx';
 import '../styles/base.css';
 import '../styles/pages.css';
+import { EN, HI } from './snapshot-words.ts';
 
 type Sample = (typeof data.samples)[number];
 type Row = { en: string; hi: string; count: (s: Sample) => number | null; of?: (s: Sample) => number };
@@ -93,52 +94,6 @@ const ROWS: Row[] = [
   },
 ];
 
-const EN = {
-  title: 'One night, 1,462 alerts',
-  intro:
-    'What three samples of public alerts looked like on one winter night, 24 December 2026, when the same 14 checks were run on each of them.',
-  limits:
-    'This is not a ranking and names nobody. Fog and avalanche notices dominate one sample. The marks come from the same rules as this site and have not been checked by hand on every alert. What was sent as a text message may differ from what is in the feed.',
-  names: {
-    'one-national-feed': ['One national feed', '100 alerts'],
-    'world-sample': ['A world sample', '391 alerts, 115 country codes, at most 3 from one feed'],
-    'us-nws': ['US National Weather Service', '971 alerts'],
-  } as Record<string, string[]>,
-  found: 'What we found',
-  of: (n: number, of: number) => [String(n), `of ${of}`],
-  untested: 'not tested',
-  other:
-    'In 65 more alerts of the world sample, the instruction is empty in a language the checks cannot judge, or it says that nothing needs doing.',
-  feet: 'Metres in a field for feet',
-  feetText:
-    'In the national feed, 28 alerts carry a height, and all 28 give the same number as metres in the words. CAP defines the field in feet. Software that follows the standard reads 2,600 m as 2,600 ft, which is 792 m, and warns people at the wrong height on the mountain.',
-  hindi: 'The same Hindi headlines in about half the messages',
-  hindiText: (a: number, b: number, n: number) =>
-    `The ${n} Hindi headlines in the national feed fill ${a} text messages. With the alphabet table that the text message standard has for Hindi, they would fill ${b}. Whether a network carries it has to be asked and tested first.`,
-};
-const HI: typeof EN = {
-  title: 'एक रात, 1,462 चेतावनियाँ',
-  intro: 'सर्दी की एक रात, 24 दिसंबर 2026 को सार्वजनिक चेतावनियों के तीन नमूने कैसे दिखे, जब सब पर यही 14 जाँचें चलाई गईं।',
-  limits:
-    'यह कोई रैंकिंग नहीं है और किसी का नाम नहीं लेती। एक नमूने में ज़्यादातर कोहरे और हिमस्खलन की चेतावनियाँ हैं। निशान इसी साइट के नियमों से आए हैं और हर चेतावनी को हाथ से नहीं जाँचा गया। जो संदेश सच में भेजा गया, वह फ़ीड से अलग हो सकता है।',
-  names: {
-    'one-national-feed': ['एक राष्ट्रीय फ़ीड', '100 चेतावनियाँ'],
-    'world-sample': ['दुनिया भर का नमूना', '391 चेतावनियाँ, 115 देश कोड, एक फ़ीड से ज़्यादा से ज़्यादा 3'],
-    'us-nws': ['अमेरिका की मौसम सेवा', '971 चेतावनियाँ'],
-  },
-  found: 'क्या मिला',
-  of: (n, of) => [String(n), `/ ${of}`],
-  untested: 'जाँचा नहीं',
-  other:
-    'दुनिया भर के नमूने की 65 और चेतावनियों में या तो निर्देश ऐसी भाषा में ख़ाली है जिसे ये जाँचें नहीं पढ़ सकतीं, या लिखा है कि कुछ करने की ज़रूरत नहीं।',
-  feet: 'फ़ुट के खाने में मीटर',
-  feetText:
-    'राष्ट्रीय फ़ीड की 28 चेतावनियों में ऊँचाई लिखी है, और सभी 28 में वही संख्या शब्दों में मीटर बताई गई है। CAP में यह खाना फ़ुट का है। मानक पर चलने वाला सॉफ़्टवेयर 2,600 मीटर को 2,600 फ़ुट यानी 792 मीटर पढ़ेगा और पहाड़ पर ग़लत ऊँचाई के लोगों को चेतावनी देगा।',
-  hindi: 'वही हिन्दी शीर्षक, लगभग आधे संदेशों में',
-  hindiText: (a, b, n) =>
-    `राष्ट्रीय फ़ीड के ${n} हिन्दी शीर्षक आज ${a} संदेश लेते हैं। संदेश के मानक में हिन्दी के लिए जो वर्ण तालिका है, उससे ये ${b} में आ जाते। नेटवर्क इसे चलाता है या नहीं, यह पहले पूछना और परखना होगा।`,
-};
-
 function Snapshot() {
   const [language, t, switchLanguage] = useLanguage();
   const w = language === 'hi' ? HI : EN;
@@ -151,6 +106,7 @@ function Snapshot() {
           <h1 class="hazard long">{w.title}</h1>
           <div class="lede">
             <p>{w.intro}</p>
+            <p>{w.whose}</p>
             <p>{w.limits}</p>
           </div>
           <table class="counts">

@@ -50,13 +50,13 @@ mechanical checks found nothing.
 
 ## Misuse to guard against
 
-| Risk                                | What the tool does about it                                                                                                     |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| A clean result is read as "send it" | The best it says is "No problems found by the 11 checks that apply here", with the real count, followed by what was not checked |
-| A forged alert is polished here     | It cannot send. The only status it writes is `Draft`, and the draft's headline says so                                          |
-| A wrong translation is trusted      | It never translates and never calls two versions equal                                                                          |
-| The opening example is traced back  | Names, codes and times are replaced. Its two languages are the original ones and may still hint at where it came from           |
-| An agency is shamed with the counts | The samples carry no names, ranking or country, and are counts of marks, not errors                                             |
+| Risk                                | What the tool does about it                                                                                                                         |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A clean result is read as "send it" | The best it says is "No problems found by the 11 checks that apply here", with the real count, followed by what was not checked                     |
+| A forged alert is polished here     | It cannot send. The only status it writes is `Draft`, and the draft's headline says so                                                              |
+| A wrong translation is trusted      | It never translates and never calls two versions equal                                                                                              |
+| The opening example is traced back  | Names, codes and times are replaced. Its two languages are the original ones and may still hint at where it came from                               |
+| An agency is shamed with the counts | They are counts of marks, not errors, and not a ranking. Only the US National Weather Service is named, because its alerts are in the public domain |
 
 ## Privacy
 

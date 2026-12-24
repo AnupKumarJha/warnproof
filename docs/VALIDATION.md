@@ -155,6 +155,8 @@ The 75 are a repair list, not a test on unseen text: the lists were changed unti
 
 `data/snapshot.json` holds counts from three samples of real alerts: one national feed (100), a world sample (391) and
 the US National Weather Service (971). These are counts of marks, **not** error rates: nobody judged each mark.
+The national feed and the countries in the world sample are not named. The US service is, because its alerts are in the
+public domain and anyone can look them up. It is no ranking: the samples differ in kind and size.
 `node scripts/snapshot.mjs --check` recomputes them from the same alerts, which are not in this repository.
 
 ## 6. Speed
