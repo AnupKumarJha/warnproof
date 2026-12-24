@@ -14,5 +14,6 @@ The first version.
 - Shows how many messages a warning in ten South Asian languages would take with the standard's own alphabet tables.
 - English and Hindi interface, a library, a command line, and a proof page with 94 checks. 84 compare with a value from
   somebody else's publication and 10 with our own labels, sentences or reading; each row says which.
-- A difference between two languages of one alert is marked on both sheets. Every language tab carries its count, and
-  no sheet says "No problems found" while another language of the same alert has a mark to mend or a question.
+- A difference between two languages of one alert is marked on both sheets, and under both in the command line.
+  Every language tab carries its count, and no sheet says "No problems found" while another language of the same alert
+  has a mark to mend or a question.

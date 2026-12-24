@@ -29,14 +29,6 @@ export interface Spot {
   sign: Sign;
 }
 
-const WEIGHTS: readonly Mark['weight'][] = ['mend', 'ask', 'note'];
-
-/** The marks of one sheet, those it shares with another language included, most pressing first. */
-export const marksOn = (marks: readonly Mark[], block: number): Mark[] =>
-  marks
-    .filter((m) => concerns(m, block))
-    .sort((a, b) => WEIGHTS.indexOf(a.weight) - WEIGHTS.indexOf(b.weight));
-
 export interface Verdict {
   /** Marks to mend or to answer on this sheet that nobody has dealt with. */
   left: number;

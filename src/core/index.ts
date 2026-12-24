@@ -17,6 +17,7 @@ export { feetToMetres, metresToFeet } from './place.ts';
 export {
   checksThatApply,
   concerns,
+  marksOn,
   type ProofreadAlertOptions,
   proofread,
   proofreadAlert,

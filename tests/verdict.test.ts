@@ -5,10 +5,11 @@ import {
   applyEdits,
   type InterfaceLanguage,
   type Mark,
+  marksOn,
   proofread,
   proofreadAlert,
 } from '../src/core/index.ts';
-import { marksOn, verdictOn } from '../src/web/galley/marks.ts';
+import { verdictOn } from '../src/web/galley/marks.ts';
 import { footing } from '../src/web/galley/Sheet.tsx';
 import { wordsIn } from '../src/web/i18n.ts';
 

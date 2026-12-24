@@ -49,6 +49,18 @@ describe('warnproof on the two examples', () => {
     expect(JSON.parse(both.stdout)).toHaveLength(2);
   });
 
+  it('prints a difference between two languages under both of them', () => {
+    const { stdout, status } = run(['tests/two-ends.cap']);
+    expect(status).toBe(1);
+    const [, english, hindi] = stdout.split(/^(?:en|hi) {2}/m);
+    for (const block of [english, hindi]) {
+      expect(block).toContain('mend  LANG-2   English ends at 18:00');
+      expect(block).toContain('ask   LANG-2   These numbers differ between the languages: 6, 5.');
+    }
+    // Shown twice, counted once.
+    expect(stdout).toContain('1 kind of mark to mend, 1 to ask.');
+  });
+
   it('explains in Hindi', () => {
     expect(run(['--hindi', 'data/examples/fog.cap']).stdout).toMatch(/निशान सुधारने हैं/);
   });

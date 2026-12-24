@@ -124,6 +124,12 @@ function settleFirstBlock(outcomes: CheckOutcome[]): void {
 /** Is this mark about the words of this block? A difference between two languages is about both of them. */
 export const concerns = (mark: Mark, block: number): boolean => mark.info === block || mark.with === block;
 
+/** The marks of one block, those it shares with another language included, most pressing first. */
+export const marksOn = (marks: readonly Mark[], block: number): Mark[] =>
+  marks
+    .filter((m) => concerns(m, block))
+    .sort((a, b) => WEIGHTS.indexOf(a.weight) - WEIGHTS.indexOf(b.weight));
+
 /** How many of the fourteen checks had something to look at, in one block or in the whole alert. */
 export const checksThatApply = (outcomes: readonly CheckOutcome[]): number =>
   new Set(outcomes.filter((o) => o.outcome !== 'does not apply').map((o) => o.check)).size;

@@ -13,6 +13,7 @@ import {
   type InterfaceLanguage,
   languageName,
   type Mark,
+  marksOn,
   notChecked,
   type PhoneSource,
   proofreadAlert,
@@ -22,7 +23,7 @@ import {
 import { Entry } from './Entry.tsx';
 import { type ExampleId, exampleText, fog } from './examples.ts';
 import { Compare } from './galley/Compare.tsx';
-import { markIds, marksOn, type Surface, verdictOn } from './galley/marks.ts';
+import { markIds, type Surface, verdictOn } from './galley/marks.ts';
 import { type Mended, Sheet } from './galley/Sheet.tsx';
 import { useLanguage, type Words } from './i18n.ts';
 import { forget, keep, kept } from './keep.ts';

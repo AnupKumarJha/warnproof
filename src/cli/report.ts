@@ -4,6 +4,7 @@ import {
   explain,
   type InterfaceLanguage,
   type Mark,
+  marksOn,
   notChecked,
   type Proof,
 } from '../core/index.ts';
@@ -106,7 +107,7 @@ export function report(name: string, proof: Proof, language: InterfaceLanguage =
       : w.noWords;
     out.push('', `${tag}  ${size}`);
     if (sms.parts.length) out.push(`  "${printable(sms.text)}"`, '');
-    for (const mark of marks.filter((m) => m.info === phone.info)) {
+    for (const mark of marksOn(marks, phone.info)) {
       const { note, detail } = explain(mark, language);
       out.push(`  ${mark.weight.padEnd(5)} ${mark.check.padEnd(8)} ${printable(`${note} ${detail}`)}`);
     }
