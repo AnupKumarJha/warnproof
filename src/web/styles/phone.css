@@ -1,0 +1,243 @@
+.ends-up {
+  display: grid;
+  gap: 14px;
+}
+.screens {
+  display: flex;
+  justify-content: center;
+}
+.screens button {
+  padding: 10px 6px 6px;
+  font-size: 15.5px;
+  white-space: nowrap;
+  border-bottom-width: 3px;
+}
+.screens button[aria-pressed="true"] {
+  font-weight: 700;
+  border-bottom-color: var(--ink);
+}
+.handset {
+  width: 332px;
+  max-width: 100%;
+  margin: auto;
+  padding: 16px 32px 22px;
+  border-radius: 38px 38px 52px 52px;
+  background: linear-gradient(100deg, #434a55, #33393f 12%, #2b2f36 80%, #1d2126);
+  box-shadow:
+    inset 0 0 0 2px #0003,
+    inset 0 2px 1px #ffffff26,
+    0 14px 26px -18px #000c;
+  color: #e6eaec;
+}
+.ear {
+  width: 54px;
+  height: 6px;
+  margin: 0 auto 11px;
+  border-radius: 4px;
+  background: #0b0d0f;
+}
+.glass {
+  width: 264px;
+  max-width: 100%;
+  margin: auto;
+  padding: 12px;
+  border-radius: 10px 10px 16px 16px;
+  background: #0b0d0f;
+}
+canvas {
+  display: block;
+  width: 240px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  image-rendering: pixelated;
+  background: #b8c9a3;
+}
+.rocker {
+  display: grid;
+  grid-template-columns: 1fr 92px 1fr;
+  gap: 14px;
+  align-items: center;
+  margin: 10px 0 9px;
+}
+.rocker > i {
+  height: 26px;
+  border-radius: 13px;
+  background: #4a515b;
+}
+.rocker span {
+  display: grid;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #59616c;
+}
+.rocker button {
+  border: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  min-height: 44px;
+}
+.rocker button:focus-visible {
+  outline: 3px solid #a9c1ff;
+  outline-offset: -4px;
+}
+.rocker svg {
+  width: 20px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+}
+.rocker [aria-disabled="true"] svg {
+  opacity: 0.35;
+}
+.keys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px 9px;
+}
+.keys span {
+  height: 26px;
+  border-radius: 9px 9px 13px 13px;
+  background: #4a515b;
+  box-shadow: inset 0 1px 0 #ffffff24;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 18px;
+}
+.keys small {
+  font-weight: 400;
+  font-size: 12px;
+  color: #d5dadd;
+}
+.slab {
+  width: 332px;
+  max-width: 100%;
+  margin: auto;
+  min-height: 420px;
+  padding: 26px 16px;
+  border: 10px solid #1d2126;
+  border-radius: 40px;
+  background: var(--paper);
+  font-family: system-ui, sans-serif;
+}
+.slab.dark {
+  background: #0b0d0f;
+  color: #fff;
+  display: grid;
+  gap: 16px;
+  align-content: center;
+}
+.bubble {
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+  padding: 12px 14px;
+  border-radius: 18px 18px 18px 4px;
+  font-size: 17px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.bubble .cut {
+  display: block;
+  margin: 8px 0 4px;
+  padding: 0;
+  border: 0;
+  border-top: 2px dotted var(--soft);
+  font-size: 15.5px;
+}
+.alertbox {
+  background: #fff;
+  color: #15181b;
+  padding: 14px 16px;
+  border-radius: 6px;
+}
+.alertbox p:first-child {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.alertbox svg {
+  width: 24px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.said {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+}
+.boxnote {
+  font-size: 15.5px;
+  margin-bottom: 6px;
+}
+.under {
+  display: grid;
+  gap: 8px;
+}
+.listen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.tables {
+  border-top: 1.5px solid var(--ink);
+  padding-top: 14px;
+  display: grid;
+  gap: 10px;
+}
+.tables h2 {
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+.tables h3 {
+  font-size: 17px;
+}
+.how {
+  display: grid;
+  gap: 12px;
+}
+.strip > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+.strip span {
+  width: 72px;
+  height: 22px;
+  border: 1.5px solid var(--ink);
+  animation: slide 420ms ease-out both;
+  animation-delay: calc(var(--k) * 60ms);
+}
+.strip i {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+}
+@keyframes slide {
+  from {
+    transform: translateX(calc(var(--k) * 40px));
+    opacity: 0;
+  }
+}
+@media (max-width: 899px) {
+  html:not(.printing) .ends-up {
+    padding: 0 4px;
+  }
+  .under,
+  .tables {
+    padding-inline: 8px;
+  }
+}

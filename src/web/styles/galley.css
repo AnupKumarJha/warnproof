@@ -1,0 +1,595 @@
+.stone {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 332px;
+  gap: 36px;
+  align-items: start;
+  max-width: 1376px;
+  margin: auto;
+  padding: 4px 28px 28px;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 4px;
+}
+.tabs button,
+.screens button {
+  border-color: transparent;
+  font-weight: 500;
+}
+.tabs button[aria-pressed="true"] {
+  background: var(--paper);
+  font-weight: 700;
+}
+.galley {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 262px;
+  grid-template-rows: auto auto auto 1fr;
+  column-gap: 40px;
+}
+.status {
+  font-size: 16px;
+  max-width: 75ch;
+}
+.status ul {
+  margin: 6px 0 10px;
+  padding-left: 20px;
+}
+.next button {
+  white-space: nowrap;
+  flex: none;
+}
+.next {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  align-self: start;
+  gap: 14px;
+  margin-top: -10px;
+  font-weight: 600;
+}
+/* Inside the heading, because the margin counts on the heading being one row of the grid. */
+.hazard .whose {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 16px;
+  font-weight: 400;
+  font-stretch: 100%;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--soft);
+}
+.hazard {
+  grid-column: 1 / -1;
+  margin: 22px 0 16px;
+}
+.hazard:focus {
+  outline: none;
+}
+.saidhere:empty {
+  display: none;
+}
+.saidhere {
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+.message {
+  max-width: 34em;
+}
+.message > p {
+  font-size: 27px;
+  line-height: 2;
+  font-weight: 450;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.margin {
+  grid-column: 2;
+  grid-row: 3 / 5;
+}
+.fields {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  gap: 8px 14px;
+  align-content: start;
+  margin-top: 20px;
+  font-size: 18px;
+}
+.fields dt {
+  color: var(--soft);
+  font-size: 16px;
+  padding-top: 2px;
+}
+.fields dd {
+  overflow-wrap: anywhere;
+}
+.prewrap,
+.long {
+  white-space: pre-wrap;
+}
+.long details {
+  white-space: pre-wrap;
+}
+.long summary {
+  cursor: pointer;
+  min-height: 28px;
+}
+.hole {
+  color: var(--soft);
+}
+
+mark {
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+mark.ringed {
+  padding-inline: 0.12em;
+}
+mark.on,
+.gap.on {
+  background: var(--wash);
+}
+.gap {
+  display: inline-block;
+  min-width: 0.6em;
+  height: 1.3em;
+  vertical-align: bottom;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.message .gap {
+  vertical-align: middle;
+}
+.slot input {
+  display: inline-block;
+  width: auto;
+  max-width: 100%;
+  min-height: 0;
+  height: 40px;
+  padding: 0 8px;
+  margin: 0 8px;
+  font-size: inherit;
+  font-weight: 450;
+  border: 0;
+  border-bottom: 2px solid var(--pencil);
+  background: var(--wash);
+}
+.cut {
+  display: inline-block;
+  border-left: 2px dotted var(--soft);
+  padding-left: 4px;
+  margin-left: 3px;
+  color: var(--soft);
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.6;
+  vertical-align: baseline;
+  margin-right: 4px;
+}
+.ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.ink path,
+.sign path {
+  fill: none;
+  stroke: var(--pencil);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ink .dotted {
+  stroke-width: 3.6;
+}
+.fresh .leader {
+  stroke-dasharray: 1;
+  animation: pull 500ms ease-out both;
+}
+@keyframes pull {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.margin ol {
+  position: relative;
+  list-style: none;
+}
+.note {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding-bottom: 2px;
+}
+.note .sign {
+  display: none;
+  width: 26px;
+  height: 26px;
+}
+.say {
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  font:
+    400 21px / 1.3 Kalam,
+    cursive;
+  color: var(--pencil);
+}
+.say:hover .words {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.stet .words,
+.mended .words {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 52% / 100% 2px;
+  -webkit-box-decoration-break: slice;
+  box-decoration-break: slice;
+  animation: strike 240ms ease-out;
+}
+.say:hover .words {
+  text-decoration: none;
+}
+@keyframes strike {
+  from {
+    background-size: 0 2px;
+  }
+}
+.unfold {
+  margin: 8px 0 18px;
+  font-size: 16px;
+  display: grid;
+  gap: 12px;
+}
+.rule,
+.unfold > p {
+  overflow-wrap: anywhere;
+}
+.repair {
+  display: grid;
+  gap: 10px;
+  background: var(--wash);
+  padding: 12px;
+  margin: 0 -12px;
+}
+.repair form {
+  display: grid;
+  gap: 8px;
+}
+.repair label span {
+  display: block;
+  font-weight: 600;
+}
+.repair label small {
+  display: block;
+  font-size: 15.5px;
+  line-height: 1.35;
+  margin-bottom: 6px;
+}
+.repair button {
+  width: 100%;
+}
+.repair button[type="submit"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.repair .quiet {
+  border-color: var(--rule);
+  font-weight: 500;
+}
+.advice {
+  display: grid;
+  gap: 6px;
+  border-top: 1px solid var(--rule);
+  padding-top: 10px;
+}
+.problem {
+  font-weight: 600;
+}
+.unjudged {
+  margin-top: 22px;
+  font-size: 15.5px;
+  color: var(--soft);
+}
+.clean {
+  margin-top: 18px;
+  font-size: 16px;
+}
+.clean .hand {
+  margin-bottom: 12px;
+}
+.clean ul {
+  padding-left: 18px;
+}
+.onpaper {
+  display: none;
+}
+
+.below {
+  display: grid;
+  gap: 14px;
+  padding: 18px 0 0;
+}
+.standing {
+  font-weight: 600;
+  font-size: 18px;
+  max-width: 75ch;
+  text-wrap: balance;
+}
+.export {
+  display: grid;
+  gap: 8px;
+}
+.below .caption {
+  max-width: 75ch;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 18px 56px;
+}
+.left.wide {
+  grid-column: 1 / -1;
+}
+.other {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.entry form {
+  display: grid;
+  gap: 10px;
+}
+.entry label[for="paste"] {
+  font-weight: 700;
+  font-size: 22px;
+}
+.entry textarea {
+  font-size: 17px;
+}
+.entry h2 {
+  font-size: 18px;
+  margin-top: 10px;
+}
+.filepick .button {
+  position: relative;
+}
+.examples {
+  list-style: none;
+  display: grid;
+  gap: 16px;
+}
+.examples li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+}
+.examples span {
+  color: var(--soft);
+  font-size: 16px;
+}
+.choose {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.choose select {
+  width: auto;
+  max-width: 100%;
+}
+
+.compare {
+  display: grid;
+  gap: 16px;
+}
+.scroll {
+  overflow-x: auto;
+}
+.compare table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.compare th,
+.compare td {
+  text-align: start;
+  vertical-align: top;
+  padding: 10px 14px 10px 0;
+  border-bottom: 1px solid var(--rule);
+  min-width: 140px;
+}
+.compare th[scope="row"] {
+  font-weight: 400;
+  color: var(--soft);
+  min-width: 90px;
+}
+.compare tbody tr:first-child td {
+  font-size: 21px;
+  line-height: 1.5;
+}
+.thumb {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  html:not(.printing) .stone {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    padding: 0 10px 20px;
+  }
+  html:not(.printing) .galley {
+    display: block;
+  }
+  html:not(.printing) .message > p {
+    font-size: 23px;
+    line-height: 1.9;
+  }
+  html:not(.printing) .margin {
+    margin-top: 10px;
+  }
+  html:not(.printing) .margin ol {
+    height: auto !important;
+  }
+  html:not(.printing) .note {
+    position: relative;
+    top: auto !important;
+    padding-left: 36px;
+  }
+  html:not(.printing) .note .sign {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 9px;
+  }
+  html:not(.printing) .say {
+    min-height: 44px;
+    padding: 8px 0;
+  }
+  html:not(.printing) .entry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html:not(.printing) .tabs button {
+    padding-inline: 9px;
+  }
+  html:not(.printing) .hazard {
+    margin-top: 14px;
+  }
+  html:not(.printing) .next {
+    display: none;
+  }
+  html:not(.printing) .repair {
+    margin: 0;
+  }
+  html:not(.printing) .below {
+    padding: 16px 8px 0;
+  }
+  html:not(.printing) .fields {
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 10px 10px;
+  }
+  html:not(.printing) .thumb {
+    position: fixed;
+    z-index: 2;
+    inset: auto 0 0;
+    min-height: 56px;
+    padding: 6px 14px calc(6px + env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--paper);
+    border-top: 1.5px solid var(--ink);
+    font-weight: 600;
+  }
+}
+
+/* Paper. The class is set just before printing so that the pencil can be drawn for the width of the page. */
+@page {
+  size: A4;
+  margin: 10mm;
+}
+.printing {
+  --stone: #fff;
+  --paper: #fff;
+  --edge: #fff;
+  --ink: #000;
+  --soft: #333;
+  --pencil: #1c45b4;
+  --rule: #666;
+  --wash: #fff;
+  color-scheme: light;
+}
+.printing body {
+  width: 718px;
+}
+.printing
+  :is(
+    .top,
+    .foot,
+    .thumb,
+    .tabs,
+    .next,
+    .export,
+    .screens,
+    .listen,
+    .choose,
+    .repair,
+    .tables,
+    .rocker,
+    .keys
+  ),
+.printing :is(.below .caption, .below [role="status"]) {
+  display: none;
+}
+.printing .stone {
+  display: block;
+  padding: 0;
+}
+.printing .sheet {
+  box-shadow: none;
+  padding: 28px 34px 20px;
+  outline: 1px solid #000;
+  outline-offset: -1px;
+}
+.printing .galley {
+  grid-template-columns: minmax(0, 1fr) 210px;
+  column-gap: 34px;
+}
+.printing .hazard {
+  font-size: 46px;
+  margin: 12px 0 10px;
+}
+.printing .message > p {
+  font-size: 20px;
+  line-height: 2;
+}
+.printing .fields {
+  margin-top: 12px;
+  gap: 3px 14px;
+  font-size: 15.5px;
+}
+.printing .say {
+  font-size: 18px;
+}
+.printing .onpaper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 16px;
+  font-size: 14px;
+}
+.printing .onpaper .poster {
+  font-stretch: 125%;
+  font-weight: 800;
+}
+.printing .ends-up {
+  margin-top: 18px;
+  break-inside: avoid;
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+}
+.printing .handset {
+  background: #33393f;
+  box-shadow: none;
+  width: 268px;
+  border-radius: 24px;
+  padding: 4px 2px;
+}
+.printing .ear {
+  display: none;
+}
+.printing .below {
+  padding-top: 12px;
+}

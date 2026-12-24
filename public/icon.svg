@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Warnproof</title>
+  <path fill="#fff" stroke="#15181b" stroke-width="2" d="M2 2h28v28H2z"/>
+  <path fill="#15181b" d="M6 7h20v5H6zM6 16h6v5H6zM21 16h5v5h-5z"/>
+  <path fill="none" stroke="#1c45b4" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M11.5 26.5L16.5 17L21.5 26.5"/>
+</svg>
