@@ -25,6 +25,10 @@ const CALL =
 /** "1077 पर कॉल करें": the word for calling comes after the number. */
 const CALL_AFTER = /(?<!\d)(\d{3,5})(?=\s*(?:पर|नंबर पर)\s*(?:कॉल|फ़ोन|फोन|डायल|संपर्क))/gu;
 
+/** "Tornado Watch number 742" is a name, and nobody can call it. */
+const ALERT_BEFORE =
+  /(?:watch|warning|advisory|statement|vigilancia|aviso|advertencia|alerta|tornados?|tormentas?|severas?|electricas?)\s+(?:number|numero|no\.?|n\.?º)\s*$/u;
+
 export function contactsSaid(raw: string): ContactSaid[] {
   const text = fold(raw);
   const out: ContactSaid[] = [];
@@ -54,6 +58,8 @@ export function contactsSaid(raw: string): ContactSaid[] {
     )
       add('phone', m.index, m[0], m[0].replace(/\D/g, ''));
   for (const pattern of [CALL, CALL_AFTER])
-    for (const m of text.matchAll(pattern)) add('phone', m.index, m[0], m[0]);
+    for (const m of text.matchAll(pattern))
+      if (!ALERT_BEFORE.test(text.slice(Math.max(0, m.index - 40), m.index)))
+        add('phone', m.index, m[0], m[0]);
   return out.sort((a, b) => a.from - b.from);
 }

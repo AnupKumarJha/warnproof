@@ -39,6 +39,8 @@ export function rewriteReport(
     `${printable(official)} > ${printable(rewrite)}`,
     ...(report.reach === 'digits' ? [notes.digits(languageName(report.rewrite.language, language))] : []),
     ...report.official.faults.slice(0, 3).map((f) => `  ${printable(f.message)}`),
+    ...(report.rewrite.notes.length ? ['', notes.aside(report.rewrite.notes.length)] : []),
+    ...report.rewrite.notes.map(({ text }) => `  > ${printable(text.replace(/\s+/g, ' ')).slice(0, 90)}`),
     '',
     ...lines,
     '',

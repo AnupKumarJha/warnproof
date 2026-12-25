@@ -168,6 +168,10 @@ const WORDS: Record<string, Both> = {
     'आधिकारिक संदेश में यह अंतर नहीं है, और उसकी मात्राओं से हम इसे निकाल नहीं सके: "{said}"।',
   ),
   'amount.changed': with_('Another amount.', 'मात्रा अलग है।'),
+  'amount.unit': with_(
+    'The same number with another unit, which makes it another amount.',
+    'संख्या वही है पर इकाई दूसरी, इसलिए मात्रा अलग है।',
+  ),
   'amount.new': b(
     'The official text does not give this number: "{said}".',
     'आधिकारिक संदेश में यह संख्या नहीं है: "{said}"।',
@@ -280,7 +284,14 @@ export function explainFact(fact: Fact, language: InterfaceLanguage = 'en'): str
 /** What stands beside every comparison, on the page and on the command line. */
 export const REWRITE_NOTES: Record<
   InterfaceLanguage,
-  { short: string; limits: string; digits: (name: string) => string; notJudged: (names: string) => string }
+  {
+    short: string;
+    limits: string;
+    digits: (name: string) => string;
+    notJudged: (names: string) => string;
+    /** For passages an AI model wrote to the editor and not to readers. */
+    aside: (n: number) => string;
+  }
 > = {
   en: {
     short: 'A short rewrite has to leave things out. "Left out" is a question: may it go?',
@@ -289,6 +300,8 @@ export const REWRITE_NOTES: Record<
     digits: (name) =>
       `${name.startsWith('"') ? 'We do not know this language' : `We cannot judge ${name}`}. Only digits, clock times, phone numbers and web addresses were compared.`,
     notJudged: (names) => `Not compared in this language: ${names}.`,
+    aside: (n) =>
+      `${n === 1 ? 'One passage reads' : `${n} passages read`} like a note from an AI model to you, not like text for readers. We did not compare ${n === 1 ? 'it' : 'them'}. Take ${n === 1 ? 'it' : 'them'} out before you publish.`,
   },
   hi: {
     short: 'छोटा करने पर कुछ न कुछ छूटेगा ही। "छूट गया" एक सवाल है: क्या यह छूट सकता है?',
@@ -297,5 +310,7 @@ export const REWRITE_NOTES: Record<
     digits: (name) =>
       `${name.startsWith('"') ? 'यह भाषा हमें नहीं आती' : `हम ${name} नहीं परख सकते`}। सिर्फ़ अंकों, घड़ी के समय, फ़ोन नंबरों और वेब पतों की तुलना हुई।`,
     notJudged: (names) => `इस भाषा में इनकी तुलना नहीं हुई: ${names}।`,
+    aside: (n) =>
+      `${n === 1 ? 'एक हिस्सा' : `${n} हिस्से`} पाठकों के लिए नहीं, आपके लिए लिखा AI का नोट लगता है। हमने उसकी तुलना नहीं की। प्रकाशित करने से पहले उसे हटा दें।`,
   },
 };

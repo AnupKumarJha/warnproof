@@ -20,6 +20,7 @@ import {
   sameDanger,
 } from './levels.ts';
 import { meaningOf, momentOf, relate, within } from './moments.ts';
+import { notesIn } from './notes.ts';
 import { languageOf, type Official, readOfficial } from './official.ts';
 import { isNamed, knownWords, sharedNames, strangePlaces, wordsIn } from './places.ts';
 import { dayOf, FURTHER_NOTICE, hasDay, type TimeSaid, timesSaid } from './said.ts';
@@ -586,6 +587,15 @@ function grouped(amounts: readonly AmountSaid[]): AmountSaid[][] {
 const across = (text: string, group: readonly AmountSaid[]): Span =>
   spanOf(text, group[0]?.from ?? 0, group.at(-1)?.to ?? 0);
 
+/** Units that measure the same kind of thing. "15 ft" of waves has nothing to do with "15 nm" offshore. */
+const ALIKE = [
+  ['mph', 'km/h', 'm/s', 'kt'],
+  ['nm', 'mi', 'km'],
+  ['ft', 'yd', 'm', 'in', 'cm', 'mm'],
+];
+const IN_BRACKETS =
+  /[([]\s*(?:(?:or|about|approximately|around|roughly|some|unos|unas|cerca de|alrededor de|aprox\S*|~|≈)\s*)*$/iu;
+
 function amountFacts(official: Official, text: string, theirs: AmountSaid[], ours: AmountSaid[]): Fact[] {
   const out: Fact[] = [];
   const lengths = lengthsOf(official);
@@ -607,9 +617,34 @@ function amountFacts(official: Official, text: string, theirs: AmountSaid[], our
   /** Shown next to an amount that differs, so not listed again as left out. */
   const shownBeside = new Set<string>();
   const key = (b: AmountSaid) => `${b.dimension} ${b.value} ${b.unit}`;
+  /** "60 mph" for "60 knots": the number stayed and the unit did not. Another amount that is merely close does not excuse it. */
+  const swapped = (a: AmountSaid): AmountSaid | undefined =>
+    theirs.find(
+      (b) =>
+        b.unit !== a.unit &&
+        Math.abs(a.value - b.value) < 1e-6 &&
+        ALIKE.some((units) => units.includes(a.unit) && units.includes(b.unit)),
+    );
   for (const group of grouped(ours)) {
     const span = across(text, group);
     const found = group.map(matchOf);
+    // Every number of the range, and not a conversion in brackets behind the amount itself, "3 to 6 feet (about 1 to 1.8 metres)".
+    const others = group.map((a, k) =>
+      ['same', 'converted'].includes(found[k]?.match ?? '') ? undefined : swapped(a),
+    );
+    const other =
+      others.every(Boolean) && !IN_BRACKETS.test(text.slice(0, span.from)) ? others[0] : undefined;
+    if (other) {
+      for (const g of grouped(theirs)) if (g.includes(other)) for (const b of g) shownBeside.add(key(b));
+      const theirSpan = across(official.text, grouped(theirs).find((g) => g.includes(other)) ?? [other]);
+      out.push(
+        fact('amount', 'changed', 'amount.unit', [theirSpan], [span], {
+          said: span.text,
+          official: theirSpan.text,
+        }),
+      );
+      continue;
+    }
     for (const f of found) for (const b of f?.with ?? []) given.add(key(b));
     const lost = group.filter((_, k) => !found[k]);
     if (!lost.length) {
@@ -979,7 +1014,13 @@ export function compareRewrite(
   rewrite: string,
   options: RewriteOptions = {},
 ): RewriteReport {
-  const text = normaliseLines(rewrite).trim();
+  const whole = normaliseLines(rewrite).trim();
+  const notes = notesIn(whole);
+  // Blanks instead of the notes, so that every position stays what it is in the whole text.
+  const text = notes.reduce(
+    (t, { from, to }) => t.slice(0, from) + t.slice(from, to).replace(/[^\n]/g, ' ') + t.slice(to),
+    whole,
+  );
   const language = options.language ?? languageOf(text);
   const report = (
     o: RewriteReport['official'],
@@ -989,7 +1030,7 @@ export function compareRewrite(
   ): RewriteReport => ({
     version: 1,
     official: o,
-    rewrite: { text, language },
+    rewrite: { text: whole, language, notes },
     reach,
     facts,
     notJudged,

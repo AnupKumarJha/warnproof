@@ -390,6 +390,15 @@ const PATTERNS: Pattern[] = [
     read: () => ({ minutes: MIDNIGHT }),
   },
   {
+    // The first day of "Dec. 24-25" does not go with the weekday before it: "Thursday and Friday, Dec. 24-25".
+    kinds: ['date', 'weekday'],
+    pattern: new RegExp(
+      `${START}(${MONTH})\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?(?![\\d%]|:\\d|\\s?[ap]\\.?\\s?m)(?=\\s?[-–]\\s?\\d{1,2}(?!\\d))`,
+      'gu',
+    ),
+    read: (m, raw) => (m[1] === 'may' && raw.startsWith('may') ? undefined : date(m[2], m[1])),
+  },
+  {
     kinds: ['date'],
     pattern: new RegExp(
       `${START}(${MONTH})\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?(?![\\d%]|:\\d|\\s?[ap]\\.?\\s?m)(?:,?\\s+(?:de(?:l)?\\s+)?(\\d{4})(?!\\d))?`,
@@ -405,6 +414,15 @@ const PATTERNS: Pattern[] = [
       'gu',
     ),
     read: (m, raw) => (m[2] === 'may' && !/May|MAY/.test(raw) ? undefined : date(m[1], m[2], m[3])),
+  },
+  {
+    // "Thursday and Friday, Dec. 24-25": the second day. The month before it is the month of both.
+    kinds: ['date', 'weekday'],
+    pattern: new RegExp(
+      `(?<=${START}(${MONTH})\\.?\\s+\\d{1,2}\\s?[-–]\\s?)(\\d{1,2})(?![\\d%]|:\\d|\\s?[ap]\\.?\\s?m)`,
+      'gu',
+    ),
+    read: (m) => date(m[2], m[1]),
   },
   {
     // "12/24: ..." and "Thursday 12/24". A half inch, "1/2 inch", is no date.
@@ -482,12 +500,16 @@ const PATTERNS: Pattern[] = [
   },
   {
     kinds: ['edge'],
-    pattern: w('early|temprano(?: en)?|primeras horas(?: de)?|a primera hora(?: de)?'),
+    pattern: w(
+      'early|temprano(?: en)?|(?:a |en )?(?:las )?primeras horas(?: de(?! la ))?|a primera hora(?: de)?',
+    ),
     read: () => ({ edge: -1 }),
   },
   {
     kinds: ['edge'],
-    pattern: w('late|tarde en(?= la noche)|ultimas horas(?: de)?|a ultima hora(?: de)?|देर'),
+    pattern: w(
+      'late|tarde en(?= la noche)|(?:a |en )?(?:las )?(?:ultimas|altas) horas(?: de(?! la ))?|a ultima hora(?: de)?|देर',
+    ),
     read: () => ({ edge: 1 }),
   },
   {

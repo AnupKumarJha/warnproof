@@ -285,6 +285,8 @@ export function strangePlaces(rewrite: string, known: ReadonlySet<string>): Span
         const joined = /^(?:and|AND) /i.exec(part[0])?.[0].length ?? 0;
         const whole = part[0].slice(joined);
         const { skip, name, county } = trimmed(whole);
+        // "RVs" and "ATVs" are things, "I'll" is somebody.
+        if (/^(?:[A-Z]{2,5}s|I['’]\p{L}+)$/u.test(name)) continue;
         const at = m.index + part.index + joined + skip;
         // "Escambia County, Fla.": the state, when the official text gives it in any form.
         const last = name.split(' ').at(-1) ?? '';

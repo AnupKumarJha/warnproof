@@ -224,6 +224,16 @@ function Result({ example, report, w, language, asked, onLanguage, onChange }: R
           )}
         </div>
       </div>
+      {rewrite.notes.length > 0 && (
+        <div class="aside">
+          <p>{notes.aside(rewrite.notes.length)}</p>
+          <ul lang={tag === 'und' ? undefined : tag}>
+            {rewrite.notes.slice(0, 6).map((n) => (
+              <li key={n.from}>{flat(n.text)}</li>
+            ))}
+          </ul>
+        </div>
+      )}
       {report.reach === 'full' && report.notJudged.length > 0 && (
         <p class="unjudged">
           {notes.notJudged(report.notJudged.map((k) => FACT_NAMES[k][language]).join(', '))}

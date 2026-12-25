@@ -387,7 +387,7 @@ describe('faults that were found once', () => {
     const rewrite = 'High wind warning from 6 tomorrow morning until 4 Saturday afternoon.';
     expect(say('start', rewrite)).toBe('kept start.kept');
     expect(say('time', 'Temperatures from 5 to 10 tonight.')).toBe('');
-    expect(say('amount', 'Temperatures from 5 to 10 tonight.')).toContain('amount.new');
+    expect(say('amount', 'Temperatures from 5 to 10 tonight.')).toContain('changed amount.changed');
   });
   it('one in the morning is after midnight', () => {
     const night = 'Gale Warning until 1 AM CST Saturday.';
@@ -518,8 +518,8 @@ describe('faults that were found once', () => {
     ['Rain total: two inches between 6 tonight and 9 Friday morning.', ''],
     ['The warning starts Friday. It ends at 4.', ''],
     ['High tide is at 9 and the road may close.', ''],
-    // Degrees and no hours. The official text gives the 10 as well, so only the 5 is wrong.
-    ['Lows from 5 to 10 tonight.', '5'],
+    // Degrees and no hours. The official text gives the 10 as well, and the range is shown as one amount.
+    ['Lows from 5 to 10 tonight.', '5 to 10'],
   ])('an hour after a measure that has its number: %s', (rewrite, expected) => {
     const mild = 'High Wind Warning until 4 PM CST Saturday. Lows of 10 degrees. Two inches of rain.';
     const { facts } = compareRewrite(mild, rewrite, { sent: '2026-12-24T10:00:00-06:00' });

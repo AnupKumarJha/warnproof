@@ -162,8 +162,8 @@ const NUMBER = [
   `(?:${NAMES})${AND_PART}`,
   `(?:(?:${NAMES})[\\s-]+)?${PART}`,
   `(?:${COUNTED})${WORD_END}`,
-  // "A second danger" is no length of time.
-  `(?:${ARTICLES.join('|')})(?=[\\s-]+(?!seconds?\\b)${UNIT})`,
+  // "A second danger" is no length of time, and "convertir a km/h" no speed.
+  `(?:${ARTICLES.join('|')})(?=[\\s-]+(?!(?:seconds?|k(?:m|n|p|t)\\S*|mph|m/s|nmi?|ft|cms?|mm|mi|yds?)(?![\\p{L}]))${UNIT})`,
 ].join('|');
 
 const PART_ONLY = new RegExp(`^(?:(${NAMES})[\\s-]+)?(${PART})$`, 'u');
@@ -260,10 +260,20 @@ export function amountsSaid(raw: string, text = fold(raw)): AmountSaid[] {
     if (b.below) a.below = true;
     if (a.unit !== undefined) a.joined = true;
   }
-  return pieces.flatMap(({ below, spelled, unit, minus, ...p }): AmountSaid[] => {
+  // "Temperatures as low as 29 to 32": what the word before says of the first number holds for the second.
+  const opens = pieces.map((p) => p.from);
+  for (let k = 1; k < pieces.length; k++) {
+    const [a, b] = [pieces[k - 1], pieces[k]] as [Piece, Piece];
+    if (a.unit === undefined && b.unit === undefined && LINK.test(text.slice(a.to, b.from)))
+      opens[k] = opens[k - 1] as number;
+  }
+  return pieces.flatMap(({ below, spelled, unit, minus, ...p }, k): AmountSaid[] => {
     const bare = unit === undefined && !spelled && p.decimals === 0 && p.value <= 135;
-    const lead = text.slice(Math.max(0, p.from - 60), p.from).replace(/\n(?!\n)/g, ' ');
-    const named = UNITS.find(([u]) => u === (bare && TEMPERATURE.test(lead) ? '°' : unit));
+    const first = opens[k] as number;
+    const lead = text.slice(Math.max(0, first - 60), first).replace(/\n(?!\n)/g, ' ');
+    const warm = bare && TEMPERATURE.test(lead);
+    if (warm && opens[k + 1] === first) p.joined = true;
+    const named = UNITS.find(([u]) => u === (warm ? '°' : unit));
     if (!named && !below && spelled) return [];
     // Only degrees go below zero. The dash of "- 10 inches" in a list is no minus.
     const cold = (below || minus) && (!named || named[1] === 'temperature');

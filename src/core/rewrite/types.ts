@@ -36,8 +36,11 @@ export interface RewriteReport {
   version: 1;
   /** The official alert as a reader sees it. Positions in `Fact.official` refer to `text`. */
   official: { kind: 'cap' | 'text'; text: string; language: string; faults: FileFault[] };
-  /** Positions in `Fact.rewrite` refer to `text`. */
-  rewrite: { text: string; language: string };
+  /**
+   * Positions in `Fact.rewrite` refer to `text`. `notes` are the passages in it that an AI model seems to have written to the editor, such as
+   * "Here is the rewrite:" or "Before publishing: ...". They are not for readers and were not compared.
+   */
+  rewrite: { text: string; language: string; notes: Span[] };
   reach: Reach;
   /** In the order of `FACT_KINDS`. What the rewrite adds comes after what it was asked to keep. */
   facts: Fact[];
