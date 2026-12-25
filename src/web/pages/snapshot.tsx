@@ -5,7 +5,7 @@ import { useLanguage } from '../i18n.ts';
 import { PrinterMarks, Shell } from '../Shell.tsx';
 import '../styles/base.css';
 import '../styles/pages.css';
-import { EN, HI } from './snapshot-words.ts';
+import { EN, HI, OFFICIAL_HINDI } from './snapshot-words.ts';
 
 type Sample = (typeof data.samples)[number];
 type Row = { en: string; hi: string; count: (s: Sample) => number | null; of?: (s: Sample) => number };
@@ -97,7 +97,6 @@ const ROWS: Row[] = [
 function Snapshot() {
   const [language, t, switchLanguage] = useLanguage();
   const w = language === 'hi' ? HI : EN;
-  const hindi = data.samples[0]?.hindi;
   return (
     <Shell page="snapshot" t={t} language={language} onLanguage={switchLanguage}>
       <main class="paper-page">
@@ -147,12 +146,8 @@ function Snapshot() {
             <p>{w.other}</p>
             <h2>{w.feet}</h2>
             <p>{w.feetText}</p>
-            {hindi && (
-              <>
-                <h2>{w.hindi}</h2>
-                <p>{w.hindiText(hindi.messagesToday, hindi.messagesWithTables, hindi.blocks)}</p>
-              </>
-            )}
+            <h2>{w.hindi}</h2>
+            <p>{w.hindiText(OFFICIAL_HINDI)}</p>
           </section>
         </div>
       </main>

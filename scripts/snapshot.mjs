@@ -5,7 +5,7 @@
 // DIR holds national-feed/*.xml, world-sample/<country code>-*.xml and us-nws.json (from api.weather.gov/alerts/active).
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { CHECKS, countWithTables, proofreadAlert, RULES_VERSION, readAlert } from '../lib/index.js';
+import { CHECKS, proofreadAlert, RULES_VERSION, readAlert } from '../lib/index.js';
 
 const args = process.argv.slice(2);
 const dir = args.find((a) => !a.startsWith('--')) ?? 'data/private';
@@ -16,7 +16,6 @@ function row(id, alerts, countryCodes, validStructure, keepsRules) {
   const marks = Object.fromEntries(CHECKS.map((c) => [c, { mend: 0, ask: 0, note: 0 }]));
   const parts = [];
   let sixteenBit = 0;
-  const hindi = { blocks: 0, messagesToday: 0, messagesWithTables: 0 };
   for (const alert of alerts) {
     const proof = proofreadAlert(alert);
     for (const check of CHECKS) {
@@ -28,10 +27,6 @@ function row(id, alerts, countryCodes, validStructure, keepsRules) {
       const messages = phone.sms.parts.length;
       parts.push(messages);
       if (phone.sms.encoding === 'UCS-2') sixteenBit++;
-      if (!/^hi/i.test(alert.infos[phone.info].language)) continue;
-      hindi.blocks++;
-      hindi.messagesToday += messages;
-      hindi.messagesWithTables += countWithTables(phone.text, 'hi')?.parts.length ?? messages;
     }
   }
   parts.sort((a, b) => a - b);
@@ -47,7 +42,6 @@ function row(id, alerts, countryCodes, validStructure, keepsRules) {
     partsMax: parts.at(-1),
     oneMessage: parts.filter((n) => n === 1).length,
     marks,
-    ...(hindi.blocks ? { hindi } : {}),
   };
 }
 

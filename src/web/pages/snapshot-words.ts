@@ -2,6 +2,9 @@
  * The words of the snapshot page. They live apart from the page so that a test can hold what it says about naming
  * against the names at the top of its own table.
  */
+/** The 18 official Hindi templates with their blanks filled in, in text messages. tests/phone.test.ts counts them again. */
+export const OFFICIAL_HINDI = { warnings: 18, today: 97, withTable: 51 };
+
 export const EN = {
   title: 'One night, 1,462 alerts',
   intro:
@@ -23,9 +26,9 @@ export const EN = {
   feet: 'Metres in a field for feet',
   feetText:
     'In the national feed, 28 alerts carry a height, and all 28 give the same number as metres in the words. CAP defines the field in feet. Software that follows the standard reads 2,600 m as 2,600 ft, which is 792 m, and warns people at the wrong height on the mountain.',
-  hindi: 'The same Hindi headlines in about half the messages',
-  hindiText: (a: number, b: number, n: number) =>
-    `The ${n} Hindi headlines in the national feed fill ${a} text messages. With the alphabet table that the text message standard has for Hindi, they would fill ${b}. Whether a network carries it has to be asked and tested first.`,
+  hindi: 'The same Hindi warnings in about half the messages',
+  hindiText: (n: typeof OFFICIAL_HINDI) =>
+    `This is not from the three samples. The ${n.warnings} official Hindi warning templates of the US Federal Communications Commission, with their blanks filled in, take ${n.today} text messages. With the alphabet table that the text message standard has for Hindi, they would take ${n.withTable}. Whether a network carries it has to be asked and tested first.`,
 };
 
 export const HI: typeof EN = {
@@ -48,7 +51,7 @@ export const HI: typeof EN = {
   feet: 'फ़ुट के खाने में मीटर',
   feetText:
     'राष्ट्रीय फ़ीड की 28 चेतावनियों में ऊँचाई लिखी है, और सभी 28 में वही संख्या शब्दों में मीटर बताई गई है। CAP में यह खाना फ़ुट का है। मानक पर चलने वाला सॉफ़्टवेयर 2,600 मीटर को 2,600 फ़ुट यानी 792 मीटर पढ़ेगा और पहाड़ पर ग़लत ऊँचाई के लोगों को चेतावनी देगा।',
-  hindi: 'वही हिन्दी शीर्षक, लगभग आधे संदेशों में',
-  hindiText: (a, b, n) =>
-    `राष्ट्रीय फ़ीड के ${n} हिन्दी शीर्षक आज ${a} संदेश लेते हैं। संदेश के मानक में हिन्दी के लिए जो वर्ण तालिका है, उससे ये ${b} में आ जाते। नेटवर्क इसे चलाता है या नहीं, यह पहले पूछना और परखना होगा।`,
+  hindi: 'वही हिन्दी चेतावनियाँ, लगभग आधे संदेशों में',
+  hindiText: (n) =>
+    `यह आँकड़ा ऊपर की चेतावनियों का नहीं है। अमेरिका के संघीय संचार आयोग (FCC) के ${n.warnings} आधिकारिक हिन्दी चेतावनी-साँचे, ख़ाली जगहें भरने के बाद, ${n.today} संदेश लेते हैं। संदेश के मानक में हिन्दी के लिए जो वर्ण तालिका है, उससे ये ${n.withTable} में आ जाते। नेटवर्क इसे चलाता है या नहीं, यह पहले पूछना और परखना होगा।`,
 };

@@ -2,6 +2,7 @@ import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { countBroadcast, countSms, countWithTables, type Part, plainSwaps } from '../src/core/index.ts';
 import { filled, TEMPLATES, template } from '../src/proof/material.ts';
+import { OFFICIAL_HINDI } from '../src/web/pages/snapshot-words.ts';
 
 const GSM =
   '@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ !"#¤%&\'()*+,-./0123456789:;<=>?¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§¿abcdefghijklmnopqrstuvwxyzäöñüà^{}\\[~]|€';
@@ -119,4 +120,5 @@ it('the national table turns 97 messages of the 18 official Hindi warnings into 
   const messages = (count: (text: string) => number) => hindi.reduce((sum, text) => sum + count(text), 0);
   expect(messages((text) => countSms(text).parts.length)).toBe(97);
   expect(messages((text) => (countWithTables(text, 'hi') ?? countSms(text)).parts.length)).toBe(51);
+  expect(OFFICIAL_HINDI).toEqual({ warnings: hindi.length, today: 97, withTable: 51 });
 });
