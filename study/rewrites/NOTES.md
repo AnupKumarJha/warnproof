@@ -26,3 +26,6 @@ What was added after the first call stands here, with the time and the reason. `
    than too many". We then read the six in their place. All of them stand in a remark that the model wrote to the editor, before or after the text for the public, and the readers' definitions tell them to leave such remarks aside.
    So the readers noticed 54 of the 54 slips in what they had to judge, and nothing follows for the 15. The program that planted the slips did not know the difference between text and remark; that was our mistake.
    `planted.mjs` counts again, and shows that the check by rules marks these 54 too, the first version (which did not set remarks apart) all 60, although it noticed only 8 of the 17 replies with a real slip.
+8. **What one reader alone would have been worth (25 December 2026, 15:10 UTC).** `readers-alone.py` counts from the sealed files which of the 17 replies with a changed or invented fact each of the first two readers had raised, and in how many
+   of the 463 others it had raised something: reader one 10 of 17 and 0 of 463, reader two 17 of 17 and 1 of 463; the check by rules, in its first run, 8 of 17 and 113 of 463. The list of the 17 was made from what these two
+   readers raised, so a slip that both overlooked is not in it, and the comparison flatters them. `../second-reader` asks other models again, with a shorter question.

@@ -165,6 +165,13 @@ describe('warnproof rewrite', () => {
       explanation: expect.stringContaining('The same end.'),
     });
   });
+  it('prints the question for a second AI with --ask, and nothing else', () => {
+    const { stdout, status } = run(['rewrite', '--ask', alert, '-'], good);
+    expect(status).toBe(0);
+    expect(stdout).toMatch(/^You are the last reader before a news desk publishes/);
+    expect(stdout).toContain(`THE TEXT\n<<<\n${good}\n>>>`);
+    expect(stdout).not.toContain('<alert');
+  });
   it('explains in Hindi and says when it cannot judge a language', () => {
     expect(run(['rewrite', '--hindi', alert, '-'], good).stdout).toContain('अंत का समय वही है।');
     const french = run(['rewrite', '--lang', 'fr', alert, '-'], 'Crues soudaines à 19 h 15');
@@ -174,6 +181,8 @@ describe('warnproof rewrite', () => {
     [['rewrite', alert], 'Name two files'],
     [['rewrite', '-', '-'], 'Name two files'],
     [['rewrite', alert, 'no-such-story.txt'], 'no-such-story.txt: There is no such file.'],
+    [['--ask', alert], '--ask goes with "rewrite"'],
+    [['names', '--ask', alert], '--ask does not go with "names"'],
     [['rewrite', '--phone', 'headline', alert, '-'], '--phone does not go with "rewrite"'],
     [['rewrite', alert, '-'], 'standard input: There are no words in it.'],
   ])('%s is refused in plain words', (args, message) => {

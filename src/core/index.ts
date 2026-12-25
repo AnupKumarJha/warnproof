@@ -4,7 +4,8 @@
  * Start with `proofread(input)`. Show each mark with `explain(mark)`. Repair with `applyEdits`, check again with
  * `proofreadAlert`, and hand over with `draftCap` or `draftText`. `compareRewrite` compares an official alert with a
  * shortened or translated version of it, and `explainFact` puts each finding into words. `checkAlertNames` looks for names of
- * US weather alerts that are no longer in use.
+ * US weather alerts that are no longer in use. `askSecondReader` writes the question for an AI that reads the rewrite a second time;
+ * it does not send it.
  */
 export const version = '0.1.0';
 
@@ -48,6 +49,7 @@ export {
   type RewriteReport,
   type Span,
 } from './rewrite/index.ts';
+export { askSecondReader, readSecondReader, type SecondReading } from './second-reader.ts';
 export { validDate } from './structure.ts';
 export { addHours, clockIn, inZone, isUtc, offsetOf, offsetText, statedHours } from './time.ts';
 export * from './types.ts';

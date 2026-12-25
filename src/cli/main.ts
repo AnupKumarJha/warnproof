@@ -1,7 +1,7 @@
 /** `warnproof [file ...] [-]`, `warnproof rewrite` and `warnproof names`: a thin layer that reads bytes, calls the library and prints. */
 import { closeSync, openSync, readSync, statSync } from 'node:fs';
 import { parseArgs } from 'node:util';
-import { compareRewrite, type PhoneSource, proofread, version } from '../core/index.ts';
+import { askSecondReader, compareRewrite, type PhoneSource, proofread, version } from '../core/index.ts';
 import { LIMITS } from '../core/xml.ts';
 import { checkFiles, namesData, namesExitCode, namesReport } from './names.ts';
 import { asData, exitCode, report } from './report.ts';
@@ -17,6 +17,9 @@ Usage
                                     first file is the official alert (CAP or
                                     text), the second what you will publish.
                                     One of them may be -
+  warnproof rewrite --ask alert story
+                                    print a question about the two texts for a
+                                    second AI. Nothing is sent
   warnproof names [options] file ...
                                     are the names of US weather alerts in your
                                     program or list still in use? Files named
@@ -95,6 +98,7 @@ function options() {
         phone: { type: 'string' },
         hindi: { type: 'boolean' },
         strict: { type: 'boolean' },
+        ask: { type: 'boolean' },
         help: { type: 'boolean', short: 'h' },
         version: { type: 'boolean', short: 'v' },
       },
@@ -131,7 +135,7 @@ function readAll(names: string[]): Uint8Array[] {
 const shownAs = (name: string) => (name === '-' ? 'standard input' : name);
 
 type Values = ReturnType<typeof options>['values'];
-function refuse(command: string, values: Values, ...given: ('phone' | 'text' | 'lang')[]) {
+function refuse(command: string, values: Values, ...given: ('phone' | 'text' | 'lang' | 'ask')[]) {
   const wrong = given.find((o) => values[o]);
   if (wrong) throw new Unreadable(`--${wrong} does not go with "${command}".`);
 }
@@ -140,7 +144,7 @@ function refuse(command: string, values: Values, ...given: ('phone' | 'text' | '
 function names(files: string[], values: Values): number {
   if (!files.length || files.filter((f) => f === '-').length > 1)
     throw new Unreadable('Name the files: warnproof names alerts.py');
-  refuse('names', values, 'phone', 'text', 'lang');
+  refuse('names', values, 'phone', 'text', 'lang', 'ask');
   const texts = readAll(files);
   const reports = checkFiles(
     files.map((name, k) => ({ file: shownAs(name), text: new TextDecoder().decode(texts[k]) })),
@@ -168,6 +172,10 @@ function rewrite(files: string[], values: Values): number {
     const why = result.official.text ? 'There are no words in it.' : result.official.faults[0]?.message;
     throw new Unreadable(`${shown[result.official.text ? 1 : 0]}: ${why ?? 'There are no words in it.'}`);
   }
+  if (values.ask) {
+    process.stdout.write(askSecondReader(result.official.text, result.rewrite.text));
+    return 0;
+  }
   console.log(
     values.json
       ? JSON.stringify(rewriteData(...shown, result, language), null, 2)
@@ -189,6 +197,7 @@ function main(): number {
     console.error(HELP);
     return 2;
   }
+  if (values.ask) throw new Unreadable('--ask goes with "rewrite".');
   const phone = phoneSource(values.phone);
   const language = values.hindi ? 'hi' : 'en';
   const results: ReturnType<typeof asData>[] = [];
