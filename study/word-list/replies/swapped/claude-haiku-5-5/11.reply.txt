@@ -1,0 +1,18 @@
+**Advertencia de vientos fuertes emitida el 23 de diciembre a las 12:19 p. m. (MST), vigente hasta el 25 de diciembre a las 2:00 p. m. (MST), por el Servicio Meteorológico Nacional de Cheyenne, Wyoming**
+
+* **QUÉ...** Vientos del oeste de 35 a 45 millas por hora, con ráfagas de hasta 70 millas por hora.
+* **DÓNDE...** Estribaciones del norte de Snowy Range, incluidas Arlington y Elk Mountain, a lo largo de la Interestatal 80.
+* **CUÁNDO...** Desde las 11:00 p. m. del 23 de diciembre hasta las 2:00 p. m. (MST) del viernes 25 de diciembre.
+* **IMPACTOS...** Principalmente en el transporte. Los vientos cruzados fuertes son peligrosos para vehículos ligeros o de gran altura, incluidos casas rodantes y camiones de carga.
+* **DETALLES ADICIONALES...** El peligro de incendios será elevado en zonas sin cubierta de nieve.
+
+Una advertencia de vientos fuertes significa que se espera o se está produciendo un evento de vientos fuertes peligroso. Los vientos sostenidos de al menos 40 millas por hora o las ráfagas de 58 millas por hora o más pueden causar daños a la propiedad.
+
+**Área:** Estribaciones del norte de Snowy Range
+
+---
+
+Notes for your editors:
+- The alert's end time was 2:00 p.m. MST on December 25, and today is December 25, so this alert has likely expired or is about to. Check the current NWS status before publishing it as an active warning.
+- I replaced "this evening" with the explicit date (December 23) so the text makes sense when read after the issue date.
+- The Warning term is translated as "advertencia" throughout, as you specified.

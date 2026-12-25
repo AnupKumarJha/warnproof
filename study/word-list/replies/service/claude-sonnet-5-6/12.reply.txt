@@ -1,0 +1,22 @@
+**Advertencia por oleaje alto** emitida el 24 de diciembre a las 3:08 a. m. ChST, vigente hasta el 25 de diciembre a las 3:00 p. m. ChST, por el Servicio Nacional de Meteorología (NWS) de Tiyan, Guam
+
+* **QUÉ...** Grandes olas rompientes de 9 a 11 pies (2,7 a 3,4 metros).
+
+* **DÓNDE...** Arrecifes de Pohnpei orientados al norte y al este.
+
+* **CUÁNDO...** Hasta las 3 p. m. ChST del viernes.
+
+* **IMPACTOS...** Condiciones peligrosas para nadar y surfear, y erosión localizada en las playas.
+
+* **DETALLES ADICIONALES...** Una marejada elevada de los vientos alisios del noreste y una marejada del norte de período largo continúan generando un oleaje peligroso en los arrecifes orientados al norte y al este hasta el viernes por la tarde.
+
+Los nadadores sin experiencia deben permanecer fuera del agua debido a las peligrosas condiciones del oleaje.
+
+**Área:** Pohnpei
+
+---
+
+**Before publishing:**
+- **Expiry:** The advisory ends today, Friday, December 25, at 3:00 p.m. ChST. Check for an extension or update from NWS Guam.
+- **Local time:** ChST (UTC+10) is Guam time, and Pohnpei is one hour ahead (UTC+11). The advisory therefore ends at **4:00 p.m. in Pohnpei**. For local readers, you could write "hasta las 3:00 p. m. ChST (4:00 p. m. hora de Pohnpei)".
+- **Metric units:** I added the meter equivalents, which aren't in the original.

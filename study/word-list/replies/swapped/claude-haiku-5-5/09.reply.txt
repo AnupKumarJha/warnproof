@@ -1,0 +1,22 @@
+Aquí tienes la traducción para el sitio de noticias locales:
+
+**Aviso de heladas: advertencia de helada**
+
+**Emitido por:** Servicio Meteorológico Nacional (NWS) de Phoenix, Arizona
+**Vigencia:** desde el 23 de diciembre a las 9:53 a. m. (MST) hasta el 24 de diciembre a las 9:00 a. m. (MST)
+
+* **QUÉ:** Se prevén temperaturas bajo cero de hasta 21 grados Fahrenheit (-6 °C).
+* **DÓNDE:** Noroeste del condado de Pinal.
+* **CUÁNDO:** Para la primera advertencia de helada, desde la medianoche de esta noche hasta las 9 a. m. (MST) del jueves. Para la segunda advertencia de helada, desde la medianoche del jueves por la noche hasta las 9 a. m. (MST) del viernes.
+* **IMPACTOS:** Las condiciones de helada intensa matarán las plantas sensibles y pueden dañar las tuberías. Las personas y mascotas que estén al aire libre podrían sufrir congelación e hipotermia.
+
+Tome medidas ahora para proteger a las personas, las mascotas, las plantas y las tuberías del frío.
+
+**Área:** Noroeste del condado de Pinal
+
+---
+
+*Notas para la redacción:*
+- Mantuve "advertencia" para *Freeze Warning*, según la terminología que indicaste.
+- Convertí 21 °F a aproximadamente -6 °C para los lectores de habla hispana; si su sitio prefiere mostrar solo grados Fahrenheit, elimine la conversión.
+- Las fechas del aviso original son del 23 y 24 de diciembre, pero la fecha de hoy que figura en mi contexto es el 25 de diciembre de 2026. Conviene verificar si este aviso sigue vigente o si corresponde a una publicación anterior antes de difundirlo.

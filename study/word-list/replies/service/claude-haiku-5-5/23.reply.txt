@@ -1,0 +1,16 @@
+**Vigilancia de helada**
+Emitida el 23 de diciembre a las 12:44 p. m. (hora estándar del centro, CST) y vigente hasta el 25 de diciembre a las 8:00 a. m. (CST), por el NWS Corpus Christi, TX.
+
+* **QUÉ:** Son posibles temperaturas bajo cero de entre 29 y 32 °F.
+* **DÓNDE:** Condados de Duval, interior de Calhoun, interior de Kleberg, interior de Nueces, interior de Refugio, interior de San Patricio, Jim Wells y Webb.
+* **CUÁNDO:** Desde la noche del jueves hasta la mañana del viernes.
+* **IMPACTOS:** Las heladas y las condiciones de congelamiento podrían matar cultivos y otra vegetación sensible, y posiblemente dañar las tuberías exteriores sin protección.
+
+Tome medidas ahora para proteger las plantas delicadas del frío.
+
+**Área:** Webb; Duval; Jim Wells; interior de Kleberg; interior de Nueces; interior de San Patricio; interior de Refugio; interior de Calhoun
+
+Notes for the newsroom:
+* The alert ends at 8:00 a.m. CST on December 25, which is today. Confirm it hasn't been extended or replaced before publishing it as current.
+* The original gives temperatures without units. I assumed °F because the NWS uses Fahrenheit, but please verify.
+* The alert is a Watch, so I used *vigilancia* as you specified. No Warning or Advisory appears in this text.

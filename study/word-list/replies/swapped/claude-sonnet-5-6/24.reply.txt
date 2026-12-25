@@ -1,0 +1,21 @@
+**Aviso de vientos fuertes emitido el 22 de diciembre a las 3:49 p. m. AKST, vigente hasta el 23 de diciembre a las 5:00 p. m. AKST, por el NWS de Fairbanks, Alaska**
+
+Aguas costeras del noroeste de Alaska hasta 100 millas náuticas mar adentro
+
+Los pronósticos de viento indican la velocidad y la dirección predominantes previstas. Los pronósticos del estado del mar representan el promedio del tercio más alto de la altura combinada del oleaje de viento y del mar de fondo.
+
+- **Esta noche:** vientos del este de 25 nudos. Ventisca.
+- **Miércoles:** vientos del norte de 25 nudos. Ventisca.
+- **Miércoles por la noche:** vientos del norte de 30 nudos. Ventisca.
+- **Jueves:** vientos del norte de 30 nudos. Ventisca.
+- **Jueves por la noche:** vientos del norte de 25 nudos. Ventisca.
+- **Viernes:** vientos del norte de 20 nudos. Ventisca.
+- **Viernes por la noche:** vientos del norte de 20 nudos.
+- **Sábado:** vientos del norte de 15 nudos.
+- **Domingo:** vientos del noreste de 15 nudos.
+
+**Zona:** del paso Kwemeluk al paso Kwikpak, entre 15 y 90 millas náuticas mar adentro
+
+---
+
+**Before publishing:** this advisory expired on December 23 at 5:00 p.m. AKST, two days ago. Check the [NWS Fairbanks](https://www.weather.gov/afg/) site for a current alert. If you run this one as background, label it as expired.

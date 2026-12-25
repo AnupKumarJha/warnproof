@@ -1,0 +1,25 @@
+**Vigilancia de inundaciones** emitida el 23 de diciembre a las 11:35 a. m. EST, vigente hasta el 24 de diciembre a la 1:00 p. m. EST, por el Servicio Meteorológico Nacional (NWS) de Blacksburg, Virginia
+
+* **QUÉ...** Continúa siendo posible que se produzcan inundaciones causadas por lluvias excesivas.
+
+* **DÓNDE...** Partes del centro, centro-sur y centro-oeste de Virginia, incluidos los siguientes condados: en el centro de Virginia, Amherst; en el centro-sur de Virginia, Bedford; y en el centro-oeste de Virginia, Botetourt, Franklin, Roanoke y Rockbridge.
+
+* **CUÁNDO...** Desde las 7:00 p. m. EST de esta noche hasta la tarde del jueves.
+
+* **IMPACTOS...** La escorrentía excesiva puede provocar inundaciones en ríos, arroyos, corrientes y otras zonas bajas y propensas a inundarse. Los cruces de vados (pasos bajos) pueden quedar inundados.
+
+* **DETALLES ADICIONALES...**
+  - Se esperan acumulaciones de lluvia de 1 a 3 pulgadas. Son posibles cantidades localmente mayores a lo largo de la Blue Ridge Parkway. Es probable que esto provoque aumentos significativos en los ríos y arroyos de la zona, con potencial de inundaciones menores.
+  - http://www.weather.gov/safety/flood
+
+Se debe seguir de cerca los pronósticos posteriores y estar atentos a posibles **advertencias de inundación**. Quienes vivan en zonas propensas a inundaciones deben estar preparados para tomar medidas si se desarrolla alguna inundación.
+
+**Área:** Roanoke; Botetourt; Rockbridge; Franklin; Bedford; Amherst
+
+---
+
+**Notas antes de publicar:**
+
+* **La alerta ya venció.** Venció el 24 de diciembre a la 1:00 p. m. EST, y hoy es 25 de diciembre. Publicarla como vigente sería incorrecto. Conviene verificar si el NWS emitió una actualización o una advertencia posterior, o presentarla como una alerta pasada.
+* **La lista de condados del original está mal redactada** (por ejemplo, "in central Virginia, Amherst."). Traduje el texto tal como aparece. La lista del campo "Área" coincide con los condados mencionados.
+* Mantuve las horas en EST, como en el original. Virginia usa hora estándar en diciembre, así que es correcta.

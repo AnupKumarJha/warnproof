@@ -1,0 +1,23 @@
+**Vigilancia de inundaciones costeras emitida el 23 de diciembre a las 12:53 p. m. PST, vigente hasta el 25 de diciembre a las 4:00 p. m. PST, por el NWS de Eureka, CA**
+
+* **QUÉ...** Para el aviso de inundaciones costeras: las mareas astronómicas altas y el fuerte oleaje causarán inundaciones graves en las zonas bajas a lo largo de la Costa Norte y la bahía de Humboldt. En las zonas bajas cercanas a las costas y a los canales de marea, es posible que el agua salada alcance hasta un pie y medio sobre el nivel del suelo. Se pronostica un nivel de entre 9.8 y 10.2 pies MLLW (promedio de las bajamares más bajas) en el mareógrafo de North Spit. Para la vigilancia de inundaciones costeras: las mareas astronómicas altas continuarán el viernes.
+
+* **DÓNDE...** Zona costera del norte del condado de Humboldt.
+
+* **CUÁNDO...** Para el aviso de inundaciones costeras, el jueves de 9 a. m. a 1 p. m. PST. Para la vigilancia de inundaciones costeras, desde el jueves por la tarde hasta el viernes por la tarde. La marea alta es a las 11:00 a. m. en el mareógrafo de North Spit, en la bahía de Humboldt. La inundación con agua salada será posible entre 1 y 2 horas antes y después de la marea alta.
+
+* **IMPACTOS...** Es posible que se cierren varias carreteras costeras. Las propiedades en zonas bajas y parte de la infraestructura crítica quedarán inundadas. Estos impactos incluirán, entre otros, las vías en King Salmon y los tramos de las carreteras 101 y 225 en Arcata Bottoms. Habrá erosión costera.
+
+* **DETALLES ADICIONALES...** Un mar de fondo que alcanzará hasta 16 pies agravará los impactos.
+
+Un aviso de inundaciones costeras significa que se están produciendo inundaciones o que son inminentes. Los residentes costeros del área bajo aviso deben estar atentos a la subida del agua y tomar las medidas adecuadas para proteger sus vidas y sus propiedades.
+
+La expresión "pies sobre el nivel del suelo" se define localmente como pies por encima de la marea astronómica más alta (HAT, por sus siglas en inglés).
+
+**Área:** Zona costera del norte de Humboldt
+
+---
+
+**Before you publish:**
+- **Timing:** Today is December 25, so the Thursday warning window has passed, and the watch runs only until 4:00 p.m. PST today. Check the [NWS Eureka page](https://www.weather.gov/eka/) for a newer alert.
+- **Highway number:** The original says "225", but it probably means Highway **255**, which crosses the Arcata Bottoms. I kept "225" to match the official text, so confirm it with NWS before changing it.

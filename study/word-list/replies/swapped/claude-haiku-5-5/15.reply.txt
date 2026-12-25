@@ -1,0 +1,33 @@
+**Vigilancia de tornado 742 emitida por el Servicio Meteorológico Nacional (NWS) de Huntsville, Alabama**
+
+Vigente del 23 de diciembre a las 12:20 p. m. CST al 23 de diciembre a las 8:00 p. m. CST
+
+El Servicio Meteorológico Nacional ha emitido la **Vigilancia de tornado 742**, vigente hasta las 8:00 p. m. CST del 23 de diciembre, para las siguientes áreas.
+
+**EN ALABAMA, ESTA VIGILANCIA INCLUYE 11 CONDADOS:**
+
+*En el centro-norte de Alabama:*
+CULLMAN, LIMESTONE, MADISON, MORGAN
+
+*En el noreste de Alabama:*
+DEKALB, JACKSON, MARSHALL
+
+*En el noroeste de Alabama:*
+COLBERT, FRANKLIN (AL), LAUDERDALE, LAWRENCE
+
+**EN TENNESSEE, ESTA VIGILANCIA INCLUYE 3 CONDADOS:**
+
+*En el sur-centro de Tennessee:*
+FRANKLIN (TN), LINCOLN, MOORE
+
+Esta vigilancia incluye las ciudades de Albertville, Arab, Athens, Boaz, Cowan, Cullman, Decatur, Decherd, Estill Springs, Fayetteville, Florence, Fort Payne, Guntersville, Huntsville, Lynchburg, Moulton, Muscle Shoals, Rainsville, Red Bay, Russellville, Scottsboro, Sewanee, Sheffield, Town Creek, Tuscumbia y Winchester.
+
+**Área:** Colbert, AL; Cullman, AL; DeKalb, AL; Franklin, AL; Jackson, AL; Lauderdale, AL; Lawrence, AL; Limestone, AL; Madison, AL; Marshall, AL; Morgan, AL; Franklin, TN; Lincoln, TN; Moore, TN
+
+---
+
+**Notas para la redacción:**
+
+- **Esta alerta ya expiró.** Según el propio texto, la vigilancia terminó a las 8:00 p. m. CST del 23 de diciembre, y hoy es 25 de diciembre. Si se publica, debe presentarse como una alerta pasada, o confirmarse con la NWS si hay una nueva alerta vigente. Por eso cambié "hasta las 8 PM CST de esta noche" por la fecha explícita.
+- Usé "vigilancia" para *Watch*, según tu indicación. Si necesitas traducir otros niveles, como *Warning* (advertencia) o *Advisory* (aviso), indícalo y lo ajusto.
+- Los nombres de ciudades y condados se mantuvieron como en la fuente, excepto "Fort Payne", que se conserva en inglés, y "Guntersville", que aparece en la lista original como "Guntersville" en el texto. Puedes adaptarlos si tu medio tiene una convención de estilo.

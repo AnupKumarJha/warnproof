@@ -1,0 +1,26 @@
+**Vigilancia de tornado emitida el 23 de diciembre a las 12:20 p. m. CST, vigente hasta las 8:00 p. m. CST del 23 de diciembre, por el Servicio Meteorológico Nacional (NWS) de Huntsville, Alabama**
+
+EL SERVICIO METEOROLÓGICO NACIONAL HA EMITIDO LA **VIGILANCIA DE TORNADO 742**, VIGENTE HASTA LAS 8:00 P. M. CST DEL 23 DE DICIEMBRE, PARA LAS SIGUIENTES ÁREAS:
+
+**EN ALABAMA, ESTA VIGILANCIA INCLUYE 11 CONDADOS:**
+
+*En el centro-norte de Alabama:* Cullman, Limestone, Madison, Morgan
+
+*En el noreste de Alabama:* DeKalb, Jackson, Marshall
+
+*En el noroeste de Alabama:* Colbert, Franklin, Lauderdale, Lawrence
+
+**EN TENNESSEE, ESTA VIGILANCIA INCLUYE 3 CONDADOS:**
+
+*En el sur-centro de Tennessee:* Franklin, Lincoln, Moore
+
+**ESTO INCLUYE LAS CIUDADES DE:** Albertville, Arab, Athens, Boaz, Cowan, Cullman, Decatur, Decherd, Estill Springs, Fayetteville, Florence, Fort Payne, Guntersville, Huntsville, Lynchburg, Moulton, Muscle Shoals, Rainsville, Red Bay, Russellville, Scottsboro, Sewanee, Sheffield, Town Creek, Tuscumbia y Winchester.
+
+---
+
+**Notas para la redacción:**
+
+- **Vigencia:** Esta alerta venció el 23 de diciembre a las 8:00 p. m. CST, y hoy es 25 de diciembre de 2026. Si se publica en el sitio como alerta activa, sería engañoso. Le recomiendo marcarla como archivada o confirmar si el NWS emitió una alerta más reciente para la zona.
+- **Frase omitida:** La versión original decía "hasta las 8 PM CST *esta noche*". Reemplacé esa expresión por la fecha exacta, porque "esta noche" no tiene sentido para una alerta vencida.
+- **Términos de nivel:** Usé "vigilancia" para *Watch*, según lo indicado. Si el sitio publica también avisos (*Warning*) o advertencias (*Advisory*), use "aviso" y "advertencia" respectivamente.
+- **Nombres propios:** Mantuve los nombres de ciudades y condados tal como aparecen en el sistema oficial del NWS, para que coincidan con las fuentes originales. Si su estilo editorial prefiere otra forma, puedo ajustarla.

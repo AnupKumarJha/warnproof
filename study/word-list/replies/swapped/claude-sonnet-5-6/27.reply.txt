@@ -1,0 +1,27 @@
+**Advertencia por frío extremo emitida el 23 de diciembre a las 11:02 a. m. MST, vigente hasta el 24 de diciembre a las 8:00 a. m. MST, por el Servicio Nacional de Meteorología (NWS) de Albuquerque, Nuevo México**
+
+* **QUÉ...** Se esperan sensaciones térmicas peligrosamente frías, de hasta 13 °F bajo cero.
+
+* **DÓNDE...** Las tierras altas centrales (Central Highlands), Glorieta Mesa, incluido Glorieta Pass, y el área metropolitana de Santa Fe.
+
+* **CUÁNDO...** Desde las 5 p. m. de esta tarde hasta las 8 a. m. MST del jueves.
+
+* **IMPACTOS...** Las sensaciones térmicas de hasta 15 °F bajo cero podrían provocar hipotermia si no se toman precauciones.
+
+Si tiene que salir, vístase en capas e incluya gorro, mascarilla para el rostro y guantes.
+
+Para evitar que las tuberías de agua se congelen, envuélvalas, vacíelas o deje que goteen lentamente.
+
+Mantenga a las mascotas dentro de casa tanto como sea posible.
+
+Esté pendiente con frecuencia de sus familiares, amigos y vecinos de edad avanzada. Asegúrese de que los calentadores portátiles se usen correctamente. No use generadores ni parrillas en espacios interiores.
+
+**Área:** Glorieta Mesa, incluido Glorieta Pass; área metropolitana de Santa Fe; tierras altas centrales (Central Highlands)
+
+---
+
+**Before you publish (in English):**
+
+- **The alert appears to have expired.** It ran until 8 a.m. MST on Thursday, December 24, and today is December 25. Check the NWS Albuquerque page for current alerts. If you're running this as a record, label it as expired.
+- **The source has two different wind chill values:** "13 below" under WHAT and "15 below zero" under IMPACTS. I kept both as written. Confirm the correct figure with NWS Albuquerque.
+- **Units:** I added "°F" so Spanish-speaking readers don't read the temperatures as Celsius.

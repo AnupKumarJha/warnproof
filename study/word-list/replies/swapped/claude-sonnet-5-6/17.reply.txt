@@ -1,0 +1,23 @@
+**Aviso por frío emitido el 23 de diciembre a las 11:02 a. m. MST, vigente hasta el 24 de diciembre a las 8:00 a. m. MST, por el Servicio Nacional de Meteorología (NWS) de Albuquerque, Nuevo México**
+
+* **QUÉ:** Sensación térmica por viento muy baja, de hasta 10 grados Fahrenheit bajo cero.
+
+* **DÓNDE:** Partes del centro, centro-norte, noroeste y centro-oeste de Nuevo México.
+
+* **CUÁNDO:** Hasta las 8 a. m. MST del jueves.
+
+* **IMPACTOS:** La sensación térmica de hasta 10 grados Fahrenheit bajo cero podría provocar hipotermia si no se toman precauciones.
+
+Tenga precaución si va a estar al aire libre. Use ropa adecuada, gorro y guantes.
+
+Mantenga a las mascotas dentro de casa tanto como sea posible.
+
+Esté pendiente con frecuencia de sus familiares, amigos y vecinos de edad avanzada. Asegúrese de que los calentadores portátiles se usen correctamente. No use generadores ni parrillas en espacios interiores.
+
+**Zonas:** Montañas Chuska; Tierras Altas del Noroeste; Meseta del Centro-Oeste; Montañas del Centro-Oeste; Tierras Altas del Centro-Oeste; Valle del Río San Francisco; Valle Bajo del Río Grande; Montañas Sandía y Manzano, incluido Edgewood; Valle de Estancia; Tierras Altas del Centro-Sur; Valle Alto de Tularosa; Llanos de San Agustín y tierras bajas adyacentes
+
+---
+
+**Before publishing:** this advisory expired on December 24 at 8:00 a.m. MST, and today is December 25. If you run it, label it as past coverage, or check the [NWS Albuquerque page](https://www.weather.gov/abq/) for current alerts.
+
+I added "Fahrenheit" to the temperatures so Spanish-speaking readers don't mistake them for Celsius.
