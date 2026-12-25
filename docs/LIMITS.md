@@ -61,7 +61,7 @@ mechanical checks found nothing.
   - It does not know what a number measures. If a wave height is swapped for another height in the same alert, it may say nothing.
   - A sum is not a changed amount. "2.5 feet above flood stage" is kept when two official heights lie that far apart, and is
     at most a question when they do not. The rules cannot tell which two heights were meant.
-  - A number that fits another official number is not marked: "45 mph" for "45 knots", where the alert also gives 40 knots.
+  - A number that fits another official number is only asked about: "45 mph" for "45 knots", where the alert also gives 40 knots.
   - It says whether there is advice at all, never whether it is the same advice. Advice turned into its opposite is not noticed.
   - It does not compare how sure or how severe something is: "possible" and "certain", "minor" and "major" flooding.
   - A warning for another danger of the same family passes as long as the level is the same: a gale warning that became a
@@ -75,9 +75,13 @@ mechanical checks found nothing.
     also be marked for nothing.
   - "Left out" is a question. A short text has to leave things out.
   - **It is wrong in both directions.** On 40 English rewrites written by hand it marked 34 of 40 slips, and it marked 2 of
-    the 40 that had none. In Spanish it marked 19 of 20 slips and 1 of 20 right texts. They were written by the AI model
-    that wrote the rules. Of 42 right texts by a reviewing AI agent it marked 10, before the last repairs. How often it is wrong on the rewrites of
-    newsrooms and agencies is not known. See [VALIDATION.md](VALIDATION.md).
+    the 40 that had none. In Spanish it marked 19 of 20 slips and, on the first run, 1 of 20 right texts. They were written by the AI model
+    that wrote the rules. On 480 texts that six AI models wrote it first marked 113 of 463 right ones and noticed 8 of 17 wrong ones; it has been
+    mended since, and still overlooks 11 of those 17. How often it is wrong on the rewrites of newsrooms and agencies is not
+    known. See [VALIDATION.md](VALIDATION.md).
+  - "Today" is taken from the day the alert was sent. A text that means the day on which it is read may be right and marked, or wrong and not.
+  - What an AI writes to the editor around its text ("Here is the rewrite", "52 words", "Before publishing") is set apart by its wording. A note in other words
+    is compared like the text, and a sentence for readers that sounds like a note is not.
 - **Names that look like a place.** An office called "Regional Warning Office" in the headline is read as a named place, so
   "Which 4? Name them" is not asked.
 - **Vague times pass.** "When it ends" asks "Until when?" only if the phone text has no clock time, date, day or length of

@@ -7,3 +7,6 @@ What was added after the first call stands here, with the time and the reason. `
    not: they are the 35 it was mended with, so this is the easier half of a test. No reader has read these translations. In the first study 2 of 240 translations had a changed time, number or place, so we expect that nearly every mark is one for
    nothing, and the share of marked translations is close to the share of marks for nothing. `marks.mjs` runs once and writes `marks.json`; then every mark is looked at, by Claude, and named here. We expect fewer than 10% marked;
    the first version marked 52 of 238 right translations, 22%.
+2. **What came out (12:37 UTC).** 7 of the 420 translations are marked, 1.7% (we had expected fewer than 10%). Read one by one: **one mark is right**, a translation that gives the hour at which the alert was issued as the hour from which it is in force
+   (`swapped`, 05, `claude-haiku-5-5`). **Six are for nothing**, from two causes: the Spanish thousand, "3.500 pies" for 3500 feet, was read as three and a half; and "entre el 20 y el 24 %" was not seen as one range. Both are mended now, after
+   this run. What the check overlooked in these 420 we do not know, because nobody has read them; of the few wrong replies of the first study it noticed fewer than half.

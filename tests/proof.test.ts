@@ -23,7 +23,7 @@ describe('proof checks', () => {
 describe('whose values the checks compare with', () => {
   const all = groups.flatMap((g) => g.checks);
   const ids = (keep: (c: (typeof all)[number]) => unknown) => all.filter(keep).map((c) => c.id);
-  it('26 are our own, and their rows say so', () => {
+  it('28 are our own, and their rows say so', () => {
     expect(ids((c) => c.source.own)).toEqual([
       'gap-quiet',
       'do-sealed-p',
@@ -51,6 +51,8 @@ describe('whose values the checks compare with', () => {
       'rewrite-hand-right',
       'rewrite-hand-slips-es',
       'rewrite-hand-right-es',
+      'rewrite-ai-right',
+      'rewrite-ai-wrong',
     ]);
     expect(ids((c) => c.stored)).toEqual(['do-sealed-p', 'do-sealed-r', 'do-held-p', 'do-held-r']);
   });

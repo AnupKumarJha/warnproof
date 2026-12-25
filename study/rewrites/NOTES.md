@@ -19,3 +19,6 @@ What was added after the first call stands here, with the time and the reason. `
    had marked 70 of the 229 of them in which the readers found nothing, and 6 of the 11 with a finding. Mended with the other half, it marks **40 of 229 (17%) and 5 of 11**. On the half it was mended with it is 0 of 234 and 3 of 6,
    which shows how little such a number says. What the test turned up (times of day that belong to a second alert in the same text, forecasts by day, fathoms, "un segundo período") is being mended now. For that later version there
    is no test on texts it has not seen, and we say so wherever we give numbers.
+6. **The version after the test (25 December 2026, 12:33 UTC).** Commit 3431e0a mends what the test had turned up. Today it marks 10 of the 463 replies in which the readers found nothing and 6 of the 17 with a finding, but it has now
+   seen all of them, so these two numbers test nothing. On 420 new translations of the same alerts it ran once: `../word-list/NOTES.md`, 1 and 2. After that run a few more
+   causes were mended; the version on the proof page marks 4 of the 463 and 6 of the 17.

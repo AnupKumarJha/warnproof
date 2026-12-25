@@ -1,5 +1,6 @@
 /** Did the rewrite keep it? Official pairs that should agree, and rewrites with one planted change. */
 import { compareRewrite } from '../../core/index.ts';
+import { aiRun } from '../ai-rewrites.ts';
 import { handRun } from '../handwritten.ts';
 import type { Check, Group, Source } from '../harness.ts';
 import { FCC, TEMPLATES, template } from '../material.ts';
@@ -18,6 +19,13 @@ const PLANTED = (where: string): Source => ({
   where,
   url: `${REPO}/src/proof/planted.ts`,
   own: 'sentences',
+});
+
+const AI = (where: string): Source => ({
+  title: 'Our own study: 480 replies of six AI models to 40 US alerts, read by AI models of three makers',
+  where,
+  url: `${REPO}/study/rewrites/REPORT.md`,
+  own: 'reading',
 });
 
 /** The templates of the FCC with their blanks filled the same way on both sides. */
@@ -131,7 +139,7 @@ export const rewrites: Group = {
   id: 'rewrites',
   title: 'Did the rewrite keep it?',
   about:
-    'The rewrite page compares an official alert with a shortened or translated one. Four tests. Two texts by the same office about the same alert should agree. Official templates in two languages should agree. And a change that a program plants should be found, while a rewrite without one should stay unmarked. The planted rewrites are plain and all built alike, so the last four rows use rewrites written by hand, in many styles, before the rules had seen them: two rows for English, two for Spanish.',
+    'The rewrite page compares an official alert with a shortened or translated one. Five tests. Two texts by the same office about the same alert should agree. Official templates in two languages should agree. And a change that a program plants should be found, while a rewrite without one should stay unmarked. The planted rewrites are plain and all built alike, so four rows use rewrites written by hand, in many styles, before the rules had seen them: two rows for English, two for Spanish. The last two rows use what six AI models really wrote.',
   checks: [
     {
       id: 'rewrite-words',
@@ -204,5 +212,30 @@ export const rewrites: Group = {
       'es',
       'One. A wrong county. Places that the alert does not give are not looked for in Spanish.',
     ),
+    {
+      id: 'rewrite-ai-right',
+      claim:
+        'Short versions and Spanish translations by six AI models in which the readers found nothing wrong. How many are marked all the same?',
+      source: AI(
+        '463 of the 480. The first run, before anybody had seen a reply, marked 113. The rules were mended with one half and then marked 40 of the 229 in the other half. Since then they were mended with those too, so today’s number is no test',
+      ),
+      expected: 0,
+      unit: 'of 463',
+      knownDifference:
+        'Four. "A warning for small boats" for a Small Craft Advisory; a watch that is said to have expired, which was true on the day of writing; an end that was turned into the local time of Pohnpei; and the hours of a second alert in the same text.',
+      run: async () => (await aiRun()).filter((c) => !c.wrong && c.marks.length).length,
+    },
+    {
+      id: 'rewrite-ai-wrong',
+      claim: 'The 17 in which they found a wrong time or number. How many are marked?',
+      source: AI(
+        'The first run marked 8. In the half with which the rules had not been mended it was 5 of 11. Seventeen are few',
+      ),
+      expected: 17,
+      unit: 'of 17',
+      knownDifference:
+        'Eleven are overlooked. Four say "today" for the day on which the model was asked. Two give the end of another danger in the same text. Two write "below normal" for "below low water datum". "60 mph" for 60 knots became a question, because the text also has 50 knots, and that is about 60 mph. In Spanish, a steady wind was given as gusts, and one heading gave two alerts one end.',
+      run: async () => (await aiRun()).filter((c) => c.wrong && c.marks.length).length,
+    },
   ],
 };

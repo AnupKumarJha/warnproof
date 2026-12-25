@@ -243,6 +243,55 @@ function Result({ example, report, w, language, asked, onLanguage, onChange }: R
   );
 }
 
+const STUDY = 'https://github.com/AnupKumarJha/warnproof/blob/main/study/word-list/REPORT.md';
+const askWith = (warning: string, advisory: string) =>
+  `Always use these words for the level of an alert: Warning = ${warning}, Watch = vigilancia, Advisory = ${advisory}.`;
+
+/** The sentence that kept the level in study/word-list, word for word, in its two forms. */
+function OneLine({ w, t }: { w: W; t: Words }) {
+  const [copied, setCopied] = useState('');
+  const [failed, setFailed] = useState(false);
+  return (
+    <section class="plain oneline">
+      <h2>{w.lineTitle}</h2>
+      <p>{w.line}</p>
+      <ul>
+        {(
+          [
+            [w.lineService, askWith('aviso', 'advertencia')],
+            [w.lineSwapped, askWith('advertencia', 'aviso')],
+          ] as const
+        ).map(([about, line]) => (
+          <li key={line}>
+            <span class="soft">{about}</span>
+            <q lang="en">{line}</q>
+            <button
+              type="button"
+              onClick={() =>
+                navigator.clipboard.writeText(line).then(
+                  () => {
+                    setCopied(line);
+                    setFailed(false);
+                  },
+                  () => setFailed(true),
+                )
+              }
+            >
+              {copied === line ? w.lineCopied : w.lineCopy}
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p class={failed ? '' : 'vh'} role="status">
+        {failed ? t.copyFailed : copied && w.lineCopied}
+      </p>
+      <p>
+        {w.lineChoose} <a href={STUDY}>{w.lineHow}</a>
+      </p>
+    </section>
+  );
+}
+
 type Texts = [official: string, rewrite: string];
 /** What the browser keeps for its Back button: whether the result was on the screen. The texts are never put there. */
 interface Kept {
@@ -436,6 +485,7 @@ function Rewrite() {
               }}
             />
           )}
+          <OneLine w={w} t={t} />
           <section class="plain">
             <h2>{w.limitsTitle}</h2>
             <p>{REWRITE_NOTES[language].limits}</p>

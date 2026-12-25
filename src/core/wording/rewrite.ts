@@ -176,6 +176,10 @@ const WORDS: Record<string, Both> = {
     'The same number with another unit, which makes it another amount.',
     'संख्या वही है पर इकाई दूसरी, इसलिए मात्रा अलग है।',
   ),
+  'amount.which': b(
+    'Yours says "{said}", which is about "{official}". The official text also has "{other}", the same number in another unit. Which one do you mean?',
+    'आपके पाठ में "{said}" है, जो लगभग "{official}" है। आधिकारिक संदेश में "{other}" भी है: वही संख्या, पर दूसरी इकाई। आपका मतलब किससे है?',
+  ),
   'amount.new': b(
     'The official text does not give this number: "{said}".',
     'आधिकारिक संदेश में यह संख्या नहीं है: "{said}"।',

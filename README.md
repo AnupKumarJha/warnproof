@@ -5,7 +5,7 @@ It is a proofreader for the duty officer who has to sign off a public warning at
 who builds the software that officer uses.
 
 **Open it: https://warnproof.vercel.app** (English and Hindi, works offline after the first visit, nothing you paste
-leaves your device. The proof page needs one visit of its own, because its 971 test alerts are stored only then)
+leaves your device. The proof page needs one visit of its own, because its test alerts are stored only then)
 
 ![An invented landslide warning on a printer's sheet. Blue pencil marks ask where, which four districts, until when and what to do. A keypad phone beside it shows the same words.](docs/screenshot.png)
 
@@ -86,8 +86,8 @@ network carries it has to be asked and tested first. We have not sent one.
 ## How we know it is right
 
 Press one button on the [proof page](https://warnproof.vercel.app/proof) and your browser runs every check.
-87 of the 113 checks compare with a value from somebody else's publication: printed in it, or counted from it in the way
-the row says. 26 use our own labels, sentences or reading, and say so. 4 of those show stored answers from an earlier
+87 of the 115 checks compare with a value from somebody else's publication: printed in it, or counted from it in the way
+the row says. 28 use our own labels, sentences or reading, and say so. 4 of those show stored answers from an earlier
 version of the word lists. `npm run proof` prints the same list and the same counts:
 
 | Group                                                 | Checks  | Match  | Differ |
@@ -100,10 +100,10 @@ version of the word lists. `npm run proof` prints the same list and the same cou
 | Languages                                             | 5       | 5      | 0      |
 | Does it say what to do                                | 11      | 7      | 4      |
 | A real warning with nothing to mend                   | 3       | 3      | 0      |
-| Did the rewrite keep it?                              | 19      | 9      | 10     |
-| **Total**                                             | **113** | **98** | **15** |
+| Did the rewrite keep it?                              | 21      | 10     | 11     |
+| **Total**                                             | **115** | **99** | **16** |
 
-The fifteen that differ are shown with their reasons. We did not change an expected value to hide one.
+The sixteen that differ are shown with their reasons. We did not change an expected value to hide one.
 
 "Did the rewrite keep it?" tests the rewrite page. In 60 short rewrites of US alerts a program moved the end to another
 hour, and 59 were marked. With another level all 60 were, with another number 57, with another place 58, and with the
@@ -117,9 +117,30 @@ many styles, and stored them before the rules had seen them. Each was tried as i
 | Slips that were marked                       | 34 of 40 (71 to 93%) | 19 of 20 (76 to 99%) |
 | Right rewrites that were marked all the same | 2 of 40 (1 to 17%)   | 1 of 20 (1 to 24%)   |
 
-The ranges are 95% intervals. The AI model that wrote the rules wrote these rewrites too, so expect worse on yours. When a
-reviewing AI agent wrote its own, before the last repairs, 10 of its 42 right texts were marked: about one in four. For
+The ranges are 95% intervals. The AI model that wrote the rules wrote these rewrites too, so expect worse on yours. For
 Hindi we have no such figure.
+
+**On what AI models really write it did worse still.** Six models rewrote 40 US alerts, 480 replies (next section). On its
+first run the check marked 113 of the 463 right ones and noticed 8 of the 17 wrong ones. Mended with one half, it marked 40 of 229 right
+ones in the other half and noticed 5 of 11. It has been mended again since. On 420 new translations of the same alerts it
+marked 7, one of them rightly. So use it as a second look that sometimes sees a wrong unit or hour, never as the only one.
+
+## What AI does to a warning
+
+We asked six AI models of three makers to rewrite 40 official US weather alerts in plain English and to translate them into
+Spanish, and had every reply read. The rule and our expectations were time-stamped before the first call.
+
+- **English:** 15 of 240 short versions had a wrong time or number, 6%. Six of those say "today" and are true on the day the
+  model was asked; without them it is 9, or 4%. No level was changed.
+- **Spanish:** in 117 of 210 translations the word no longer told a Warning from an Advisory, 56%. One model of the six kept them apart.
+- **One more sentence in the request repairs that.** With it the level could not be told in 1 of 210 translations; counted
+  in the same way it had been 112.
+
+> Always use these words for the level of an alert: Warning = aviso, Watch = vigilancia, Advisory = advertencia.
+
+The models follow the list whatever it says, so choose the words your readers already get. Everything is here: [what six
+models do](study/rewrites/REPORT.md), [one line with three words](study/word-list/REPORT.md). AI models did the reading.
+No person has checked it.
 
 "Does it say what to do" is the only judgement in the tool. On 71 alerts sealed until the rules were frozen, it found
 45 of the 46 that had an instruction, and all 45 were right. The word lists were widened after that test, so a new set

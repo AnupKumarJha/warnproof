@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import examples from '../data/rewrite/examples.json';
 import read from '../data/rewrite/read-pairs.json';
 import { compareRewrite, explainFact, type FactKind, type RewriteOptions } from '../src/core/index.ts';
+import { aiRun } from '../src/proof/ai-rewrites.ts';
 import { BY_HAND, MARKED } from '../src/proof/groups/rewrites.ts';
 import { handRun } from '../src/proof/handwritten.ts';
 import { changedIn, usAlerts } from '../src/proof/pairs.ts';
@@ -747,6 +748,20 @@ it.each(['en', 'es'] as const)(
     expect(cases.filter((c) => c.marked.length)).toHaveLength(right);
   },
 );
+it('the rewrites of six AI models are marked as the reasons on the proof page say', async () => {
+  const run = await aiRun();
+  const [wrong, right] = [run.filter((c) => c.wrong), run.filter((c) => !c.wrong)];
+  expect([wrong.length, right.length]).toEqual([17, 463]);
+  expect(right.filter((c) => c.marks.length).map((c) => `${c.request}${c.n}`)).toEqual([
+    'A02',
+    'A10',
+    'A12',
+    'A30',
+  ]);
+  expect(wrong.filter((c) => !c.marks.length).map((c) => `${c.request}${c.n}`)).toEqual(
+    'A11 A18 A26 A26 A29 A38 A39 A40 A40 B02 B33'.split(' '),
+  );
+});
 it('every slip is really in the text, and no alert is used twice', async () => {
   const all = (await Promise.all([1, 2, 3, 4].map((round) => handRun(usAlerts, round)))).flat();
   expect(all.filter((c) => c.right === c.wrong)).toEqual([]);

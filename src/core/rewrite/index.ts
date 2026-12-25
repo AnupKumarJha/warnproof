@@ -488,15 +488,16 @@ function timeFacts(official: Official, text: string, language: string): Fact[] {
     from !== undefined && until !== undefined
       ? within(t, from, until, setting)
       : from === undefined || t.offset?.[0] === 0;
-  /** Is the time anywhere in the official text, or, for words without a clock, inside the time the alert covers? */
   /** Marine forecasts go by days, ".FRI NIGHT...N winds 20 kt": a day that has its line may be named. */
   const forecast = new Set(
     [...fold(official.text).matchAll(/(?:^|\n)\.(sun|mon|tue|wed|thu|fri|sat)[a-z]*\b/g)].map((m) =>
       ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'].indexOf(m[1] as string),
     ),
   );
+  const foretold = (t: TimeSaid): boolean => !t.minutes && t.weekday !== undefined && forecast.has(t.weekday);
+  /** Is the time anywhere in the official text, or, for words without a clock, inside the time the alert covers? */
   const known = (t: TimeSaid): boolean => {
-    if (!t.minutes && t.weekday !== undefined && forecast.has(t.weekday)) return true;
+    if (foretold(t)) return true;
     // "Mediodía" is noon and midday.
     const midday =
       t.minutes && /^[^\d]*mediod[ií]a/iu.test(t.text)
@@ -553,7 +554,7 @@ function timeFacts(official: Official, text: string, language: string): Fact[] {
     // "On Friday, ... from 8 a.m.": the day was compared with the hour it belongs to.
     if (said.some((o) => o.front === t && used.has(o))) continue;
     if (known(t)) {
-      if (mainEnd && t.role === 'end' && differs(t))
+      if (mainEnd && t.role === 'end' && differs(t) && !foretold(t))
         out.push(fact('end', 'not in the official text', 'end.also', [], [t], { said: t.text }, 'ask'));
       continue;
     }
@@ -651,20 +652,19 @@ function amountFacts(official: Official, text: string, theirs: AmountSaid[], our
   /** Shown next to an amount that differs, so not listed again as left out. */
   const shownBeside = new Set<string>();
   const key = (b: AmountSaid) => `${b.dimension} ${b.value} ${b.unit}`;
+  const sameNumber = (a: AmountSaid): AmountSaid | undefined =>
+    theirs.find(
+      (b) =>
+        b.unit !== a.unit &&
+        Math.abs(a.value - b.value) < 1e-6 &&
+        ofGusts(official.text, b) === ofGusts(text, a) &&
+        ALIKE.some((units) => units.includes(a.unit) && units.includes(b.unit)),
+    );
   /** "60 mph" for "60 knots": the number stayed and the unit did not. Another amount that is merely close does not excuse it. */
-  const swapped = (a: AmountSaid): AmountSaid | undefined => {
-    const gust = ofGusts(text, a);
-    const close = theirs.some((b) => ofGusts(official.text, b) === gust && gust && matches(a, b));
-    return close
+  const swapped = (a: AmountSaid): AmountSaid | undefined =>
+    ofGusts(text, a) && theirs.some((b) => ofGusts(official.text, b) && matches(a, b))
       ? undefined
-      : theirs.find(
-          (b) =>
-            b.unit !== a.unit &&
-            Math.abs(a.value - b.value) < 1e-6 &&
-            ofGusts(official.text, b) === gust &&
-            ALIKE.some((units) => units.includes(a.unit) && units.includes(b.unit)),
-        );
-  };
+      : sameNumber(a);
   for (const group of grouped(ours)) {
     const span = across(text, group);
     const found = group.map(matchOf);
@@ -691,6 +691,20 @@ function amountFacts(official: Official, text: string, theirs: AmountSaid[], our
       const worst = MATCHES[Math.max(...found.map((f) => MATCHES.indexOf(f?.match ?? 'same')))] as Match;
       const first = found.find((f) => f?.match === worst)?.with[0];
       const outcome = worst === 'rough' ? 'less exact' : 'kept';
+      // "60 mph" is about the 50 knots of one line, and the number of the 60 knots in another. Only the writer knows which was meant.
+      const twin =
+        ['rounded', 'rough'].includes(worst) &&
+        first &&
+        group.length === 1 &&
+        !IN_BRACKETS.test(text.slice(0, span.from))
+          ? sameNumber(group[0] as AmountSaid)
+          : undefined;
+      if (twin && first) {
+        given.add(key(twin));
+        const values = { said: span.text, official: first.text, other: twin.text };
+        out.push(fact('amount', 'less exact', 'amount.which', [first, twin], [span], values, 'ask'));
+        continue;
+      }
       out.push(
         fact(
           'amount',

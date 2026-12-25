@@ -764,6 +764,8 @@ export function timesSaid(raw: string): TimeSaid[] {
     if (b.front && a.front === b.front && a.minutes) Object.assign(b, dayOf(a, overnight));
     if (!hasDay(a)) Object.assign(a, dayOf(b, -overnight), { inferred: true });
     else if (!hasDay(b) && (b.minutes || !b.part)) Object.assign(b, dayOf(a, overnight));
+    // "Friday morning through afternoon" is one day, and "Thursday night through morning" two.
+    else if (!hasDay(b) && a.part && b.part) Object.assign(b, dayOf(a, b.part[0] < a.part[0] ? 1 : 0));
     if (!a.zones && b.zones) a.zones = b.zones;
     if (!b.zones && a.zones) b.zones = a.zones;
   });

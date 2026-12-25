@@ -108,6 +108,7 @@ it('a phone stores the test alerts only when the proof page is opened', () => {
       'index.html': page,
       'proof.html': page,
       'assets/app-1.js': '1',
+      'assets/ai-rewrites-Zz.js': '3',
       'assets/us-alerts-Xy_9.js': '2',
     };
     for (const [name, text] of Object.entries({ ...files, '../package.json': '{"name":"warnproof"}' })) {
@@ -118,7 +119,7 @@ it('a phone stores the test alerts only when the proof page is opened', () => {
     const worker = readFileSync(join(folder, 'dist/sw.js'), 'utf8');
     const list = (name: string) => JSON.parse(worker.match(new RegExp(`${name} = (\\[.*\\]);`))?.[1] ?? '[]');
     expect(list('FILES')).toEqual(['./assets/app-1.js', './index.html', './offline.js', './proof.html']);
-    expect(list('LATE')).toEqual(['./assets/us-alerts-Xy_9.js']);
+    expect(list('LATE')).toEqual(['./assets/ai-rewrites-Zz.js', './assets/us-alerts-Xy_9.js']);
   } finally {
     rmSync(folder, { recursive: true });
   }

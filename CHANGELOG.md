@@ -15,8 +15,8 @@ The first version.
 - Repairs: fill the gap, name the area, settle the hours, write the instruction, correct the language code, swap costly
   characters. The result can be copied, downloaded or printed, always as a draft.
 - Shows how many messages a warning in ten South Asian languages would take with the standard's own alphabet tables.
-- English and Hindi interface, a library, a command line, and a proof page with 113 checks. 87 compare with a value from
-  somebody else's publication and 26 with our own labels, sentences or reading; each row says which.
+- English and Hindi interface, a library, a command line, and a proof page with 115 checks. 87 compare with a value from
+  somebody else's publication and 28 with our own labels, sentences or reading; each row says which.
 - A difference between two languages of one alert is marked on both sheets, and under both in the command line.
   Every language tab carries its count, and no sheet says "No problems found" while another language of the same alert
   has a mark to mend or a question.
@@ -31,5 +31,8 @@ The first version.
   for English and for Spanish apart.
 - The comparison calls it a change when a rewrite says that there is no alert.
 - The browser's Back button leads from the comparison to the two texts, which are still there.
-- A phone stores the 971 test alerts only when the proof page is opened.
+- What an AI writes to the editor around its rewrite is set apart and not compared.
+- Two studies: what six AI models do to 40 official alerts (`study/rewrites`), and one line that keeps the level in Spanish
+  (`study/word-list`). The page `/rewrite` has the line to copy.
+- A phone stores the test alerts only when the proof page is opened.
 - The site opens on an invented alert, and says so.

@@ -185,6 +185,36 @@ describe('one text with two alerts, and forecasts by day', () => {
     expect(end('las primeras horas de la noche')).toMatch(/^kept/);
     expect(end('la madrugada')).toMatch(/^changed/);
   });
+  it('a number that fits one official amount and repeats another in a different unit is a question', () => {
+    const seas =
+      'Gale Warning until 4 PM CST Thursday.\n\nGusts up to 50 kt today. Gusts up to 60 kt tonight.';
+    expect(say('amount', seas, 'Winds could gust up to 60 mph.')).toBe('less exact amount.which');
+    expect(say('amount', seas, 'Winds could gust up to 58 mph.')).toBe('kept amount.converted');
+    expect(say('amount', seas, 'Winds could gust up to 70 mph.')).toBe('kept amount.rounded');
+  });
+  it('the second half of a range has the day of the first', () => {
+    const flood =
+      'Coastal Flood Watch until 6 PM CST Friday.\n\n* WHEN...From Friday morning through Friday afternoon.';
+    expect(say('end', flood, 'Flooding is possible Friday morning through afternoon.')).toMatch(
+      /^(kept|less exact)/,
+    );
+    expect(say('end', flood, 'Flooding is possible Thursday morning through afternoon.')).toMatch(/^changed/);
+  });
+  it('a day that the forecast names raises no question about the end', () => {
+    const more = 'Small craft advisory until 5 p.m. Thursday. Winds stay strong through Friday night.';
+    expect(run(marine, more).facts.filter((f) => f.reason === 'end.also')).toEqual([]);
+    const sunday = 'Small craft advisory until 5 p.m. Thursday. Winds stay strong through Sunday.';
+    expect(run(marine, sunday).facts.filter((f) => f.weight).length).toBeGreaterThan(0);
+  });
+  it('a Spanish thousand has a point, and a range may repeat its article', () => {
+    const snow =
+      'Winter Storm Warning until 4 PM CST Thursday.\n\nHeavy snow above 3500 feet. Relative humidity between 20 to 24\npercent.';
+    const es = (text: string) => say('amount', snow, text, 'es');
+    expect(es('Nieve por encima de los 3.500 pies.')).toBe('kept amount.kept');
+    expect(es('Nieve por encima de los 3.800 pies.')).toBe('changed amount.changed');
+    expect(es('Humedad relativa de entre el 20 y el 24 por ciento.')).toBe('kept amount.kept');
+    expect(es('Humedad relativa de entre el 20 y el 34 por ciento.')).toMatch(/^changed/);
+  });
   it('waves of 7 to 10 are no temperatures', () => {
     const surf =
       'High Surf Advisory until 4 PM CST Thursday.\n\n* WHAT...For the High Surf Advisory, large breaking waves of 7 to\n10.';

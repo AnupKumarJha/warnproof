@@ -7,14 +7,15 @@ telecommunications engineer and no member of the public has reviewed any of it y
 
 The same list runs in the test suite, on the command line and on the Proof page.
 
-87 of the 113 checks compare with a value from somebody else's publication: printed in it, or counted from it in the way
-the row says. 26 use our own labels, sentences or reading, and say so. 4 of those show stored answers from an earlier
+87 of the 115 checks compare with a value from somebody else's publication: printed in it, or counted from it in the way
+the row says. 28 use our own labels, sentences or reading, and say so. 4 of those show stored answers from an earlier
 version of the word lists.
 
-The 26 that are ours: `gap-quiet`, `do-sealed-p`, `do-sealed-r`, `do-held-p`, `do-held-r`, `do-same` and `do-kappa` rest
+The 28 that are ours: `gap-quiet`, `do-sealed-p`, `do-sealed-r`, `do-held-p`, `do-held-r`, `do-same` and `do-kappa` rest
 on labels made by two language models; `do-short` on sentences we wrote; `do-fcc-none` and `wea-five` on our own reading
 of an official text; `rewrite-words` and `rewrite-line` on our own reading of 88 differences; the four that begin with
-`rewrite-hand-` on rewrites we wrote by hand; the other ten that begin with `rewrite-`, apart from the three with
+`rewrite-hand-` on rewrites we wrote by hand; `rewrite-ai-right` and `rewrite-ai-wrong` on what AI models found when they read
+the rewrites of other AI models; the other ten that begin with `rewrite-`, apart from the three with
 `fcc` in the name, on changes we planted. The four sealed and first-run checks (`do-sealed-p`, `do-sealed-r`, `do-held-p`, `do-held-r`)
 compare answers that were written down when those runs were made. Your browser shows that record. It does not run the
 word lists of today on those alerts, apart from `do-same`, which does so on the alerts whose words we may publish.
@@ -29,10 +30,10 @@ word lists of today on those alerts, apart from `do-same`, which does so on the 
 | Languages                                             | 5      | 5     | 0      |
 | Does it say what to do                                | 11     | 7     | 4      |
 | A real warning with nothing to mend                   | 3      | 3     | 0      |
-| Did the rewrite keep it?                              | 19     | 9     | 10     |
-| Total                                                 | 113    | 98    | 15     |
+| Did the rewrite keep it?                              | 21     | 10    | 11     |
+| Total                                                 | 115    | 99    | 16     |
 
-The fifteen that differ, none of which was made to pass by changing the expected value:
+The sixteen that differ, none of which was made to pass by changing the expected value:
 
 | Check                   | Expected                        | Ours | Why                                                                                                                                                                                             |
 | ----------------------- | ------------------------------- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -50,7 +51,8 @@ The fifteen that differ, none of which was made to pass by changing the expected
 | `rewrite-hand-slips`    | 40 slips                        | 34   | English. One asked about, five missed, see section 4                                                                                                                                            |
 | `rewrite-hand-right`    | 0 marked                        | 2    | English. True names the alert does not give, see section 4                                                                                                                                      |
 | `rewrite-hand-slips-es` | 20 slips                        | 19   | Spanish. One wrong county                                                                                                                                                                       |
-| `rewrite-hand-right-es` | 0 marked                        | 1    | Spanish. "Mediodía" for "midday" taken for 12:00                                                                                                                                                |
+| `rewrite-ai-right`      | 0 marked                        | 4    | 463 replies of AI models in which readers found nothing wrong, see section 4                                                                                                                    |
+| `rewrite-ai-wrong`      | 17 wrong replies                | 6    | Eleven overlooked, see section 4                                                                                                                                                                |
 
 ## 2. A second opinion on many random inputs
 
@@ -167,9 +169,10 @@ The 75 are a repair list, not a test on unseen text: the lists were changed unti
 ## 4. "Did the rewrite keep it?"
 
 `compareRewrite` puts an official alert beside a shortened or translated one and says for each fact whether it was kept.
-Four tests, on 25 December 2026. The last, on rewrites written by hand, says most about real use.
+Five tests, on 25 December 2026. The last, on what six AI models really wrote, says most about real use.
 `node scripts/rewrite-check.mjs` prints the numbers in this section and every miss, apart from the first runs of rounds 1
-to 3 of the last test, some of which the rules of today no longer give.
+to 3 of the test by hand, some of which the rules of today no longer give, and apart from the last test, which has its own programs in
+`study/`.
 
 ### Two texts by one office about one alert
 
@@ -261,19 +264,19 @@ Then we measured both kinds of error on text the rules had not seen. For alerts 
 kind, we wrote a rewrite by hand: headlines, radio lines, short posts. Each was also stored with one slip in it, of the
 kind a hurried writer makes. The texts were committed before the rules had seen them, and run once.
 
-| Round, first run                      | Slips marked | Only a question | Missed | Right rewrites marked all the same |
-| ------------------------------------- | ------------ | --------------- | ------ | ---------------------------------- |
-| 1 (seed 20261227), 37 of 40 English   | 30 of 40     | 2               | 8      | 6 of 40                            |
-| 2 (seed 20261228), 38 of 40 English   | 31 of 40     | 3               | 6      | 9 of 40                            |
-| 3 (seed 20261229), 39 of 40 English   | 32 of 40     | 1               | 7      | 5 of 40                            |
-| **4 (seed 20261230), English, today** | **34 of 40** | 1               | 5      | **2 of 40**                        |
-| 95% interval                          | 71 to 93%    |                 |        | 1 to 17%                           |
-| **4 (seed 20261230), Spanish, today** | **19 of 20** | 0               | 1      | **1 of 20**                        |
-| 95% interval                          | 76 to 99%    |                 |        | 1 to 24%                           |
+| Round, first run                    | Slips marked | Only a question | Missed | Right rewrites marked all the same |
+| ----------------------------------- | ------------ | --------------- | ------ | ---------------------------------- |
+| 1 (seed 20261227), 37 of 40 English | 30 of 40     | 2               | 8      | 6 of 40                            |
+| 2 (seed 20261228), 38 of 40 English | 31 of 40     | 3               | 6      | 9 of 40                            |
+| 3 (seed 20261229), 39 of 40 English | 32 of 40     | 1               | 7      | 5 of 40                            |
+| **4 (seed 20261230), English**      | **34 of 40** | 1               | 5      | **2 of 40**                        |
+| 95% interval                        | 71 to 93%    |                 |        | 1 to 17%                           |
+| **4 (seed 20261230), Spanish**      | **19 of 20** | 0               | 1      | **1 of 20**                        |
+| 95% interval                        | 76 to 99%    |                 |        | 1 to 24%                           |
 
-After each of the first three rounds rules were mended, so those rounds test nothing any more. After round 4 nothing was
-changed. Its numbers are the ones on the proof page. There is no such figure for Hindi: only two of all these rewrites are
-in Hindi.
+After each of the first three rounds rules were mended, so those rounds test nothing any more. After round 4 they were mended with
+the rewrites of the next test. That left the numbers of round 4 as they were but for one: the right Spanish text that had been marked no longer is. The
+proof page gives the first run beside today's. There is no such figure for Hindi: only two of all these rewrites are in Hindi.
 
 What round 4 missed in English:
 
@@ -286,8 +289,8 @@ What round 4 missed in English:
 
 In Spanish it missed a wrong county. Places are not looked for there unless the alert gives them.
 
-What it marked for nothing: the true names "Iowa", "Martha's Vineyard" and "Cape Cod", which the alerts do not give, and
-"mediodía" for the official "midday", which was taken for 12:00.
+What it marked for nothing: the true names "Iowa", "Martha's Vineyard" and "Cape Cod", which the alerts do not give, and, until it was
+mended, "entre el mediodía y las primeras horas de la noche" for the official "midday to early evening".
 
 In round 2, two of the nine marks were deserved. We had written "60 miles" for 60 nautical miles, without noticing.
 
@@ -303,6 +306,26 @@ Read this with care:
   round 4 it had just mended them. Somebody else's rewrites may fare worse, as the reviewer's did.
 - 40 and 20 are small numbers, and the intervals are wide.
 - The alerts are of the same two days and the same service as all the others.
+
+### What six AI models wrote
+
+`study/rewrites` holds 480 replies of six AI models to 40 alerts, 240 short versions in English and 240 Spanish translations. Two AI
+readers read all of them and a third settled where they differed; 17 have a wrong time or number. "Marked" means here: a
+time, a number, a place or, in English, a level is called changed or not in the official text.
+
+| Run                                                                   | Right ones marked | Wrong ones noticed |
+| --------------------------------------------------------------------- | ----------------- | ------------------ |
+| First run, before anybody had seen a reply                            | 113 of 463 (24%)  | 8 of 17            |
+| Mended with the replies to the odd alerts, run once on the even ones  | 40 of 229 (17%)   | 5 of 11            |
+| Mended with those too, run once on 420 new translations of 35 of them | 6 of 420 (1.4%)   | not known          |
+| Today, on all 480, which it has now seen: no test                     | 4 of 463          | 6 of 17            |
+
+- In the third row nobody had read the translations. We read the 7 that were marked: one mark was right.
+- **It overlooks most of the few slips there are.** Four of the eleven it overlooks today say "today" for the day on which the model was asked. The
+  others: the end of another danger in the same text (2), "below normal" for "below low water datum" (2), a steady wind given as gusts, one
+  end for two alerts. "60 mph" for 60 knots is a question, because the text also has 50 knots.
+- The first run also taught us that a model often writes notes to the editor around its text. They are set apart now and not compared.
+- The readers are AI models. They noticed 54 of 60 slips that a program had planted, and overlooked the same six.
 
 ## 5. The other checks
 

@@ -203,6 +203,40 @@
   margin-top: 16px;
   font-weight: 600;
 }
+/* What an AI wrote to the editor stands apart from the text for readers. */
+.aside {
+  margin-top: 20px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--rule);
+  max-width: 70ch;
+  font-size: 17px;
+}
+.aside ul {
+  margin: 8px 0 0;
+  padding-left: 1.2em;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+.plain.oneline ul {
+  list-style: none;
+  margin: 16px 0;
+  padding: 0;
+  display: grid;
+  gap: 18px;
+}
+.oneline li {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+.oneline q {
+  padding: 10px 14px;
+  border: 1px solid var(--rule);
+  background: var(--wash);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  quotes: none;
+}
 
 @media (max-width: 899px) {
   .two,

@@ -1,6 +1,6 @@
 // Runs after the site is built. Writes dist/sw.js, which keeps a copy of the files so the site works
-// with no connection after the first visit, and makes every page register it. The 971 alerts of the proof page are
-// 1.4 MB, so a phone stores them only once the proof page has been opened.
+// with no connection after the first visit, and makes every page register it. The 971 alerts and the 480 AI rewrites of the
+// proof page are 2 MB, so a phone stores them only once the proof page has been opened.
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
@@ -27,15 +27,15 @@ const hash = createHash('sha256');
 for (const f of files) hash.update(f).update(readFileSync(f));
 const { name } = JSON.parse(readFileSync('package.json', 'utf8'));
 const version = `${name}-${hash.digest('hex').slice(0, 12)}`;
-const isLate = (f) => /\/us-alerts-[^/]*\.js$/.test(f);
+const isLate = (f) => /\/(?:us-alerts|ai-rewrites)-[^/]*\.js$/.test(f);
 const served = (f) => `./${path('dist', f)}`;
 const list = files.filter((f) => !isLate(f)).map(served);
 const late = files.filter(isLate).map(served);
-if (late.length !== 1)
-  throw new Error(`One file of test alerts was expected in dist, and there are ${late.length}.`);
+if (late.length !== 2)
+  throw new Error(`Two files of test texts were expected in dist, and there are ${late.length}.`);
 
 const worker = `const NAME = ${JSON.stringify(`${name}-`)}, VERSION = ${JSON.stringify(version)}, FILES = ${JSON.stringify(list)};
-// Test alerts that only the proof page reads. Stored when that page is first opened.
+// Test texts that only the proof page reads. Stored when that page is first opened.
 const LATE = ${JSON.stringify(late)};
 const isProof = (url) => /\\/proof(\\.html)?\\/?$/.test(new URL(url).pathname);
 const keepLate = async () => {

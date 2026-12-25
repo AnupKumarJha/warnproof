@@ -183,8 +183,12 @@ function numberIn(words: string): { value: number; decimals: number } | undefine
     return Number.isFinite(value) ? { value, decimals: 2 } : undefined;
   }
   if (/^[\d.,]+$/.test(text)) {
-    // 24,000 is a thousand mark; 0,6 is a Spanish point.
-    const plain = /^\d{1,3}(?:,\d{3})+/.test(text) ? text.replace(/,/g, '') : text.replace(',', '.');
+    // 24,000 is a thousand mark, and so is the Spanish 3.500; 0,6 is a Spanish point.
+    const plain = /^\d{1,3}(?:,\d{3})+/.test(text)
+      ? text.replace(/,/g, '')
+      : /^[1-9]\d{0,2}\.\d{3}$/.test(text)
+        ? text.replace('.', '')
+        : text.replace(',', '.');
     return { value: Number(plain), decimals: plain.split('.')[1]?.length ?? 0 };
   }
   const whole = (name = ''): number => WORDS[name] ?? (Number(name) || 0);
@@ -201,7 +205,7 @@ function numberIn(words: string): { value: number; decimals: number } | undefine
 
 /** What joins the two ends of "15 to 25 kt", "one to two inches" and "2-4 ft". The unit then counts for both. */
 const LINK =
-  /^\s*(?:-|–|—|to|and|or|a|y|o|e|से|या|और|up to|to locally|to around|to near|to as much as|to as high as|hasta)\s*(?:locally |around |near |about |up to )?$/u;
+  /^\s*(?:-|–|—|to|and|or|a|y|o|e|से|या|और|up to|to locally|to around|to near|to as much as|to as high as|hasta)\s*(?:locally |around |near |about |up to |el |los |las )?$/u;
 // Three dots open a line, "* WHAT...1 to 2 ft", and are no decimal point.
 // "5th Street" and "the 24th" count nothing.
 const NUMBER_AND_UNIT = new RegExp(

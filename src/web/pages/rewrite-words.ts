@@ -47,7 +47,17 @@ const en = {
     'The US National Weather Service writes “aviso” for a Warning and “advertencia” for an Advisory. The alert templates of the FCC write “advertencia” for a Warning. So the page says which agency uses your word for what. It counts a word as changed only when neither of the two uses it for the level of the official text.',
   how: 'How well does it work?',
   howAbout:
-    'The proof page shows what it noticed and what it missed on official alerts with one planted change.',
+    'The proof page shows what it noticed and what it missed on official alerts with one planted change, and on rewrites by six AI models.',
+  lineTitle: 'Before you ask an AI for Spanish: one line that keeps the level',
+  line: 'We asked six AI models to translate 35 US weather alerts into Spanish. In 112 of 210 translations the word no longer told a Warning from an Advisory. With one of these lines in the request it was 1 of 210, and 0 of 210.',
+  lineService: 'The words of the US National Weather Service',
+  lineSwapped:
+    'Warning and Advisory the other way round. The alert templates of the FCC also call a Warning “advertencia”',
+  lineCopy: 'Copy the line',
+  lineCopied: 'Copied',
+  lineChoose:
+    'Decide on the words first, and keep to the ones your readers already get. The models follow the list, whatever it says.',
+  lineHow: 'What we asked, counted and got wrong',
 };
 type Words = typeof en;
 
@@ -93,7 +103,17 @@ const hi: Words = {
   spanish:
     'अमेरिका की राष्ट्रीय मौसम सेवा Warning के लिए “aviso” और Advisory के लिए “advertencia” लिखती है। FCC के साँचे Warning के लिए “advertencia” लिखते हैं। इसलिए यह पन्ना बताता है कि कौन सी एजेंसी आपके शब्द को किसके लिए लिखती है। शब्द को बदला हुआ तभी गिना जाता है जब दोनों में से कोई भी उसे आधिकारिक पाठ वाले स्तर के लिए नहीं लिखती।',
   how: 'यह कितना ठीक काम करता है?',
-  howAbout: 'सबूत वाला पन्ना दिखाता है कि आधिकारिक चेतावनियों में एक-एक बदलाव डालने पर इसने क्या पकड़ा और क्या छोड़ा।',
+  howAbout:
+    'सबूत वाला पन्ना दिखाता है कि आधिकारिक चेतावनियों में एक-एक बदलाव डालने पर, और छह AI मॉडलों के लिखे पाठों पर, इसने क्या पकड़ा और क्या छोड़ा।',
+  lineTitle: 'AI से स्पेनी अनुवाद माँगने से पहले: एक पंक्ति जो स्तर बचाती है',
+  line: 'हमने छह AI मॉडलों से 35 अमेरिकी मौसम चेतावनियों का स्पेनी अनुवाद माँगा। 210 में से 112 अनुवादों में शब्द से पता नहीं चलता था कि चेतावनी Warning है या Advisory। अनुरोध में इनमें से एक पंक्ति जोड़ने पर ऐसे अनुवाद 210 में 1 और 210 में 0 रह गए।',
+  lineService: 'अमेरिकी राष्ट्रीय मौसम सेवा के शब्द',
+  lineSwapped: 'Warning और Advisory के शब्द उलटे। FCC के साँचे भी Warning को “advertencia” लिखते हैं',
+  lineCopy: 'पंक्ति कॉपी करें',
+  lineCopied: 'कॉपी हो गई',
+  lineChoose:
+    'पहले शब्द तय करें, और वही रखें जो आपके पाठकों को पहले से मिलते हैं। मॉडल सूची को मानते हैं, चाहे उसमें जो भी लिखा हो।',
+  lineHow: 'हमने क्या पूछा, कैसे गिना और कहाँ ग़लत निकले',
 };
 
 export const WORDS: Record<InterfaceLanguage, Words> = { en, hi };

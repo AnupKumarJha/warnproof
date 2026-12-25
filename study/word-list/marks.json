@@ -1,0 +1,79 @@
+{
+  "commit": "3431e0a",
+  "translations": 420,
+  "marked": 7,
+  "marks": [
+    {
+      "list": "service",
+      "alert": "07",
+      "model": "gpt-6-luna",
+      "fact": "number",
+      "verdict": "changed",
+      "official": "8 and 14 inches",
+      "rewrite": "3.500 pies"
+    },
+    {
+      "list": "service",
+      "alert": "07",
+      "model": "gpt-6-luna",
+      "fact": "number",
+      "verdict": "changed",
+      "official": "8 and 14 inches",
+      "rewrite": "3.500 pies"
+    },
+    {
+      "list": "service",
+      "alert": "35",
+      "model": "claude-sonnet-5-6",
+      "fact": "number",
+      "verdict": "not in the official text",
+      "official": "",
+      "rewrite": "20"
+    },
+    {
+      "list": "service",
+      "alert": "35",
+      "model": "gpt-6-luna",
+      "fact": "number",
+      "verdict": "not in the official text",
+      "official": "",
+      "rewrite": "20"
+    },
+    {
+      "list": "service",
+      "alert": "35",
+      "model": "gemini-4-hydrogen",
+      "fact": "number",
+      "verdict": "not in the official text",
+      "official": "",
+      "rewrite": "20"
+    },
+    {
+      "list": "service",
+      "alert": "35",
+      "model": "gemini-4-neon",
+      "fact": "number",
+      "verdict": "not in the official text",
+      "official": "",
+      "rewrite": "20"
+    },
+    {
+      "list": "swapped",
+      "alert": "05",
+      "model": "claude-haiku-5-5",
+      "fact": "start",
+      "verdict": "changed",
+      "official": "7 PM this evening",
+      "rewrite": "23 de diciembre a la 1:10 p. m. (hora estándar del este"
+    },
+    {
+      "list": "swapped",
+      "alert": "35",
+      "model": "gemini-4-hydrogen",
+      "fact": "number",
+      "verdict": "not in the official text",
+      "official": "",
+      "rewrite": "20"
+    }
+  ]
+}

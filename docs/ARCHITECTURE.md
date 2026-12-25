@@ -35,13 +35,14 @@ texts.
 - `official.ts` reads the official side: CAP by the same reader as above, or plain words. For CAP the times come from the
   file and the words, and either is enough.
 - `levels.ts`, `said.ts` with `moments.ts`, `places.ts`, `amounts.ts` and `contacts.ts` each find one kind of fact.
-  `index.ts` compares them. Whether there is advice comes from the same word lists as DO-1.
+  `notes.ts` sets apart what an AI writes to the editor. `index.ts` compares them. Whether there is advice comes from the same word lists as DO-1.
 - In English, Spanish and Hindi the words are read. In any other language only digits, links and phone numbers are, and the
   result says so (`reach`).
 - `wording/` turns a fact into a sentence, in English or Hindi. The page `/rewrite` and `warnproof rewrite` print the same
   sentences.
 - `scripts/us-alerts.mjs` writes the 971 alerts, `src/proof/pairs.ts` pairs them, `src/proof/planted.ts` plants the changes,
-  `src/proof/handwritten.ts` runs the rewrites written by hand, and `scripts/rewrite-check.mjs` prints the results. The first page does not load any of this.
+  `src/proof/handwritten.ts` runs the rewrites written by hand, `src/proof/ai-rewrites.ts` runs those of six AI models, which
+  `scripts/ai-rewrites.mjs` packs from `study/rewrites`, and `scripts/rewrite-check.mjs` prints the results. The first page does not load any of this.
 
 ## The fourteen checks
 
