@@ -36,8 +36,8 @@ describe('two languages of one file', () => {
 });
 
 describe('two languages pasted together', () => {
-  const english = 'Flash flood warning for Tilwara until 6 am. Move to higher ground now. SDMA';
-  const hindi = 'तिलवाड़ा में सुबह 8 बजे तक अचानक बाढ़। सतर्क रहें। एसडीएमए';
+  const english = 'Flash flood warning for Weston until 6 am. Move to higher ground now. SDMA';
+  const hindi = 'वेस्टन में सुबह 8 बजे तक अचानक बाढ़। सतर्क रहें। एसडीएमए';
   it('become two blocks that are checked one by one and against each other', () => {
     const proof = proofread(`${english}\n\n${hindi}`);
     expect(proof.reading.alert?.infos.map((i) => [i.language, i.headline])).toEqual([
@@ -61,8 +61,8 @@ describe('two languages pasted together', () => {
 });
 
 describe('who is speaking, in Hindi', () => {
-  const flood = 'तिलवाड़ा में शाम 6 बजे तक बाढ़। तुरंत ऊंचे स्थान पर जाएं।';
-  for (const name of ['उत्तराखंड एसडीएमए', 'आईएमडी', 'डीडीएमए', 'जिलाधिकारी', 'ज़िलाधिकारी', 'कलेक्टर'])
+  const flood = 'वेस्टन में शाम 6 बजे तक बाढ़। तुरंत ऊंचे स्थान पर जाएं।';
+  for (const name of ['ईस्टन एसडीएमए', 'आईएमडी', 'डीडीएमए', 'जिलाधिकारी', 'ज़िलाधिकारी', 'कलेक्टर'])
     it(name, () => expect(marks(`${name}: ${flood}`, 'WHO-1')).toEqual([]));
   it('the police somebody should listen to are not the sender', () => {
     expect(marks(`${flood} पुलिस के निर्देशों का पालन करें।`, 'WHO-1')).toEqual(['0 ask sender.none']);
@@ -72,9 +72,9 @@ describe('who is speaking, in Hindi', () => {
     expect(marks('District Magistrate Purnia: Flood until 6 pm. Leave now.', 'WHO-1')).toEqual([]);
   });
   it.each([
-    'ज़िला आपदा प्रबंधन, सुपौल: ',
-    'जिला आपदा प्रबन्धन, सुपौल: ',
-    'सुपौल आपदा प्रबंधन की ओर से: ',
+    'ज़िला आपदा प्रबंधन, ईस्टन: ',
+    'जिला आपदा प्रबन्धन, ईस्टन: ',
+    'ईस्टन आपदा प्रबंधन की ओर से: ',
     'आपदा प्रबंधन विभाग की चेतावनी: ',
   ])('%s', (name) => expect(marks(`${name}${flood}`, 'WHO-1')).toEqual([]));
   it.each(['आपदा प्रबंधन के निर्देश मानें।', 'आपदा प्रबंधन विभाग से संपर्क करें।', 'आपदा प्रबंधन प्राधिकरण की सलाह मानें।'])(
@@ -103,15 +103,15 @@ it('one end time for both languages: changing it in one changes its twin', () =>
 });
 
 it('names the danger for a heading', () => {
-  expect(hazardIn('SDMA: Flash flood warning for Tilwara')).toBe('Flash flood');
+  expect(hazardIn('SDMA: Flash flood warning for Weston')).toBe('Flash flood');
   expect(hazardIn('Very heavy snow is likely')).toBe('Very heavy snow');
-  expect(hazardIn('तिलवाड़ा में अचानक बाढ़ की चेतावनी')).toBe('अचानक बाढ़');
+  expect(hazardIn('वेस्टन में अचानक बाढ़ की चेतावनी')).toBe('अचानक बाढ़');
   expect(hazardIn('Take care')).toBeUndefined();
 });
 
 it('ordinary phone writing does not hide the place or the action', () => {
   const text =
-    '🌊 *FLASH FLOOD ALERT* Tilwara – Agastyamuni… ‘move to higher ground’ now! Until 6 am 26 Dec. SDMA';
+    '🌊 *FLASH FLOOD ALERT* Weston – Southfield… ‘move to higher ground’ now! Until 6 am 26 Dec. SDMA';
   expect(proofread(text).marks.filter((m) => m.weight !== 'note' && m.check !== 'PHONE-1')).toEqual([]);
   expect(marks('Flood Warning Issued Until 6 pm. Move Away Now. SDMA', 'WHERE-2')).toEqual([
     '0 ask text.no-place',

@@ -82,7 +82,7 @@ describe('times that cannot be', () => {
     expect(odd('7-30 am, 29 February, 18:00 pm, winds up to 60 may cause damage, 24:00 hrs')).toEqual([]);
   });
   it('are marked in pasted text and in a file', () => {
-    expect(reasons('SDMA: Flood in Araria until 26 am 31 February. Move away now.', 'WHEN-1')).toEqual([
+    expect(reasons('SDMA: Flood in Weston until 26 am 31 February. Move away now.', 'WHEN-1')).toEqual([
       'mend time.impossible',
     ]);
     expect(reasons(cap({ headline: 'Office: Flood in Araria until 26 am. Move away.' }), 'WHEN-1')).toEqual([
@@ -111,7 +111,7 @@ describe('a day that has passed', () => {
       expect(past(text), text).toBeUndefined();
   });
   it('is asked about in pasted text, and only when the caller gives the time', () => {
-    const text = 'SDMA: Flood in Araria until 6 am 26 December 2024. Move away now.';
+    const text = 'SDMA: Flood in Weston until 6 am 26 December 2024. Move away now.';
     expect(reasons(text, 'WHEN-1', now)).toEqual(['ask date.past']);
     expect(reasons(text, 'WHEN-1')).toEqual([]);
   });
@@ -119,7 +119,7 @@ describe('a day that has passed', () => {
 
 it('a height, a sum or a pair of coordinates is not a time', () => {
   for (const text of [
-    'High waves 3.50 m near Puri',
+    'High waves 3.50 m near Weston',
     '12.45 kg',
     '25.61,85.14',
     '42.75 people',
@@ -127,7 +127,7 @@ it('a height, a sum or a pair of coordinates is not a time', () => {
   ])
     expect(hasTime(text), text).toBe(false);
   for (const text of ['at 18.30', 'at 6:30', '3.50 pm']) expect(hasTime(text), text).toBe(true);
-  expect(reasons('SDMA: High waves 3.50 m near Puri. Stay off the beach.', 'WHEN-1')).toEqual([
+  expect(reasons('SDMA: High waves 3.50 m near Weston. Stay off the beach.', 'WHEN-1')).toEqual([
     'ask time.none',
   ]);
 });
@@ -136,10 +136,10 @@ describe('"until when?" is asked', () => {
   const asked = (text: string) => reasons(text, 'WHEN-1');
   it('when the words only say how fast to act', () => {
     for (const text of [
-      'Flash flood in Rampur. Move to higher ground now. District Disaster Management Authority',
-      'SDMA: Flood in Araria. Leave immediately.',
-      'ज़िला आपदा प्रबंधन प्राधिकरण: रामपुर में बाढ़। तुरंत ऊँची जगह पर जाएँ।',
-      'ज़िला आपदा प्रबंधन प्राधिकरण: रामपुर में बाढ़। तत्काल ऊँची जगह पर जाएँ।',
+      'Flash flood in Easton. Move to higher ground now. District Disaster Management Authority',
+      'SDMA: Flood in Weston. Leave immediately.',
+      'ज़िला आपदा प्रबंधन प्राधिकरण: ईस्टन में बाढ़। तुरंत ऊँची जगह पर जाएँ।',
+      'ज़िला आपदा प्रबंधन प्राधिकरण: ईस्टन में बाढ़। तत्काल ऊँची जगह पर जाएँ।',
     ])
       expect(asked(text), text).toEqual(['ask time.none']);
     expect(
@@ -148,10 +148,10 @@ describe('"until when?" is asked', () => {
   });
   it('when the name of a day or a month is only inside another word', () => {
     for (const text of [
-      'ज़िला आपदा प्रबंधन प्राधिकरण: रामपुर में बाढ़। घर से बाहर न निकलें।',
-      'राज्य आपदा प्रबंधन प्राधिकरण: गुजरात में बाढ़। ऊँची जगह पर जाएँ।',
-      'Health Department: Heat wave in Rampur. Stay out of the sun.',
-      'SDMA: Flood in Araria. 20 marooned villages. Move away.',
+      'ज़िला आपदा प्रबंधन प्राधिकरण: ईस्टन में बाढ़। घर से बाहर न निकलें।',
+      'स्वास्थ्य विभाग: गुजरात में बाढ़। ऊँची जगह पर जाएँ।',
+      'Health Department: Heat wave in Easton. Stay out of the sun.',
+      'SDMA: Flood in Weston. 20 marooned villages. Move away.',
     ])
       expect(asked(text), text).toEqual(['ask time.none']);
   });
@@ -169,7 +169,7 @@ describe('"until when?" is asked', () => {
       'within 45 minutes',
       'for 2 days',
     ])
-      expect(asked(`SDMA: Flood in Araria ${when}. Move to higher ground now.`), when).toEqual([]);
+      expect(asked(`SDMA: Flood in Weston ${when}. Move to higher ground now.`), when).toEqual([]);
     for (const when of [
       'शाम 6 बजे तक',
       'आज',
@@ -181,6 +181,6 @@ describe('"until when?" is asked', () => {
       '4 फ़रवरी तक'.normalize('NFD'),
       '4 \u092b\u093c\u0930\u0935\u0930\u0940 तक',
     ])
-      expect(asked(`राज्य आपदा प्रबंधन प्राधिकरण: अररिया में ${when} बाढ़। तुरंत ऊँची जगह पर जाएँ।`), when).toEqual([]);
+      expect(asked(`राज्य आपदा प्रबंधन प्राधिकरण: वेस्टन में ${when} बाढ़। तुरंत ऊँची जगह पर जाएँ।`), when).toEqual([]);
   });
 });

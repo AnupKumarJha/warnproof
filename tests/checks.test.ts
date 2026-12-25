@@ -48,7 +48,7 @@ describe('who', () => {
     'Chico Fire Department',
     'Mumbai Fire Brigade',
     'Kent Fire and Rescue',
-    'District Disaster Management, Supaul',
+    'District Disaster Management, Easton',
     'Butte County Emergency Management',
   ])('knows %s as a sender', (name) =>
     expect(reasons(proofread(`${name}: Danger near Paradise until 6 pm. Leave now.`), 'WHO-1')).toEqual([]),

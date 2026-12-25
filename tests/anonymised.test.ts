@@ -33,18 +33,37 @@ function traces(text: string): string[] {
 const git = (...args: string[]): string =>
   execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 });
 
-/** Phrases that no file may hold, as fingerprints, so that this file does not give them away: words in a row, SHA-256. */
+/**
+ * Phrases that no file may hold, as fingerprints, so that this file does not give them away: letters in a row, SHA-256.
+ * The senders that once stood in examples and tests are among them. Small and capital letters make no difference to those.
+ */
 const PHRASES: Record<number, string[]> = {
-  3: ['b3c84039de2aff1d'],
+  3: ['b3c84039de2aff1d', '8c5c5ea86e6eaecf', 'dc5449053a844835'],
   5: ['16b36acf928f00dc', 'da85a0697ab6e594'],
+  6: ['cfdd5cdc22aa5323'],
+  8: ['8e3e1b785415c34b'],
+  13: ['2c4e5fc79793b9a6'],
 };
 const fingerprint = (words: string): string => createHash('sha256').update(words).digest('hex').slice(0, 16);
+function quotes(text: string, phrases = PHRASES): boolean {
+  const as = [text, text.toLowerCase()].map((t) => t.match(/[\p{L}\p{N}]+/gu) ?? []);
+  return Object.entries(phrases).some(([length, prints]) =>
+    as.some((words) =>
+      words.some((_, k) => prints.includes(fingerprint(words.slice(k, k + Number(length)).join(' ')))),
+    ),
+  );
+}
 
 describe('the opening example', () => {
   it('would be caught if it kept either trace', () => {
     expect(traces('<language>xx-XX</language>')).toEqual(['a language tag with a region']);
     expect(traces('<sent>2001-02-03T04:05:06+01:00</sent>')).toEqual(['a time in a local zone']);
     expect(traces('<sent>2001-02-03T04:05:06-00:00</sent><language>xx</language>')).toEqual([]);
+  });
+  it('would be caught in any case and on any line', () => {
+    const phrases = { 3: [fingerprint('northfield disaster office')] };
+    expect(quotes('From:\nNORTHFIELD Disaster\nOffice, Easton', phrases)).toBe(true);
+    expect(quotes('Northfield Office', phrases)).toBe(false);
   });
   it('is the only one that any file of today quotes', () => {
     let files: string[];
@@ -55,12 +74,7 @@ describe('the opening example', () => {
     }
     const quoting = files
       .filter((f) => !/\.(png|woff2|mp4)$/.test(f) && existsSync(f))
-      .filter((f) => {
-        const words = readFileSync(f, 'utf8').match(/[\p{L}\p{N}]+/gu) ?? [];
-        return Object.entries(PHRASES).some(([length, prints]) =>
-          words.some((_, k) => prints.includes(fingerprint(words.slice(k, k + Number(length)).join(' ')))),
-        );
-      });
+      .filter((f) => quotes(readFileSync(f, 'utf8')));
     expect(quoting).toEqual([]);
   });
   it('says of itself that it is invented', () => {

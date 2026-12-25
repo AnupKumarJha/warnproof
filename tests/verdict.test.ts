@@ -52,7 +52,7 @@ describe('a file whose English ends at 6 pm and whose Hindi ends at 5 pm', () =>
       {
         info: 1,
         field: 'headline',
-        value: 'राज्य आपदा प्राधिकरण: सुपौल जिले में शाम 6 बजे तक बाढ़। अभी ऊँची जगह पर जाएँ।',
+        value: 'नॉर्थफ़ील्ड आपदा कार्यालय: ईस्टन जिले में शाम 6 बजे तक बाढ़। अभी ऊँची जगह पर जाएँ।',
       },
     ]);
     const mended = proofreadAlert(alert);
@@ -65,8 +65,8 @@ describe('a file whose English ends at 6 pm and whose Hindi ends at 5 pm', () =>
 describe('a mark in one language only', () => {
   // The Hindi says what to do in the file, and does not say where: a mark that English has no share in.
   const text =
-    'State Disaster Authority: Flood in Supaul district until 6 pm. Move to higher ground now.\n\n' +
-    'राज्य आपदा प्राधिकरण: [LOCATION] में शाम 6 बजे तक बाढ़। अभी ऊँची जगह पर जाएँ।';
+    'Northfield Disaster Office: Flood in Easton district until 6 pm. Move to higher ground now.\n\n' +
+    'नॉर्थफ़ील्ड आपदा कार्यालय: [LOCATION] में शाम 6 बजे तक बाढ़। अभी ऊँची जगह पर जाएँ।';
   const proof = proofread(text);
   const own = proof.marks.filter((m) => m.info === 1 && m.weight !== 'note' && m.with === undefined);
   const alone = { ...proof, marks: own };
@@ -95,8 +95,8 @@ describe('a mark in one language only', () => {
 describe('two languages pasted together', () => {
   it('that name different hours are marked on both sheets', () => {
     const proof = proofread(
-      'State Disaster Authority: Flood in Supaul district until 6 pm. Move to higher ground now.\n\n' +
-        'राज्य आपदा प्राधिकरण: सुपौल जिले में शाम 5 बजे तक बाढ़। अभी ऊँची जगह पर जाएँ।',
+      'Northfield Disaster Office: Flood in Easton district until 6 pm. Move to higher ground now.\n\n' +
+        'नॉर्थफ़ील्ड आपदा कार्यालय: ईस्टन जिले में शाम 5 बजे तक बाढ़। अभी ऊँची जगह पर जाएँ।',
     );
     for (const block of [0, 1])
       expect(pressing(proof, block).map((m) => m.reason)).toContain('numbers.differ');
@@ -107,8 +107,7 @@ describe('two languages pasted together', () => {
 });
 
 describe('an alert in a language the word lists cannot judge', () => {
-  const tamil =
-    'தமிழ்நாடு பேரிடர் மேலாண்மை ஆணையம்: சென்னை மாவட்டத்தில் மாலை 6 மணி வரை வெள்ள அபாயம். உடனே மேடான இடத்திற்குச் செல்லவும்.';
+  const tamil = 'நார்த்ஃபீல்ட் பேரிடர் அலுவலகம்: ஈஸ்டன் மாவட்டத்தில் மாலை 6 மணி வரை வெள்ள அபாயம். உடனே மேடான இடத்திற்குச் செல்லவும்.';
   const proof = proofread(tamil);
   const blind = proof.outcomes.filter((o) => o.outcome === 'not judged').length;
   it('gets the same sentence on the site and in the command line, which is not that no problem was found', () => {

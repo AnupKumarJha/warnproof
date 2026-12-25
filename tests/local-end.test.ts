@@ -17,11 +17,11 @@ const file = (zone: string, language = 'en-US', headline = `${FLOOD} in next 3 h
   `<info><language>${language}</language><category>Met</category><event>Flash flood</event><urgency>Expected</urgency>` +
   `<severity>Severe</severity><certainty>Likely</certainty><effective>2026-12-25T11:30:00${zone}</effective>` +
   `<expires>2026-12-25T17:30:00${zone}</expires><headline>${headline}</headline>` +
-  '<instruction>Move to higher ground now.</instruction><area><areaDesc>Rampur</areaDesc>' +
+  '<instruction>Move to higher ground now.</instruction><area><areaDesc>Easton</areaDesc>' +
   '<geocode><valueName>P</valueName><value>1</value></geocode></area></info></alert>';
-const FLOOD = 'Flash flood in Rampur';
+const FLOOD = 'Flash flood in Easton';
 const REST = 'Move to higher ground now. District Disaster Management Authority';
-const HINDI = 'ज़िला आपदा प्रबंधन प्राधिकरण: रामपुर में अगले 3 घंटों में बाढ़। अभी ऊँची जगह पर जाएँ।';
+const HINDI = 'ज़िला आपदा प्रबंधन प्राधिकरण: ईस्टन में अगले 3 घंटों में बाढ़। अभी ऊँची जगह पर जाएँ।';
 
 describe('words made from a time in the file', () => {
   it('are refused for a file in UTC, however it is written', () => {
@@ -136,14 +136,14 @@ describe('the page', () => {
     await choose('330');
     expect(page()).toContain('The words become "until 11:00 pm on 25 December"');
     await press('Put this in the words');
-    expect(page()).toContain('Flash flood in Rampur until 11:00 pm on 25 December. Move');
+    expect(page()).toContain('Flash flood in Easton until 11:00 pm on 25 December. Move');
     expect(page()).not.toContain('5:30 pm');
   });
   it('asks nothing when the file has a clock of its own', async () => {
     await open(file('+05:30'));
     expect($('.repair select')).toBeNull();
     await press(/^The file is right/);
-    expect(page()).toContain('Flash flood in Rampur until 5:30 pm on 25 December. Move');
+    expect(page()).toContain('Flash flood in Easton until 5:30 pm on 25 December. Move');
   });
   it('tells the writer of a Hindi warning the local end, and leaves the words to them', async () => {
     await open(file('-00:00', 'hi', HINDI));

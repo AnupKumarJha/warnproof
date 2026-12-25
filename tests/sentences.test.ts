@@ -20,12 +20,12 @@ describe('advice that is taken back', () => {
       .marks.filter((m) => m.check === check)
       .map((m) => `${m.weight} ${m.reason}`);
   it('is asked about, not counted as an instruction', () => {
-    const flood = 'Flash flood warning for Rudraprayag until 6 am 26 December.';
+    const flood = 'Flash flood warning for Southfield until 6 am 26 December.';
     expect(marks(`${flood} There is no need to move to higher ground. SDMA`, 'DO-1')).toEqual([
       'ask do.not-needed',
     ]);
     expect(marks(`${flood} There is no need to panic. Move to higher ground. SDMA`, 'DO-1')).toEqual([]);
-    expect(marks('रुद्रप्रयाग में शाम 6 बजे तक बाढ़। ऊंचे स्थान पर जाने की आवश्यकता नहीं है।', 'DO-1')).toEqual([
+    expect(marks('साउथफ़ील्ड में शाम 6 बजे तक बाढ़। ऊंचे स्थान पर जाने की आवश्यकता नहीं है।', 'DO-1')).toEqual([
       'ask do.not-needed',
     ]);
   });

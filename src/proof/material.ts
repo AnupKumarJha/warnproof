@@ -40,11 +40,11 @@ export function template(tag: string, name: string): string {
   if (text === undefined) throw new Error(`There is no ${name} in ${tag}.`);
   return text;
 }
-/** A template with its blanks filled in: a sender, a district in Bihar, a time, and no link. */
+/** A template with its blanks filled in: an invented sender and place, a time, and no link. */
 export const filled = (text: string): string =>
   text
-    .replaceAll('[SENDING AGENCY]', 'SDMA')
-    .replaceAll('[LOCATION]', 'Supaul')
+    .replaceAll('[SENDING AGENCY]', 'NFDO')
+    .replaceAll('[LOCATION]', 'Easton')
     .replaceAll('[TIME]', '18:00')
     .replaceAll('[URL]', '')
     .trim();

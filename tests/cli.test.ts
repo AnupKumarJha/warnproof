@@ -90,7 +90,7 @@ describe('warnproof on input from real life', () => {
   it('says no problem was found only when every check could be made', () => {
     const { stdout, status } = run(
       ['-'],
-      'State Disaster Authority: Flood in Supaul district until 6 pm. Move to higher ground now.',
+      'Northfield Disaster Office: Flood in Easton district until 6 pm. Move to higher ground now.',
     );
     expect(status).toBe(0);
     expect(stdout).toMatch(/No problems found by the \d+ checks that apply here\. The other \d+ had nothing/);

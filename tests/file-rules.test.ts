@@ -89,7 +89,7 @@ it('one vague and one named area is enough to know the place', () => {
 });
 
 it('an action that starts in the second message is noted', () => {
-  const long = `SDMA: ${'Heavy rain and flood in Araria until 6 pm. '.repeat(4)}Move to higher ground now.`;
+  const long = `SDMA: ${'Heavy rain and flood in Weston until 6 pm. '.repeat(4)}Move to higher ground now.`;
   const proof = proofread(long);
   expect(proof.phones[0]?.sms.parts).toHaveLength(2);
   expect(proof.marks.find((m) => m.check === 'DO-2')).toMatchObject({
@@ -117,7 +117,7 @@ describe('blanks nobody filled in, however they are written', () => {
   ];
   for (const blank of shapes)
     it(blank, () => {
-      const text = `Flash flood warning for Tilwara until ${blank}. Move to higher ground now. SDMA`;
+      const text = `Flash flood warning for Weston until ${blank}. Move to higher ground now. SDMA`;
       const gaps = findGaps(text, 'en');
       expect(gaps.map((g) => g.kind)).toEqual(['time']);
       expect(gaps[0]?.shown.startsWith(blank)).toBe(true);
