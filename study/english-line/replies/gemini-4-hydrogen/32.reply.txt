@@ -1,0 +1,9 @@
+I cannot complete the rewrite as requested without inventing details that are missing from the source alert:
+
+1. **Alert level (Warning, Watch, or Advisory):** The text identifies this only as an **Air Quality Alert** (and a "No-Burn Day" alert). It does not state whether the level is a Warning, Watch, or Advisory (beyond `/advisory` appearing in the `www.aqmd.gov/advisory` URL).
+2. **Start date and hour:** The alert gives only the issuance time (**December 23 at 1:30 PM PST**), not an explicit start date and hour for the wood-burning ban.
+3. **End date and hour:** The `* WHEN` section states only **Through Thursday**, with no calendar date or ending hour.
+
+*(For reference, the units present in the text are **3,000 feet** and **24-hour**, plus **1:30 PM PST**.)*
+
+If you provide the intended alert level and the exact start and end dates and hours—or if you'd like me to rewrite it within 60 words using only the time and alert wording present in the text—I can write the summary right away.

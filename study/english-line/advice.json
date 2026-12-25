@@ -1,0 +1,14 @@
+{
+ "without": {
+  "alert_gives_advice": 84,
+  "some_of_it_kept": 78,
+  "alert_gives_none": 76,
+  "version_gives_some_all_the_same": 19
+ },
+ "with": {
+  "alert_gives_advice": 84,
+  "some_of_it_kept": 73,
+  "alert_gives_none": 76,
+  "version_gives_some_all_the_same": 16
+ }
+}

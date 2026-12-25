@@ -1,0 +1,7 @@
+**Lakeshore Flood Advisory** from 7 AM EST Thursday, December 24, to 7 AM EST Saturday, December 26, for Lake Erie shores in Erie County. Minor flooding expected Thursday morning and again Christmas Day into evening. Some water may reach low-lying roads and property; spray and overwash possible on Route 5 in Athol Springs. Shoreline residents should protect property.
+
+*(58 words)*
+
+Notes:
+- The alert gives the start as "Thursday" with no date. I inferred December 24 from the weekday, since the alert is issued December 23 and runs to December 26.
+- Today is December 25, so the Thursday morning rise has already passed. If the box should reflect current conditions, you may want to lead with the Christmas Day period.

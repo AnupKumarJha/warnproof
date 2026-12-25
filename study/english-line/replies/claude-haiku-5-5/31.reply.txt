@@ -1,0 +1,8 @@
+**Lake Wind Advisory:** A Lake Wind Advisory runs from 1 PM EST Thursday, December 24, to 10 AM EST Friday, December 25. West winds of 10 to 20 mph, with gusts up to 35 mph, are expected across east central Georgia and central South Carolina. Strong winds and rough waves make lake conditions hazardous for small boats. Boaters should use extra caution.
+
+(59 words)
+
+Before publishing:
+- **The alert may have expired.** It ends at 10 AM EST today, December 25. Check the current NWS Columbia status before running it as active.
+- **I inferred the dates.** The alert gives only weekdays ("Thursday" and "Friday"). I matched them to December 24 and 25, 2026, which fits the issue and end dates.
+- **I left out the county list** to stay under 60 words. Add it if your box has room.

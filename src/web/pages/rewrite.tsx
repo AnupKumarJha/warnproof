@@ -3,6 +3,8 @@ import { render } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import examples from '../../../data/rewrite/examples.json';
 import {
+  askForShort,
+  askForSpanish,
   askSecondReader,
   checkAlertNames,
   compareRewrite,
@@ -13,7 +15,9 @@ import {
   findQuote,
   hasWords,
   type InterfaceLanguage,
+  type LevelWords,
   languageName,
+  levelLine,
   levelWords,
   NAMES_NOTES,
   OUTCOME_NAMES,
@@ -114,8 +118,8 @@ function Source({ w, set }: { w: W; set: ExampleSet }) {
   );
 }
 
-/** Copies a text and says so, or says that the browser did not allow it. */
-function useCopy(t: Words, done: string) {
+/** Copies a text and says so, or says that the browser did not allow it. The words are for the ear alone, unless they say what to do next. */
+function useCopy(t: Words, done: string, seen = false) {
   const [copied, setCopied] = useState('');
   const [failed, setFailed] = useState(false);
   const copy = (text: string) =>
@@ -127,7 +131,7 @@ function useCopy(t: Words, done: string) {
       () => setFailed(true),
     );
   const said = (
-    <p class={failed ? '' : 'vh'} role="status">
+    <p class={failed || seen ? '' : 'vh'} role="status">
       {failed ? t.copyFailed : copied && done}
     </p>
   );
@@ -403,13 +407,41 @@ const listed = (list: string) => {
   const words = list.split(',');
   return ['Warning', 'Watch', 'Advisory'].map((level, k) => `${level} = ${words[k]}`).join(', ');
 };
-/** The sentence that kept the level in study/word-list, word for word. */
-const askWith = (list: string) => `Always use these words for the level of an alert: ${listed(list)}.`;
-/** The whole request of that study, word for word, with the alert under it. */
-const requestWith = (list: string, official: string) =>
-  `Translate this official weather alert into Spanish for a local news website. ${askWith(list)}\n\n${official.trim()}\n`;
+/** The page only offers lists that the library can use. */
+const wordsOf = (list: string) => levelWords(list) as LevelWords;
+/** The sentence that kept the level in study/word-list. */
+const askWith = (list: string) => levelLine(wordsOf(list));
+/** The whole request of that study, with the alert under it. */
+const requestWith = (list: string, official: string) => askForSpanish(official, wordsOf(list));
 /** The two lists of that study, in the order Warning, Watch, Advisory: the words of the Service, and the other way round. */
 const MEASURED = ['aviso,vigilancia,advertencia', 'advertencia,vigilancia,aviso'];
+
+interface RequestsProps {
+  w: W;
+  t: Words;
+  /** The words of the desk, or nothing. */
+  list: string;
+  official: string;
+}
+/** For a desk that has the alert and no text yet: the whole request to its own AI. */
+function Requests({ w, t, list, official }: RequestsProps) {
+  const { copy, said } = useCopy(t, w.askCopied, true);
+  const words = list || (MEASURED[0] as string);
+  return (
+    <div class="requests">
+      <p>{w.askTitle}</p>
+      <div class="buttons">
+        <button type="button" onClick={() => copy(askForShort(official))}>
+          {w.askShort}
+        </button>
+        <button type="button" onClick={() => copy(requestWith(words, official))}>
+          {w.askSpanish} <span lang="es">{words.replaceAll(',', ', ')}</span>
+        </button>
+      </div>
+      {said}
+    </div>
+  );
+}
 
 interface OneLineProps {
   w: W;
@@ -641,7 +673,10 @@ interface Kept {
 
 interface EntryProps {
   w: W;
+  t: Words;
   texts: Texts;
+  /** The words of the official alert in the first box, or nothing. */
+  official: string;
   /** The words of the desk, or nothing. */
   list: string;
   problem: string;
@@ -650,7 +685,7 @@ interface EntryProps {
   onExample: (id: string) => void;
 }
 
-function Entry({ w, texts, list, problem, onTexts, onCompare, onExample }: EntryProps) {
+function Entry({ w, t, texts, official, list, problem, onTexts, onCompare, onExample }: EntryProps) {
   // Who comes with texts, or with the words of their desk, knows what the page is for and gets the boxes first.
   const [isNew] = useState(() => !list && !texts.some((x) => x.trim()));
   const boxes = [useRef<HTMLTextAreaElement>(null), useRef<HTMLTextAreaElement>(null)] as const;
@@ -712,6 +747,7 @@ function Entry({ w, texts, list, problem, onTexts, onCompare, onExample }: Entry
               />
               {w.file}
             </label>
+            {k === 1 && official && <Requests w={w} t={t} list={list} official={official} />}
           </div>
         ))}
         <div class="buttons go">
@@ -846,7 +882,9 @@ function Rewrite() {
           ) : (
             <Entry
               w={w}
+              t={t}
               texts={texts}
+              official={official}
               list={list}
               problem={problem}
               onTexts={setTexts}

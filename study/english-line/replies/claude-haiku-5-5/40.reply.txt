@@ -1,0 +1,5 @@
+**High Surf Warning for the South Central Oregon Coast from December 23 at 12:37 PM PST until December 24 at 10:00 PM PST.** Waves of 25 to 30 ft and king tide flooding up to 3.5 ft in low-lying shoreline areas. Stay off beaches, rocks, jetties and piers. Do not drive around barricades or through water of unknown depth.
+
+(59 words)
+
+This alert expired on December 24 at 10:00 PM PST, and today is December 25, so check whether the box should run as a past alert or be dropped before publishing. I used the header's area, South Central Oregon Coast. The "Area" line at the end says Curry County Coast, so confirm which one you want.

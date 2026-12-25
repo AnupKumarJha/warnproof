@@ -1,0 +1,7 @@
+**Breaking-news box (59 words):**
+
+> **Low Water Advisory:** Lake Erie levels will be abnormally low from Maumee Bay to Vermilion, Ohio, from 4 AM EST Thursday, December 24, until 4 AM EST Saturday, December 26. Levels may drop 2 to 4 feet below low water datum, the chart reference level, especially midday Thursday and Friday afternoon. Boaters should use extreme caution in shallow waters.
+
+Notes:
+- The alert gives weekdays but not the Thursday date. I matched Thursday to December 24 and Saturday to December 26 using the calendar.
+- The same bulletin includes a Gale Warning (Thursday 4 AM to Friday 9 PM EST, winds to 35 knots, waves 5 to 9 feet). I left it out because you asked only for the advisory. I can write a separate box for it if you want.

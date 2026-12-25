@@ -1,0 +1,9 @@
+**This alert has expired, so don't run it as breaking news.** It ran through Thursday, December 24, and today is December 25. This version is worded in the past tense:
+
+> **Expired Air Quality Alert:** Burning wood, pellets or manufactured logs, indoors or out, was banned through Thursday, Dec. 24, in Orange County and non-desert Los Angeles, Riverside and San Bernardino counties. Alert issued Dec. 23, 1:30 p.m. PST. Exempt: areas above 3,000 feet, Coachella Valley, High Desert, homes heated only by wood or lacking natural gas.
+
+Check these before publishing:
+
+- **Level:** The source calls it an "Air Quality Alert," not a Warning, Watch or Advisory, so I didn't assign one.
+- **Times:** 1:30 p.m. is when the alert was issued, not necessarily when the ban began. No start or end hour for the ban is given.
+- **New alerts:** Check www.aqmd.gov for any extension or new No-Burn Day before posting.

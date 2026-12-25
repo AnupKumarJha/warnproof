@@ -1,0 +1,5 @@
+> **Air Quality Alert:** Issued December 23 at 1:30 PM PST through Thursday (end date and hour not stated). South Coast Air Basin residents cannot burn wood, pellets, or fire logs indoors or outdoors over 24-hour fine particle pollution forecasts. Areas above 3,000 feet, Coachella Valley, High Desert, and wood-only or no-gas homes are exempt. Check aqmd.gov.
+
+**Notes on details missing from the official alert:**
+- **Alert level:** The NWS issued this as an **Air Quality Alert**, not a Warning, Watch, or Advisory (only the agency's link uses `/advisory`), so the official label is kept.
+- **Start and end date/hour:** The alert only provides the issuance time (**December 23 at 1:30 PM PST**) and states **"Through Thursday"** without a separate start time, calendar end date, or end hour.

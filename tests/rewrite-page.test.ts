@@ -2,10 +2,11 @@
 /** The rewrite page as a person uses it: paste, compare, go back. */
 import { act } from 'preact/test-utils';
 import { beforeAll, expect, it } from 'vitest';
-import { askSecondReader } from '../src/core/index.ts';
+import { askForShort, askSecondReader } from '../src/core/index.ts';
 
 const official = 'High Wind Warning until 4 PM CST Friday.\n\nWind gusts up to 60 mph in Dunn County.';
 const rewrite = 'High wind watch until 4 p.m. Friday in Dunn County.';
+const spanish = 'Aviso de viento fuerte en el condado de Dunn hasta las 4 p. m. del viernes.';
 const one = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector) as T;
 const put = (id: string, text: string) =>
   act(() => {
@@ -85,7 +86,7 @@ it('checks a list of alert names as it is typed, and keeps the other two boxes o
 it('holds a Spanish text to the words of the desk, and the address of the page keeps them', async () => {
   await travel({ shown: false });
   await put('#official', official);
-  await put('#yours', 'Aviso de viento fuerte en el condado de Dunn hasta las 4 p. m. del viernes.');
+  await put('#yours', spanish);
   await act(() => void one('form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })));
   expect(one('.tallies').textContent).toContain('0 to mend');
 
@@ -140,6 +141,29 @@ it('gives the whole request with the alert, and the question for a second AI, to
       one<HTMLElement>('[aria-label="What you are about to publish"]').textContent ?? '',
     ),
   );
+});
+
+it('hands a desk without a text the request to its own AI, and says what to do with it', async () => {
+  const kept: string[] = [];
+  Object.defineProperty(navigator, 'clipboard', {
+    configurable: true,
+    value: { writeText: (text: string) => Promise.resolve(void kept.push(text)) },
+  });
+  await press('Change the texts');
+  await put('#official', '');
+  expect(one('.requests')).toBeNull();
+  await put('#official', official);
+  await put('#yours', '');
+  await press('Short, in English');
+  expect(kept[0]).toBe(askForShort(official));
+  await act(async () => {}); // the clipboard answers a moment later
+  expect(one('.requests [role="status"]').textContent).toContain('put what it writes into the box above');
+  await press('In Spanish, with aviso, vigilancia, advertencia');
+  expect(kept[1]).toContain(
+    'Warning = aviso, Watch = vigilancia, Advisory = advertencia.\n\nHigh Wind Warning',
+  );
+  await put('#yours', spanish);
+  await act(() => void one('form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })));
 });
 
 it('shows each point of the second AI at its words, and doubts words that are not there', async () => {

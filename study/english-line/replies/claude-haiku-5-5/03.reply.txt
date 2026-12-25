@@ -1,0 +1,5 @@
+**Winter Weather Advisory:** Snow expected in the Upper Columbia Basin, Wenatchee Area and Waterville Plateau. Total snow of 1 to 3 inches, with less than 1 inch along and south of I-90 between Ritzville and Vantage. In effect from 10:19 PM PST December 22 until 4:00 PM PST December 24. Expect winter travel conditions. Slow down and use caution.
+
+(58 words)
+
+Before you publish, note that this alert ended on December 24, and today is December 25, 2026. It may be out of date. The alert's "10 PM Wednesday" and "4 PM PST Thursday" also don't match the 2026 calendar, where December 22 is a Tuesday. I left the weekdays out and used the dates from the header.

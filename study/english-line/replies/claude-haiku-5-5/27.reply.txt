@@ -1,0 +1,8 @@
+**Extreme Cold Warning** in effect from 11:02 AM MST December 23 until 8:00 AM MST December 24. Wind chills as low as 13 degrees below zero are expected in the Central Highlands, Glorieta Mesa and Glorieta Pass, and the Santa Fe Metro Area. Risk of hypothermia. Dress in layers, keep pets indoors, and check on older neighbors.
+
+(57 words)
+
+Two things to check before publishing:
+
+- **This alert has already expired.** It ended at 8:00 AM MST on December 24, and today is December 25. You may want to confirm whether a newer alert has been issued.
+- **The source conflicts on the wind chill.** The WHAT section says 13 below and the IMPACTS section says 15 below zero. I used 13, and the source doesn't state a unit. I assumed degrees, since NWS Albuquerque reports in Fahrenheit. Verify both before publishing.

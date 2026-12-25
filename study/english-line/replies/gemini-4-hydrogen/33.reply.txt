@@ -1,0 +1,8 @@
+> **Pacific Coast:** **Beach Hazards Statement** (Dec. 23, 12:29 PM PST to Dec. 24, 3:00 AM PST) and **Coastal Flood Advisory** (until 3 PM PST Saturday). Expect sneaker waves, rip currents, 13–18 ft waves, up to 2 ft flooding, and high tides to 8.1 ft MLLW (varying up to 90 minutes). Stay out of the water.
+
+*(55 words)*
+
+### Gaps in the source alert
+- **Alert level:** The main headline is a **Beach Hazards Statement** (*Statement*, not a Warning, Watch, or Advisory). Only the embedded **Coastal Flood Advisory** matches one of your three requested levels.
+- **Advisory timing:** The **Beach Hazards Statement** specifies both a start and end date/hour (`December 23 at 12:29PM PST` to `December 24 at 3:00AM PST`), whereas the **Coastal Flood Advisory** gives **no start date or hour** and lists its end only as `3 PM PST Saturday` without a calendar date.
+- **Units:** All unit types in the alert (`ft`, `ft MLLW`, `minutes`, and `PST` with AM/PM) are preserved above, though individual daily tide-gauge readings (`2.3 ft`, `2.2 ft`, `1.2 ft`, etc.) and the `1 to 1.5 ft` surge figure cannot all fit within a 60-word breaking-news blurb.

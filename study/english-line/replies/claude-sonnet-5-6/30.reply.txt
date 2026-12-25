@@ -1,0 +1,6 @@
+**Coastal Flood Watch:** Friday, Dec. 25, morning through afternoon, coastal Hancock and Washington counties, Maine. Large waves may wash over exposed coastal roads; debris and minor damage could close some. Up to 2 feet of flooding possible right at the shore. Major beach erosion expected, with water topping dunes. Protect property and watch for updates.
+
+**Before you publish:**
+- **No exact hours:** The alert gives only "Friday morning through Friday afternoon" for the Watch, so I didn't make up clock times. The 1:50 p.m. Dec. 23 and 12:00 a.m. Dec. 25 EST times in the header appear to cover the statement message, not the flooding. Using midnight as the end would tell readers the threat was over before the Watch period began.
+- **Check for a newer alert:** If this is the 2026 alert, the Watch is for today, and it may since have been upgraded, changed or canceled. Check [NWS Caribou](https://www.weather.gov/car/) before posting.
+- **Left out:** I dropped the Thursday evening minor splashover, since that period has passed.

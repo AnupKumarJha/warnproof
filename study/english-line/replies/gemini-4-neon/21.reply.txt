@@ -1,0 +1,7 @@
+> **Special Weather Statement (Dec. 23, 4:38 PM EST; no end time):** A strong thunderstorm 10 miles south of Godwin (12 miles east of Fayetteville) moves northeast at 30 mph across Johnston, Harnett, Cumberland and Sampson counties. Gusts to 40 mph could down tree limbs and blow loose items. Heavy rain risks flash flooding; never drive through flooded roads.
+
+*(58 words)*
+
+**Notes on missing/mismatched details in the source alert:**
+- **Alert level:** This is an NWS **Special Weather Statement**, not a Warning, Watch, or Advisory, so it was not relabeled as one.
+- **End time:** The alert gives an issued time (**December 23 at 4:38 PM EST**) but no expiration/end time; add the official end time if you have the full NWS bulletin header.

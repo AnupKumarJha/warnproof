@@ -1,0 +1,6 @@
+**Air Quality Alert:** Burning wood, pellets or fire logs in any device is banned across the South Coast Air Basin, including Orange County and parts of Los Angeles, Riverside and San Bernardino counties. Issued 1:30 PM PST, December 23, through Thursday, December 24. Exempt: areas above 3,000 feet, Coachella Valley, High Desert, and homes relying on wood for heat or lacking natural gas.
+
+**Before publishing:**
+- **This alert appears to have expired.** Today is December 25, 2026, and the alert ran through Thursday, December 24. Check aqmd.gov for a newer alert before running this as breaking news.
+- **The end hour is not given.** The source says only "Through Thursday," so I did not invent one.
+- **The level is not Warning, Watch or Advisory.** The source calls it an Air Quality Alert, so I used that name.

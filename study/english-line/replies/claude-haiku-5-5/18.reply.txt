@@ -1,0 +1,7 @@
+**High Surf Advisory and High Rip Current Risk** for northern and northwestern Puerto Rico. Waves of 7 to 10 feet may wash over jetties and sweep people onto rocks. Rip currents are life-threatening. The advisory runs from 4:47 PM AST December 23 to 6 AM AST Thursday, December 24. The rip current risk runs through 5:00 PM AST Sunday, December 27.
+
+*(58 words)*
+
+Notes for the editor:
+- The source gives surf heights as "7 to 10" with no unit. I added "feet," which is the usual unit for NWS surf forecasts, but please confirm it against the original alert.
+- Today is December 25, so the High Surf Advisory has already expired (it ended Thursday, December 24 at 6 AM AST). Only the rip current risk is still in effect, through Sunday, December 27. You may want to change the box's wording to match.

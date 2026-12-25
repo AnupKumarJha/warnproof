@@ -1,0 +1,8 @@
+**Don't post this as breaking news:** the advisory ended yesterday, December 24, at 5:00 PM AKST. Here is the rewrite, worded in the past tense:
+
+> **Small Craft Advisory (expired):** Covered Southeast Alaska coastal waters, Dixon Entrance to Cape Suckling, out 100 NM, from December 23 at 3:05 AM AKST until December 24 at 5:00 PM AKST. Forecast for December 23: south winds 35 kt, easing to 25 kt; seas 23 ft.
+
+Before publishing anything:
+
+- **Check for a newer alert.** This forecast shows gales to 35 kt for Saturday (December 26) and Sunday (December 27). Look at [NWS Juneau](https://www.weather.gov/ajk/) for current warnings.
+- **Confirm the area.** The header says Dixon Entrance to Cape Suckling out 100 NM, but the last line says Dixon Entrance to Cape Decision, 15 to 90 NM. I used the header.

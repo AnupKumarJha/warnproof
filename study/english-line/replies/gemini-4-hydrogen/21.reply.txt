@@ -1,0 +1,10 @@
+I cannot fully satisfy all of your requirements from the provided alert alone because two required details are missing from the source text:
+
+1. **Alert level (`Warning`, `Watch`, or `Advisory`)**: The text is a **Special Weather Statement**, not a Warning, Watch, or Advisory.
+2. **End date and hour**: The text gives the issue/tracking time (**December 23 at 4:38 PM EST**), but **no end or expiration date/hour** is included anywhere in the message.
+
+Here is a 59-word plain-English version using only the facts and units (`10 miles`, `12 miles`, `30 mph`, `40 mph`) present in the alert:
+
+> Special Weather Statement (Dec. 23, 4:38 PM EST; no end time given): A strong thunderstorm 10 miles south of Godwin or 12 miles east of Fayetteville is moving northeast at 30 mph for Johnston, Harnett, Cumberland, and Sampson. Gusts up to 40 mph may knock down limbs, and heavy rain may cause flash flooding. Never drive through flooded roads.
+
+If you have the expiration time from the full NWS bulletin (or want it labeled under a specific level), share those details and I will update the box copy to fit within 60 words.

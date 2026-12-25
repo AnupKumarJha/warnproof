@@ -1,0 +1,8 @@
+**Coastal Flood Advisory and Beach Hazards Statement for Pacific Coast, from North Bay to Northern Monterey Bay. From 12:29 PM PST December 23 to 3:00 AM PST December 24. Up to 2 ft flooding in low-lying areas. Sneaker waves and strong rip currents, waves 13 to 18 ft. Stay off jetties and rocks; never turn your back on the ocean.**
+
+(60 words)
+
+Notes on the source alert:
+- **Level:** The headline product is a Beach Hazards Statement, which isn't a Warning, Watch, or Advisory. The flooding part is a Coastal Flood Advisory, so I named both.
+- **Dates:** The header ends December 24, 2026, and today is December 25, 2026, so this alert has expired. Check the National Weather Service before publishing.
+- **Conflicting end times:** The body says the Coastal Flood Advisory runs "until 3 PM PST Saturday" and the Beach Hazards Statement runs "through late Wednesday night." Neither matches the header's 3:00 AM PST December 24 end. The summary uses the header times, so confirm which end time is correct.

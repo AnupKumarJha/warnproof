@@ -40,6 +40,8 @@ texts.
   the newsroom's own list decides instead (`ownLevel`).
 - In English, Spanish and Hindi the words are read. In any other language only digits, links and phone numbers are, and the
   result says so (`reach`).
+- `src/core/requests.ts` holds the two requests that `/rewrite` copies, for a short English version and for a Spanish one, word for word as
+  `study/english-line` and `study/word-list` put them to the models. A test compares them with the files of those studies.
 - `src/core/second-reader.ts` holds the question for a second AI, word for word as `study/second-reader` counted it, and reads an
   answer that keeps to the form. `find-quote.ts` looks up the quoted words in the text, because an AI can quote words that are not there.
   Nothing in this repository calls a model, apart from the scripts of the studies.

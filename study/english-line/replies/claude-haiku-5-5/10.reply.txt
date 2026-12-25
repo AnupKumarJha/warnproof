@@ -1,0 +1,7 @@
+**Flood Watch:** Heavy rain may cause flooding in central, south central and west central Virginia, including Amherst, Bedford, Botetourt, Franklin, Roanoke and Rockbridge counties. The watch runs from 11:35 AM EST December 23 until 1:00 PM EST December 24. Rainfall of 1 to 3 inches is expected, with higher totals possible along the Blue Ridge Parkway.
+
+*(56 words)*
+
+Two notes for your editor:
+- I used the issuance time (11:35 AM EST, December 23) as the start. The bulletin's body says the rain begins at 7 PM EST that evening, so you may prefer that time.
+- This alert expired at 1:00 PM EST on December 24, and today is December 25, 2026. Check whether it should run as current news or be replaced by a newer bulletin.

@@ -1,0 +1,9 @@
+**Freeze Warning for Northwest Pinal County.** Temperatures as low as 21 degrees are possible. The first warning runs from midnight tonight until 9 AM MST Thursday, December 24. A second runs from midnight Thursday night until 9 AM MST Friday, December 25. Plants and pipes are at risk; people and pets outside face frostbite.
+
+(59 words)
+
+Before publishing:
+
+- **This alert has expired.** It ran until 9 AM MST on December 24, and today is December 25, 2026. Publish it only as an archive item, or check for a current NWS alert.
+- **The end time conflicts with the second period.** The header says it ends December 24 at 9:00 AM MST, but the WHEN section runs the second freeze to Friday, December 25. I used the WHEN section's dates. Confirm with NWS Phoenix.
+- **The temperature has no unit in the source.** I kept "degrees" as written. Confirm whether it means Fahrenheit before adding a unit.

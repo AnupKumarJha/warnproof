@@ -1,0 +1,5 @@
+**Lake Effect Snow Warning** for Oswego, Jefferson and Lewis counties from 10 PM EST Thursday, December 24 to 7 AM EST Saturday, December 26. Heavy lake-effect snow: 6 to 10 inches on the Tug Hill Plateau, 3 to 6 inches along the Watertown to Fort Drum corridor. Gusts to 40 mph cause blowing, drifting snow. Travel will be difficult.
+
+(59 words)
+
+The alert's header says it was issued December 23 at 1:40 PM EST and runs until December 26 at 7:00 AM EST, but the body gives the start as 10 PM Thursday. I used the body's window, since it matches the weekday. Check with the NWS before publishing if the start time matters.

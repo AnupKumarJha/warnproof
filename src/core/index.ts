@@ -4,8 +4,8 @@
  * Start with `proofread(input)`. Show each mark with `explain(mark)`. Repair with `applyEdits`, check again with
  * `proofreadAlert`, and hand over with `draftCap` or `draftText`. `compareRewrite` compares an official alert with a
  * shortened or translated version of it, and `explainFact` puts each finding into words. `checkAlertNames` looks for names of
- * US weather alerts that are no longer in use. `askSecondReader` writes the question for an AI that reads the rewrite a second time;
- * it does not send it.
+ * US weather alerts that are no longer in use. `askForShort` and `askForSpanish` write a request to an AI for a short version or a
+ * translation, and `askSecondReader` the question for another AI that reads the result. None of them sends anything.
  */
 export const version = '0.1.0';
 
@@ -39,6 +39,7 @@ export {
   viewOnPhone,
 } from './proofread.ts';
 export { guessLanguage, readAlert } from './read.ts';
+export { askForShort, askForSpanish, levelLine } from './requests.ts';
 export {
   compareRewrite,
   FACT_KINDS,

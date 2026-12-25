@@ -1,0 +1,6 @@
+**HIGH RIP CURRENT RISK:** NWS San Juan warns of life-threatening rip currents at exposed northern and northwestern Puerto Rico beaches from December 23, 4:47 PM AST, through December 27, 5 PM AST. The High Surf Advisory ended December 24 at 6 AM AST. Heed lifeguards and flags. If caught, yell for help, stay calm and float.
+
+Check these before publishing:
+
+- **Level:** The High Surf Advisory ran until Thursday, December 24, so it has expired as of today, December 25. What remains is a Rip Current Statement, which isn't a Warning, Watch or Advisory, so I didn't give it one of those labels. Check NWS San Juan for any newer advisory.
+- **Wave height:** The alert says "7 to 10" with no unit. It probably means feet, but I left the height out since it belonged to the expired advisory.
