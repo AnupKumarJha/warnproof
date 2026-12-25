@@ -558,12 +558,14 @@ function amountFacts(official: Official, text: string, theirs: AmountSaid[], our
   const lengths = lengthsOf(official);
   const counts = new Set([official.places.length, ...(official.setting.year ? [official.setting.year] : [])]);
   const matchOf = (a: AmountSaid): { match: Match; with: AmountSaid[] } | undefined => {
+    // "20 below freezing" is not the "20 degrees" of the official text.
+    const alike = theirs.filter((b) => !a.against || b.against);
     for (const kind of MATCHES) {
-      const found = theirs.filter((b) => matches(a, b) === kind);
+      const found = alike.filter((b) => matches(a, b) === kind);
       if (found.length) return { match: kind, with: found };
     }
     // A number without its unit on one side is still the same number.
-    const bare = theirs.filter(
+    const bare = alike.filter(
       (b) => (a.dimension === 'count' || b.dimension === 'count') && Math.abs(a.value - b.value) < 1e-6,
     );
     return bare.length ? { match: 'same', with: bare } : undefined;
@@ -603,7 +605,8 @@ function amountFacts(official: Official, text: string, theirs: AmountSaid[], our
     if (lost.every((a) => a.dimension === 'count' && counts.has(a.value))) continue;
     // "2.5 feet above flood stage" is a sum. The official text may give the two heights and not the difference.
     const against = group.at(-1)?.against;
-    if (against && !theirs.some((b) => b.against && b.dimension === group.at(-1)?.dimension)) {
+    const measured = theirs.some((b) => b.against && b.dimension === group.at(-1)?.dimension);
+    if (against && (!measured || lost.some((a) => theirs.some((b) => matches(a, b))))) {
       const pairs = lost.map((a) => apart(a, theirs));
       const [first] = pairs;
       const both = pairs.flatMap((p) => p ?? []).filter((b) => b.to > b.from);

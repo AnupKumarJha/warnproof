@@ -246,6 +246,8 @@ export function strangePlaces(rewrite: string, known: ReadonlySet<string>): Span
         // The first word of a sentence has a capital whatever it is. Two capitals, or "Xyz County", make a name.
         const single = opens && part.index === 0 && !/\s\p{Lu}/u.test(part[0]);
         const lead = line[0].slice(0, at);
+        // "Your Santa hats": what belongs to somebody is no place.
+        if (/\b(?:your|my|his|her)\s$/i.test(lead)) continue;
         const rest = line[0].slice(at + name.length);
         const counted = county || LIST_OF_COUNTIES.test(rest);
         if (single && !counted) continue;

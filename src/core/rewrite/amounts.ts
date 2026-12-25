@@ -82,12 +82,6 @@ const WORDS: Record<string, number> = {
   ten: 10,
   eleven: 11,
   twelve: 12,
-  fifteen: 15,
-  twenty: 20,
-  thirty: 30,
-  forty: 40,
-  fifty: 50,
-  sixty: 60,
   un: 1,
   una: 1,
   uno: 1,
@@ -101,9 +95,25 @@ const WORDS: Record<string, number> = {
   nueve: 9,
   diez: 10,
   doce: 12,
-  quince: 15,
   veinte: 20,
+  treinta: 30,
+  cuarenta: 40,
+  cincuenta: 50,
+  sesenta: 60,
 };
+'thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ').forEach((name, k) => {
+  WORDS[name] = 13 + k;
+});
+'trece catorce quince dieciseis diecisiete dieciocho diecinueve'.split(' ').forEach((name, k) => {
+  WORDS[name] = 13 + k;
+});
+// "Twenty-five" is one number and no range from twenty to five.
+'twenty thirty forty fifty sixty seventy eighty ninety'.split(' ').forEach((ten, k) => {
+  WORDS[ten] = 20 + 10 * k;
+  'one two three four five six seven eight nine'.split(' ').forEach((one, n) => {
+    for (const join of ['-', ' ']) WORDS[`${ten}${join}${one}`] = 21 + 10 * k + n;
+  });
+});
 for (const [name, value] of NUMBER_WORDS) if (/\p{Script=Devanagari}/u.test(name)) WORDS[name] = value;
 // "डेढ़" and "ढाई" are one and a half and two and a half. The first has two spellings in Unicode.
 for (const name of ['डे\u0922\u093c', 'डे\u095d']) WORDS[name] = 1.5;
@@ -152,7 +162,8 @@ const NUMBER = [
   `(?:${NAMES})${AND_PART}`,
   `(?:(?:${NAMES})[\\s-]+)?${PART}`,
   `(?:${COUNTED})${WORD_END}`,
-  `(?:${ARTICLES.join('|')})(?=[\\s-]+${UNIT})`,
+  // "A second danger" is no length of time.
+  `(?:${ARTICLES.join('|')})(?=[\\s-]+(?!seconds?\\b)${UNIT})`,
 ].join('|');
 
 const PART_ONLY = new RegExp(`^(?:(${NAMES})[\\s-]+)?(${PART})$`, 'u');
@@ -196,7 +207,7 @@ const NUMBER_AND_UNIT = new RegExp(
 );
 /** The number is a distance from something and no reading of its own. "Above sea level" is a height like any other. */
 const AGAINST =
-  /^\s*(?:(?:above|below|over|under)\s+(?:(?:the|its|their|minor|moderate|major)\s+)*(?:(?:flood|action|record)\s+stage|normal|average|the usual|usual|(?<freezing>freezing)|(?:the |its )?(?:record|crest))|(?:higher|lower|deeper|warmer|colder|cooler)\s+than)\b/u;
+  /^\s*(?:(?:above|below|over|under)\s+(?:(?:the|its|their|minor|moderate|major)\s+)*(?:(?:flood|action|record)\s+stage|(?:river\s+)?banks?|bankfull(?:\s+stage)?|normal|average|the usual|usual|(?<freezing>freezing)|(?:the |its )?(?:record|crest))|(?:higher|lower|deeper|warmer|colder|cooler)\s+than)\b/u;
 const BELOW =
   /^\s*(?:degrees? |grados? )?(?:below(?=\s*(?:zero|[,.;)]|$|in |expected|with |could|or |and |to ))|bajo cero)|^\s*(?:डिग्री )?शून्य से नीचे/u;
 

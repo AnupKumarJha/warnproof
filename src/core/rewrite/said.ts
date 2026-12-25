@@ -186,10 +186,16 @@ const PART_NAME = '(?:mid-?)?(?:morning|afternoon)|evening|night';
 const DAY_AFTER = `,?\\s+(?:on\\s+)?(?:early\\s+|late\\s+)?(?:tonight|tomorrow|today|this (?:${PART_NAME})|in the (?:${PART_NAME})|at night|${DAY_NAME})`;
 const HOURS = 'one two three four five six seven eight nine ten eleven twelve'.split(' ');
 const HOUR = `(\\d{1,2}|${HOURS.join('|')})(?::(\\d\\d))?`;
+/** What happens at an hour and not at a height or a speed. */
+const CLOCKED =
+  '(?:starts?|begins?|ends?|expires?|lifts?|closes?|opens?|(?:high|low) tides? (?:is|are|comes?|hits?|arrives?))';
 const hourOf = (words = ''): number => HOURS.indexOf(words) + 1 || Number(words);
-/** "Lows from 5 to 10 tonight" and "totals from 4 to 8 Friday" are no hours. */
+/**
+ * "Lows from 5 to 10 tonight" and "totals from 4 to 8 Friday" are no hours. In "lows of 20 degrees from 10 tonight" the
+ * measure has its number already, so the next one is an hour.
+ */
 const MEASURED =
-  /\b(?:temperatures?|lows|highs|(?:low|high)(?= (?:of|from|near|around|at|by)\b)|chills?|degrees|totals?|accumulations?|amounts?|index)\b[^.;:\n]{0,40}$/;
+  /\b(?:temperatures?|lows|highs|(?:low|high)(?= (?:of|from|near|around|at|by)\b)|chills?|totals?|accumulations?|amounts?|index)\b(?:(?!\b(?:degrees?|inch(?:es)?|feet|foot|mph|knots)\b)[^.;:\n\d]){0,40}(?:\d+\s*(?:to|and|or|-|–)\s*)?$/;
 const HINDI_HALF: [RegExp, (h: number) => Half][] = [
   [/^(?:सुबह|सवेरे|प्रातः|तड़के|तड़के)$/, () => 'a'],
   [/^(?:शाम|सायं)$/, () => 'p'],
@@ -285,10 +291,10 @@ const PATTERNS: Pattern[] = [
     read: (m) => bareHour(m, m[3], m[4]),
   },
   {
-    // "until 10", "until Friday at 10", "Friday morning at 9".
+    // "until 10", "until Friday at 10", "Friday morning at 9", "it ends at 6", "high tide is at 11".
     kinds: ['clock'],
     pattern: new RegExp(
-      `(?<=${START}(?:until|till|(?:${DAY_NAME}|tonight|tomorrow|today|${PART_NAME})(?:\\s+(?:${PART_NAME}))?,?\\s+(?:at|by))\\s+)${HOUR}(?=\\s*(?:[.,;)](?!\\d)|$|\\n|and\\b|in\\b|for\\b|with\\b))`,
+      `(?<=${START}(?:until|till|(?:${DAY_NAME}|tonight|tomorrow|today|${PART_NAME})(?:\\s+(?:${PART_NAME}))?,?\\s+(?:at|by)|${CLOCKED}\\s+(?:at|by))\\s+)${HOUR}(?=\\s*(?:[.,;)](?!\\d)|$|\\n|and\\b|in\\b|for\\b|with\\b))`,
       'gu',
     ),
     read: (m) => bareHour(m, m[1], m[2], true),

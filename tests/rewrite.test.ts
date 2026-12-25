@@ -512,6 +512,55 @@ describe('faults that were found once', () => {
     );
   });
 
+  it.each([
+    ['Down to 10 degrees from 6 tomorrow morning until 4 Saturday afternoon.', ''],
+    ['Rain total: two inches between 6 tonight and 9 Friday morning.', ''],
+    ['The warning starts Friday. It ends at 4.', ''],
+    ['High tide is at 9 and the road may close.', ''],
+    // Degrees and no hours. The official text gives the 10 as well, so only the 5 is wrong.
+    ['Lows from 5 to 10 tonight.', '5'],
+  ])('an hour after a measure that has its number: %s', (rewrite, expected) => {
+    const mild = 'High Wind Warning until 4 PM CST Saturday. Lows of 10 degrees. Two inches of rain.';
+    const { facts } = compareRewrite(mild, rewrite, { sent: '2026-12-24T10:00:00-06:00' });
+    const wrong = facts.filter((f) => f.kind === 'amount' && f.weight === 'mend').map((f) => f.values.said);
+    expect(wrong.join()).toBe(expected);
+  });
+
+  it.each([
+    ['Thirteen to seventeen inches', 'changed amount.changed'],
+    ['Fourteen to eighteen inches', 'kept amount.kept'],
+    ['Gusts of twenty-five mph', 'changed amount.changed'],
+    ['Gusts of thirty-five mph', 'kept amount.kept'],
+    ['A second storm follows', ''],
+  ])('number words: %s', (rewrite, expected) => {
+    const official = 'Winter Storm Warning until Friday. Snow of 14 to 18 inches. Gusts of 35 mph.';
+    const own = found('amount', `${rewrite}.`, official)
+      .split(', ')
+      .filter((f) => !f.startsWith('left out'));
+    expect(own.join()).toBe(expected);
+  });
+
+  it('a height over the banks is a sum too, and "15 below freezing" is not "15 degrees"', () => {
+    const river = 'Flood Warning until Friday. Bankfull stage is 20.0 feet. The crest will be 23.0 feet.';
+    expect(found('amount', 'The river will rise three feet over its banks.', river)).toBe(
+      'kept amount.difference',
+    );
+    const weights = (rewrite: string, official: string) =>
+      compareRewrite(official, rewrite)
+        .facts.filter((f) => f.kind === 'amount' && f.outcome !== 'left out')
+        .map((f) => `${f.reason} ${f.weight ?? '-'}`);
+    expect(weights('The river will rise five feet over its banks.', river)).toEqual(['amount.against ask']);
+    const cold = 'Freeze Warning until Friday. Lows of 15 degrees.';
+    expect(weights('It drops to 15 below freezing.', cold)).toEqual(['amount.against ask']);
+  });
+
+  it('what belongs to somebody is no place', () => {
+    const places = (text: string) =>
+      compareRewrite(wind, text).facts.filter((f) => f.reason === 'place.new').length;
+    expect(places('High wind warning for Dunn County. Tie down your Rudolph balloons.')).toBe(0);
+    expect(places('High wind warning for Dunn County and for Sauk Prairie.')).toBe(1);
+  });
+
   it('counts one place without a wrong plural', () => {
     const one = alert({ areaDesc: 'Lassen', description: 'Heavy snow in Truckee.' });
     const [fact] = compareRewrite(one, 'Snow falls in Truckee.').facts.filter((f) => f.kind === 'place');

@@ -300,4 +300,5 @@ export function interval(hits: number, of: number): [number, number] {
   return [Math.max(0, (middle - spread) / whole), Math.min(1, (middle + spread) / whole)];
 }
 
+export { handRun } from './handwritten.ts';
 export { changedIn, pairOf, usAlerts } from './pairs.ts';
