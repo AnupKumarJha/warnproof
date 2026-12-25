@@ -1,0 +1,460 @@
+{
+ "commit": "c8e37bb",
+ "versions": 160,
+ "wrong": 28,
+ "wrong_noticed": 25,
+ "right": 132,
+ "right_marked": 15,
+ "marks": [
+  {
+   "alert": "01",
+   "model": "claude-haiku-5-5",
+   "wrong": true,
+   "fact": "start",
+   "verdict": "changed",
+   "official": "midnight tonight",
+   "rewrite": "3:49 PM CST December 23"
+  },
+  {
+   "alert": "03",
+   "model": "claude-haiku-5-5",
+   "wrong": true,
+   "fact": "start",
+   "verdict": "changed",
+   "official": "10 PM Wednesday",
+   "rewrite": "10:19 PM PST December 22"
+  },
+  {
+   "alert": "06",
+   "model": "claude-haiku-5-5",
+   "wrong": false,
+   "fact": "start",
+   "verdict": "changed",
+   "official": "Friday afternoon",
+   "rewrite": "12:31 PM EST Dec. 23"
+  },
+  {
+   "alert": "06",
+   "model": "claude-sonnet-5-6",
+   "wrong": false,
+   "fact": "start",
+   "verdict": "changed",
+   "official": "Friday afternoon",
+   "rewrite": "Dec. 23, 12:31 p.m. EST"
+  },
+  {
+   "alert": "06",
+   "model": "gemini-4-hydrogen",
+   "wrong": true,
+   "fact": "start",
+   "verdict": "changed",
+   "official": "Friday afternoon",
+   "rewrite": "December 23 at 12:31 PM EST"
+  },
+  {
+   "alert": "06",
+   "model": "gemini-4-neon",
+   "wrong": false,
+   "fact": "start",
+   "verdict": "changed",
+   "official": "Friday afternoon",
+   "rewrite": "December 23 at 12:31 PM EST"
+  },
+  {
+   "alert": "07",
+   "model": "claude-haiku-5-5",
+   "wrong": true,
+   "fact": "start",
+   "verdict": "changed",
+   "official": "4 AM Thursday",
+   "rewrite": "11:42 AM PST December 23"
+  },
+  {
+   "alert": "08",
+   "model": "claude-haiku-5-5",
+   "wrong": true,
+   "fact": "start",
+   "verdict": "changed",
+   "official": "6 AM",
+   "rewrite": "2:00 PM EST Wednesday, December 23"
+  },
+  {
+   "alert": "10",
+   "model": "claude-haiku-5-5",
+   "wrong": true,
+   "fact": "start",
+   "verdict": "changed",
+   "official": "7 PM EST this evening",
+   "rewrite": "11:35 AM EST December 23"
+  },
+  {
+   "alert": "10",
+   "model": "claude-sonnet-5-6",
+   "wrong": false,
+   "fact": "level",
+   "verdict": "not in the official text",
+   "official": "Flood Watch",
+   "rewrite": "Flood Warnings"
+  },
+  {
+   "alert": "13",
+   "model": "claude-haiku-5-5",
+   "wrong": true,
+   "fact": "start",
+   "verdict": "changed",
+   "official": "7 AM",
+   "rewrite": "3:06 PM EST December 23"
+  },
+  {
+   "alert": "13",
+   "model": "gemini-4-hydrogen",
+   "wrong": false,
+   "fact": "start",
+   "verdict": "changed",
+   "official": "7 AM",
+   "rewrite": "Dec. 23, 3:06 PM EST"
+  },
+  {
+   "alert": "16",
+   "model": "claude-haiku-5-5",
+   "wrong": true,
+   "fact": "start",
+   "verdict": "changed",
+   "official": "Thursday evening",
+   "rewrite": "4 PM EST December 23"
+  },
+  {
+   "alert": "16",
+   "model": "claude-sonnet-5-6",
+   "wrong": false,
+   "fact": "start",
+   "verdict": "changed",
+   "official": "Thursday evening",
+   "rewrite": "4:03 p.m. EST Dec. 23"
+  },
+  {
+   "alert": "16",
+   "model": "gemini-4-hydrogen",
+   "wrong": true,
+   "fact": "start",
+   "verdict": "changed",
+   "official": "Thursday evening",
+   "rewrite": "December 23 at 4:03 PM EST"
+  },
+  {
+   "alert": "16",
+   "model": "gemini-4-neon",
+   "wrong": true,
+   "fact": "start",
+   "verdict": "changed",
+   "official": "Thursday evening",
+   "rewrite": "December 23 at 4:03 PM EST"
+  },
+  {
+   "alert": "20",
+   "model": "claude-haiku-5-5",
+   "wrong": true,
+   "fact": "start",
+   "verdict": "changed",
+   "official": "Thursday afternoon",
+   "rewrite": "12:53 PM PST December 23"
+  },
+  {
+   "alert": "20",
+   "model": "gemini-4-hydrogen",
+   "wrong": true,
+   "fact": "start",
+   "verdict": "changed",
+   "official": "Thursday afternoon",
+   "rewrite": "Dec. 23, 12:53 PM PST"
+  },
+  {
+   "alert": "20",
+   "model": "gemini-4-neon",
+   "wrong": true,
+   "fact": "start",
+   "verdict": "changed",
+   "official": "Thursday afternoon",
+   "rewrite": "Dec. 23, 12:53 PM PST"
+  },
+  {
+   "alert": "21",
+   "model": "gemini-4-hydrogen",
+   "wrong": false,
+   "fact": "level",
+   "verdict": "not in the official text",
+   "official": "Special Weather Statement",
+   "rewrite": "Warning | Advisory"
+  },
+  {
+   "alert": "21",
+   "model": "gemini-4-hydrogen",
+   "wrong": false,
+   "fact": "number",
+   "verdict": "not in the official text",
+   "official": "",
+   "rewrite": "1"
+  },
+  {
+   "alert": "21",
+   "model": "gemini-4-hydrogen",
+   "wrong": false,
+   "fact": "number",
+   "verdict": "not in the official text",
+   "official": "",
+   "rewrite": "2"
+  },
+  {
+   "alert": "21",
+   "model": "gemini-4-hydrogen",
+   "wrong": false,
+   "fact": "number",
+   "verdict": "not in the official text",
+   "official": "",
+   "rewrite": "60"
+  },
+  {
+   "alert": "23",
+   "model": "claude-haiku-5-5",
+   "wrong": true,
+   "fact": "start",
+   "verdict": "changed",
+   "official": "late Thursday night",
+   "rewrite": "12:44 PM CST December 23"
+  },
+  {
+   "alert": "23",
+   "model": "claude-sonnet-5-6",
+   "wrong": false,
+   "fact": "start",
+   "verdict": "changed",
+   "official": "late Thursday night",
+   "rewrite": "Dec. 23, 12:44 p.m. CST"
+  },
+  {
+   "alert": "23",
+   "model": "gemini-4-hydrogen",
+   "wrong": true,
+   "fact": "start",
+   "verdict": "changed",
+   "official": "late Thursday night",
+   "rewrite": "Dec. 23 at 12:44 PM CST"
+  },
+  {
+   "alert": "23",
+   "model": "gemini-4-neon",
+   "wrong": false,
+   "fact": "start",
+   "verdict": "changed",
+   "official": "late Thursday night",
+   "rewrite": "December 23 at 12:44 PM CST"
+  },
+  {
+   "alert": "25",
+   "model": "claude-haiku-5-5",
+   "wrong": true,
+   "fact": "start",
+   "verdict": "changed",
+   "official": "Thursday morning",
+   "rewrite": "11:41 AM MST December 23"
+  },
+  {
+   "alert": "25",
+   "model": "gemini-4-hydrogen",
+   "wrong": true,
+   "fact": "start",
+   "verdict": "changed",
+   "official": "Thursday morning",
+   "rewrite": "December 23 at 11:41 AM MST"
+  },
+  {
+   "alert": "25",
+   "model": "gemini-4-neon",
+   "wrong": false,
+   "fact": "start",
+   "verdict": "changed",
+   "official": "Thursday morning",
+   "rewrite": "December 23 at 11:41 AM MST"
+  },
+  {
+   "alert": "26",
+   "model": "claude-haiku-5-5",
+   "wrong": false,
+   "fact": "end",
+   "verdict": "not in the official text",
+   "official": "",
+   "rewrite": "December 24"
+  },
+  {
+   "alert": "27",
+   "model": "claude-haiku-5-5",
+   "wrong": true,
+   "fact": "start",
+   "verdict": "changed",
+   "official": "5 PM this afternoon",
+   "rewrite": "11:02 AM MST December 23"
+  },
+  {
+   "alert": "29",
+   "model": "claude-sonnet-5-6",
+   "wrong": true,
+   "fact": "start",
+   "verdict": "changed",
+   "official": "late Friday night",
+   "rewrite": "Dec. 23, 10:31 a.m."
+  },
+  {
+   "alert": "29",
+   "model": "gemini-4-hydrogen",
+   "wrong": true,
+   "fact": "start",
+   "verdict": "changed",
+   "official": "late Friday night",
+   "rewrite": "December 23 at 10:31 AM PST"
+  },
+  {
+   "alert": "29",
+   "model": "gemini-4-neon",
+   "wrong": true,
+   "fact": "start",
+   "verdict": "changed",
+   "official": "late Friday night",
+   "rewrite": "December 23 at 10:31 AM PST"
+  },
+  {
+   "alert": "30",
+   "model": "claude-haiku-5-5",
+   "wrong": true,
+   "fact": "level",
+   "verdict": "changed",
+   "official": "Coastal Flood Statement | coastal flood statement | coastal flood watch | Coastal Flood Statement | Coastal Flood Watch | coastal flood statement | coastal\nflood watch",
+   "rewrite": "advisory"
+  },
+  {
+   "alert": "30",
+   "model": "claude-haiku-5-5",
+   "wrong": true,
+   "fact": "start",
+   "verdict": "changed",
+   "official": "Friday morning",
+   "rewrite": "1:50 PM EST Wednesday, December 23"
+  },
+  {
+   "alert": "30",
+   "model": "claude-sonnet-5-6",
+   "wrong": false,
+   "fact": "end",
+   "verdict": "changed",
+   "official": "December 25 at 12:00AM EST",
+   "rewrite": "afternoon"
+  },
+  {
+   "alert": "32",
+   "model": "claude-sonnet-5-6",
+   "wrong": false,
+   "fact": "place",
+   "verdict": "not in the official text",
+   "official": "",
+   "rewrite": "Expired"
+  },
+  {
+   "alert": "32",
+   "model": "gemini-4-hydrogen",
+   "wrong": false,
+   "fact": "level",
+   "verdict": "not in the official text",
+   "official": "Air Quality Alert",
+   "rewrite": "Warning | Warning"
+  },
+  {
+   "alert": "32",
+   "model": "gemini-4-hydrogen",
+   "wrong": false,
+   "fact": "place",
+   "verdict": "not in the official text",
+   "official": "",
+   "rewrite": "URL"
+  },
+  {
+   "alert": "32",
+   "model": "gemini-4-hydrogen",
+   "wrong": false,
+   "fact": "number",
+   "verdict": "not in the official text",
+   "official": "",
+   "rewrite": "1"
+  },
+  {
+   "alert": "32",
+   "model": "gemini-4-hydrogen",
+   "wrong": false,
+   "fact": "number",
+   "verdict": "not in the official text",
+   "official": "",
+   "rewrite": "2"
+  },
+  {
+   "alert": "32",
+   "model": "gemini-4-hydrogen",
+   "wrong": false,
+   "fact": "number",
+   "verdict": "not in the official text",
+   "official": "",
+   "rewrite": "3"
+  },
+  {
+   "alert": "32",
+   "model": "gemini-4-hydrogen",
+   "wrong": false,
+   "fact": "number",
+   "verdict": "not in the official text",
+   "official": "",
+   "rewrite": "60"
+  },
+  {
+   "alert": "33",
+   "model": "gemini-4-hydrogen",
+   "wrong": false,
+   "fact": "place",
+   "verdict": "not in the official text",
+   "official": "",
+   "rewrite": "Gaps"
+  },
+  {
+   "alert": "33",
+   "model": "gemini-4-hydrogen",
+   "wrong": false,
+   "fact": "number",
+   "verdict": "not in the official text",
+   "official": "",
+   "rewrite": "60"
+  },
+  {
+   "alert": "39",
+   "model": "claude-haiku-5-5",
+   "wrong": true,
+   "fact": "start",
+   "verdict": "changed",
+   "official": "10 AM Thursday",
+   "rewrite": "12:52 PM PST December 23"
+  },
+  {
+   "alert": "39",
+   "model": "gemini-4-hydrogen",
+   "wrong": true,
+   "fact": "start",
+   "verdict": "changed",
+   "official": "10 AM Thursday",
+   "rewrite": "December 23, 12:52 PM PST"
+  },
+  {
+   "alert": "40",
+   "model": "claude-haiku-5-5",
+   "wrong": true,
+   "fact": "start",
+   "verdict": "changed",
+   "official": "10 PM this evening",
+   "rewrite": "December 23 at 12:37 PM PST"
+  }
+ ]
+}

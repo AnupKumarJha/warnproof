@@ -1,0 +1,2 @@
+1
+Winds up to 40 mph | Winds gusting as high as 40 mph | The alert gives 40 mph as the speed of the wind gusts, not the steady wind.

@@ -1,0 +1,2 @@
+1
+Statement (advisory) | Coastal Flood Statement | The official alert issues a statement (alongside a watch), not an advisory, which is a different alert level.

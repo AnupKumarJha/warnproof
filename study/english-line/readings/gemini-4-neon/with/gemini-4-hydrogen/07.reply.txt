@@ -1,0 +1,2 @@
+1
+Siskiyou County above 3,500 feet | Areas above 3500 feet in western Siskiyou County | The text applies the warning to all of Siskiyou County above 3,500 feet, whereas the alert restricts it to western Siskiyou County and specific listed sub-areas rather than the entire county.

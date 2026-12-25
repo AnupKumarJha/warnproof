@@ -1,0 +1,2 @@
+1
+The watch runs from 11:35 AM EST December 23 | * WHEN...From 7 PM EST this evening | It gives the issuance time (11:35 AM EST) as the start of the watch instead of 7 PM EST.

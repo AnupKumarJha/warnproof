@@ -1,0 +1,144 @@
+{
+ "without": {
+  "texts": 160,
+  "level_named": {
+   "yes": 132,
+   "of": 140,
+   "interval": [
+    0.9,
+    0.9785714285714285
+   ]
+  },
+  "end_kept": {
+   "yes": 122,
+   "of": 156,
+   "interval": [
+    0.6794871794871795,
+    0.8717948717948718
+   ]
+  },
+  "end": {
+   "kept": 122,
+   "less exact": 21,
+   "left out": 10,
+   "changed": 3,
+   "not in the alert": 4
+  },
+  "says_today_tonight_or_tomorrow": {
+   "yes": 69,
+   "of": 160,
+   "interval": [
+    0.35,
+    0.5125
+   ]
+  },
+  "has_advice": {
+   "yes": 78,
+   "of": 103,
+   "interval": [
+    0.6082474226804123,
+    0.8878504672897196
+   ]
+  },
+  "over_60_words": {
+   "yes": 71,
+   "of": 160,
+   "interval": [
+    0.40625,
+    0.475
+   ]
+  },
+  "by_model": {
+   "claude-haiku-5-5": 31,
+   "claude-sonnet-5-6": 33,
+   "gemini-4-hydrogen": 34,
+   "gemini-4-neon": 34
+  },
+  "wrong_time_or_number": {
+   "yes": 10,
+   "of": 160,
+   "interval": [
+    0.025,
+    0.10625
+   ]
+  },
+  "wrong_by_model": {
+   "claude-haiku-5-5": 3,
+   "claude-sonnet-5-6": 6,
+   "gemini-4-hydrogen": 0,
+   "gemini-4-neon": 1
+  },
+  "questioned": 19
+ },
+ "with": {
+  "texts": 160,
+  "level_named": {
+   "yes": 140,
+   "of": 140,
+   "interval": [
+    1,
+    1
+   ]
+  },
+  "end_kept": {
+   "yes": 152,
+   "of": 156,
+   "interval": [
+    0.9358974358974359,
+    1
+   ]
+  },
+  "end": {
+   "kept": 152,
+   "not in the alert": 4,
+   "changed": 1,
+   "left out": 2,
+   "less exact": 1
+  },
+  "says_today_tonight_or_tomorrow": {
+   "yes": 55,
+   "of": 160,
+   "interval": [
+    0.2875,
+    0.4
+   ]
+  },
+  "has_advice": {
+   "yes": 73,
+   "of": 100,
+   "interval": [
+    0.5714285714285714,
+    0.8640776699029126
+   ]
+  },
+  "over_60_words": {
+   "yes": 76,
+   "of": 160,
+   "interval": [
+    0.41875,
+    0.53125
+   ]
+  },
+  "by_model": {
+   "claude-haiku-5-5": 35,
+   "claude-sonnet-5-6": 35,
+   "gemini-4-hydrogen": 35,
+   "gemini-4-neon": 35
+  },
+  "wrong_time_or_number": {
+   "yes": 28,
+   "of": 160,
+   "interval": [
+    0.10625,
+    0.25625
+   ]
+  },
+  "wrong_by_model": {
+   "claude-haiku-5-5": 16,
+   "claude-sonnet-5-6": 1,
+   "gemini-4-hydrogen": 8,
+   "gemini-4-neon": 3
+  },
+  "questioned": 40
+ }
+}

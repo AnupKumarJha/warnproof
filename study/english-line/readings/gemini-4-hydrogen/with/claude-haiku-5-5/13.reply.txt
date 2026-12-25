@@ -1,0 +1,2 @@
+1
+from 3:06 PM EST December 23 | * WHEN...From 7 AM to 1 PM EST Thursday. | The text uses the alert's issuance time as its start time instead of 7 AM EST on Thursday, December 24.

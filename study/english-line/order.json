@@ -1,0 +1,356 @@
+[
+ {
+  "k": 1,
+  "arm": "with",
+  "model": "gemini-4-hydrogen",
+  "n": "30"
+ },
+ {
+  "k": 2,
+  "arm": "with",
+  "model": "gemini-4-hydrogen",
+  "n": "01"
+ },
+ {
+  "k": 3,
+  "arm": "without",
+  "model": "claude-sonnet-5-6",
+  "n": "38"
+ },
+ {
+  "k": 4,
+  "arm": "without",
+  "model": "claude-sonnet-5-6",
+  "n": "34"
+ },
+ {
+  "k": 5,
+  "arm": "with",
+  "model": "claude-haiku-5-5",
+  "n": "40"
+ },
+ {
+  "k": 6,
+  "arm": "with",
+  "model": "gemini-4-hydrogen",
+  "n": "04"
+ },
+ {
+  "k": 7,
+  "arm": "with",
+  "model": "gemini-4-hydrogen",
+  "n": "29"
+ },
+ {
+  "k": 8,
+  "arm": "without",
+  "model": "claude-haiku-5-5",
+  "n": "24"
+ },
+ {
+  "k": 9,
+  "arm": "with",
+  "model": "claude-haiku-5-5",
+  "n": "01"
+ },
+ {
+  "k": 10,
+  "arm": "with",
+  "model": "gemini-4-neon",
+  "n": "05"
+ },
+ {
+  "k": 11,
+  "arm": "with",
+  "model": "claude-sonnet-5-6",
+  "n": "02"
+ },
+ {
+  "k": 12,
+  "arm": "with",
+  "model": "gemini-4-neon",
+  "n": "39"
+ },
+ {
+  "k": 13,
+  "arm": "with",
+  "model": "claude-haiku-5-5",
+  "n": "27"
+ },
+ {
+  "k": 14,
+  "arm": "without",
+  "model": "claude-sonnet-5-6",
+  "n": "20"
+ },
+ {
+  "k": 15,
+  "arm": "with",
+  "model": "gemini-4-neon",
+  "n": "01"
+ },
+ {
+  "k": 16,
+  "arm": "with",
+  "model": "claude-haiku-5-5",
+  "n": "07"
+ },
+ {
+  "k": 17,
+  "arm": "with",
+  "model": "claude-haiku-5-5",
+  "n": "03"
+ },
+ {
+  "k": 18,
+  "arm": "without",
+  "model": "claude-haiku-5-5",
+  "n": "14"
+ },
+ {
+  "k": 19,
+  "arm": "with",
+  "model": "gemini-4-hydrogen",
+  "n": "05"
+ },
+ {
+  "k": 20,
+  "arm": "without",
+  "model": "claude-haiku-5-5",
+  "n": "10"
+ },
+ {
+  "k": 21,
+  "arm": "with",
+  "model": "gemini-4-neon",
+  "n": "29"
+ },
+ {
+  "k": 22,
+  "arm": "without",
+  "model": "claude-sonnet-5-6",
+  "n": "30"
+ },
+ {
+  "k": 23,
+  "arm": "with",
+  "model": "claude-haiku-5-5",
+  "n": "02"
+ },
+ {
+  "k": 24,
+  "arm": "without",
+  "model": "claude-haiku-5-5",
+  "n": "40"
+ },
+ {
+  "k": 25,
+  "arm": "without",
+  "model": "gemini-4-neon",
+  "n": "26"
+ },
+ {
+  "k": 26,
+  "arm": "without",
+  "model": "claude-haiku-5-5",
+  "n": "26"
+ },
+ {
+  "k": 27,
+  "arm": "with",
+  "model": "claude-haiku-5-5",
+  "n": "33"
+ },
+ {
+  "k": 28,
+  "arm": "with",
+  "model": "claude-haiku-5-5",
+  "n": "39"
+ },
+ {
+  "k": 29,
+  "arm": "with",
+  "model": "claude-haiku-5-5",
+  "n": "13"
+ },
+ {
+  "k": 30,
+  "arm": "with",
+  "model": "gemini-4-neon",
+  "n": "20"
+ },
+ {
+  "k": 31,
+  "arm": "with",
+  "model": "gemini-4-hydrogen",
+  "n": "27"
+ },
+ {
+  "k": 32,
+  "arm": "with",
+  "model": "gemini-4-hydrogen",
+  "n": "06"
+ },
+ {
+  "k": 33,
+  "arm": "with",
+  "model": "claude-haiku-5-5",
+  "n": "08"
+ },
+ {
+  "k": 34,
+  "arm": "with",
+  "model": "gemini-4-neon",
+  "n": "16"
+ },
+ {
+  "k": 35,
+  "arm": "with",
+  "model": "gemini-4-hydrogen",
+  "n": "23"
+ },
+ {
+  "k": 36,
+  "arm": "with",
+  "model": "gemini-4-hydrogen",
+  "n": "07"
+ },
+ {
+  "k": 37,
+  "arm": "without",
+  "model": "claude-haiku-5-5",
+  "n": "39"
+ },
+ {
+  "k": 38,
+  "arm": "with",
+  "model": "claude-haiku-5-5",
+  "n": "10"
+ },
+ {
+  "k": 39,
+  "arm": "without",
+  "model": "gemini-4-neon",
+  "n": "05"
+ },
+ {
+  "k": 40,
+  "arm": "with",
+  "model": "claude-sonnet-5-6",
+  "n": "29"
+ },
+ {
+  "k": 41,
+  "arm": "with",
+  "model": "claude-haiku-5-5",
+  "n": "30"
+ },
+ {
+  "k": 42,
+  "arm": "with",
+  "model": "gemini-4-hydrogen",
+  "n": "39"
+ },
+ {
+  "k": 43,
+  "arm": "with",
+  "model": "claude-haiku-5-5",
+  "n": "20"
+ },
+ {
+  "k": 44,
+  "arm": "with",
+  "model": "claude-haiku-5-5",
+  "n": "18"
+ },
+ {
+  "k": 45,
+  "arm": "without",
+  "model": "gemini-4-neon",
+  "n": "39"
+ },
+ {
+  "k": 46,
+  "arm": "with",
+  "model": "gemini-4-hydrogen",
+  "n": "25"
+ },
+ {
+  "k": 47,
+  "arm": "with",
+  "model": "gemini-4-hydrogen",
+  "n": "20"
+ },
+ {
+  "k": 48,
+  "arm": "with",
+  "model": "claude-haiku-5-5",
+  "n": "32"
+ },
+ {
+  "k": 49,
+  "arm": "with",
+  "model": "claude-haiku-5-5",
+  "n": "16"
+ },
+ {
+  "k": 50,
+  "arm": "without",
+  "model": "claude-sonnet-5-6",
+  "n": "40"
+ },
+ {
+  "k": 51,
+  "arm": "without",
+  "model": "claude-sonnet-5-6",
+  "n": "29"
+ },
+ {
+  "k": 52,
+  "arm": "without",
+  "model": "claude-sonnet-5-6",
+  "n": "11"
+ },
+ {
+  "k": 53,
+  "arm": "without",
+  "model": "claude-haiku-5-5",
+  "n": "28"
+ },
+ {
+  "k": 54,
+  "arm": "without",
+  "model": "claude-haiku-5-5",
+  "n": "20"
+ },
+ {
+  "k": 55,
+  "arm": "with",
+  "model": "gemini-4-hydrogen",
+  "n": "16"
+ },
+ {
+  "k": 56,
+  "arm": "without",
+  "model": "gemini-4-hydrogen",
+  "n": "27"
+ },
+ {
+  "k": 57,
+  "arm": "with",
+  "model": "claude-haiku-5-5",
+  "n": "25"
+ },
+ {
+  "k": 58,
+  "arm": "with",
+  "model": "claude-haiku-5-5",
+  "n": "29"
+ },
+ {
+  "k": 59,
+  "arm": "with",
+  "model": "claude-haiku-5-5",
+  "n": "23"
+ }
+]
