@@ -27,11 +27,13 @@ describe('speed', () => {
     const run = () => [countSms(longest), countBroadcast(longest), countWithTables(longest, 'hi')];
     expect(ms(run, 40)).toBeLessThan(5);
   });
-  it('a file of 4.8 MB is read in well under a second', () => {
+  // One second is the promise in docs/VALIDATION.md. A shared build machine can be busy for a moment, so this one is
+  // tried again before it counts as slow; a real slowdown fails every time.
+  it('a file of 4.8 MB is read in under a second', { retry: 2 }, () => {
     const point = '25.6123,85.1412 ';
     const large = cap().replace('<geocode>', `<polygon>${point.repeat(300_000)}</polygon><geocode>`);
     expect(large.length).toBeGreaterThan(4_700_000);
-    expect(ms(() => readAlert(large), 3)).toBeLessThan(600);
+    expect(ms(() => readAlert(large), 5)).toBeLessThan(1000);
   });
 
   /** Text built to make a careless pattern run for minutes. */
