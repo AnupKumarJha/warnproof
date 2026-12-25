@@ -267,7 +267,8 @@ Read the table with this in mind:
 the US National Weather Service (971). These are counts of marks, **not** error rates: nobody judged each mark.
 The national feed and the countries in the world sample are not named. The US service is, because its alerts are in the
 public domain and anyone can look them up. It is no ranking: the samples differ in kind and size.
-`node scripts/snapshot.mjs --check` recomputes them from the same alerts, which are not in this repository.
+`node scripts/snapshot.mjs --check` recomputes them from the same alerts. The full files are not in this
+repository; `data/rewrite/us-alerts.json` holds twelve fields of each US one.
 
 ## 7. Speed
 
