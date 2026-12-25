@@ -17,6 +17,8 @@ it('opens with the words in the address and leaves the rest of the address alone
   const section = await open('http://localhost/rewrite?lang=en&words=Advertencia,vigilancia,aviso');
   expect(used(section)).toContain('Warning = advertencia, Watch = vigilancia, Advisory = aviso');
   expect(section.querySelector('.held')).not.toBeNull();
+  // The desk that keeps this address has its boxes at the top. The case is for those who come without one.
+  expect(document.querySelector('.case')).toBeNull();
   const stop = section.querySelector<HTMLButtonElement>('.held button');
   await act(() => stop?.click());
   expect(location.search).toBe('?lang=en');
@@ -25,5 +27,6 @@ it('opens with the words in the address and leaves the rest of the address alone
 it('passes over words that it cannot use', async () => {
   const section = await open('http://localhost/rewrite?words=aviso,aviso,<b>');
   expect(section.querySelector('.held')).toBeNull();
+  expect(document.querySelector('.case')).not.toBeNull();
   expect(section.innerHTML).not.toContain('<b>');
 });

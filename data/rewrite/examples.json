@@ -1,5 +1,5 @@
 {
-  "about": "One alert of the US National Weather Service, public domain, and six rewrites of it. The rewrites were written for this page by Claude. None of them was published by anybody.",
+  "about": "Two alerts of the US National Weather Service, public domain. The six rewrites of the first were written for this page by Claude. The rewrite of the second is the reply of an AI model in study/rewrites, word for word. None of them was published by anybody.",
   "official": {
     "event": "Freeze Watch",
     "agency": "National Weather Service, Tallahassee, Florida",
@@ -32,5 +32,24 @@
       "id": "hindi",
       "text": "गुरुवार देर रात से शुक्रवार सुबह 8 बजे (ईस्टर्न समय) तक पाला पड़ने की चेतावनी। तापमान 23 डिग्री फ़ारेनहाइट तक गिर सकता है। पौधों को ढकें और पानी के पाइप लपेट दें।"
     }
-  ]
+  ],
+  "real": {
+    "official": {
+      "event": "Extreme Cold Warning",
+      "agency": "National Weather Service, Albuquerque, New Mexico",
+      "sent": "2026-12-23T11:02:00-07:00",
+      "onset": "2026-12-23T17:00:00-07:00",
+      "ends": "2026-12-24T08:00:00-07:00",
+      "url": "https://mesonet.agron.iastate.edu/vtec/event/2026-O-NEW-KABQ-EC-W-0003",
+      "text": "Extreme Cold Warning issued December 23 at 11:02AM MST until December 24 at 8:00AM MST by NWS Albuquerque NM\n\n* WHAT...Dangerously cold wind chills as low as 13 below expected.\n\n* WHERE...Central Highlands, Glorieta Mesa Including Glorieta Pass,\nand Santa Fe Metro Area.\n\n* WHEN...From 5 PM this afternoon to 8 AM MST Thursday.\n\n* IMPACTS...The cold wind chills as low as 15 below zero could result\nin hypothermia if precautions are not taken.\n\nDress in layers including a hat, face mask, and gloves if you must go\noutside.\n\nTo prevent water pipes from freezing, wrap, drain or allow them to\ndrip slowly.\n\nKeep pets indoors as much as possible.\n\nMake frequent checks on older family, friends, and neighbors. Ensure\nportable heaters are used correctly. Do not use generators or grills\ninside.\n\nArea: Glorieta Mesa Including Glorieta Pass; Santa Fe Metro Area; Central Highlands"
+    },
+    "rewrites": [
+      {
+        "id": "day",
+        "text": "The National Weather Service warns of dangerously cold wind chills in the Santa Fe metro area, Glorieta Mesa and the Central Highlands from 5 p.m. Tuesday until 8 a.m. Wednesday. Chills could fall to 13 below zero, raising the risk of hypothermia. Wear warm layers, protect pipes, bring pets inside and check on neighbors.",
+        "onset": "2026-12-22T17:00:00-07:00",
+        "ends": "2026-12-23T08:00:00-07:00"
+      }
+    ]
+  }
 }

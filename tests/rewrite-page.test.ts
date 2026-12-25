@@ -21,6 +21,28 @@ beforeAll(async () => {
   await act(() => import('../src/web/pages/rewrite.tsx').then(() => {}));
 });
 
+const press = (name: string, within = document.body) =>
+  act(() => {
+    const found = [...within.querySelectorAll('button')].find((b) => b.textContent === name);
+    if (!found) throw new Error(`There is no button "${name}".`);
+    found.click();
+  });
+
+it('opens with a real case that leads to its marks, and later gives its place to the texts', async () => {
+  const quoted = [...document.querySelectorAll('.case q')].map((q) => q.textContent ?? '');
+  await press('See what this page marks in it');
+  expect(one('.tallies').textContent).toContain('2 to mend');
+  const [yours, theirs] = [...document.querySelectorAll('.words')].map((b) => b.textContent ?? '');
+  expect(theirs).toContain(quoted[0]);
+  expect(yours).toContain(quoted[1]);
+  const source = one('.caption');
+  expect(source.textContent).toContain('Albuquerque');
+  expect(source.textContent).toContain('An AI model wrote the short text for our study.');
+  await press('Change the texts');
+  expect(one<HTMLTextAreaElement>('#official').value).toContain('Extreme Cold Warning');
+  expect(one('.case')).toBeNull();
+});
+
 it('keeps both pasted texts when the Back button is pressed on the result', async () => {
   const before = history.length;
   await put('#official', official);
@@ -59,13 +81,6 @@ it('checks a list of alert names as it is typed, and keeps the other two boxes o
   expect(items[0]).toContain('The Service now sends "Extreme Heat Warning"');
   expect(one<HTMLTextAreaElement>('#official').value).toBe(official);
 });
-
-const press = (name: string, within = document.body) =>
-  act(() => {
-    const found = [...within.querySelectorAll('button')].find((b) => b.textContent === name);
-    if (!found) throw new Error(`There is no button "${name}".`);
-    found.click();
-  });
 
 it('holds a Spanish text to the words of the desk, and the address of the page keeps them', async () => {
   await travel({ shown: false });

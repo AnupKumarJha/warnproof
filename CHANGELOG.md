@@ -44,5 +44,8 @@ The first version.
 - Does a program pick alerts by name? The command `warnproof names`, the function `checkAlertNames` and a box on `/rewrite`
   find names that the US National Weather Service no longer uses. A third study (`study/names`) counts how many public
   programs still wait for one.
+- `/rewrite` opens with a real case from the first study: an AI moved a cold warning to the night before, so the danger was
+  over in its words before the alert was sent. `/rewrite#day` shows what the page marks in it. Who comes with texts, or
+  with the words of their desk in the address, has the two boxes at the top as before.
 - A phone stores the test alerts only when the proof page is opened.
 - The site opens on an invented alert, and says so.

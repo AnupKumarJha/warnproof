@@ -3,6 +3,17 @@ import type { InterfaceLanguage } from '../../core/index.ts';
 
 const en = {
   title: 'Did the warning survive the rewrite?',
+  caseTitle: 'An AI ended this warning before it began',
+  caseAbout:
+    'On Wednesday, 23 December 2026, at 11 in the morning, the US National Weather Service warned Santa Fe of dangerous cold from that evening on. We asked six AI models to shorten the alert for a news website. One of them put the night a day too early. Whoever read its text would have thought that the danger was over.',
+  caseDays: ['Tue 22', 'Wed 23', 'Thu 24'],
+  caseNow: '11 a.m.: alert sent',
+  caseAlert: 'The alert:',
+  caseAi: 'The AI:',
+  caseOpen: 'See what this page marks in it',
+  caseNobody: 'Nobody published the text.',
+  caseStudy: 'How often this happened',
+  realWritten: 'An AI model wrote the short text for our study. Nobody published it.',
   intro:
     'You shortened or translated an official alert, or an AI did it for you. Put both texts here. Rules compare the level, the hours, the places, the numbers, the advice and the phone numbers, and show you the differences they find. They miss some, and they mark some things that are fine.',
   short: 'A short text has to leave things out. That is a question here, not a fault.',
@@ -100,6 +111,17 @@ type Words = typeof en;
 
 const hi: Words = {
   title: 'क्या चेतावनी बदलने के बाद भी वही रही?',
+  caseTitle: 'AI ने यह ख़तरा शुरू होने से पहले ही ख़त्म बता दिया',
+  caseAbout:
+    'बुधवार, 23 दिसंबर 2026 को सुबह 11 बजे अमेरिका की राष्ट्रीय मौसम सेवा ने सैंटा फ़े को उसी शाम से ख़तरनाक ठंड की चेतावनी दी। हमने छह AI मॉडलों से कहा कि इसे एक समाचार वेबसाइट के लिए छोटा करें। उनमें से एक ने वह रात एक दिन पहले की लिख दी। उसका पाठ पढ़ने वाला समझता कि ख़तरा टल चुका है।',
+  caseDays: ['मंगल 22', 'बुध 23', 'गुरु 24'],
+  caseNow: 'सुबह 11 बजे: चेतावनी आई',
+  caseAlert: 'चेतावनी:',
+  caseAi: 'AI:',
+  caseOpen: 'देखें कि यह पन्ना इसमें क्या पकड़ता है',
+  caseNobody: 'यह पाठ किसी ने प्रकाशित नहीं किया।',
+  caseStudy: 'ऐसा कितनी बार हुआ',
+  realWritten: 'छोटा पाठ एक AI मॉडल ने हमारे अध्ययन के लिए लिखा। इसे किसी ने प्रकाशित नहीं किया।',
   intro:
     'आपने किसी आधिकारिक चेतावनी को छोटा किया या उसका अनुवाद किया, या AI ने किया। दोनों पाठ यहाँ रखें। नियम स्तर, समय, जगहों, संख्याओं, सलाह और फ़ोन नंबरों की तुलना करते हैं और जो अंतर उन्हें मिलते हैं उन्हें दिखाते हैं। कुछ अंतर उनसे छूट जाते हैं, और कुछ ठीक बातों पर भी निशान लग जाता है।',
   short: 'छोटे पाठ में कुछ न कुछ छूटेगा ही। यहाँ वह सवाल है, ग़लती नहीं।',

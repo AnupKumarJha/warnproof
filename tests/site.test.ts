@@ -59,6 +59,40 @@ describe('the rewrite page', () => {
   }
 });
 
+describe('the real case at the top of the rewrite page', () => {
+  const { official, rewrites } = examples.real;
+  const wrong = rewrites[0] as (typeof rewrites)[number];
+  const study = (path: string) => readFileSync(`study/rewrites/${path}`, 'utf8').trim();
+  it('is an alert of the study and the reply of a model to it, word for word', () => {
+    expect(study('prompts/A/27.txt').endsWith(`\n\n${official.text}`)).toBe(true);
+    expect(study('replies/A/gpt-6-luna/27.reply.txt')).toBe(wrong.text);
+    const sent = JSON.parse(study('alerts.json')).find((a: { n: string }) => a.n === '27');
+    expect([official.event, official.sent, official.onset, official.ends]).toEqual([
+      sent.event,
+      sent.sent,
+      sent.onset,
+      sent.ends,
+    ]);
+  });
+  it('was over in the words of the AI before the alert was sent, and began after it in the alert', () => {
+    expect(wrong.text).toContain('from 5 p.m. Tuesday until 8 a.m. Wednesday');
+    const local = (time: string) =>
+      new Date(time).toLocaleString('en-US', {
+        timeZone: 'America/Denver',
+        weekday: 'long',
+        hour: 'numeric',
+      });
+    expect([wrong.onset, wrong.ends].map(local)).toEqual(['Tuesday 5 PM', 'Wednesday 8 AM']);
+    expect([official.onset, official.ends].map(local)).toEqual(['Wednesday 5 PM', 'Thursday 8 AM']);
+    expect(Date.parse(wrong.ends)).toBeLessThan(Date.parse(official.sent));
+    expect(Date.parse(official.onset)).toBeGreaterThan(Date.parse(official.sent));
+  });
+  it('is marked at both hours', () => {
+    const mend = compareRewrite(official.text, wrong.text).facts.filter((f) => f.weight === 'mend');
+    expect(mend.map((f) => `${f.kind} ${f.outcome}`).sort()).toEqual(['end changed', 'start changed']);
+  });
+});
+
 describe('what the rewrite page promises', () => {
   const words = (w: typeof WORDS.en) =>
     `${w.intro} ${w.short} ${w.spanish} ${Object.values(w.names).join(' ')}`;

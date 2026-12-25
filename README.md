@@ -153,6 +153,9 @@ Spanish, and had every reply read. The rule and our expectations were time-stamp
 
 - **English:** 15 of 240 short versions had a wrong time or number, 6%. Six of those say "today" and are true on the day the
   model was asked; without them it is 9, or 4%. No level was changed.
+- **One of the 15:** on Wednesday, 23 December 2026, at 11 in the morning, the Service warned Santa Fe of dangerous cold
+  from 5 that afternoon to 8 on Thursday morning. A model wrote "from 5 p.m. Tuesday until 8 a.m. Wednesday". Whoever read
+  that would have thought that the danger was over. [What the page marks in it](https://warnproof.vercel.app/rewrite#day).
 - **Spanish:** in 117 of 210 translations the word no longer told a Warning from an Advisory, 56%. One model of the six kept them apart.
 - **One more sentence in the request repairs that.** With it the level could not be told in 1 of 210 translations; counted
   in the same way it had been 112.

@@ -92,9 +92,13 @@ function Quote({ text, spans, language }: { text: string; spans: readonly Span[]
   );
 }
 
+/** One alert with the texts that were made of it: six written for the page, and one that an AI wrote in study/rewrites. */
+const SETS = [examples, examples.real];
+type ExampleSet = (typeof SETS)[number];
+
 /** Where the example comes from: agency, date and the public archive that holds it. */
-function Source({ w }: { w: W }) {
-  const { event, agency, url } = examples.official;
+function Source({ w, set }: { w: W; set: ExampleSet }) {
+  const { event, agency, url } = set.official;
   return (
     <p>
       {w.examplesAbout}{' '}
@@ -105,7 +109,7 @@ function Source({ w }: { w: W }) {
       <a href={url} lang="en">
         Iowa Environmental Mesonet
       </a>
-      ). {w.written}
+      ). {set === examples.real ? w.realWritten : w.written}
     </p>
   );
 }
@@ -239,7 +243,7 @@ function SecondAnswer({ report, w }: { report: RewriteReport; w: W }) {
 }
 
 interface ResultProps {
-  example: boolean;
+  example: ExampleSet | undefined;
   report: RewriteReport;
   w: W;
   t: Words;
@@ -366,7 +370,7 @@ function Result({ example, report, w, t, language, asked, list, onLanguage, onCh
           </section>
           {example && (
             <div class="caption">
-              <Source w={w} />
+              <Source w={w} set={example} />
             </div>
           )}
         </div>
@@ -581,6 +585,54 @@ function Names({ w, language }: { w: W; language: InterfaceLanguage }) {
   );
 }
 
+const CASE_STUDY = 'https://github.com/AnupKumarJha/warnproof/blob/main/study/rewrites/REPORT.md';
+const HOUR = 3_600_000;
+/** The figure begins at noon of the day before the alert and ends at noon of the day after it: 48 hours. */
+const NOON = Date.parse('2026-12-22T12:00:00-07:00');
+const across = (time: string) => `${((Date.parse(time) - NOON) / HOUR / 48) * 100}%`;
+const stretch = ({ onset, ends }: { onset: string; ends: string }) => ({
+  left: across(onset),
+  right: `calc(100% - ${across(ends)})`,
+});
+
+/** What went wrong once: a real alert, and the hours that an AI gave its danger. */
+function Case({ w, onOpen }: { w: W; onOpen: (id: string) => void }) {
+  const { official, rewrites } = examples.real;
+  const wrong = rewrites[0] as (typeof rewrites)[number];
+  return (
+    <section class="case">
+      <h2>{w.caseTitle}</h2>
+      <p>{w.caseAbout}</p>
+      <figure>
+        <p>
+          <i class="bar-official" aria-hidden="true" /> {w.caseAlert}{' '}
+          <q lang="en">From 5 PM this afternoon to 8 AM MST Thursday</q>
+        </p>
+        <div class="days" aria-hidden="true">
+          {w.caseDays.map((day) => (
+            <span key={day}>{day}</span>
+          ))}
+          <i class="bar-official" style={stretch(official)} />
+          <i class="bar-wrong" style={stretch(wrong)} />
+          <b style={{ left: across(official.sent) }}>{w.caseNow}</b>
+        </div>
+        <p>
+          <i class="bar-wrong" aria-hidden="true" /> {w.caseAi}{' '}
+          <q lang="en">from 5 p.m. Tuesday until 8 a.m. Wednesday</q>
+        </p>
+      </figure>
+      <div class="buttons">
+        <button type="button" onClick={() => onOpen(wrong.id)}>
+          {w.caseOpen}
+        </button>
+        <span class="soft">
+          {w.caseNobody} <a href={CASE_STUDY}>{w.caseStudy}</a>
+        </span>
+      </div>
+    </section>
+  );
+}
+
 type Texts = [official: string, rewrite: string];
 /** What the browser keeps for its Back button: whether the result was on the screen. The texts are never put there. */
 interface Kept {
@@ -590,19 +642,24 @@ interface Kept {
 interface EntryProps {
   w: W;
   texts: Texts;
+  /** The words of the desk, or nothing. */
+  list: string;
   problem: string;
   onTexts: (texts: Texts) => void;
   onCompare: (official: string, rewrite: string) => void;
   onExample: (id: string) => void;
 }
 
-function Entry({ w, texts, problem, onTexts, onCompare, onExample }: EntryProps) {
+function Entry({ w, texts, list, problem, onTexts, onCompare, onExample }: EntryProps) {
+  // Who comes with texts, or with the words of their desk, knows what the page is for and gets the boxes first.
+  const [isNew] = useState(() => !list && !texts.some((x) => x.trim()));
   const boxes = [useRef<HTMLTextAreaElement>(null), useRef<HTMLTextAreaElement>(null)] as const;
   const ready = texts.every((x) => x.trim());
   const put = (k: 0 | 1, value: string) => onTexts(k ? [texts[0], value] : [value, texts[1]]);
   return (
     <>
       <h1 class="hazard long">{w.title}</h1>
+      {isNew && <Case w={w} onOpen={onExample} />}
       <div class="lede">
         <p>{w.intro}</p>
         <p>{w.short}</p>
@@ -666,7 +723,7 @@ function Entry({ w, texts, problem, onTexts, onCompare, onExample }: EntryProps)
       </form>
       <section class="plain cases">
         <h2>{w.examples}</h2>
-        <Source w={w} />
+        <Source w={w} set={examples} />
         <ul>
           {examples.rewrites.map(({ id }) => (
             <li key={id}>
@@ -683,12 +740,14 @@ function Entry({ w, texts, problem, onTexts, onCompare, onExample }: EntryProps)
 }
 
 const exampleOf = (id: string): Texts | undefined => {
-  const found = examples.rewrites.find((r) => r.id === id);
-  return found && [examples.official.text, found.text];
+  for (const { official, rewrites } of SETS) {
+    const found = rewrites.find((r) => r.id === id);
+    if (found) return [official.text, found.text];
+  }
 };
 
-const isExample = ([official, rewrite]: Texts) =>
-  official === examples.official.text && examples.rewrites.some((r) => r.text === rewrite);
+const setOf = ([official, rewrite]: Texts) =>
+  SETS.find((s) => s.official.text === official && s.rewrites.some((r) => r.text === rewrite));
 
 /** "?words=advertencia,vigilancia,aviso" in the address: the words of the desk that sent this link or kept this bookmark. */
 const startingList = () => {
@@ -770,7 +829,7 @@ function Rewrite() {
           <PrinterMarks />
           {report ? (
             <Result
-              example={isExample(texts)}
+              example={setOf(texts)}
               report={report}
               w={w}
               t={t}
@@ -788,6 +847,7 @@ function Rewrite() {
             <Entry
               w={w}
               texts={texts}
+              list={list}
               problem={problem}
               onTexts={setTexts}
               onCompare={compare}
