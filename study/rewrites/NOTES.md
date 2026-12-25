@@ -15,3 +15,7 @@ What was added after the first call stands here, with the time and the reason. `
    the 15 short versions with a changed fact and 0 of 2 translations, and it marked 61 of 225 short versions and 52 of 238 translations in which the readers found nothing. Those numbers stay as they are. Now we mend it, and
    to know what the mending is worth on texts it was not mended with: **only the replies to the alerts with an odd number are looked at; those with an even number are the test**, on which the mended check
    runs once at the end. Until this note only the four totals had been seen, and the readers' findings for all alerts, but no mark of the check.
+5. **The test of the mended check (25 December 2026, 12:28 UTC).** One run on the 240 replies to the alerts with an even number, with commit 9a9517c (`mended.mjs even`, `mended-even.json`). Before anything was mended, the check
+   had marked 70 of the 229 of them in which the readers found nothing, and 6 of the 11 with a finding. Mended with the other half, it marks **40 of 229 (17%) and 5 of 11**. On the half it was mended with it is 0 of 234 and 3 of 6,
+   which shows how little such a number says. What the test turned up (times of day that belong to a second alert in the same text, forecasts by day, fathoms, "un segundo período") is being mended now. For that later version there
+   is no test on texts it has not seen, and we say so wherever we give numbers.

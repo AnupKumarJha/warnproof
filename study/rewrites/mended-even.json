@@ -1,0 +1,32 @@
+{
+  "half": "even",
+  "replies": 240,
+  "A": {
+    "first_run": {
+      "noticed": 6,
+      "overlooked": 4,
+      "marked_but_nothing_there": 39,
+      "nothing_there": 71
+    },
+    "mended": {
+      "noticed": 5,
+      "overlooked": 5,
+      "marked_but_nothing_there": 19,
+      "nothing_there": 91
+    }
+  },
+  "B": {
+    "first_run": {
+      "noticed": 0,
+      "overlooked": 1,
+      "marked_but_nothing_there": 31,
+      "nothing_there": 88
+    },
+    "mended": {
+      "noticed": 0,
+      "overlooked": 1,
+      "marked_but_nothing_there": 21,
+      "nothing_there": 98
+    }
+  }
+}
