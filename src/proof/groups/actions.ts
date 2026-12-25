@@ -178,7 +178,7 @@ export const actions: Group = {
     {
       id: 'do-a2',
       claim: '"Take cover in a substantial shelter" counts as an action.',
-      source: CAP('Appendix A.2, instruction'),
+      source: CAP('Appendix A.2, instruction: "TAKE COVER IN A SUBSTANTIAL SHELTER"'),
       expected: true,
       run: () =>
         hasAction(alertIn(file('oasis/a2-severe-thunderstorm.cap')).infos[0]?.instruction ?? '', 'en'),
@@ -186,7 +186,7 @@ export const actions: Group = {
     {
       id: 'do-goo',
       claim: 'Like another checker, we accept "Not Applicable" as the instruction of its test alert.',
-      source: GOOGLE('GoogleProfileTest.java, the Australian alert'),
+      source: GOOGLE('GoogleProfileTest.java, testValidate_recommendations, which loads australia.cap'),
       expected: 0,
       unit: 'marks about what to do',
       knownDifference:

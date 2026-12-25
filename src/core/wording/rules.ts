@@ -153,3 +153,8 @@ const BY_REASON: ReadonlyMap<string, RuleQuote> = new Map([
 
 export const ruleFor = (check: CheckId, reason?: string): RuleQuote =>
   (reason && BY_REASON.get(reason)) || BY_CHECK[check];
+
+/** Every quotation above, so that each can be looked up in its source. */
+export const everyRule = (): readonly RuleQuote[] => [
+  ...new Set([...Object.values(BY_CHECK), ...BY_REASON.values()]),
+];

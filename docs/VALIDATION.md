@@ -68,6 +68,19 @@ uv run --no-project --with gsm0338 python -I research/compare_national_tables.py
 80,000 random texts in ten languages: **0 differences** in messages with a national table, **0 differences** in
 broadcast pages. The second derivation was written by the same author as the first, which limits what it can catch.
 
+### Is what we cite where we say it is
+
+```
+node scripts/fetch-sources.mjs && npm run build:lib && node scripts/check-citations.mjs
+```
+
+The script opens the cited document and looks for the words, the page, the clause, the title or the test name given on the
+proof page and the rules page: 104 citations, all found. The first time it was needed, on 25 December 2026, it was not
+there yet: three rows named the wrong test, five gave a title that was not word for word, one pointed to the wrong section
+of the CAP standard, and one said 132 languages where the registry has 134. No expected value and no result was affected.
+The test suite now refuses a citation that was changed and not looked up again. Whether a passage supports the claim beside
+it is still our reading.
+
 ### Does the file pass the CAP 1.2 schema, against libxml2 with the official schema
 
 ```

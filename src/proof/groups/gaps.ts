@@ -126,7 +126,9 @@ export const blanks: Group = {
     {
       id: 'gap-shapes',
       claim: `The four blanks of the official flash flood text are found in nine other shapes: ${SHAPES.join(' ')}`,
-      source: FCC('Flash Flood Warning, English: SENDING AGENCY, LOCATION, TIME and URL, rewritten by us'),
+      source: FCC(
+        'Flash Flood Warning, English: "[SENDING AGENCY]", "[LOCATION]", "[TIME]" and "[URL]", rewritten by us',
+      ),
       expected: SHAPES.map(() => 4).join(' '),
       unit: 'blanks',
       run: () => SHAPES.map(inShape).join(' '),

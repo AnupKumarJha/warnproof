@@ -23,7 +23,12 @@ const shared = {
 await esbuild.build({
   ...shared,
   platform: 'neutral',
-  entryPoints: { index: 'src/core/index.ts', proof: 'src/proof/checks.ts', harness: 'src/proof/harness.ts' },
+  entryPoints: {
+    index: 'src/core/index.ts',
+    proof: 'src/proof/checks.ts',
+    harness: 'src/proof/harness.ts',
+    citations: 'src/proof/citations.ts',
+  },
   outdir: 'lib',
 });
 if (existsSync('src/cli/main.ts')) {

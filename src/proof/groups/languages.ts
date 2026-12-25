@@ -55,7 +55,7 @@ export const languages: Group = {
     {
       id: 'lang-registry',
       claim: 'Our table of which script a language uses never contradicts the registry.',
-      source: IANA('Suppress-Script fields of 132 languages'),
+      source: IANA('Suppress-Script fields of 134 languages'),
       expected: '0 conflicts, 102 languages covered',
       run: againstRegistry,
     },
@@ -87,7 +87,7 @@ export const languages: Group = {
     {
       id: 'lang-a4',
       claim: 'The missing child example holds two languages.',
-      source: CAP('Appendix A.4'),
+      source: CAP('Appendix A.4, "en-US" and "es-US"'),
       expected: 'en-US, es-US',
       run: () =>
         alertIn(file('oasis/a4-amber.cap'))

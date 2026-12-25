@@ -61,7 +61,7 @@ export const tables: Group = {
       'क'.repeat(155),
       1,
       'message',
-      'PDF page 56, single and concatenated lengths',
+      'Annex C.3, PDF page 57, "the maximum number of characters per single message to 155"',
       (t) => t.parts.length,
     ),
     hindi(
@@ -70,7 +70,7 @@ export const tables: Group = {
       `${'क'.repeat(150)}१`,
       1,
       'message',
-      'PDF page 57',
+      'Annex C.3, PDF page 57, "the maximum number of characters per single message to 152"',
       (t) => t.parts.length,
     ),
     hindi(
@@ -79,7 +79,7 @@ export const tables: Group = {
       'क',
       1,
       'place',
-      'Annex A.3.6, PDF page 45',
+      'Annex A.3.6, PDF page 45, "Hindi National Language Locking Shift Table"',
       (t) => t.units,
     ),
     hindi(
@@ -88,13 +88,15 @@ export const tables: Group = {
       '१',
       2,
       'places',
-      'Annex A.2.6, PDF page 33',
+      'Annex A.2.6, PDF page 33, "Hindi National Language Single Shift Table"',
       (t) => t.units,
     ),
     {
       id: 'tab-print',
       claim: 'Every character in our twenty tables is printed in the same table of the standard.',
-      source: TS038('Annex A.2 and A.3, read cell by cell with research/shift_tables.py'),
+      source: TS038(
+        'Annex A.2, PDF page 28, "National Language Single Shift Tables", and Annex A.3, PDF page 41, "National Language Locking Shift Tables", read cell by cell with research/shift_tables.py',
+      ),
       expected: 0,
       unit: 'characters not in print',
       knownDifference:

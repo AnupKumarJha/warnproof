@@ -6,7 +6,7 @@ import { alertIn, CFR, file } from '../material.ts';
 const phoneText = (id: string, name: string, limit: number): Check => ({
   id,
   claim: `The ${limit === 90 ? 'short' : 'long'} phone text of a real US warning keeps within ${limit} characters.`,
-  source: CFR('10.430', `Character limit of ${limit}`),
+  source: CFR('10.430', `"a maximum of ${limit} characters of alphanumeric text"`),
   expected: limit === 90 ? '72 of 90' : '251 of 360',
   unit: 'characters',
   run: () => {

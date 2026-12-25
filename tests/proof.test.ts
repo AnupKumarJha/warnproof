@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { groups } from '../src/proof/checks.ts';
+import { citationLines, citations } from '../src/proof/citations.ts';
 import { notInPrint } from '../src/proof/groups/tables.ts';
 import { basisLine, basisOf, lintChecks, runCheck } from '../src/proof/harness.ts';
 
@@ -53,6 +54,24 @@ describe('whose values the checks compare with', () => {
       expect(readFileSync(page, 'utf8'), page).not.toMatch(
         /every (?:check|line)[^.]*somebody else published|हर पंक्ति[^।]*किसी और का छपा/i,
       );
+  });
+});
+
+describe('the places cited in other publications', () => {
+  it('were all looked up in the cited file, word for word', () => {
+    // A line missing here was changed after the last run of scripts/check-citations.mjs. Run it again.
+    const found: string[] = JSON.parse(readFileSync('data/oracle/citations.json', 'utf8'));
+    expect(citationLines()).toEqual(found);
+  });
+  it('are in the test files of others that are kept here', () => {
+    const kept = citations().filter((c) => /^(?:testdata|sc|tg)\//.test(c.where));
+    expect(kept.length).toBeGreaterThan(6);
+    for (const { where, quotes } of kept) {
+      const [path = ''] = where.split(',');
+      const here = path.replace('testdata/', 'google/').replace(/^(sc|tg)\//, 'wmo/$1-');
+      const text = readFileSync(`data/fixtures/${here}`, 'utf8');
+      for (const q of quotes) expect(text, where).toContain(q);
+    }
   });
 });
 

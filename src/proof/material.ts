@@ -71,7 +71,7 @@ export const GOOGLE_FILES = from(
 );
 export const SEGMENTS = from(
   'Twilio, message-segment-calculator 1.3.1',
-  'https://github.com/TwilioDevEd/message-segment-calculator/blob/main/tests/index.test.js',
+  'https://github.com/TwilioDevEd/message-segment-calculator/blob/v1.3.1/tests/index.test.js',
 );
 export const TS038 = from(
   'ETSI TS 123 038 V18.0.0, alphabets',

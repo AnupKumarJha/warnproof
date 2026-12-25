@@ -53,7 +53,7 @@ export const placeAndTime: Group = {
       'oasis/a2-severe-thunderstorm.cap',
       63,
       'minutes',
-      CAP('Appendix A.2, sent 14:57, expires 16:00'),
+      CAP('Appendix A.2, sent "2003-06-17T14:57:00-07:00", expires "2003-06-17T16:00:00-07:00"'),
     ),
     lasts(
       'time-sc',
@@ -61,7 +61,7 @@ export const placeAndTime: Group = {
       'wmo/sc-valid.xml',
       6,
       'hours',
-      WMO('sc/valid.xml, effective 17:30, expires 23:30'),
+      WMO('sc/valid.xml, effective "2024-05-19T17:30:00+04:00", expires "2024-05-19T23:30:00+04:00"'),
     ),
     lasts(
       'time-tg',
@@ -69,12 +69,12 @@ export const placeAndTime: Group = {
       'wmo/tg-valid.xml',
       5,
       'hours',
-      WMO('tg/valid.xml, 17:00 to 22:00'),
+      WMO('tg/valid.xml, effective "2024-06-06T17:00:00+00:00", expires "2024-06-06T22:00:00+00:00"'),
     ),
     {
       id: 'time-order',
       claim: 'An alert that ends before it starts is marked.',
-      source: GOOGLE('CapValidatorTest.java, EFFECTIVE_NOT_AFTER_EXPIRES'),
+      source: GOOGLE('GoogleProfileTest.java, EFFECTIVE_NOT_AFTER_EXPIRES'),
       expected: true,
       run: () =>
         proofread(
@@ -103,7 +103,9 @@ export const placeAndTime: Group = {
     {
       id: 'place-closed',
       claim: 'The shape in the standard’s example has 5 points and is closed.',
-      source: CAP('Appendix A.2, polygon; rule in section 3.2.4'),
+      source: CAP(
+        'Appendix A.2, polygon "38.47,-120.14 38.34,-119.95 38.52,-119.74 38.62,-119.89 38.47,-120.14"',
+      ),
       expected: '5 points, no fault',
       run: () => {
         const polygon =
@@ -123,7 +125,7 @@ export const placeAndTime: Group = {
       'A shape with three points is marked.',
       '1,2 3,4 1,2',
       'shape.points',
-      CAP('Section 3.2.4, a minimum of 4 pairs'),
+      CAP('Section 3.2.4, polygon: "A minimum of 4 coordinate pairs MUST be present"'),
     ),
     {
       id: 'place-none',
@@ -141,7 +143,8 @@ export const placeAndTime: Group = {
       claim: '2600 in the height field means 792.48 metres, not 2,600.',
       source: {
         title: 'NIST SP 811, Appendix B, with CAP 1.2 section 3.2.4',
-        where: 'The height field is in feet; one foot is exactly 0.3048 m',
+        where:
+          'NIST: "1 ft = 0.3048 m". CAP, altitude: "The altitude measure is in feet above mean sea level"',
         url: 'https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors',
       },
       expected: 792.48,

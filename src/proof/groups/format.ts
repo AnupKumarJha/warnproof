@@ -45,25 +45,25 @@ export const format: Group = {
       'fmt-a1',
       'The standard’s homeland security example is valid.',
       'oasis/a1-homeland-security.cap',
-      CAP('Appendix A.1'),
+      CAP('Appendix A.1, "Homeland Security Advisory System Alert"'),
     ),
     valid(
       'fmt-a2',
       'The standard’s thunderstorm example is valid.',
       'oasis/a2-severe-thunderstorm.cap',
-      CAP('Appendix A.2'),
+      CAP('Appendix A.2, "Severe Thunderstorm Warning"'),
     ),
     valid(
       'fmt-a3',
       'The standard’s earthquake example is valid.',
       'oasis/a3-earthquake.cap',
-      CAP('Appendix A.3'),
+      CAP('Appendix A.3, "Earthquake Report (Update Message)"'),
     ),
     valid(
       'fmt-a4',
       'The standard’s missing child example, in two languages, is valid.',
       'oasis/a4-amber.cap',
-      CAP('Appendix A.4'),
+      CAP('Appendix A.4, "AMBER Alert (Multilingual Message)"'),
     ),
     valid(
       'fmt-wmo-sc',
@@ -89,7 +89,7 @@ export const format: Group = {
     {
       id: 'fmt-utc-z',
       claim: 'A time that ends in Z is refused, because the standard wants an offset such as -00:00.',
-      source: CAP('Section 3.3.2'),
+      source: CAP('Section 3.2.1, sent: "Alphabetic timezone designators such as ‘Z’ MUST NOT be used."'),
       expected: 'not valid',
       run: () =>
         isValid(australia((x) => x.replace(/(<cap:sent>)[^<]*/, '$12002-05-30T14:30:10Z')))
@@ -99,7 +99,7 @@ export const format: Group = {
     {
       id: 'fmt-utc-equal',
       claim: '09:30:10-05:00 and 14:30:10-00:00 are the same moment.',
-      source: CAP('Section 3.3.2, 2002-05-30'),
+      source: CAP('Section 3.3.2, "2002-05-30T09:30:10-05:00" and "2002-05-30T14:30:10-00:00"'),
       expected: 0,
       unit: 'seconds apart',
       run: () => (millis('2002-05-30T09:30:10-05:00') - millis('2002-05-30T14:30:10-00:00')) / 1000,
@@ -107,31 +107,31 @@ export const format: Group = {
     broken(
       'fmt-rule-id',
       'An identifier with a space in it breaks the standard, though the schema allows it.',
-      'Section 3.2.1, identifier: must not include spaces, commas or restricted characters',
+      'Section 3.2.1, identifier: "MUST NOT include spaces, commas or restricted characters"',
       (x) => x.replace(/(<cap:identifier>)/, '$1a b'),
     ),
     broken(
       'fmt-rule-sender',
       'So does a sender with a comma.',
-      'Section 3.2.1, sender: must not include spaces, commas or restricted characters',
+      'Section 3.2.1, sender: "MUST NOT include spaces, commas or restricted characters"',
       (x) => x.replace(/(<cap:sender>)/, '$1a,b'),
     ),
     broken(
       'fmt-rule-utc',
       'So does +00:00 for UTC.',
-      'Section 3.3.2: the zone for UTC must be written -00:00',
+      'Section 3.2.1, sent: "The timezone for UTC MUST be represented as ‘-00:00’."',
       (x) => x.replace(/(<cap:sent>)[^<]*/, '$12002-05-30T14:30:10+00:00'),
     ),
     broken(
       'fmt-rule-circle',
       'So does a circle without a radius.',
-      'Section 3.2.4, circle: a point, a space and a radius in kilometres',
+      'Section 3.2.4, circle: "followed by a space character and a radius value in kilometers"',
       (x) => x.replace(/(<\/cap:areaDesc>)/, '$1<cap:circle>32.9,-115.5</cap:circle>'),
     ),
     broken(
       'fmt-rule-private',
       'So does a private alert that names no address.',
-      'Section 3.2.1, addresses: required when scope is Private',
+      'Section 3.2.1, addresses: "Required when <scope> is ‘Private’"',
       (x) => x.replace(/(<cap:scope>)[^<]*/, '$1Private'),
     ),
     {
@@ -147,21 +147,21 @@ export const format: Group = {
     {
       id: 'fmt-lang-good',
       claim: 'Ten well-formed language labels are accepted.',
-      source: GOOGLE('CapValidatorTest.java, testLanguage'),
+      source: GOOGLE('CapValidatorTest.java, testInfoParseErrors'),
       expected: GOOD.length,
       run: () => GOOD.filter((tag) => isValid(withLanguage(tag))).length,
     },
     {
       id: 'fmt-lang-bad',
       claim: 'Four badly formed ones are refused.',
-      source: GOOGLE('CapValidatorTest.java, testLanguage'),
+      source: GOOGLE('CapValidatorTest.java, testInfoParseErrors'),
       expected: BAD.length,
       run: () => BAD.filter((tag) => !isValid(withLanguage(tag))).length,
     },
     {
       id: 'fmt-old',
       claim: 'An alert in version 1.1 of the format is named as an older one.',
-      source: GOOGLE_FILES('testdata/weather.cap, the namespace of its first tag'),
+      source: GOOGLE_FILES('testdata/weather.cap, "urn:oasis:names:tc:emergency:cap:1.1" in its first tag'),
       expected: 'older-version',
       run: () => readAlert(file('google/weather.cap')).faults[0]?.code ?? 'none',
     },

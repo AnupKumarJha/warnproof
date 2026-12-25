@@ -73,6 +73,9 @@ documents the work was checked against into `data/private/`, which is not commit
 | `oracle/segments.json`       | What `sms-segments-calculator` 1.3.1 (MIT, Twilio) answers for the 270 templates                                           | Facts from an MIT-licensed program                                                             |
 | `oracle/usual-script.json`   | The Suppress-Script field of the IANA registry                                                                             | IANA registry                                                                                  |
 
+`oracle/citations.json` is not a second opinion. It lists the places in other publications that the proof page and the
+rules page name, as they stood when `scripts/check-citations.mjs` last found every one of them in the cited file.
+
 | File                         | SHA-256                                                            |
 | ---------------------------- | ------------------------------------------------------------------ |
 | `oracle/printed-tables.json` | `7d15b05eeca66e1485462fbd59d9a52485bb4634b046824e2980b538c33a7201` |

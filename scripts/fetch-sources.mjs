@@ -1,11 +1,14 @@
 // Downloads the published documents this project was checked against, for anyone who wants to repeat the work.
 //   node scripts/fetch-sources.mjs [name ...]
 // Files go to data/private/, which git ignores: some of them may be read by everyone but not passed on.
-// Every file is compared with the SHA-256 of the copy we used on 24 December 2026.
+// Every file is compared with the SHA-256 of the copy we used on 24 and 25 December 2026.
+// Then `node scripts/check-citations.mjs` looks up every passage the proof page and the rules page name.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const ETSI = 'https://www.etsi.org/deliver/etsi_ts/123000_123099';
+const GOOGLE =
+  'https://raw.githubusercontent.com/google/cap-library/67dcf20373834725b15c5325a73f615d92a708fa/java/test/com/google/publicalerts/cap';
 const SOURCES = [
   {
     name: 'ts_123038v180000p.pdf',
@@ -49,6 +52,58 @@ const SOURCES = [
     url: 'https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry',
     sha256: '8e63b8727190f7cf5749eab38213958292d08d81da84efadf252ad2186aad113',
   },
+  {
+    name: 'CAP-v1.2-os.html',
+    about: 'OASIS, Common Alerting Protocol 1.2, the text of the standard',
+    url: 'https://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2-os.html',
+    sha256: 'f60183dc4f4bb587bac86902e84503ba99ca5ea59a481d11c23f3394ae29a2ac',
+  },
+  {
+    name: 'CapValidatorTest.java',
+    about: 'Google cap-library, tests of the validator (Apache-2.0)',
+    url: `${GOOGLE}/CapValidatorTest.java`,
+    sha256: 'd489d843a9fee7f241e415847b3e51a1c710610a616ffa57cb6103e194d1b613',
+  },
+  {
+    name: 'GoogleProfileTest.java',
+    about: 'Google cap-library, tests of the Google profile (Apache-2.0)',
+    url: `${GOOGLE}/profile/GoogleProfileTest.java`,
+    sha256: '873f148d7e64110086281926f8aecf6e90656a1ffba8505f15989b75560dc3e0',
+  },
+  {
+    name: 'index.test.js',
+    about: 'Twilio, tests of message-segment-calculator 1.3.1 (MIT)',
+    url: 'https://raw.githubusercontent.com/TwilioDevEd/message-segment-calculator/v1.3.1/tests/index.test.js',
+    sha256: '7372b0dcc9b7ec8de908d9590899b00c3fd7b9aa6c531d32320a59698b3ce086',
+  },
+  {
+    name: 'NIST.TN.1827.pdf',
+    about: 'NIST Technical Note 1827, on the wording of short alerts',
+    url: 'https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.1827.pdf',
+    sha256: '06de42e669051ae4d19a3f13ae30ac8fc44048a43c5afff9a6d0de53c2979926',
+  },
+  {
+    name: 'CAP_Alert_Elements.pdf',
+    about: 'WMO, CAP Alert Elements',
+    url: 'https://etrp.wmo.int/pluginfile.php/18132/mod_resource/content/1/CAP_Alert_Elements.pdf',
+    sha256: 'c67ee9c5d95d4aa06fa3d9fc41c50bc44854203d8639f21df2f7f57628e5c99d',
+  },
+  // These three are web pages with menus that change, so there is no checksum: check-citations.mjs looks for the words.
+  {
+    name: 'cfr-10.420.html',
+    about: 'United States, 47 CFR 10.420, the parts of a phone alert',
+    url: 'https://www.law.cornell.edu/cfr/text/47/10.420',
+  },
+  {
+    name: 'cfr-10.430.html',
+    about: 'United States, 47 CFR 10.430, its length',
+    url: 'https://www.law.cornell.edu/cfr/text/47/10.430',
+  },
+  {
+    name: 'nist-sp811-b.html',
+    about: 'NIST Guide to the SI, Appendix B, conversion factors',
+    url: 'https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors',
+  },
 ];
 
 const wanted = process.argv.slice(2);
@@ -62,8 +117,11 @@ for (const s of SOURCES.filter((x) => !wanted.length || wanted.includes(x.name))
       if (!answer.ok) throw new Error(`the server answered ${answer.status}`);
       writeFileSync(path, Buffer.from(await answer.arrayBuffer()));
     }
-    const same = createHash('sha256').update(readFileSync(path)).digest('hex') === s.sha256;
-    console.log(`${same ? 'same as ours   ' : 'DIFFERS from ours'}  ${s.name}  ${s.about}`);
+    const sum = createHash('sha256').update(readFileSync(path)).digest('hex');
+    const same = !s.sha256 || sum === s.sha256;
+    console.log(
+      `${!s.sha256 ? 'a live page    ' : same ? 'same as ours   ' : 'DIFFERS from ours'}  ${s.name}  ${s.about}`,
+    );
     if (!same) trouble++;
   } catch (e) {
     trouble++;
