@@ -3,7 +3,7 @@
  * it: no language tag with a region and no time in a local zone. And no file of today may quote it.
  */
 import { execFileSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
+import * as crypto from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
@@ -44,14 +44,31 @@ const PHRASES: Record<number, string[]> = {
   8: ['8e3e1b785415c34b'],
   13: ['2c4e5fc79793b9a6'],
 };
-const fingerprint = (words: string): string => createHash('sha256').update(words).digest('hex').slice(0, 16);
+/** Eleven million times for this repository, so the quick way where Node has it (from 20.12). */
+const sha256: (words: string) => string = crypto.hash
+  ? (words) => crypto.hash('sha256', words)
+  : (words) => crypto.createHash('sha256').update(words).digest('hex');
+const fingerprint = (words: string): string => sha256(words).slice(0, 16);
+
+/** The words of a text with one space between them, and where each begins. */
+function inARow(text: string): { row: string; from: number[] } {
+  const words = text.match(/[\p{L}\p{N}]+/gu) ?? [];
+  const from = [0];
+  for (const word of words) from.push((from.at(-1) as number) + word.length + 1);
+  return { row: words.join(' '), from };
+}
 function quotes(text: string, phrases = PHRASES): boolean {
-  const as = [text, text.toLowerCase()].map((t) => t.match(/[\p{L}\p{N}]+/gu) ?? []);
-  return Object.entries(phrases).some(([length, prints]) =>
-    as.some((words) =>
-      words.some((_, k) => prints.includes(fingerprint(words.slice(k, k + Number(length)).join(' ')))),
-    ),
-  );
+  const [as, small] = [inARow(text), inARow(text.toLowerCase())];
+  const phrase = ({ row, from }: typeof as, k: number, length: number) =>
+    k + length < from.length ? row.slice(from[k], (from[k + length] as number) - 1) : undefined;
+  return Object.entries(phrases).some(([n, prints]) => {
+    const holds = (words: string | undefined) => words !== undefined && prints.includes(fingerprint(words));
+    for (let k = 0; k < Math.max(as.from.length, small.from.length); k++) {
+      const [one, two] = [phrase(as, k, Number(n)), phrase(small, k, Number(n))];
+      if (holds(one) || (two !== one && holds(two))) return true;
+    }
+    return false;
+  });
 }
 
 describe('the opening example', () => {
@@ -76,7 +93,7 @@ describe('the opening example', () => {
       .filter((f) => !/\.(png|woff2|mp4)$/.test(f) && existsSync(f))
       .filter((f) => quotes(readFileSync(f, 'utf8')));
     expect(quoting).toEqual([]);
-  });
+  }, 240_000); // It reads every file, and a build machine is several times slower than a laptop.
   it('says of itself that it is invented', () => {
     const example = readFileSync('data/examples/landslide.cap', 'utf8');
     expect(example).toContain('This alert is invented. Every slip in it was seen in a real one.');
