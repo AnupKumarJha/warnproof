@@ -1,6 +1,6 @@
 /** Languages, scripts, months and kinds of blank as people say them, in English and Hindi. */
 import { primary, type Script } from '../language.ts';
-import { clockIn } from '../time.ts';
+import { clockIn, isUtc, offsetOf, offsetText } from '../time.ts';
 import type { InterfaceLanguage } from '../types.ts';
 
 type Names = Record<InterfaceLanguage, string>;
@@ -82,11 +82,20 @@ export const kindNames = (kinds: string, language: InterfaceLanguage): string =>
     .map((k) => KINDS.get(k)?.[language] ?? k)
     .join(', ');
 
-/** "18:00 on 4 July", in the time zone the file uses. Text that is not a time comes back unchanged. */
+/** "UTC", or "UTC+05:30" for a clock that runs ahead of it. */
+export const zoneName = (time: string): string => (isUtc(time) ? 'UTC' : `UTC${offsetText(offsetOf(time))}`);
+
+/**
+ * "17:30 UTC on 4 July", by the clock the file uses. The zone is always named, because a file in UTC looks like local time
+ * and is hours away from it. Text that is not a time comes back unchanged.
+ */
 export function momentName(time: string, language: InterfaceLanguage = 'en'): string {
   const c = clockIn(time);
   if (!c) return time;
   const clock = `${String(c.hour).padStart(2, '0')}:${String(c.minute).padStart(2, '0')}`;
   const month = MONTHS[language][c.month - 1] ?? '';
-  return language === 'hi' ? `${c.day} ${month}, ${clock} बजे` : `${clock} on ${c.day} ${month}`;
+  const zone = zoneName(time);
+  return language === 'hi'
+    ? `${c.day} ${month}, ${clock} बजे (${zone})`
+    : `${clock} ${zone} on ${c.day} ${month}`;
 }

@@ -26,16 +26,27 @@ export function millis(time: string | undefined): number {
 
 const pad = (n: number): string => String(n).padStart(2, '0');
 
+/** "+05:30" for 330. UTC is "-00:00", as CAP wants it. */
+export const offsetText = (minutes: number): string =>
+  `${minutes > 0 ? '+' : '-'}${pad(Math.floor(Math.abs(minutes) / 60))}:${pad(Math.abs(minutes) % 60)}`;
+
+function write(moment: number, minutes: number, zone = offsetText(minutes)): string {
+  const d = new Date(moment + minutes * 60_000);
+  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}T${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())}${zone}`;
+}
+
 /** The same moment moved by some hours, written with the same offset. Undefined when the time cannot be read. */
 export function addHours(time: string, hours: number): string | undefined {
   const start = millis(time);
   if (Number.isNaN(start)) return undefined;
-  const offset = /([+-])(\d\d):?(\d\d)$/.exec(time.trim());
-  const minutes = offset ? (offset[1] === '-' ? -1 : 1) * (Number(offset[2]) * 60 + Number(offset[3])) : 0;
-  const d = new Date(start + hours * 3_600_000 + minutes * 60_000);
-  const zone =
-    minutes === 0 && offset?.[1] !== '+' ? '-00:00' : `${offset?.[1]}${offset?.[2]}:${offset?.[3]}`;
-  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}T${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())}${zone}`;
+  const zone = /[+]00:00$/.exec(time.trim())?.[0];
+  return write(start + hours * 3_600_000, offsetOf(time), zone);
+}
+
+/** The same moment as a clock shows it that many minutes ahead of UTC. Undefined when the time cannot be read. */
+export function inZone(time: string, minutes: number): string | undefined {
+  const moment = millis(time);
+  return Number.isNaN(moment) ? undefined : write(moment, minutes);
 }
 
 /** Hour, minute, day and month as the file writes them, in the file's own time zone. */
@@ -55,6 +66,12 @@ export function offsetOf(time: string): number {
   const offset = /([+-])(\d\d):?(\d\d)$/.exec(time.trim());
   return offset ? (offset[1] === '-' ? -1 : 1) * (Number(offset[2]) * 60 + Number(offset[3])) : 0;
 }
+
+/**
+ * Is this time written in UTC? Then it does not say what the clock on the wall shows. "+00:00" counts as UTC too, because
+ * files that mean UTC often write it that way.
+ */
+export const isUtc = (time: string): boolean => /(?:[+-]00:?00|Z)$/.test(time.trim());
 
 /** What the clock on the wall shows at this moment, as if it were UTC: in the zone the time is written in, or in UTC. */
 export const wallClock = (time: string, inUtc: boolean): number =>
@@ -96,23 +113,34 @@ export function statedHours(text: string): StatedHours | undefined {
   return { hours, from: m.index, to, text: text.slice(m.index, to) };
 }
 
-const MONTH = 'jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec';
-/** Anything that answers "when": a clock time, a date, a day, "tonight", "next 3 hours". */
+const MONTH =
+  '(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:em[a-z]+)?|oct(?:o?b[a-z]+)?|nov(?:em[a-z]+)?|dec(?:em[a-z]+)?)';
+/** Whole Hindi words only: "कल" is also inside "निकलें" (go out), and "रात" inside "गुजरात". */
+const HINDI_TIMES =
+  'घंट[\\p{L}\\p{M}]*|घण्ट[\\p{L}\\p{M}]*|मिनट[\\p{L}\\p{M}]*|दिनों|आज|कल|सुबह|शाम|दोपहर|रात|रातभर|बजे|(?:सोम|मंगल|बुध|गुरु|शुक्र|शनि|रवि)वार|' +
+  'जनवरी|फ़रवरी|फरवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितंबर|सितम्बर|अक्टूबर|अक्तूबर|नवंबर|नवम्बर|दिसंबर|दिसम्बर';
+/**
+ * Anything that answers "when": a clock time, a date, a day, "tonight", "next 3 hours". Words that only say how fast to
+ * act (now, immediately, तुरंत, तत्काल) are no answer: a message read hours later still says "now".
+ */
 const TIME_WORDS = [
-  /\b\d{1,2}(?:[:.]\d\d)?\s?(?:am|pm|hrs?|hours?|h|IST|UTC|GMT|LT|local time)\b/i,
+  /\b\d{1,2}(?:[:.]\d\d)?\s?(?:am|pm|hrs?|hours?|h|mins?|minutes?|days?|IST|UTC|GMT|LT|local time)\b/i,
   /\b\d{1,2}:\d\d\b/,
   /\b\d{4}\s?(?:hrs?|hours|UTC|IST|LT)\b/i,
-  /\b(?:today|tonight|tomorrow|now|immediately|overnight|midnight|noon|this (?:morning|afternoon|evening|week|weekend)|mon|tues|wednes|thurs|fri|satur|sun)(?:day)?\b/i,
-  /\bnext \w+ (?:hours?|days?)\b/i,
-  new RegExp(`\\b\\d{1,2}(?:st|nd|rd|th)?\\s+(?:${MONTH})`, 'i'),
-  new RegExp(`\\b(?:${MONTH})\\w*\\.?\\s+\\d{1,2}`, 'i'),
+  /\b(?:today|tonight|tomorrow|overnight|midnight|noon|this (?:morning|afternoon|evening|week|weekend)|(?:mon|tues|wednes|thurs|fri|satur|sun)day)\b/i,
+  // Short names of days need a number or a small word beside them: "stay out of the sun" is no day.
+  /\b(?:(?:until|till|on|by|from)\s+(?:mon|tues?|wed|thu(?:rs?)?|fri|sat|sun)\b|(?:mon|tues?|wed|thu(?:rs?)?|fri|sat|sun)[.,]?\s+\d)/i,
+  /\bnext \w+ (?:hours?|days?|minutes?)\b/i,
+  new RegExp(`\\b\\d{1,2}(?:st|nd|rd|th)?\\s+(?:of\\s+)?${MONTH}\\b`, 'i'),
+  new RegExp(`\\b${MONTH}\\.?\\s+\\d{1,2}`, 'i'),
   /\d{1,4}[/-]\d{1,2}[/-]\d{1,4}/,
-  /घंट|घण्ट|आज|कल|सुबह|शाम|रात|बजे|तुरंत|तत्काल|दिनों/,
-  /ਘੰਟ|ਅੱਜ|ਸਵੇਰ|ਰਾਤ/,
+  new RegExp(`(?<![\\p{L}\\p{M}])(?:${HINDI_TIMES})(?![\\p{L}\\p{M}])`, 'u'),
+  /ਘੰਟ|(?<![\p{L}\p{M}])(?:ਅੱਜ|ਸਵੇਰੇ?|ਰਾਤ)(?![\p{L}\p{M}])/u,
 ];
 
 export function hasTime(text: string): boolean {
-  const plain = latinDigits(text);
+  // The dot in फ़रवरी can be typed as a sign of its own. One spelling for both.
+  const plain = latinDigits(text).normalize('NFC');
   if (TIME_WORDS.some((pattern) => pattern.test(plain))) return true;
   // "18.30" is a time. "3.50 m", "42.75" and "25.61,85.14" are not.
   for (const m of plain.matchAll(/(?<![\d.,-])(\d{1,2})\.(\d\d)(?![\d.]|,\d)/g))

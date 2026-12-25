@@ -200,7 +200,7 @@ export const en = {
   },
   'time.none': {
     note: 'Until when? The phone text gives no time.',
-    detail: 'We found no hour, day or date in it.',
+    detail: 'We found no hour, day or date in it. "Now" says how fast to act, not how long it lasts.',
     why: 'A text message can arrive hours late. Without a time the reader cannot tell if it still counts.',
     repair: 'Say when it starts or ends in the words themselves.',
   },

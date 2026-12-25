@@ -27,7 +27,7 @@ export {
 } from './proofread.ts';
 export { guessLanguage, readAlert } from './read.ts';
 export { validDate } from './structure.ts';
-export { addHours, clockIn, statedHours } from './time.ts';
+export { addHours, clockIn, inZone, isUtc, offsetOf, offsetText, statedHours } from './time.ts';
 export * from './types.ts';
 export { type StatedEnd, statedEnds } from './until.ts';
 export { FOOT, type FootWords } from './wording/foot.ts';
@@ -40,4 +40,5 @@ export {
   notChecked,
   type RuleQuote,
   ruleFor,
+  zoneName,
 } from './wording/index.ts';

@@ -131,3 +131,56 @@ it('a height, a sum or a pair of coordinates is not a time', () => {
     'ask time.none',
   ]);
 });
+
+describe('"until when?" is asked', () => {
+  const asked = (text: string) => reasons(text, 'WHEN-1');
+  it('when the words only say how fast to act', () => {
+    for (const text of [
+      'Flash flood in Rampur. Move to higher ground now. District Disaster Management Authority',
+      'SDMA: Flood in Araria. Leave immediately.',
+      'ज़िला आपदा प्रबंधन प्राधिकरण: रामपुर में बाढ़। तुरंत ऊँची जगह पर जाएँ।',
+      'ज़िला आपदा प्रबंधन प्राधिकरण: रामपुर में बाढ़। तत्काल ऊँची जगह पर जाएँ।',
+    ])
+      expect(asked(text), text).toEqual(['ask time.none']);
+    expect(
+      reasons(cap({ headline: 'District Office Araria: Flood in Araria. Move away now.' }), 'WHEN-1'),
+    ).toEqual(['ask time.none']);
+  });
+  it('when the name of a day or a month is only inside another word', () => {
+    for (const text of [
+      'ज़िला आपदा प्रबंधन प्राधिकरण: रामपुर में बाढ़। घर से बाहर न निकलें।',
+      'राज्य आपदा प्रबंधन प्राधिकरण: गुजरात में बाढ़। ऊँची जगह पर जाएँ।',
+      'Health Department: Heat wave in Rampur. Stay out of the sun.',
+      'SDMA: Flood in Araria. 20 marooned villages. Move away.',
+    ])
+      expect(asked(text), text).toEqual(['ask time.none']);
+  });
+  it('and not when they give a clock time, a date, a day or a length of time', () => {
+    for (const when of [
+      'until 6 pm',
+      'until 18:00',
+      'on 4 July',
+      'until Sept 4',
+      'on Sunday',
+      'until Sun',
+      'tonight',
+      'today',
+      'for the next 3 hours',
+      'within 45 minutes',
+      'for 2 days',
+    ])
+      expect(asked(`SDMA: Flood in Araria ${when}. Move to higher ground now.`), when).toEqual([]);
+    for (const when of [
+      'शाम 6 बजे तक',
+      'आज',
+      'कल सुबह',
+      'अगले तीन घंटों में',
+      'रविवार को',
+      '4 जुलाई तक',
+      '4 फ़रवरी तक',
+      '4 फ़रवरी तक'.normalize('NFD'),
+      '4 \u092b\u093c\u0930\u0935\u0930\u0940 तक',
+    ])
+      expect(asked(`राज्य आपदा प्रबंधन प्राधिकरण: अररिया में ${when} बाढ़। तुरंत ऊँची जगह पर जाएँ।`), when).toEqual([]);
+  });
+});

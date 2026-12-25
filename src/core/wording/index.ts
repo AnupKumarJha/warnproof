@@ -2,10 +2,10 @@
 import type { CheckId, InterfaceLanguage, Mark } from '../types.ts';
 import { type Entry, en, notCheckedEn, type Reason } from './en.ts';
 import { hi, notCheckedHi } from './hi.ts';
-import { kindNames, languageName, momentName, scriptName } from './names.ts';
+import { kindNames, languageName, momentName, scriptName, zoneName } from './names.ts';
 import { type RuleQuote, ruleFor } from './rules.ts';
 
-export { languageName, momentName, type RuleQuote, ruleFor };
+export { languageName, momentName, type RuleQuote, ruleFor, zoneName };
 
 export const WORDS: Record<InterfaceLanguage, Record<Reason, Entry>> = { en, hi };
 

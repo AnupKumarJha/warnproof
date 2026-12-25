@@ -3,7 +3,7 @@
  * Nothing here reads a clock. Hours without am or pm stay open to both halves of the day.
  */
 import { latinDigits } from './digits.ts';
-import { clockIn, dayNumber, isUnit, offsetOf, wallClock } from './time.ts';
+import { clockIn, dayNumber, isUnit, isUtc, offsetOf, wallClock } from './time.ts';
 
 export interface StatedEnd {
   from: number;
@@ -248,7 +248,7 @@ export function agrees(end: StatedEnd, time: string): boolean | undefined {
   const file = wallClock(time, end.utc);
   if (Number.isNaN(file) || end.impossible) return undefined;
   // A file in UTC does not say what the clock on the wall shows.
-  if (!end.utc && /[+-]00:?00$|Z$/.test(time.trim())) return undefined;
+  if (!end.utc && isUtc(time)) return undefined;
   if (end.zone !== undefined && end.zone * 60 !== offsetOf(time)) return undefined;
   if (end.minutes.length) return meanings(end, file).some((t) => Math.abs(t - file) < CLOSE * MINUTE);
   const day = Date.UTC(end.year ?? new Date(file).getUTCFullYear(), (end.month ?? 1) - 1, end.day);

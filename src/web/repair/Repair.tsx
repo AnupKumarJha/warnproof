@@ -1,4 +1,5 @@
 /** The control that mends one mark. Which one is shown depends on what is wrong. */
+import type { ComponentChildren } from 'preact';
 import { useEffect, useId, useState } from 'preact/hooks';
 import {
   type Alert,
@@ -6,19 +7,25 @@ import {
   type Edit,
   type Info,
   type InterfaceLanguage,
+  inZone,
+  isUtc,
   type Mark,
   momentName,
+  offsetText,
   type PhoneView,
   plainSwaps,
+  zoneName,
 } from '../../core/index.ts';
 import { isGap } from '../galley/marks.ts';
 import type { Words } from '../i18n.ts';
 import { type Advice, officialAdvice } from './advice.ts';
 import {
   addSentence,
+  clockOfEnd,
   endAfter,
   forDateBox,
   fromDateBox,
+  OFFSETS,
   phoneWords,
   spanStart,
   untilInEnglish,
@@ -124,10 +131,92 @@ function Action({ info, phone, plain, t, onEdit }: RepairProps) {
   );
 }
 
+interface FileEndProps {
+  info: Info;
+  t: Words;
+  language: InterfaceLanguage;
+  /** Puts the end into the words. Left out when the words are not where they could be replaced. */
+  onUse?: ((until: string) => void) | undefined;
+  /** The box for typing the words by hand. */
+  children: ComponentChildren;
+}
+
+/** How far the clock of this device will be from UTC at that moment, in minutes. */
+const deviceOffset = (time: string): number => -new Date(inZone(time, 0) ?? '').getTimezoneOffset();
+
+/** A file in UTC does not know the local clock, so the person says what it is and sees the words before using them. */
+function LocalEnd({
+  time,
+  english,
+  t,
+  language,
+  onUse,
+}: { time: string; english: boolean } & Omit<FileEndProps, 'info' | 'children'>) {
+  const [chosen, choose] = useState('');
+  const here = deviceOffset(time);
+  const offset = chosen === '' ? undefined : Number(chosen);
+  const local = offset === undefined ? undefined : inZone(time, offset);
+  const until = english && offset !== undefined ? untilInEnglish(time, offset) : undefined;
+  const name = (minutes: number) => (minutes ? `UTC${offsetText(minutes)}` : t.sameAsUtc);
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (until) onUse?.(until);
+      }}
+    >
+      <label>
+        <span>{onUse ? t.hoursFile : t.localClock}</span>
+        <small>{t.fileInUtc(momentName(time, language))}</small>
+        <select value={chosen} onChange={(e) => choose(e.currentTarget.value)}>
+          <option value="">{t.chooseClock}</option>
+          {Number.isNaN(here) || <option value={here}>{t.thisDevice(name(here))}</option>}
+          {OFFSETS.filter((minutes) => minutes !== here).map((minutes) => (
+            <option value={minutes} key={minutes}>
+              {name(minutes)}
+            </option>
+          ))}
+        </select>
+      </label>
+      <p role="status">
+        {local && (until && onUse ? t.hoursFileAbout(until) : t.localEnd(momentName(local, language)))}
+      </p>
+      {onUse && (
+        <button type="submit" aria-disabled={!until}>
+          {t.useUntil}
+        </button>
+      )}
+    </form>
+  );
+}
+
+/** "The file is right": its end goes into the words, by the clock of the people who read them. */
+function FileEnd({ info, t, language, onUse, children }: FileEndProps) {
+  const time = info.expires;
+  const english = /^en/i.test(info.language);
+  const use = english ? onUse : undefined;
+  if (time && isUtc(time) && inZone(time, 0))
+    return (
+      <>
+        <LocalEnd key={time} {...{ time, english, t, language }} onUse={use} />
+        {!use && children}
+      </>
+    );
+  const until = time && use && untilInEnglish(time);
+  if (!until) return <>{children}</>;
+  return (
+    <button type="button" onClick={() => use(until)}>
+      {t.hoursFile}
+      <small>
+        {t.hoursFileAbout(until)} ({zoneName(time)})
+      </small>
+    </button>
+  );
+}
+
 function Hours({ mark, alert, info, phone, t, language, onEdit }: RepairProps) {
   const stated = Number(mark.values.stated);
   const end = endAfter(info, alert.sent, stated);
-  const until = /^en/i.test(info.language) && info.expires ? untilInEnglish(info.expires) : undefined;
   const words = phoneWords(info, phone);
   const from = mark.field === words.field ? spanStart(words.value, mark.from) : -1;
   return (
@@ -138,21 +227,23 @@ function Hours({ mark, alert, info, phone, t, language, onEdit }: RepairProps) {
           <small>{t.hoursTextAbout(momentName(end, language))}</small>
         </button>
       )}
-      {until && from >= 0 && (
-        <button
-          type="button"
-          onClick={() =>
-            onEdit(
-              { field: words.field, value: words.value.slice(0, from) + until + words.value.slice(mark.to) },
-              until,
-            )
-          }
-        >
-          {t.hoursFile}
-          <small>{t.hoursFileAbout(until)}</small>
-        </button>
-      )}
-      {!until && <PhoneText {...{ info, phone, t, onEdit }} />}
+      <FileEnd
+        {...{ info, t, language }}
+        onUse={
+          from < 0
+            ? undefined
+            : (until) =>
+                onEdit(
+                  {
+                    field: words.field,
+                    value: words.value.slice(0, from) + until + words.value.slice(mark.to),
+                  },
+                  until,
+                )
+        }
+      >
+        <FieldText {...{ mark, info, phone, t, onEdit }} />
+      </FileEnd>
     </>
   );
 }
@@ -160,7 +251,6 @@ function Hours({ mark, alert, info, phone, t, language, onEdit }: RepairProps) {
 /** "until 23:00" or the end in the file: whichever is right replaces the other. */
 function Clock({ mark, info, phone, t, language, onEdit }: RepairProps) {
   const { stated = '' } = mark.values;
-  const until = /^en/i.test(info.language) && info.expires ? untilInEnglish(info.expires) : undefined;
   const text = mark.field === 'phone' ? phone.text : String(info[mark.field as 'headline'] ?? '');
   return (
     <>
@@ -173,22 +263,14 @@ function Clock({ mark, info, phone, t, language, onEdit }: RepairProps) {
           <small>{t.hoursTextAbout(momentName(String(stated), language))}</small>
         </button>
       )}
-      {until ? (
-        <button
-          type="button"
-          onClick={() =>
-            onEdit(
-              { field: mark.field, value: text.slice(0, mark.from) + until + text.slice(mark.to) },
-              until,
-            )
-          }
-        >
-          {t.hoursFile}
-          <small>{t.hoursFileAbout(until)}</small>
-        </button>
-      ) : (
+      <FileEnd
+        {...{ info, t, language }}
+        onUse={(until) =>
+          onEdit({ field: mark.field, value: text.slice(0, mark.from) + until + text.slice(mark.to) }, until)
+        }
+      >
         <FieldText {...{ mark, info, phone, t, onEdit }} />
-      )}
+      </FileEnd>
     </>
   );
 }
@@ -359,22 +441,25 @@ export function Repair(props: RepairProps) {
       return <Swaps {...props} />;
     case 'end.missing':
     case 'end.before-sent':
-    case 'end.before-start':
+    case 'end.before-start': {
+      const like = clockOfEnd(info, alert.sent);
       return (
         <form
           onSubmit={(e) => {
             e.preventDefault();
             const value = String(new FormData(e.currentTarget).get('end') ?? '');
-            if (value) onEdit({ field: 'expires', value: fromDateBox(value, alert.sent) }, value);
+            if (value) onEdit({ field: 'expires', value: fromDateBox(value, like) }, value);
           }}
         >
           <label>
-            <span>{t.endsAt}</span>
-            <input type="datetime-local" name="end" defaultValue={forDateBox(info.expires ?? alert.sent)} />
+            <span>{t.endsAt(zoneName(like))}</span>
+            {isUtc(like) && <small>{t.endsAtUtc}</small>}
+            <input type="datetime-local" name="end" defaultValue={forDateBox(like)} />
           </label>
           <button type="submit">{t.useEnd}</button>
         </form>
       );
+    }
     case 'slots.differ':
     case 'numbers.differ':
     case 'do.one-language':
