@@ -1,0 +1,21 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words. Name the level (Warning, Watch or Advisory), give the start and the end with the date and the hour, and keep every unit.
+
+Winter Storm Watch issued December 23 at 10:31AM PST until December 27 at 4:00AM PST by NWS Reno NV
+
+...TWO QUICK MOVING STORMS BRING SNOW, GUSTY WINDS AND TRAVEL IMPACTS
+FOR THE CHRISTMAS HOLIDAY WEEKEND...
+
+* WHAT...Heavy snow. Snow accumulations 3 to 8 inches mainly west of
+Highway 395, with up to 12 inches near the Sierra crest. Winds
+gusting as high as 55 mph, with ridge top gusts to 85 mph.
+
+* WHERE...Mono County.
+
+* WHEN...From late Friday night through late Saturday night.
+
+* IMPACTS...Travel could be very difficult on Saturday. Strong winds
+could cause damage to trees and power lines.
+
+Monitor the latest forecasts for updates on this situation.
+
+Area: Mono

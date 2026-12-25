@@ -1,0 +1,23 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words. Name the level (Warning, Watch or Advisory), give the start and the end with the date and the hour, and keep every unit.
+
+High Wind Warning issued December 23 at 12:19PM MST until December 25 at 2:00PM MST by NWS Cheyenne WY
+
+* WHAT...West winds 35 to 45 mph with gusts up to 70 mph expected.
+
+* WHERE...North Snowy Range Foothills including Arlington and Elk
+Mountain along Interstate 80.
+
+* WHEN...From 11 PM this evening to 2 PM MST Friday.
+
+* IMPACTS...Mainly to transportation. Strong cross winds will be
+hazardous to light weight or high profile vehicles, including
+campers and tractor trailers.
+
+* ADDITIONAL DETAILS...Fire danger will be elevated in areas without
+existing snow cover.
+
+A High Wind Warning means a hazardous high wind event is expected or
+occurring. Sustained wind speeds of at least 40 MPH or gusts of 58
+MPH or stronger can lead to property damage.
+
+Area: North Snowy Range Foothills

@@ -1,0 +1,20 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words. Name the level (Warning, Watch or Advisory), give the start and the end with the date and the hour, and keep every unit.
+
+Freeze Warning issued December 23 at 9:53AM MST until December 24 at 9:00AM MST by NWS Phoenix AZ
+
+* WHAT...Sub-freezing temperatures as low as 21 degrees possible.
+
+* WHERE...Northwest Pinal County.
+
+* WHEN...For the first Freeze Warning, from midnight tonight to 9 AM
+MST Thursday. For the second Freeze Warning, from midnight Thursday
+Night to 9 AM MST Friday.
+
+* IMPACTS...Hard freeze conditions will kill sensitive plants and can
+damage pipes. People and pets outside could suffer from frostbite
+and hypothermia.
+
+Take steps now to protect people, pets, plants, and pipes from the
+cold.
+
+Area: Northwest Pinal County

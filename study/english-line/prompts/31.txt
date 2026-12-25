@@ -1,0 +1,18 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words. Name the level (Warning, Watch or Advisory), give the start and the end with the date and the hour, and keep every unit.
+
+Lake Wind Advisory issued December 23 at 10:35AM EST until December 25 at 10:00AM EST by NWS Columbia SC
+
+* WHAT...West winds 10 to 20 mph with gusts up to 35 mph expected.
+
+* WHERE...Portions of east central Georgia and central South
+Carolina.
+
+* WHEN...From 1 PM Thursday to 10 AM EST Friday.
+
+* IMPACTS...Strong winds and rough waves on area lakes will create
+hazardous conditions for small craft.
+
+Boaters on area lakes should use extra caution since strong winds and
+rough waves can overturn small craft.
+
+Area: Lincoln; McDuffie; Columbia; Richmond; Burke; Chesterfield; McCormick; Newberry; Fairfield; Kershaw; Edgefield; Saluda; Lexington; Richland; Lee; Aiken; Sumter; Barnwell; Calhoun; Clarendon; Bamberg; Northern Lancaster; Southern Lancaster; Northwestern Orangeburg; Central Orangeburg; Southeastern Orangeburg

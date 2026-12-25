@@ -1,0 +1,25 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words. Name the level (Warning, Watch or Advisory), give the start and the end with the date and the hour, and keep every unit.
+
+Winter Storm Warning issued December 23 at 11:42AM PST until December 25 at 4:00AM PST by NWS Medford OR
+
+* WHAT...Heavy snow possible above 3500 ft. Total snow accumulations
+between 8 and 14 inches possible. Winds could gust as high as 50
+mph with low visibility possible in blowing snow.
+
+* WHERE...Areas above 3500 feet in western Siskiyou County. In
+addition to area peaks and ridgelines, this includes Interstate 5
+south of Weed, Highway 89, and Sawyers Bar Road west of Etna. This
+includes the communities of Mount Shasta City, Dunsmuir, and
+McCloud.
+
+* WHEN...From 4 AM Thursday to 4 AM PST Friday.
+
+* IMPACTS...Travel could be very difficult to impossible. The
+hazardous conditions will impact the Thursday morning and evening
+commutes. Gusty winds could bring down tree branches.
+
+If you must travel, keep an extra flashlight, food, and water in your
+vehicle in case of an emergency. The latest road conditions for the
+state you are calling from can be obtained by calling 5 1 1.
+
+Area: Western Siskiyou County; South Central Siskiyou County; North Central and Southeast Siskiyou County

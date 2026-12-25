@@ -1,0 +1,43 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words. Name the level (Warning, Watch or Advisory), give the start and the end with the date and the hour, and keep every unit.
+
+Flood Warning issued December 23 at 12:31PM EST until December 26 at 10:00AM EST by NWS Boston/Norton MA
+
+...The National Weather Service in Norton has issued a Flood Warning
+for the following rivers in Massachusetts...Connecticut...
+
+Connecticut River At Montague affecting Hampshire and Franklin
+Counties.
+
+Connecticut River At Northampton affecting Hampshire and Hampden
+Counties.
+
+Connecticut River At Thompsonville affecting Hartford and Hampden
+Counties.
+
+Connecticut River At Hartford affecting Hartford and Middlesex
+Counties.
+
+For the Connecticut River...including Montague, Northampton, Holyoke
+Dam, Holyoke, Springfield, Thompsonville, Hartford, Middle Haddam...
+Minor flooding is forecast.
+
+Additional information is available at www.weather.gov.
+
+The next statement will be issued Thursday morning at 700 AM EST.
+
+* WHAT...Minor flooding is forecast.
+
+* WHERE...Connecticut River at Montague.
+
+* WHEN...From Friday afternoon to Saturday morning.
+
+* ADDITIONAL DETAILS...
+- At 11:30 AM EST Wednesday the stage was 14.2 feet.
+- Bankfull stage is 28.0 feet.
+- Forecast...The river is expected to rise above flood stage Friday
+afternoon and continue rising to a crest of 30.0 feet early
+Saturday morning.
+- Flood stage is 28.0 feet.
+- http://www.weather.gov/safety/flood
+
+Area: Franklin, MA; Hampshire, MA

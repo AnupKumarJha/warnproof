@@ -1,0 +1,25 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words. Name the level (Warning, Watch or Advisory), give the start and the end with the date and the hour, and keep every unit.
+
+Hazardous Seas Warning issued December 23 at 12:52PM PST until December 25 at 4:00AM PST by NWS Medford OR
+
+* WHAT...South winds 30 to 40 kt with gusts up to 50 kt and very
+steep wind-driven seas 14 to 19 ft tonight. South winds increase
+to 35 to 45 kt with gusts up to 60 kt and seas build to 20 to 23
+ft overnight. Winds ease Saturday afternoon, but seas remain
+very steep and hazardous 16 to 21 ft at 14 seconds.
+
+* WHERE...All areas.
+
+* WHEN...For the Gale Warning, until 10 PM PST this evening. For
+the Storm Warning, from 10 PM this evening to 10 AM PST
+Thursday. For the Hazardous Seas Warning, from 10 AM Thursday
+to 4 AM PST Friday.
+
+* IMPACTS...Very strong winds and very steep seas could capsize or
+damage vessels. Bars will become hazardous and visibilities
+will be significantly reduced.
+
+Mariners should remain in port, alter course, and/or secure the
+vessel for very strong winds and very steep and hazardous seas.
+
+Area: Coastal waters from Florence to Cape Blanco OR out 10 nm; Coastal waters from Cape Blanco OR to Pt. St. George CA out 10 nm; Waters from Florence to Cape Blanco OR from 10 to 60 nm; Waters from Cape Blanco OR to Pt. St. George CA from 10 to 60 nm

@@ -1,0 +1,40 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words. Name the level (Warning, Watch or Advisory), give the start and the end with the date and the hour, and keep every unit.
+
+Coastal Flood Advisory issued December 23 at 2:00PM EST until December 24 at 12:00PM EST by NWS Mount Holly NJ
+
+* WHAT...Up to one foot of inundation above ground level
+expected in low-lying areas near shorelines and tidal
+waterways.
+
+* WHERE...In Delaware, Inland Sussex and Delaware Beaches. In
+New Jersey, Cape May and Atlantic Coastal Cape May.
+
+* WHEN...From 6 AM to noon EST Thursday.
+
+* IMPACTS...At this level, flooding begins on the most
+vulnerable roads in coastal and bayside communities, and along
+inland tidal waterways. Some partial or full road closures are
+possible.
+
+* ADDITIONAL DETAILS...As water levels increase into Little
+Assawoman Bay the upper portions of the Bay may experience
+higher impact flooding as the water is pushed onshore. In
+addition, the coastal flooding aspect of the storm will be
+impacted by the rainfall from the system potentially causing the
+flooding to worsen.
+
+A Coastal Flood Advisory means that minor tidal flooding is
+expected. Minor tidal flooding often results in some road
+closures. Usually, the most vulnerable roadways will flood.
+
+Do not leave your vehicle at a location that is prone to tidal
+flooding. Do not drive your vehicle through flood waters. The
+water may be deeper than you think it is. You will be putting
+yourself in danger and your vehicle may be damaged, leading to
+costly repairs.
+
+Visit the National Water Prediction Service at
+https://water.noaa.gov/wfo/phi for additional water level and
+flood impact information for your local tide gauge.
+
+Area: Inland Sussex; Delaware Beaches; Cape May; Atlantic Coastal Cape May

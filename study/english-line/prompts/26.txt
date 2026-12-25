@@ -1,0 +1,34 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words. Name the level (Warning, Watch or Advisory), give the start and the end with the date and the hour, and keep every unit.
+
+Low Water Advisory issued December 23 at 2:51PM EST until December 26 at 4:00AM EST by NWS Cleveland OH
+
+* WHAT...For the Gale Warning, southwest winds to 35 knots with
+gusts up to 45 knots and waves 5 to 9 feet expected. For the
+Low Water Advisory, abnormally low water levels expected.
+
+* WHERE...The open waters of Lake Erie from Maumee Bay to
+Vermilion OH.
+
+* WHEN...For the Gale Warning, from 4 AM Thursday to 9 PM EST
+Friday. For the Low Water Advisory, from 4 AM Thursday to 4 AM
+EST Saturday.
+
+* IMPACTS...Strong winds will cause hazardous waves which could
+capsize or damage vessels and reduce visibility. Below normal
+water levels will result in hazardous navigating conditions.
+
+* ADDITIONAL DETAILS...The critical mark for safe navigation at
+Toledo is 2 inches above low water datum. Water levels are
+expected to sharply fall early Thursday and remain low through
+Friday night. Water levels may fall to 2 to 4 feet below low
+water datum at times, especially around midday Thursday and
+Friday afternoon.
+
+Mariners should alter plans to avoid these hazardous conditions.
+Remain in port, seek safe harbor, alter course, and/or secure the
+vessel for hazardous conditions.
+
+Mariners should navigate shallow waters with extreme caution due
+to below normal water levels.
+
+Area: Detroit River Lt. to Maumee Bay OH to Reno Beach OH beyond 5NM offshoreline to US-Canadian border; Reno Beach to The Islands OH beyond 5NM off shoreline to US-Canadian border; The Islands to Vermilion OH beyond 5 nm off shoreline to US-Canadian border

@@ -1,0 +1,48 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words. Name the level (Warning, Watch or Advisory), give the start and the end with the date and the hour, and keep every unit.
+
+Rip Current Statement issued December 23 at 4:47PM AST until December 27 at 5:00PM AST by NWS San Juan PR
+
+* WHAT...For the High Surf Advisory, large breaking waves of 7 to
+10. For the HIGH RIP CURRENT RISK, life-threatening rip
+current.
+
+* WHERE...Beaches of northwestern to northeastern Puerto Rico. The
+most vulnerable areas for high surf and beach erosion include
+Pinones along Road 187, Parcelas Suarez, Villas del Mar, and
+Villa Christiana in Loiza; Fortuna in Luquillo; Pueblo and
+Tamarindo in Aguadilla; Barrio Obrero, Pueblo and Jarealito in
+Arecibo; Las Boca in Barceloneta; Machuca in Manati; Puerto
+Nuevo in Vega Baja; Ocean Park in San Juan; and Barrio Espinal
+in Aguada. For the High Rip Current Risk, exposed beaches of
+northern and northwestern Puerto Rico.
+
+* WHEN...For the High Surf Advisory now until 6 AM AST thursday.
+For the High Rip Current Risk now through Sunday afternoon
+
+* IMPACTS...FOR THE HIGH SURF ADVISORY, High waves that can wash
+over jetties and sweep people and pets onto jagged rocks.
+Rough surf may also knock you down. Large breaking waves will
+result in localized beach/dune structure erosion and dangerous
+swimming conditions. FOR THE HIGH RIP CURRENT RISK, rip
+currents can sweep even the best swimmers away from shore into
+deeper water, where it becomes difficult to return to safety.
+
+A High Surf Advisory means that high surf will affect beaches in
+the advisory area, producing localized beach erosion and
+dangerous swimming conditions.
+
+There is a high risk of rip currents.
+
+Rip currents are powerful channels of water flowing quickly away
+from shore, which occur most often at low spots or breaks in the
+sandbar and in the vicinity of structures such as groins, jetties
+and piers. Heed the advice of lifeguards, beach patrol flags and
+signs.
+
+If you become caught in a rip current, yell for help. Remain
+calm, do not exhaust yourself and stay afloat while waiting for
+help. If you have to swim out of a rip current, swim parallel to
+shore and back toward the beach when possible. Do not attempt to
+swim directly against a rip current as you will tire quickly.
+
+Area: San Juan and Vicinity; Northeast; North Central; Northwest; Mayaguez and Vicinity; Culebra; St.Thomas...St. John.. and Adjacent Islands

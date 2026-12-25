@@ -1,0 +1,23 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words. Name the level (Warning, Watch or Advisory), give the start and the end with the date and the hour, and keep every unit.
+
+Lake Effect Snow Warning issued December 23 at 1:40PM EST until December 26 at 7:00AM EST by NWS Buffalo NY
+
+* WHAT...Heavy lake effect snow expected. Total snow accumulations 6
+to 10 inches in the most persistent lake snows across the Tug Hill
+Plateau. 3 to 6 inches of snow expected along the Watertown to Fort
+Drum corridor. Winds gusting as high as 40 mph will produce some
+blowing and drifting snow, especially in open areas.
+
+* WHERE...North Central New York.
+
+* WHEN...From 10 PM Thursday to 7 AM EST Saturday.
+
+* IMPACTS...Travel will be difficult with snow covered roads and poor
+visibility at times in lake effect bands.
+
+Heavy snow will fall in relatively narrow bands. If traveling, be
+prepared for rapidly changing road conditions and visibilities.
+
+Submit snow reports through our website or social media.
+
+Area: Oswego; Jefferson; Lewis
