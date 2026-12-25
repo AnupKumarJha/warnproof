@@ -62,6 +62,55 @@ const STATES: Record<string, string> = {
   MP: 'northern mariana islands',
 };
 
+/** The way newspapers shorten them, always with a full stop: "Mobile, Ala.". "N.C." and "W.Va." are too short to be looked at. */
+const SHORT_STATES: Record<string, string> = {
+  ala: 'AL',
+  ariz: 'AZ',
+  ark: 'AR',
+  cal: 'CA',
+  calif: 'CA',
+  colo: 'CO',
+  conn: 'CT',
+  del: 'DE',
+  fla: 'FL',
+  ga: 'GA',
+  ida: 'ID',
+  ill: 'IL',
+  ind: 'IN',
+  kan: 'KS',
+  kans: 'KS',
+  ky: 'KY',
+  la: 'LA',
+  mass: 'MA',
+  md: 'MD',
+  mich: 'MI',
+  minn: 'MN',
+  miss: 'MS',
+  mo: 'MO',
+  mont: 'MT',
+  neb: 'NE',
+  nebr: 'NE',
+  nev: 'NV',
+  okla: 'OK',
+  ore: 'OR',
+  pa: 'PA',
+  penn: 'PA',
+  tenn: 'TN',
+  tex: 'TX',
+  va: 'VA',
+  vt: 'VT',
+  wash: 'WA',
+  wis: 'WI',
+  wisc: 'WI',
+  wyo: 'WY',
+};
+const SHORT = new RegExp(`(?<![\\p{L}.])(${Object.keys(SHORT_STATES).join('|')})\\.`, 'giu');
+/** The full names of the states a text gives in short, with a capital: "Fla." is Florida, and "miss." is none. */
+const statesIn = (text: string): string[] =>
+  [...text.matchAll(SHORT)]
+    .filter((m) => /^\p{Lu}/u.test(m[0]))
+    .flatMap((m) => tokens(STATES[SHORT_STATES[(m[1] as string).toLowerCase()] ?? ''] ?? ''));
+
 /** Words that describe a place and do not name it. */
 const GENERIC = new Set(
   (
@@ -69,7 +118,7 @@ const GENERIC = new Set(
     'coast coastal coasts waters water bay bays sound inlet inlets lake lakes river rivers creek creeks island islands isle ocean sea seas gulf strait harbor harbour port beach beaches shore shores shoreline canal channel pass point points pt cape entrance ' +
     'mountain mountains mt valley valleys hills hill plains plain plateau basin canyon canyons desert foothills highlands peninsula interior slope slopes range ranges summit ridge ridges gap divide passes ' +
     'north south east west northern southern eastern western northeast northwest southeast southwest northeastern northwestern southeastern southwestern central middle upper lower inner outer far mid extreme inland offshore nearshore adjacent portions portion parts part including surrounding remainder rest most far ' +
-    'from to of the and in at near along out nm miles mi kt feet ft above below between through for around over into with including excluding except national forest park indian reservation reserve metro metropolitan greater vicinity northward southward eastward westward downtown airport highway interstate route corridor road roads ' +
+    'cos hwy rte rt rd fwy pkwy blvd ave avenue street streets boulevard from to of the and in at near along out nm miles mi kt feet ft above below between through for around over into with including excluding except national forest park indian reservation reserve metro metropolitan greater vicinity northward southward eastward westward downtown airport highway interstate route corridor road roads ' +
     'condado condados parroquia municipio ciudad pueblo zona zonas region costa costas aguas bahia lago rio isla islas golfo norte sur este oeste noreste noroeste sureste suroeste centro montanas valle partes de del la las el los y en desde hasta'
   ).split(/\s+/),
 );
@@ -124,7 +173,7 @@ export function isNamed(place: Place, said: ReadonlySet<string>): boolean {
 }
 
 export const wordsIn = (text: string): Set<string> =>
-  new Set(tokens(text).flatMap((t) => [t, ...t.split('-')]));
+  new Set([...tokens(text).flatMap((t) => [t, ...t.split('-')]), ...statesIn(text)]);
 
 /** Every word the official text gives for places, with the states its postal codes stand for. */
 export function knownWords(official: string): Set<string> {
@@ -141,7 +190,7 @@ const NO_PLACE = new Set(
     'who what when where why how which while until till through during before after since between under over near about into onto off up down out all any some many most more less least few several each every both either neither other another such same only also then than there here now today tonight tomorrow yesterday ' +
     'one two three four five six seven eight nine ten first second third next last new old ' +
     'january february march april may june july august september october november december jan feb mar apr jun jul aug sep sept oct nov dec monday tuesday wednesday thursday friday saturday sunday mon tue tues wed thu thur thurs fri sat sun ' +
-    'christmas eve day new year years holiday thanksgiving hanukkah kwanzaa ' +
+    'come published posted reported christmas eve day new year years holiday thanksgiving hanukkah kwanzaa ' +
     'morning afternoon evening night midnight noon overnight early late dawn dusk weekend week hour hours minute minutes time times am pm a.m p.m est edt cst cdt mst mdt pst pdt akst akdt hst ast chst utc gmt et ct mt pt eastern central mountain pacific atlantic alaska hawaii standard daylight local ' +
     'national weather service nws noaa storm prediction center hurricane office forecasters forecaster meteorologists meteorologist officials official authorities authority agency government federal state county counties city emergency management alert alerts warning warnings watch watches advisory advisories statement statements outlook notice update updated issued effect effective breaking news source sources ' +
     'gale storm storms winter summer weather snow snowfall rain rainfall ice icy freezing freeze frost sleet hail wind winds windy gust gusts flood floods flooding flash tornado tornadoes thunderstorm thunderstorms lightning severe blizzard cold heat hot fog smoke dust fire fires wildfire red flag high low heavy strong strongest dangerous hazardous hazard hazards extreme life-threatening surf rip current currents wave waves seas sea tide tides tidal surge marine small craft coastal lakeshore avalanche tsunami earthquake air quality chill chills temperature temperatures spray brisk special beach lake effect visibility accumulation accumulations sustained isolated scattered widespread minor moderate major significant additional total totals peak potential possible likely expected expect forecast conditions impacts impact danger ' +
@@ -236,13 +285,22 @@ export function strangePlaces(rewrite: string, known: ReadonlySet<string>): Span
         const joined = /^(?:and|AND) /i.exec(part[0])?.[0].length ?? 0;
         const whole = part[0].slice(joined);
         const { skip, name, county } = trimmed(whole);
+        const at = m.index + part.index + joined + skip;
+        // "Escambia County, Fla.": the state, when the official text gives it in any form.
+        const last = name.split(' ').at(-1) ?? '';
+        const state =
+          line[0][at + name.length] === '.'
+            ? tokens(STATES[SHORT_STATES[last.toLowerCase()] ?? ''] ?? '')
+            : [];
         const words = tokens(name);
+        if (state.length && state.every((t) => has(known, t))) words.pop();
+        // "Mo." and "Va." have two letters, and count after a comma only: "Lee County, Mo."
+        const other = state.length && /, $/.test(line[0].slice(0, at)) && !state.some((t) => has(known, t));
         const strange = words.filter(
-          (t) => t.length > 2 && !NO_PLACE.has(t) && !GENERIC.has(t) && !has(known, t),
+          (t) => (t.length > 2 || other) && !NO_PLACE.has(t) && !GENERIC.has(t) && !has(known, t),
         );
         if (!strange.length || words.some((t) => !GENERIC.has(t) && !NO_PLACE.has(t) && has(known, t)))
           continue;
-        const at = m.index + part.index + joined + skip;
         // The first word of a sentence has a capital whatever it is. Two capitals, or "Xyz County", make a name.
         const single = opens && part.index === 0 && !/\s\p{Lu}/u.test(part[0]);
         const lead = line[0].slice(0, at);
@@ -254,7 +312,7 @@ export function strangePlaces(rewrite: string, known: ReadonlySet<string>): Span
         const listed =
           LIST_BEFORE.test(lead) &&
           (LIST_AFTER.test(rest) || (LAST_BEFORE.test(lead) && LAST.test(rest) && !name.includes(' ')));
-        if (title && !counted && !listed && !PLACE_AFTER.test(line[0].slice(0, m.index))) continue;
+        if (title && !counted && !listed && !other && !PLACE_AFTER.test(line[0].slice(0, m.index))) continue;
         out.push(spanOf(rewrite, line.index + at, line.index + at + name.length));
       }
     }

@@ -4,6 +4,7 @@
  */
 import { daysIn } from '../until.ts';
 import { END, fold, overlaps, START } from './fold.ts';
+import { parted } from './sentences.ts';
 
 type Half = 'a' | 'p';
 export type Role = 'end' | 'start' | 'issued' | 'said';
@@ -19,6 +20,7 @@ export interface TimeSaid {
   part?: [number, number];
   /** 0 is Sunday. */
   weekday?: number;
+  /** Without a month in "Thursday the 24th". */
   day?: number;
   month?: number;
   year?: number;
@@ -32,9 +34,11 @@ export interface TimeSaid {
   partner?: TimeSaid;
   /** The words give no day: it was worked out from the other end of the range. */
   inferred?: boolean;
+  /** The day stands further to the front of the sentence: "On Friday, a warning is in effect from 8 a.m. to 1 p.m.". */
+  front?: TimeSaid;
 }
 
-type Feature = Omit<TimeSaid, 'from' | 'to' | 'text' | 'role' | 'partner'>;
+type Feature = Omit<TimeSaid, 'from' | 'to' | 'text' | 'role' | 'partner' | 'front'>;
 type Kind = 'clock' | 'part' | 'weekday' | 'date' | 'offset' | 'zone' | 'edge';
 interface Atom {
   from: number;
@@ -91,6 +95,10 @@ const date = (
   if (!m || m > 12 || d < 1 || d > daysIn(m)) return undefined;
   return { day: d, month: m, ...(year ? { year: Number(year.length === 2 ? `20${year}` : year) } : {}) };
 };
+
+/** "The 24th": the month nearest to the alert is meant. */
+const dayOnly = (day: string | undefined): Feature | undefined =>
+  Number(day) >= 1 && Number(day) <= 31 ? { day: Number(day) } : undefined;
 
 const WEEKDAYS = [
   'sunday|sun|domingo|dom|रविवार|इतवार',
@@ -191,7 +199,19 @@ const HOUR = `(\\d{1,2}|${HOURS.join('|')})(?::(\\d\\d))?`;
 /** What happens at an hour and not at a height or a speed. */
 const CLOCKED =
   '(?:starts?|begins?|ends?|expires?|lifts?|closes?|opens?|(?:high|low) tides? (?:is|are|comes?|hits?|arrives?))';
-const hourOf = (words = ''): number => HOURS.indexOf(words) + 1 || Number(words);
+const HORAS = 'una dos tres cuatro cinco seis siete ocho nueve diez once doce'.split(' ');
+const hourOf = (words = ''): number => HOURS.indexOf(words) + 1 || HORAS.indexOf(words) + 1 || Number(words);
+/** "7", "7:30", "siete", "7 y media". */
+const HORA = `(\\d{1,2}|${HORAS.join('|')})(?:[:.](\\d\\d))?(?:\\s+y\\s+(media|cuarto|quince|treinta))?`;
+/** "de la noche" and "de esta noche" make the number before them an hour, whatever stands in front. */
+const DE_LA_NOCHE = `\\s+(?:de|en|por)\\s+(?:la|esta)\\s+(?:manana|tarde|noche|madrugada)${END}`;
+const MIDDAY = '\\s+(?:del?\\s+)?(?:la\\s+)?(?:mediodia|medianoche)';
+/** After "hasta las 7": what would make the seven a number of things. */
+const THINGS = `(?![\\p{L}\\p{N}:]|[.,]\\d|${MIDDAY}|\\s+(?:primer|ultim|proxim|mill|kilomet|metro|pulgada|pies|nudo|grado|persona|casa|famili|condado|zona|comunidad|ciudad|isla|carretera|playa|escuela|estacion)|\\s*(?:km|mph|%|°))`;
+function hora(m: RegExpExecArray): Feature | undefined {
+  const minute = m[2] ?? { media: 30, treinta: 30, cuarto: 15, quince: 15 }[m[3] ?? ''] ?? 0;
+  return clock(at(hourOf(m[1]), Number(minute)));
+}
 /**
  * "Lows from 5 to 10 tonight" and "totals from 4 to 8 Friday" are no hours. In "lows of 20 degrees from 10 tonight" the
  * measure has its number already, so the next one is an hour.
@@ -293,6 +313,22 @@ const PATTERNS: Pattern[] = [
     read: (m) => bareHour(m, m[3], m[4]),
   },
   {
+    // "8 in the morning to 1 in the afternoon".
+    kinds: ['clock'],
+    pattern: new RegExp(
+      `(?<![\\p{L}\\p{N}:.,/$-])${HOUR}(?=\\s+(?:in the (?:morning|afternoon|evening)|at night)${END})`,
+      'gu',
+    ),
+    read: (m) => bareHour(m, m[1], m[2]),
+  },
+  {
+    // "8 a.m. Eastern, 7 Central": the second clock of a region on the border of two zones.
+    kinds: ['clock'],
+    pattern:
+      /(?<=(?:\d\s?[ap]\.?\s?m\.?\s*(?:eastern|central|mountain|pacific|[ecmp][sd]?t)|noon(?:\s+(?:eastern|central|mountain|pacific))?)\s*(?:[/(,]|or)\s*)(\d{1,2})(?::(\d\d))?(?=\s+(?:eastern|central|mountain|pacific|[ecmp][sd]?t)(?![\p{L}\p{N}]))/gu,
+    read: (m) => (Number(m[1]) <= 12 ? clock(at(Number(m[1]), Number(m[2] ?? 0))) : undefined),
+  },
+  {
     // "until 10", "until Friday at 10", "Friday morning at 9", "it ends at 6", "high tide is at 11".
     kinds: ['clock'],
     pattern: new RegExp(
@@ -302,11 +338,37 @@ const PATTERNS: Pattern[] = [
     read: (m) => bareHour(m, m[1], m[2], true),
   },
   {
-    // "hasta las 7 de la noche". Without a small word before it, "las 7" may be seven of something.
+    // "8 de la mañana", "las 7 de esta noche".
     kinds: ['clock'],
-    pattern:
-      /(?<=(?:hasta|desde|de|entre|y|a|sobre|partir de) las? )(\d{1,2})(?::(\d\d))?(?=\s*(?:[.,;)]|$|\n|-|–|de la |del |el |hoy|manana|y |a |hasta |(?:lunes|martes|miercoles|jueves|viernes|sabado|domingo)))/gu,
-    read: (m) => clock(at(Number(m[1]), Number(m[2] ?? 0))),
+    pattern: new RegExp(`(?<![\\p{L}\\p{N}:.,/$-])${HORA}(?=${DE_LA_NOCHE})`, 'gu'),
+    read: hora,
+  },
+  {
+    // "de 8 a 1 de la tarde": the first number is an hour because the second is.
+    kinds: ['clock'],
+    pattern: new RegExp(
+      `(?<=${START}(?:de|desde|entre)\\s+(?:las?\\s+)?)${HORA}(?=\\s*(?:-|–|—|a|y|hasta)\\s*(?:las?\\s+)?(?:\\d{1,2}|${HORAS.join('|')})(?::\\d\\d)?${DE_LA_NOCHE})`,
+      'gu',
+    ),
+    read: hora,
+  },
+  {
+    // "hasta las 7": after these words the number is an hour, unless things are counted.
+    kinds: ['clock'],
+    pattern: new RegExp(
+      `(?<=${START}(?:hasta|desde|entre|partir de|antes de|despues de|hacia|alrededor de) las? )${HORA}${THINGS}`,
+      'gu',
+    ),
+    read: hora,
+  },
+  {
+    // "de las 7 a las 9". "A las 3 comunidades" is no hour, so here the words after it have to agree.
+    kinds: ['clock'],
+    pattern: new RegExp(
+      `(?<=${START}(?:de|y|a|sobre) las? )${HORA}(?!${MIDDAY})(?=\\s*(?:[.,;)]|$|\\n|-|–|del |hoy|manana|esta |este |en punto|horas?${END}|para |y |a |hasta |de (?:hoy|manana|este )|(?:lunes|martes|miercoles|jueves|viernes|sabado|domingo)))`,
+      'gu',
+    ),
+    read: hora,
   },
   {
     kinds: ['clock'],
@@ -321,16 +383,16 @@ const PATTERNS: Pattern[] = [
       return clock(at(hour, Number(m[3] ?? 0), hour > 12 ? undefined : half));
     },
   },
-  { kinds: ['clock'], pattern: w('(?:12 )?(?:noon|mediodia)'), read: () => ({ minutes: [720] }) },
+  { kinds: ['clock'], pattern: w('(?:12 (?:del )?)?(?:noon|mediodia)'), read: () => ({ minutes: [720] }) },
   {
     kinds: ['clock'],
-    pattern: w('(?:12 )?(?:midnight|medianoche|आधी रात|मध्यरात्रि|अर्धरात्रि)'),
+    pattern: w('(?:12 (?:de (?:la )?)?)?(?:midnight|medianoche|आधी रात|मध्यरात्रि|अर्धरात्रि)'),
     read: () => ({ minutes: MIDNIGHT }),
   },
   {
     kinds: ['date'],
     pattern: new RegExp(
-      `${START}(${MONTH})\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?(?![\\d:%]|\\s?[ap]\\.?\\s?m)(?:,?\\s+(?:de(?:l)?\\s+)?(\\d{4})(?!\\d))?`,
+      `${START}(${MONTH})\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?(?![\\d%]|:\\d|\\s?[ap]\\.?\\s?m)(?:,?\\s+(?:de(?:l)?\\s+)?(\\d{4})(?!\\d))?`,
       'gu',
     ),
     // "Gusts may 50 mph" is no date. Nobody writes the month without its capital in English.
@@ -343,6 +405,31 @@ const PATTERNS: Pattern[] = [
       'gu',
     ),
     read: (m, raw) => (m[2] === 'may' && !/May|MAY/.test(raw) ? undefined : date(m[1], m[2], m[3])),
+  },
+  {
+    // "12/24: ..." and "Thursday 12/24". A half inch, "1/2 inch", is no date.
+    kinds: ['date'],
+    pattern: new RegExp(
+      `(?<=(?:^|\\n)\\s*|${START}(?:${DAY_NAME}|on|until|through),?\\s+)(\\d{1,2})/(\\d{1,2})(?=\\s*(?:[:,;)–—-]|\\.(?!\\d)|$|\\n|at |from |until ))`,
+      'gu',
+    ),
+    read: (m) => date(m[2], Number(m[1])),
+  },
+  {
+    // "until 7 p.m. on the 24th".
+    kinds: ['date'],
+    pattern: new RegExp(
+      `(?<=${START}(?:on|until|till|through|thru|by|to|from|${DAY_NAME}),?\\s+the\\s+)(\\d{1,2})(?:st|nd|rd|th)(?=\\s*(?:[.,:;)–—-]|$|\\n|at |from |until |to |in |for |and ))`,
+      'gu',
+    ),
+    read: (m) => dayOnly(m[1]),
+  },
+  {
+    // "hasta las 7 de la noche del jueves 24", "el día 24".
+    kinds: ['date'],
+    pattern:
+      /(?<=(?:lunes|martes|miercoles|jueves|viernes|sabado|domingo|(?:el|del) dia) )(\d{1,2})(?=\s*(?:[.,:;)–—-](?!\d)|$|\n|a las? |de (?!la|esta)|desde |hasta |en |para |y |al? ))/gu,
+    read: (m) => dayOnly(m[1]),
   },
   { kinds: ['date'], pattern: w('christmas eve|nochebuena'), read: () => ({ day: 24, month: 12 }) },
   {
@@ -421,16 +508,18 @@ const PATTERNS: Pattern[] = [
   },
   {
     kinds: ['zone'],
-    pattern: w('(eastern|central|mountain|pacific)(?=\\s*(?:[,.;)]|$|on |mon|tue|wed|thu|fri|sat|sun))'),
+    pattern: w(
+      '(eastern|central|mountain|pacific)(?=\\s*(?:[,.;:)(/–—-]|$|(?:on|and|or|to|until|till|through|thru|tonight|today|tomorrow|this|early|late|christmas) |tonight|today|tomorrow|mon|tue|wed|thu|fri|sat|sun))',
+    ),
     read: (m) => region(m[1] ?? '', undefined),
   },
 ];
 
 /** What may stand between two pieces of one time: "5 PM on Thursday", "jueves a las 5". */
 const GLUE =
-  /^(?:[\s,()]|(?<![\p{L}\p{M}])(?:on|at|of|the|in|las|la|los|el|del|de|por|en|around|about|local time|time|hora local|को|के|की|का|लगभग|करीब|क़रीब)(?![\p{L}\p{M}]))*$/u;
+  /^(?:[\s,()]|(?<![\p{L}\p{M}])(?:on|at|of|the|this|in|en punto|horas|hrs?|las|la|los|el|este|esta|proximo|del|de|por|en|around|about|local time|time|hora local|को|के|की|का|लगभग|करीब|क़रीब)(?![\p{L}\p{M}]))*$/u;
 const GLUE_TO_CLOCK =
-  /^(?:[\s,()]|(?<![\p{L}\p{M}])(?:on|at|the|in|a|al|las|la|el|del|de|por|en|around|about|को|के|लगभग|करीब|क़रीब)(?![\p{L}\p{M}]))*$/u;
+  /^(?:[\s,()]|(?<![\p{L}\p{M}])(?:on|at|the|this|in|a|al|las|la|el|este|del|de|por|en|around|about|को|के|लगभग|करीब|क़रीब)(?![\p{L}\p{M}]))*$/u;
 
 function atomsIn(text: string, raw: string): Atom[] {
   const atoms: Atom[] = [];
@@ -444,6 +533,8 @@ function atomsIn(text: string, raw: string): Atom[] {
     }
   return atoms.sort((a, b) => a.from - b.from);
 }
+
+const SAME_AGAIN = /^[\s,(/–—-]*(?:(?:or|that is|which is|that's|o|o sea|es decir)(?![\p{L}]))?[\s,]*$/u;
 
 interface Cluster extends Feature {
   from: number;
@@ -474,6 +565,18 @@ function clustersIn(text: string, atoms: Atom[]): Cluster[] {
       out.push(last);
     }
   }
+  // "8 a.m. Eastern, 7 a.m. Central": two clocks for one moment, without a bracket or a stroke.
+  out.forEach((c, k) => {
+    const first = out[k - 1];
+    if (!first || c.again || !first.zones || !c.zones || !SAME_AGAIN.test(text.slice(first.to, c.from)))
+      return;
+    const same = c.minutes?.filter((m) =>
+      first.minutes?.some((n) =>
+        first.zones?.some((z, i) => (n - z - (m - (c.zones?.[i] ?? c.zones?.[0] ?? 0))) % 1440 === 0),
+      ),
+    );
+    if (same?.length) Object.assign(c, { minutes: same, again: first });
+  });
   // The day after "/615 PM CST/ Thursday" belongs to both clocks, and so does a day before them.
   for (const c of out)
     if (c.again) {
@@ -513,10 +616,11 @@ export const hasDay = (t: Cluster | TimeSaid): boolean =>
   t.weekday !== undefined || t.day !== undefined || t.offset !== undefined;
 
 /** The day of another time, moved by one day at most. */
-function dayOf({ weekday, day, month, year, offset }: TimeSaid, move: number): Feature {
+export function dayOf({ weekday, day, month, year, offset }: TimeSaid, move: number): Feature {
   const out: Feature = {};
   if (weekday !== undefined) out.weekday = (weekday + move + 7) % 7;
-  if (day !== undefined && month !== undefined) {
+  if (day !== undefined && month === undefined) out.day = day + move;
+  else if (day !== undefined && month !== undefined) {
     const moved = new Date(Date.UTC(year ?? 2024, month - 1, day + move));
     Object.assign(out, { day: moved.getUTCDate(), month: moved.getUTCMonth() + 1 });
     if (year !== undefined) out.year = moved.getUTCFullYear();
@@ -525,13 +629,56 @@ function dayOf({ weekday, day, month, year, offset }: TimeSaid, move: number): F
   return out;
 }
 
+/** Where a new thought begins, so that a day before it says nothing about an hour after it. */
+const OTHER_THOUGHT =
+  /;|(?<![\p{L}])(?:but|so|while|although|though|pero|aunque|mientras|लेकिन)(?![\p{L}\p{M}])/u;
+const AND_THEN = /(?<![\p{L}])(?:and|y|और)(?![\p{L}\p{M}])/u;
+/** Nothing but small words between the beginning of a sentence and a day: "On Friday, ...", "El viernes ...". */
+const AT_THE_FRONT =
+  /^[\s"'“”*•–—-]*(?:(?:on|for|come|by|para|por|from|this|early|late|starting|beginning|el|este|para el|desde el|a partir del)\s+)*$/;
+
+/**
+ * "On Friday, a warning is in effect from 8 a.m. to 1 p.m.", "Dec. 25: warning, 8 a.m. to 1 p.m.": the day in front
+ * belongs to every hour of the sentence that has none of its own.
+ */
+function takeFrontDays(
+  raw: string,
+  text: string,
+  said: readonly TimeSaid[],
+  clusters: readonly Cluster[],
+): void {
+  const sentenceEnds = parted(raw);
+  said.forEach((t, k) => {
+    if (!t.minutes || hasDay(t) || t.role === 'issued') return;
+    const front = said
+      .slice(0, k)
+      .filter((d) => hasDay(d) && !sentenceEnds(d.from, t.from))
+      .at(-1);
+    if (!front || front.minutes || (front.role !== 'said' && front.role !== 'start')) return;
+    // "Until 10 a.m. Friday" has its day behind it, and so has "from 8 a.m. to 1 p.m. Friday".
+    const between = text.slice(front.to, t.from);
+    if (OTHER_THOUGHT.test(between)) return;
+    const lead = text.slice(0, front.from);
+    const opens = Math.max(0, ...[...lead.matchAll(/\n|[.!?।:](?=\s)/g)].map((m) => m.index + 1));
+    if (AND_THEN.test(between) && !AT_THE_FRONT.test(lead.slice(opens))) return;
+    const part = front.part;
+    // "Tonight ... until 7 a.m." ends tomorrow.
+    const over =
+      part && t.minutes.length === 1 && t.minutes.every((m) => m < (part[0] - 1) * 60) && t.role !== 'start';
+    Object.assign(t, dayOf(front, over ? 1 : 0), { front });
+    if (part && t.minutes.length > 1 && !t.part) t.part = part;
+    if (clusters[k]?.again && said[k - 1]?.front === front) t.role = (said[k - 1] as TimeSaid).role;
+  });
+}
+
 /** Every time in the text, in order. Positions refer to `raw`. */
 export function timesSaid(raw: string): TimeSaid[] {
-  const text = fold(raw);
+  // A line that ends inside "this\nevening" is no end of anything. As long as before, so that positions stay.
+  const text = fold(raw.replace(/(?<=[\p{L}\p{N},/])\n(?=[\p{Ll}\p{N}(/])/gu, ' '));
   const clusters = clustersIn(text, atomsIn(text, raw));
   const heads = [...text.matchAll(FORECAST_LINE)].map((m) => ({ from: m.index, to: m.index + m[0].length }));
   const inHead = (c: { from: number; to: number }) => heads.some((h) => overlaps(h, c));
-  const said = clusters.map((c): TimeSaid => {
+  const said: TimeSaid[] = clusters.map((c): TimeSaid => {
     const { kinds: _kinds, again: _again, ...rest } = c;
     const lead = text.slice(Math.max(0, c.from - 80), c.from);
     const tail = text.slice(c.to, c.to + 6);
@@ -546,6 +693,8 @@ export function timesSaid(raw: string): TimeSaid[] {
             : 'said';
     return { ...rest, role, text: raw.slice(c.from, c.to) };
   });
+  for (const s of said) if (s.part) Object.assign(s, half(s));
+  takeFrontDays(raw, text, said, clusters);
   said.forEach((b, k) => {
     const c = clusters[k] as Cluster;
     const again = c.again && said[clusters.indexOf(c.again)];
@@ -587,8 +736,10 @@ export function timesSaid(raw: string): TimeSaid[] {
       const known = { part, weekday, day, month, year, offset };
       Object.assign(a, Object.fromEntries(Object.entries(known).filter(([, v]) => v !== undefined)));
     }
+    // "On Friday, from 10 p.m. to 5 a.m.": the end took the day in front too, and lies a day later.
+    if (b.front && a.front === b.front && a.minutes) Object.assign(b, dayOf(a, overnight));
     if (!hasDay(a)) Object.assign(a, dayOf(b, -overnight), { inferred: true });
-    else if (!hasDay(b) && !b.part) Object.assign(b, dayOf(a, overnight));
+    else if (!hasDay(b) && (b.minutes || !b.part)) Object.assign(b, dayOf(a, overnight));
     if (!a.zones && b.zones) a.zones = b.zones;
     if (!b.zones && a.zones) b.zones = a.zones;
   });

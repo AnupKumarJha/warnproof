@@ -120,7 +120,7 @@ checksum here, because the test suite compares it line by line with those pages.
 | --------------------------- | ------------------------------------------------------------------ |
 | `rewrite/examples.json`     | `a116f218fa4da544d8996ef52380c9606d93211a2d33020f2c278ad2a4987fbb` |
 | `rewrite/us-alerts.json`    | `27898b85ae6229460c1459e0e96eee3fff9d7830b3f7ae5cf9ea4de1db6cc7b0` |
-| `rewrite/read-pairs.json`   | `db2698b0e491025a05cb3b29ea934dabde268b97df99b573e404bd60c5939919` |
+| `rewrite/read-pairs.json`   | `5e6a119f67cb5e0da8169ec1869a77d38077b86c3beaf6346b0fe941bdd95549` |
 | `rewrite/hand-written.json` | `481bde52cf199b14665530c1ee6c076a6205baae7cb1a07665b96d48c3363228` |
 
 ## Spanish words for the levels of a US alert

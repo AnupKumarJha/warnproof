@@ -43,6 +43,14 @@ const WORDS: Record<string, Both> = {
     'Yours says the {level} is over. The official text does not.',
     'आपका पाठ कहता है कि {level} समाप्त हो गई। आधिकारिक संदेश ऐसा नहीं कहता।',
   ),
+  'level.denied': b(
+    'Yours says there is no {level}. The official text says there is one.',
+    'आपका पाठ कहता है कि {level} नहीं है। आधिकारिक संदेश कहता है कि है।',
+  ),
+  'level.denied-too': b(
+    'Yours also says that a {level} is not in force. If that is about another place, does the reader see which?',
+    'आपका पाठ यह भी कहता है कि {level} लागू नहीं है। अगर यह किसी और जगह की बात है, तो क्या पाठक को पता चलेगा कि कहाँ की?',
+  ),
   'level.other': b(
     'Yours also says {said}. The official text does not use that level for this danger.',
     'आपके पाठ में {said} भी है। आधिकारिक संदेश इस ख़तरे के लिए यह स्तर नहीं लिखता।',

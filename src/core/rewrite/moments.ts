@@ -49,9 +49,18 @@ const weekdayOf = (day: number): number => (((day + 4) % 7) + 7) % 7;
 
 /** The year in which a date without one falls closest to the alert. */
 function dated(t: TimeSaid, setting: Setting): number | undefined {
-  if (!t.day || !t.month) return undefined;
-  if (t.year) return dayOf(t.year, t.month, t.day);
+  if (!t.day) return undefined;
   const { today, year } = setting;
+  // "The 24th" is the one nearest to the alert.
+  if (!t.month) {
+    if (today === undefined) return undefined;
+    const month = new Date(today * DAY).getUTCMonth();
+    const near = [-1, 0, 1].map(
+      (k) => Date.UTC(new Date(today * DAY).getUTCFullYear(), month + k, t.day) / DAY,
+    );
+    return near.sort((a, b) => Math.abs(a - today) - Math.abs(b - today))[0];
+  }
+  if (t.year) return dayOf(t.year, t.month, t.day);
   if (today === undefined) return year === undefined ? undefined : dayOf(year, t.month, t.day);
   const here = new Date(today * DAY).getUTCFullYear();
   return [here - 1, here, here + 1]
@@ -244,7 +253,8 @@ export function settingAt(sent: string, zones: number[]): Setting {
  */
 export function settingFrom(times: readonly TimeSaid[], zones: number[], summer?: boolean): Setting {
   const season = summer === undefined ? {} : { summer };
-  const issued = times.find((t) => t.role === 'issued' && t.day) ?? times.find((t) => t.day);
+  const issued =
+    times.find((t) => t.role === 'issued' && t.day && t.month) ?? times.find((t) => t.day && t.month);
   if (!issued?.day || !issued.month) {
     // No date at all. Any week will do, as long as both texts are read in the same one.
     return { today: 4, offsets: false, zones, ...season };

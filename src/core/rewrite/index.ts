@@ -9,11 +9,21 @@ import { normaliseLines } from '../xml.ts';
 import { type AmountSaid, amountsSaid, inBase, type Match, matches } from './amounts.ts';
 import { type ContactSaid, contactsSaid } from './contacts.ts';
 import { fold, overlaps, spanOf, without } from './fold.ts';
-import { covers, type LevelSaid, levelsEnglish, levelsHindi, levelsSpanish, SPANISH } from './levels.ts';
+import { type Force, forceOf } from './force.ts';
+import {
+  covers,
+  type LevelSaid,
+  levelsEnglish,
+  levelsHindi,
+  levelsSpanish,
+  SPANISH,
+  sameDanger,
+} from './levels.ts';
 import { meaningOf, momentOf, relate, within } from './moments.ts';
 import { languageOf, type Official, readOfficial } from './official.ts';
 import { isNamed, knownWords, sharedNames, strangePlaces, wordsIn } from './places.ts';
-import { FURTHER_NOTICE, hasDay, type TimeSaid, timesSaid } from './said.ts';
+import { dayOf, FURTHER_NOTICE, hasDay, type TimeSaid, timesSaid } from './said.ts';
+import { sentenceAt } from './sentences.ts';
 import {
   FACT_KINDS,
   type Fact,
@@ -57,66 +67,14 @@ function fact(
 
 /* Levels */
 
-/** Up to 50 letters without a comma in which no new thought begins: "Snow could be deep as a Winter Storm Warning ..." has one. */
-const SAME_THOUGHT =
-  '(?:(?!\\b(?:as|while|under|because|since|with|after|where|through|and (?:a|an|the))\\b)[^.!?;:,\\n]){0,50}$';
-/** "If a warning is issued", "should a warning be issued": a level that is not in force. */
-const ONLY_IF = new RegExp(`\\b(?:if|should|unless)\\b${SAME_THOUGHT}`);
-/** "Be alert for possible Flood Warnings", "before a warning". Not so when the words go on: "when a warning takes effect". */
-const NOT_YET = new RegExp(
-  `\\b(?:when|until|before|alert for|prepared? for|may be|could be|might be|later|upgraded?|listen for|means?|monitor|follow|heed)\\b${SAME_THOUGHT}|\\b(?:possible|potential|latest|future|additional|further)\\s+(?:(?!(?:in|of|under|from|during|is|are|as|while|with)\\b)[\\w-]+\\s+){0,3}$`,
-);
-const RUNS =
-  /^(?:\s+(?:for|in)\b[^.!?;:\n]{0,60}?)?\s+(?:(?:will|is|are|was|were|has|have|had|been|be)\s+){0,3}(?:(?:in|into) (?:effect|force)|takes?|took|taking|goes|go|went|comes?|came|kicks?|begins?|began|starts?|started|ends?|expires?|lifted|lifts?|remains?|continues?|covers?|runs?|lasts?)\b/;
-/** "A High Wind Warning means ..." explains the word. */
-const EXPLAINED = /^\s*(?:means?|is issued when|is issued if|may be issued|could be issued)\b/;
-const GONE =
-  '(?:cancell?ed|expired|ended|replaced|lifted|dropped|allowed to expire|no longer in (?:effect|force))';
-/** "at 10 a.m. Thursday", "Friday morning": after "is lifted", a time that is still to come. */
-const A_TIME =
-  '\\s+(?:(?:at|on|by|from|after|around|about|early|late|later|shortly|this|just)\\s+)*(?:\\d|(?:noon|midnight|mid-?\\w+|dawn|tonight|tomorrow|morning|afternoon|evening|overnight|(?:sun|mon|tues|wednes|thurs|fri|satur)day|christmas|new year)\\b)';
-/**
- * The alert has ended: "has been cancelled", "was lifted at noon", "is over", "WARNING EXPIRED". Not so what is to come:
- * "expires at 10 a.m.", "will be lifted" and "is lifted at 10 a.m. Thursday" give an end.
- */
-const OVER = new RegExp(
-  '^(?:\\s+(?:now\\s+|already\\s+)?' +
-    `${GONE}\\b|(?:\\s+(?:for|in|and|that|which|issued)\\b[^.!?;\\n]{0,60}?)?\\s+(?:` +
-    `(?:has|have|had|was|were)\\s+(?:(?:been|now|already|since|just)\\s+){0,3}(?:${GONE}|over)\\b|` +
-    `(?:is|are)\\s+(?:(?:now|already|being)\\s+){0,2}(?:${GONE}|over)\\b(?!${A_TIME})))`,
-);
-const OVER_BEFORE =
-  /\b(?:replac(?:es|ed|ing)|cancel(?:s|led|ed|ling|ing)|lift(?:s|ed)|instead of) (?:the |a |an )?$/;
-const around = (text: string, l: LevelSaid): [string, string] => {
-  const flat = (words: string) => fold(words).replace(/\n(?!\n)/g, ' ');
-  return [flat(text.slice(Math.max(0, l.from - 70), l.from)), flat(text.slice(l.to, l.to + 100))];
-};
-/** "The Flood Watch has been cancelled", "replaces the Flood Advisory". */
-const isOver = (text: string, l: LevelSaid): boolean => {
-  const [lead, tail] = around(text, l);
-  return OVER.test(tail) || OVER_BEFORE.test(lead);
-};
-const inForce = (text: string, l: LevelSaid): boolean => {
-  const [lead, tail] = around(text, l);
-  if (ONLY_IF.test(lead) || (NOT_YET.test(lead) && !RUNS.test(tail))) return false;
-  return !EXPLAINED.test(tail) && !OVER.test(tail) && !OVER_BEFORE.test(lead);
-};
+/** The levels that a text says are in force. */
+const inForce = (text: string, l: LevelSaid, language: string): boolean =>
+  forceOf(text, l, language) === 'in force';
 /** The same kind of alert: the same level, and a danger in common when both name one. */
 const sameAlert = (a: LevelSaid, b: LevelSaid): boolean =>
   a.level === b.level &&
   (!a.hazard.length || !b.hazard.length || a.hazard.some((h) => b.hazard.includes(h) && h !== 'weather'));
 
-/** "10 a.m. Put off travel" ends a sentence. "10 a.m. Friday", "Dec. 25" and "St. Joseph" do not. */
-const NO_STOP =
-  /\b(?:(?:[AaPp]\.[Mm]|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec|Mon|Tues?|Wed|Thu(?:rs?)?|Fri|Sat|Sun)\.(?=\s+(?:[^\p{Lu}\s]|Sun|Mon|Tue|Wed|Thu|Fri|Sat|Christmas|New Year|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|Eastern|Central|Mountain|Pacific|Alaska|Hawaii|Atlantic|[ECMPAH]K?[SD]?T\b))|(?:St|Mt|Ft|Dr|U\.S)\.)/gu;
-const STOP = /[.!?।](?=\s|$)|\n(?=\s*(?:\n|[*•-]))/g;
-/** The sentence around a position. */
-function sentenceAt(text: string, at: number): Span {
-  const masked = text.replace(NO_STOP, (m) => `${m.slice(0, -1)} `);
-  const stops = [...masked.matchAll(STOP)].map((m) => m.index);
-  const from = (stops.filter((s) => s < at).at(-1) ?? -1) + 1;
-  return spanOf(text, from, stops.find((s) => s >= at) ?? text.length);
-}
 /** Words that speak of the alert without naming it: "It is in effect until ...". */
 const ABOUT_ALERT =
   /\b(?:in effect|in force|it (?:runs|lasts|ends|expires|remains|stays|is lifted)|vigente|vigencia|en vigor)\b|लागू/;
@@ -182,10 +140,18 @@ function rivals(said: LevelSaid, official: readonly LevelSaid[]): readonly Level
 
 function levelFacts(official: Official, text: string, language: string): Fact[] {
   const named = levelsIn(official.event, 'en').map((l) => ({ ...l, from: 0, to: 0 }));
-  const inText = levelsIn(official.text, official.language).filter((l) => inForce(official.text, l));
+  const inText = levelsIn(official.text, official.language).filter((l) =>
+    inForce(official.text, l, official.language),
+  );
   const all = [...named, ...inText];
   const main = all.find((l) => l.level !== 'Alert') ?? all[0];
-  const said = levelsIn(text, language).filter((l) => inForce(text, l));
+  const isPlace = (words: string) => official.places.some((p) => isNamed(p, wordsIn(words)));
+  const judged = levelsIn(text, language).map((level) => ({
+    level,
+    force: forceOf(text, level, language, isPlace),
+  }));
+  const withForce = (force: Force) => judged.filter((j) => j.force === force).map((j) => j.level);
+  const said = withForce('in force');
   if (!main) {
     const strong = said.filter((l) => l.level !== 'Alert' && !l.word);
     return strong.length
@@ -198,13 +164,51 @@ function levelFacts(official: Official, text: string, language: string): Fact[] 
   }
   const where = inText.filter((l) => l.level === main.level);
   const values = { level: main.level };
-  const over = primary(language) === 'en' ? levelsIn(text, 'en').filter((l) => isOver(text, l)) : [];
-  if (
-    !said.some((l) => l.level === main.level) &&
-    over.some((l) => sameAlert(l, main)) &&
-    !levelsIn(official.text, official.language).some((l) => isOver(official.text, l))
-  )
-    return [fact('level', 'changed', 'level.over', where, over, values)];
+  // "No tornado watch is in effect" and "the watch was lifted" say the opposite of the alert. Not when it says so itself.
+  const gone = levelsIn(official.text, official.language).some((l) =>
+    ['over', 'denied'].includes(forceOf(official.text, l, official.language)),
+  );
+  const itself = (l: LevelSaid) => [main, ...named].some((own) => speaksOf(l, own, primary(language)));
+  const against = (force: Force) => (gone ? [] : withForce(force).filter(itself));
+  const [denied, over] = [against('denied'), against('over')];
+  /** "No watch is in effect for Mobile County": a place of the alert, so no other mention of the watch makes up for it. */
+  const here = denied.some((l) => {
+    const [before, after] = [text.slice(0, l.from), text.slice(l.to)];
+    const cut = /[.!?;,:\n]|\b(?:but|and|while|though|pero|y|mientras)\b/i;
+    return isPlace(`${before.split(cut).at(-1)} ${after.split(cut)[0]}`);
+  });
+  if (here || !said.some(itself)) {
+    if (denied.length) return [fact('level', 'changed', 'level.denied', where, denied, values)];
+    if (over.length) return [fact('level', 'changed', 'level.over', where, over, values)];
+  }
+  const facts = levelsKept(official, main, all, where, said, language);
+  return denied.length
+    ? [...facts, fact('level', 'not in the official text', 'level.denied-too', [], denied, values, 'ask')]
+    : facts;
+}
+
+/** Does a word of the rewrite, in any of the three languages, stand for the alert itself? */
+function speaksOf(l: LevelSaid, main: LevelSaid, tag: string): boolean {
+  if (tag !== 'es' && l.level === 'Alert' && (!l.hazard.length || l.hazard.join() === 'weather')) return true;
+  if (tag === 'es' && l.word)
+    return (
+      sameDanger(l.hazard, main.hazard) &&
+      (l.word === 'alerta' || (SPANISH[l.word]?.uses ?? []).some((u) => covers(u, main.level, main.hazard)))
+    );
+  if (tag === 'hi' && (l as { general?: boolean }).general) return true;
+  return sameAlert(l, main);
+}
+
+/** What became of the level in a rewrite that does not speak against the alert. */
+function levelsKept(
+  official: Official,
+  main: LevelSaid,
+  all: readonly LevelSaid[],
+  where: readonly Span[],
+  said: readonly LevelSaid[],
+  language: string,
+): Fact[] {
+  const values = { level: main.level };
   if (!said.length) return [fact('level', 'left out', 'level.left', where, [], values)];
   if (primary(language) === 'es' && primary(official.language) !== 'es')
     return [spanishLevel(main, where, said)];
@@ -296,11 +300,20 @@ function judgeTime(said: TimeSaid, official: TimeSaid, { setting }: Official): J
     case 'day':
       // "From 5 p.m. until 4 a.m. Friday": the right hour, and only the reader's guess is on another day.
       if (said.role === 'start' && said.inferred) return { outcome: 'less exact', reason: 'dayless' };
+      // "Thursday: gale warning until 6 a.m." may mean the Friday.
+      if (
+        said.front &&
+        said.role !== 'start' &&
+        !said.partner &&
+        relate(moved(said, 1), official, setting) === 'same'
+      )
+        return { outcome: 'less exact', reason: 'dayless' };
       return { outcome: 'changed', reason: 'day' };
     default:
       return { outcome: 'changed', reason: 'clock' };
   }
 }
+const moved = (t: TimeSaid, days: number): TimeSaid => ({ ...t, ...dayOf(t, days) });
 const RANK = { kept: 0, 'less exact': 1, changed: 2 } as const;
 /** Of two ways to be different, the one that says more: the same clock in another zone, the same clock on another day. */
 const TELLS = ['kept', 'dayless', 'wider', 'finer', 'zone', 'day', 'clock'];
@@ -367,7 +380,7 @@ function timeFacts(official: Official, text: string, language: string): Fact[] {
   const theirs = both ? levelsEnglish(official.text) : [];
   const ours = both ? levelsEnglish(text) : [];
   const alert = both
-    ? (levelsEnglish(official.event)[0] ?? theirs.find((l) => inForce(official.text, l)))
+    ? (levelsEnglish(official.event)[0] ?? theirs.find((l) => inForce(official.text, l, 'en')))
     : undefined;
   const ofAnother = (t: TimeSaid): boolean => {
     const about = alert && alertOf(t, text, ours);
@@ -390,11 +403,16 @@ function timeFacts(official: Official, text: string, language: string): Fact[] {
     const about = tied(mine, text, levels.filter(ofThisDanger));
     const found = best(about.length ? about : mine, official, [main]);
     const at = saying(official, main, kind);
-    const values = { official: written(at[0] ?? main), said: found?.said.text ?? '' };
+    // "On Friday, ... from 8 a.m.": both pieces are shown.
+    const shownSaid = found ? [...(found.said.front ? [found.said.front] : []), found.said] : [];
+    const values = {
+      official: written(at[0] ?? main),
+      said: shownSaid.map((s) => s.text.replace(/[,:]$/, '')).join(' ... '),
+    };
     if (found && found.outcome !== 'changed') {
       used.add(found.said);
       for (const t of mine) if (judgeTime(t, main, official).outcome === 'kept') used.add(t);
-      out.push(fact(kind, found.outcome, `${kind}.${found.reason}`, at, [found.said], values));
+      out.push(fact(kind, found.outcome, `${kind}.${found.reason}`, at, shownSaid, values));
       return;
     }
     const loose = best(
@@ -439,7 +457,7 @@ function timeFacts(official: Official, text: string, language: string): Fact[] {
       return;
     }
     used.add(found.said);
-    out.push(fact(kind, 'changed', `${kind}.${found.reason}`, at, [found.said], values));
+    out.push(fact(kind, 'changed', `${kind}.${found.reason}`, at, shownSaid, values));
   };
 
   const from = setting.sent;
@@ -447,15 +465,21 @@ function timeFacts(official: Official, text: string, language: string): Fact[] {
   const fields = [official.ends, official.expires, official.starts, official.sent].filter(
     (t) => t !== undefined,
   );
-  /** Is the time anywhere in the official text, or, for words without a clock, inside the time the alert covers? */
-  const known = (t: TimeSaid): boolean => {
-    const match = best([t], official, [...times, ...fields]);
-    if (match && match.outcome !== 'changed' && match.reason !== 'finer') return true;
-    if (t.minutes) return false;
-    if (!hasDay(t)) return true;
-    return from !== undefined && until !== undefined
+  const covered = (t: TimeSaid): boolean =>
+    from !== undefined && until !== undefined
       ? within(t, from, until, setting)
       : from === undefined || t.offset?.[0] === 0;
+  /** Is the time anywhere in the official text, or, for words without a clock, inside the time the alert covers? */
+  const known = (t: TimeSaid): boolean => {
+    const fits = (targets: readonly TimeSaid[]) => {
+      const match = best([t], official, targets);
+      return match !== undefined && match.outcome !== 'changed' && match.reason !== 'finer';
+    };
+    if (!hasDay(t)) return fits([...times, ...fields]) || !t.minutes;
+    if (fits([...times, ...fields].filter(hasDay))) return true;
+    // "High tide is at 10:05 AM" names no day, so it cannot vouch for one: "10:05 on Friday" has to lie inside the alert.
+    if (t.minutes && !fits(times.filter((o) => o.minutes && !hasDay(o)))) return false;
+    return covered(t);
   };
 
   /** Another "until" than any the official text gives, though the time itself stands there: "until Thursday morning". */
@@ -494,12 +518,19 @@ function timeFacts(official: Official, text: string, language: string): Fact[] {
 
   for (const t of said) {
     if (used.has(t)) continue;
+    // "On Friday, ... from 8 a.m.": the day was compared with the hour it belongs to.
+    if (said.some((o) => o.front === t && used.has(o))) continue;
     if (known(t)) {
       if (mainEnd && t.role === 'end' && differs(t))
         out.push(fact('end', 'not in the official text', 'end.also', [], [t], { said: t.text }, 'ask'));
       continue;
     }
-    const finer = best([t], official, times)?.reason === 'finer';
+    const exact = best(
+      [t],
+      official,
+      [...times, ...fields].filter((o) => o.minutes),
+    )?.reason;
+    const finer = best([t], official, times)?.reason === 'finer' && exact !== 'zone' && exact !== 'day';
     const twin = said.some(
       (o) => o !== t && used.has(o) && o.role === t.role && relate(t, o, setting) === 'same',
     );

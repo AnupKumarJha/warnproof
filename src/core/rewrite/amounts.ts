@@ -202,8 +202,9 @@ function numberIn(words: string): { value: number; decimals: number } | undefine
 const LINK =
   /^\s*(?:-|–|—|to|and|or|a|y|o|e|से|या|और|up to|to locally|to around|to near|to as much as|to as high as|hasta)\s*(?:locally |around |near |about |up to )?$/u;
 // Three dots open a line, "* WHAT...1 to 2 ft", and are no decimal point.
+// "5th Street" and "the 24th" count nothing.
 const NUMBER_AND_UNIT = new RegExp(
-  `(?<![${LETTERS}\\p{N},/]|(?<!\\.\\.)\\.)(?<sign>[-–]|minus |negative |menos )?(?<number>${NUMBER})(?:(?:(?<=[\\d½¼¾⅓⅔⅛])\\s*-?\\s*|[\\s-]+)(?:of an? |of a |an? |de )?(?<unit>${UNIT})(?<more>${AND_PART}(?![\\s-]+(?:${UNIT}|of an? |size)))?)?`,
+  `(?<![${LETTERS}\\p{N},/]|(?<!\\.\\.)\\.)(?!\\d+(?:st|nd|rd|th)${WORD_END})(?<sign>[-–]|minus |negative |menos )?(?<number>${NUMBER})(?:(?:(?<=[\\d½¼¾⅓⅔⅛])\\s*-?\\s*|[\\s-]+)(?:of an? |of a |an? |de )?(?<unit>${UNIT})(?<more>${AND_PART}(?![\\s-]+(?:${UNIT}|of an? |size)))?)?`,
   'gu',
 );
 /** The number is a distance from something, "3 feet above flood stage" or "two hours longer", and no reading of its own. "Above sea level" is a height like any other. */

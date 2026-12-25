@@ -36,7 +36,7 @@ export interface Official {
 const SPANISH =
   /^(?:el|la|los|las|de|del|en|y|para|por|con|una?|que|hasta|se|su|al|es|está|desde|o|no|aviso|advertencia|vigilancia|alerta|lluvias?|vientos?|nieve|tormentas?|inundaci[oó]n(?:es)?|pulgadas?|pies|millas|evite|viaje|manténgase)$/;
 const ENGLISH =
-  /^(?:the|of|and|to|for|with|in|is|are|until|from|a|on|will|by|at|near|stay|do|not|avoid|call|dial|warning|watch|advisory|alert|snow|rain|winds?|storms?|floods?|flooding|inches|feet|miles|weather|today|tonight|tomorrow)$/;
+  /^(?:the|of|and|to|for|with|in|is|are|until|from|a|on|will|by|at|near|stay|do|not|avoid|call|dial|no|there|this|was|were|has|have|been|effect|county|counties|issued|warning|watch|advisory|alert|snow|rain|winds?|storms?|floods?|flooding|inches|feet|miles|weather|today|tonight|tomorrow)$/;
 /** Letters and small words of other languages in Latin letters. */
 const OTHERS =
   /[ãõçœßłøåđ]|(?<![\p{L}])(?:les|des|une|dans|avec|und|der|die|das|bis|von|não|uma|em|até|nan|yon|ak|ng|mga|sa|il|di|che|della|för|och)(?![\p{L}])/giu;

@@ -86,7 +86,7 @@ export function levelsEnglish(raw: string): LevelSaid[] {
       if (level === 'Statement' || level === 'Outlook') continue;
       if (
         level === 'Alert' &&
-        !/(?:\b(?:an|the|this|under|weather)\s+)$/.test(lead) &&
+        !/(?:\b(?:an|the|this|under|weather|no|any)\s+)$/.test(lead) &&
         !(capital && /^[:!]/.test(after))
       )
         continue;
@@ -161,6 +161,52 @@ export const writtenFor = (
   );
   return all.filter((u) => u.special || !all.some((o) => o.special && o.agency === u.agency));
 };
+
+/** The beginnings of Spanish words for a danger, with the English words that the names of alerts use. */
+const DANGERS: [spanish: string, english: string][] = [
+  ['tornado', 'tornado'],
+  ['inundaci', 'flood flash coastal lakeshore areal river'],
+  ['crecida', 'flood flash river'],
+  ['costera', 'coastal beach'],
+  ['viento', 'wind winds gale chill'],
+  ['galerna', 'gale'],
+  ['vendaval', 'gale'],
+  ['temporal', 'gale storm'],
+  ['tormenta', 'storm thunderstorm winter tropical'],
+  ['invernal', 'winter storm weather'],
+  ['nieve', 'snow winter blizzard lake'],
+  ['nevada', 'snow winter blizzard lake'],
+  ['ventisca', 'blizzard'],
+  ['hielo', 'ice winter freezing'],
+  ['helada', 'freeze frost freezing'],
+  ['congelaci', 'freeze frost freezing'],
+  ['frio', 'cold chill freeze'],
+  ['calor', 'heat'],
+  ['oleaje', 'surf seas'],
+  ['marejada', 'surf surge seas'],
+  ['resaca', 'rip surf beach'],
+  ['corriente', 'rip current'],
+  ['embarcaci', 'small craft'],
+  ['huracan', 'hurricane'],
+  ['tropical', 'tropical'],
+  ['incendio', 'fire red'],
+  ['bandera', 'red flag'],
+  ['niebla', 'fog'],
+  ['humo', 'smoke'],
+  ['polvo', 'dust'],
+  ['aire', 'air'],
+  ['avalancha', 'avalanche'],
+  ['tsunami', 'tsunami'],
+];
+/** Can Spanish and English words mean one danger? Yes too when the Spanish ones are not known, as in "para el condado". */
+export function sameDanger(spanish: readonly string[], english: readonly string[]): boolean {
+  const known = DANGERS.filter(([stem]) => spanish.some((s) => s.startsWith(stem)));
+  return (
+    !known.length ||
+    !english.length ||
+    known.some(([, words]) => words.split(' ').some((w) => english.includes(w)))
+  );
+}
 
 const SPANISH_LEVEL =
   /(?<![\p{L}])(avisos?|advertencias?|vigilancias?|comunicados?|perspectivas?|emergencias?|alertas?)(?![\p{L}])/gu;
