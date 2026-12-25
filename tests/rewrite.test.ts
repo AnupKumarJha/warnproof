@@ -1,5 +1,6 @@
 /** Did the warning survive the rewrite? One alert, many ways to say it. */
 import { describe, expect, it } from 'vitest';
+import examples from '../data/rewrite/examples.json';
 import { compareRewrite, explainFact, type FactKind, type RewriteOptions } from '../src/core/index.ts';
 import { cap } from './helpers.ts';
 
@@ -254,6 +255,31 @@ describe('what to do, phone numbers and addresses', () => {
     expect(found('contact', 'Call 911.', alert({ instruction: 'Do not travel.' }))).toBe(
       'not in the official text contact.new-phone',
     );
+  });
+});
+
+describe('the six examples of the page', () => {
+  const of = (id: string) => {
+    const text = examples.rewrites.find((r) => r.id === id)?.text ?? '';
+    const { facts } = compareRewrite(examples.official.text, text);
+    const reasons = (weight?: string) => facts.filter((f) => f.weight === weight).map((f) => f.reason);
+    return { mend: reasons('mend'), ask: reasons('ask'), kept: reasons(undefined).length };
+  };
+  it('each shows what its button says', () => {
+    expect(of('kept')).toEqual({ mend: [], ask: [], kept: 7 });
+    expect(of('clock').mend).toEqual(['end.zone']);
+    expect(of('level').mend).toEqual([
+      'level.changed',
+      'end.clock',
+      'amount.changed',
+      'place.new',
+      'contact.new-phone',
+    ]);
+    expect(of('vague').mend).toEqual([]);
+    expect(of('vague').ask).toContain('level.left');
+    expect(of('spanish').mend).toEqual(['level.spanish-other']);
+    expect(of('hindi').ask).toContain('level.general');
+    expect(of('hindi').mend).toEqual([]);
   });
 });
 

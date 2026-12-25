@@ -124,7 +124,7 @@ its publisher on 25 December 2026. Nothing was copied but the words themselves.
 
 The Weather Service is not of one mind either. NWS Mobile writes "Advertencia" for a Flood Warning and a Red Flag Warning
 and "Aviso" for a Tornado Warning. A focus-group report for the service (ERG, 10 July 2019,
-https://www.weather.gov/hazardsimplification/ ) found that people use aviso, advertencia and alerta for one another. The
+https://www.weather.gov/media/hazardsimplification/ERG%20Final%20Focus%20Group%20Report_TO%20NOAA_7_10_19%20(1).pdf ) found that people use aviso, advertencia and alerta for one another. The
 study "¿Aviso o alerta?" (Trujillo-Falcón and others, Bulletin of the American Meteorological Society 103(12), 2022,
 https://doi.org/10.1175/BAMS-D-22-0050.1 ) proposes other words; we read its abstract only.
 

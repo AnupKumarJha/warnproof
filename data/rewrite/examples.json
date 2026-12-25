@@ -1,0 +1,36 @@
+{
+  "about": "One alert of the US National Weather Service, public domain, and six rewrites of it. The rewrites were written for this page by Claude. None of them was published by anybody.",
+  "official": {
+    "event": "Freeze Watch",
+    "agency": "National Weather Service, Tallahassee, Florida",
+    "sent": "2026-12-23T15:45:00-05:00",
+    "url": "https://mesonet.agron.iastate.edu/vtec/event/2026-O-NEW-KTAE-FZ-A-0008",
+    "text": "Freeze Watch issued December 23 at 3:45PM EST until December 25 at 8:00AM EST by NWS Tallahassee FL\n\n* WHAT...A hard freeze for sub-freezing temperatures as low as 23\npossible.\n\n* WHERE...In Alabama, Coffee, Dale, and Henry Counties. In Georgia,\nCalhoun, Clay, Early, Quitman, Randolph, and Terrell Counties.\n\n* WHEN...From late Thursday night through Friday morning.\n\n* IMPACTS...Frost and freeze conditions could kill crops, other\nsensitive vegetation and possibly damage unprotected outdoor\nplumbing.\n\nTake steps now to protect tender plants from the cold.\n\nTo prevent water pipes from freezing; wrap or drain or allow them to\ndrip slowly.\n\nAreas: Coffee; Dale; Henry; Quitman; Clay; Randolph; Calhoun; Terrell; Early"
+  },
+  "rewrites": [
+    {
+      "id": "kept",
+      "text": "Freeze Watch: a hard freeze is possible from late Thursday night until 7 a.m. Central time on Friday. It covers Coffee, Dale and Henry counties in Alabama and Calhoun, Clay, Early, Quitman, Randolph and Terrell counties in Georgia. Temperatures could drop to 23°F (-5°C). Protect tender plants and wrap or drain outdoor water pipes now."
+    },
+    {
+      "id": "clock",
+      "text": "A Freeze Watch is in effect from late Thursday night until 8 a.m. Central time on Friday for Coffee, Dale and Henry counties. Lows could reach 23 degrees. Protect plants and wrap outdoor pipes."
+    },
+    {
+      "id": "level",
+      "text": "FREEZE WARNING for Henry, Houston and Dale counties until 8 p.m. Friday. Temperatures will fall to 13 degrees. Protect plants and pipes. For shelter call 211."
+    },
+    {
+      "id": "vague",
+      "text": "Freezing weather is on its way to parts of Alabama and Georgia by Friday morning. Stay alert and keep an eye on the forecast."
+    },
+    {
+      "id": "spanish",
+      "text": "Aviso de helada para los condados de Coffee, Dale y Henry hasta las 8 de la mañana del viernes, hora del Este. La temperatura puede bajar a 23 °F (-5 °C). Proteja las plantas y las tuberías."
+    },
+    {
+      "id": "hindi",
+      "text": "गुरुवार देर रात से शुक्रवार सुबह 8 बजे (ईस्टर्न समय) तक पाला पड़ने की चेतावनी। तापमान 23 डिग्री फ़ारेनहाइट तक गिर सकता है। पौधों को ढकें और पानी के पाइप लपेट दें।"
+    }
+  ]
+}

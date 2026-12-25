@@ -260,8 +260,9 @@ export function settingFrom(times: readonly TimeSaid[], zones: number[], summer?
   });
   const withClock = times.filter((t) => t.minutes);
   const byDate = withClock.filter((t) => t.day && t.role !== 'issued');
-  const byName = withClock.filter((t) => t.weekday !== undefined && !t.day);
-  const fits = settings.find((s) => byName.some((n) => byDate.some((d) => relate(n, d, s) === 'same')));
+  const byName = times.filter((t) => t.weekday !== undefined && !t.day);
+  const agree = (n: TimeSaid, d: TimeSaid, s: Setting) => ['same', 'wider'].includes(relate(n, d, s));
+  const fits = settings.find((s) => byName.some((n) => byDate.some((d) => agree(n, d, s))));
   if (fits) return fits;
   return issued.year ? (settings[0] as Setting) : { ...(settings[0] as Setting), weekdays: false };
 }

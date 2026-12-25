@@ -173,6 +173,10 @@ const NUMBER_AND_UNIT = new RegExp(
 const BELOW =
   /^\s*(?:degrees? |grados? )?(?:below(?=\s*(?:zero|[,.;)]|$|in |expected|with |could|or |and |to ))|bajo cero)|^\s*(?:डिग्री )?शून्य से नीचे/u;
 
+/** "Temperatures as low as 23": the unit is in the word before. */
+const TEMPERATURE =
+  /(?<![\p{L}])(?:temperatures?|lows?|highs?|wind chills?|heat ind(?:ex|ices)|temperaturas?|minimas?|maximas?)(?![\p{L}])[^.;:\n\d]{0,40}$/u;
+
 interface Piece extends Omit<AmountSaid, 'unit' | 'dimension'> {
   unit?: string;
   below: boolean;
@@ -210,7 +214,9 @@ export function amountsSaid(raw: string, text = fold(raw)): AmountSaid[] {
     if (a.unit !== undefined) a.joined = true;
   }
   return pieces.flatMap(({ below, spelled, unit, ...p }): AmountSaid[] => {
-    const named = UNITS.find(([u]) => u === unit);
+    const bare = unit === undefined && !spelled && p.decimals === 0 && p.value <= 135;
+    const lead = text.slice(Math.max(0, p.from - 60), p.from).replace(/\n(?!\n)/g, ' ');
+    const named = UNITS.find(([u]) => u === (bare && TEMPERATURE.test(lead) ? '°' : unit));
     if (!named && !below && spelled) return [];
     const cold = below && (!named || named[1] === 'temperature');
     return [
@@ -233,15 +239,17 @@ export type Match = 'same' | 'converted' | 'rounded' | 'rough';
 /** Is `a`, from the rewrite, the amount `b` of the official text? Undefined when it is not. */
 export function matches(a: AmountSaid, b: AmountSaid): Match | undefined {
   if (a.dimension !== b.dimension) return undefined;
-  const plain = a.unit === b.unit || (a.dimension === 'temperature' && (a.unit === '°' || b.unit === '°'));
-  if (plain) return Math.abs(a.value - b.value) < 1e-6 ? 'same' : undefined;
-  if (a.dimension === 'count' || a.dimension === 'share') return undefined;
+  if (a.unit === b.unit && Math.abs(a.value - b.value) < 1e-6) return 'same';
   if (a.dimension === 'temperature') {
-    // Both name their scale, and the scales differ.
+    const open = a.unit === '°' || b.unit === '°';
+    if (open && Math.abs(a.value - b.value) < 1e-6) return 'same';
+    if ((a.unit === '°C') === (b.unit === '°C')) return undefined;
+    // One is in Celsius. The other is in Fahrenheit, or in degrees of a US text, which are the same.
     const target = a.unit === '°C' ? celsius(b) : (celsius(b) * 9) / 5 + 32;
     const off = Math.abs(a.value - target);
     return off <= 0.5 * 10 ** -a.decimals + 1e-9 ? 'converted' : off <= 1.5 ? 'rounded' : undefined;
   }
+  if (a.unit === b.unit || a.dimension === 'count' || a.dimension === 'share') return undefined;
   const target = (b.value * sizeOf(b.unit)) / sizeOf(a.unit);
   const off = Math.abs(a.value - target);
   if (off <= 0.5 * 10 ** -a.decimals + 1e-9 && (target >= 5 || off / target <= 0.05)) return 'converted';

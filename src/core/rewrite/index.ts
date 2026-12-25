@@ -335,8 +335,8 @@ function timeFacts(official: Official, text: string, language: string): Fact[] {
       return;
     }
     // The end of another part of the same alert, or the end of the message, is no invention.
-    const other = best(mine, official, others);
-    if (other && other.outcome !== 'changed') {
+    const other = found.reason === 'zone' ? undefined : best(mine, official, others);
+    if (other && other.outcome !== 'changed' && other.reason !== 'finer') {
       used.add(other.said);
       const message = other.target === official.expires;
       const reason = message ? `${kind}.message` : `${kind}.other`;
@@ -421,8 +421,9 @@ function startOf(official: Official, end: TimeSaid | undefined): TimeSaid | unde
   }
   const said = times.filter((t) => t.role === 'start');
   const partner =
-    said.find((t) => end && t.partner && relate(t.partner, end, setting) === 'same') ??
-    said.find((t) => t.minutes);
+    said.find((t) => end && t.partner && ['same', 'wider'].includes(relate(t.partner, end, setting))) ??
+    said.find((t) => t.minutes) ??
+    said.find(hasDay);
   if (!partner) return undefined;
   const stretches = meaningOf(partner, setting).stretches.filter((s) => s.ahead >= -1 && s.ahead < 8);
   return sent !== undefined && stretches.length && stretches.every((s) => s.hi - sent < HOUR)
