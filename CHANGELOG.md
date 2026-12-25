@@ -15,8 +15,8 @@ The first version.
 - Repairs: fill the gap, name the area, settle the hours, write the instruction, correct the language code, swap costly
   characters. The result can be copied, downloaded or printed, always as a draft.
 - Shows how many messages a warning in ten South Asian languages would take with the standard's own alphabet tables.
-- English and Hindi interface, a library, a command line, and a proof page with 109 checks. 87 compare with a value from
-  somebody else's publication and 22 with our own labels, sentences or reading; each row says which.
+- English and Hindi interface, a library, a command line, and a proof page with 111 checks. 87 compare with a value from
+  somebody else's publication and 24 with our own labels, sentences or reading; each row says which.
 - A difference between two languages of one alert is marked on both sheets, and under both in the command line.
   Every language tab carries its count, and no sheet says "No problems found" while another language of the same alert
   has a mark to mend or a question.
@@ -27,5 +27,7 @@ The first version.
   language tab changes, and counts again after an undo.
 - Did the warning survive the rewrite? The page `/rewrite`, the command `warnproof rewrite` and the function
   `compareRewrite` put an official alert beside a shortened or translated one and say what was kept, changed, made less
-  exact, left out or added.
+  exact, left out or added. It misses some changes and marks some things that are fine; the proof page gives both rates.
+- The browser's Back button leads from the comparison to the two texts, which are still there.
+- A phone stores the 971 test alerts only when the proof page is opened.
 - The site opens on an invented alert, and says so.

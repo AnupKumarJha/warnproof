@@ -1,5 +1,6 @@
 /** Did the rewrite keep it? Official pairs that should agree, and rewrites with one planted change. */
 import { compareRewrite } from '../../core/index.ts';
+import { handRun } from '../handwritten.ts';
 import type { Check, Group, Source } from '../harness.ts';
 import { FCC, TEMPLATES, template } from '../material.ts';
 import { changedIn, usAlerts } from '../pairs.ts';
@@ -70,6 +71,14 @@ const range = (hits: number, of: number): string =>
   `95% interval ${interval(hits, of)
     .map((share) => Math.round(share * 100))
     .join(' to ')}%`;
+/** How many are marked today, for the intervals. A test compares them with a run. */
+export const BY_HAND = { slips: 32, right: 5 };
+const HAND = (where: string): Source => ({
+  title: 'Our own rewrites of US alerts, written by hand by the AI model that wrote the rules',
+  where,
+  url: `${REPO}/data/rewrite/hand-written.json`,
+  own: 'sentences',
+});
 const planted = (kind: Plant, expected: number): Check => ({
   id: `rewrite-${kind}`,
   claim: `${NAMES[kind]}. How often is it marked?`,
@@ -89,7 +98,7 @@ export const rewrites: Group = {
   id: 'rewrites',
   title: 'Did the rewrite keep it?',
   about:
-    'The rewrite page compares an official alert with a shortened or translated one. Three tests. Two texts by the same office about the same alert should agree. Official templates in two languages should agree. And a change that a program plants should be found, while a rewrite without one should stay unmarked. The planted rewrites are plain and all built alike. A person or an AI writes in more ways than that.',
+    'The rewrite page compares an official alert with a shortened or translated one. Four tests. Two texts by the same office about the same alert should agree. Official templates in two languages should agree. And a change that a program plants should be found, while a rewrite without one should stay unmarked. The planted rewrites are plain and all built alike, so the last two rows use rewrites written by hand, in many styles, before the rules had seen them.',
   checks: [
     {
       id: 'rewrite-words',
@@ -152,6 +161,28 @@ export const rewrites: Group = {
       expected: 0,
       unit: 'of 60',
       run: async () => (await plantedRun(usAlerts)).unchanged.filter((u) => u.marked.length).length,
+    },
+    {
+      id: 'rewrite-hand-slips',
+      claim: 'Rewrites written by hand, each with one slip. How many slips are marked?',
+      source: HAND(
+        `40 alerts drawn by seed, committed before the rules had seen them, run once; ${range(BY_HAND.slips, 40)}`,
+      ),
+      expected: 40,
+      unit: 'of 40',
+      knownDifference:
+        'Eight. One became a question. The other seven: a gale warning that became a storm warning, which is another danger with the same level; "major" for "minor" flooding; "south-facing" for "north-facing"; two towns after "between"; "below zero" for "into the teens"; and two pieces of advice turned into their opposite.',
+      run: async () => (await handRun(usAlerts)).filter((c) => c.result === 'marked').length,
+    },
+    {
+      id: 'rewrite-hand-right',
+      claim: 'The same rewrites without the slip. How many are marked all the same?',
+      source: HAND(`The same 40, with nothing wrong in them; ${range(BY_HAND.right, 40)}`),
+      expected: 0,
+      unit: 'of 40',
+      knownDifference:
+        'Five. Four use a true name that the official text does not give, such as "Lake Superior" or "Port Angeles". In one the words of the alert give a later end than its file, and the rewrite follows the words.',
+      run: async () => (await handRun(usAlerts)).filter((c) => c.marked.length).length,
     },
   ],
 };

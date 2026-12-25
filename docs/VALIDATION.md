@@ -7,14 +7,15 @@ telecommunications engineer and no member of the public has reviewed any of it y
 
 The same list runs in the test suite, on the command line and on the Proof page.
 
-87 of the 109 checks compare with a value from somebody else's publication: printed in it, or counted from it in the way
-the row says. 22 use our own labels, sentences or reading, and say so. 4 of those show stored answers from an earlier
+87 of the 111 checks compare with a value from somebody else's publication: printed in it, or counted from it in the way
+the row says. 24 use our own labels, sentences or reading, and say so. 4 of those show stored answers from an earlier
 version of the word lists.
 
-The 22 that are ours: `gap-quiet`, `do-sealed-p`, `do-sealed-r`, `do-held-p`, `do-held-r`, `do-same` and `do-kappa` rest
+The 24 that are ours: `gap-quiet`, `do-sealed-p`, `do-sealed-r`, `do-held-p`, `do-held-r`, `do-same` and `do-kappa` rest
 on labels made by two language models; `do-short` on sentences we wrote; `do-fcc-none` and `wea-five` on our own reading
-of an official text; `rewrite-words` and `rewrite-line` on our own reading of 88 differences; the other ten that begin with
-`rewrite-`, apart from the three with `fcc` in the name, on changes we planted. The four sealed and first-run checks (`do-sealed-p`, `do-sealed-r`, `do-held-p`, `do-held-r`)
+of an official text; `rewrite-words` and `rewrite-line` on our own reading of 88 differences; `rewrite-hand-slips` and
+`rewrite-hand-right` on rewrites we wrote by hand; the other ten that begin with `rewrite-`, apart from the three with
+`fcc` in the name, on changes we planted. The four sealed and first-run checks (`do-sealed-p`, `do-sealed-r`, `do-held-p`, `do-held-r`)
 compare answers that were written down when those runs were made. Your browser shows that record. It does not run the
 word lists of today on those alerts, apart from `do-same`, which does so on the alerts whose words we may publish.
 
@@ -28,24 +29,26 @@ word lists of today on those alerts, apart from `do-same`, which does so on the 
 | Languages                                             | 5      | 5     | 0      |
 | Does it say what to do                                | 11     | 7     | 4      |
 | A real warning with nothing to mend                   | 3      | 3     | 0      |
-| Did the rewrite keep it?                              | 15     | 9     | 6      |
-| Total                                                 | 109    | 98    | 11     |
+| Did the rewrite keep it?                              | 17     | 9     | 8      |
+| Total                                                 | 111    | 98    | 13     |
 
-The eleven that differ, none of which was made to pass by changing the expected value:
+The thirteen that differ, none of which was made to pass by changing the expected value:
 
-| Check            | Expected                        | Ours | Why                                                                                                                                                                                             |
-| ---------------- | ------------------------------- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tab-print`      | 0 characters missing from print | 6    | The current printing of ETSI TS 123 038 has six faults in five single cells and one locking cell (Kannada, Punjabi, Tamil, three in Telugu). We follow the character each cell is meant to hold |
-| `do-sealed-r`    | 46 found                        | 45   | "recommended that mariners without the proper experience seek safe harbor"                                                                                                                      |
-| `do-held-p`      | 37 of 37 right                  | 35   | First run on unseen alerts: two finds were wrong                                                                                                                                                |
-| `do-held-r`      | 36 of 36 found                  | 35   | First run on unseen alerts: one was missed                                                                                                                                                      |
-| `do-goo`         | 0 marks                         | 2    | Google's checker accepts "Not Applicable" as an instruction. We do not                                                                                                                          |
-| `rewrite-words`  | 12 real differences             | 23   | Eleven faults of ours, see section 4                                                                                                                                                            |
-| `rewrite-line`   | 63 real differences             | 65   | Two faults of ours, see section 4                                                                                                                                                               |
-| `rewrite-hour`   | 60 planted                      | 59   | The planted hour belongs to the same alert in another area                                                                                                                                      |
-| `rewrite-number` | 60 planted                      | 57   | The planted number stands elsewhere in the alert                                                                                                                                                |
-| `rewrite-place`  | 60 planted                      | 58   | Names made of common words                                                                                                                                                                      |
-| `rewrite-advice` | 60 planted                      | 58   | "Surf along" and "Park Nature Trail" read as things to do                                                                                                                                       |
+| Check                | Expected                        | Ours | Why                                                                                                                                                                                             |
+| -------------------- | ------------------------------- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tab-print`          | 0 characters missing from print | 6    | The current printing of ETSI TS 123 038 has six faults in five single cells and one locking cell (Kannada, Punjabi, Tamil, three in Telugu). We follow the character each cell is meant to hold |
+| `do-sealed-r`        | 46 found                        | 45   | "recommended that mariners without the proper experience seek safe harbor"                                                                                                                      |
+| `do-held-p`          | 37 of 37 right                  | 35   | First run on unseen alerts: two finds were wrong                                                                                                                                                |
+| `do-held-r`          | 36 of 36 found                  | 35   | First run on unseen alerts: one was missed                                                                                                                                                      |
+| `do-goo`             | 0 marks                         | 2    | Google's checker accepts "Not Applicable" as an instruction. We do not                                                                                                                          |
+| `rewrite-words`      | 12 real differences             | 23   | Eleven faults of ours, see section 4                                                                                                                                                            |
+| `rewrite-line`       | 63 real differences             | 65   | Two faults of ours, see section 4                                                                                                                                                               |
+| `rewrite-hour`       | 60 planted                      | 59   | The planted hour belongs to the same alert in another area                                                                                                                                      |
+| `rewrite-number`     | 60 planted                      | 57   | The planted number stands elsewhere in the alert                                                                                                                                                |
+| `rewrite-place`      | 60 planted                      | 58   | Names made of common words                                                                                                                                                                      |
+| `rewrite-advice`     | 60 planted                      | 58   | "Surf along" and "Park Nature Trail" read as things to do                                                                                                                                       |
+| `rewrite-hand-slips` | 40 slips                        | 32   | One asked about, seven missed, see section 4                                                                                                                                                    |
+| `rewrite-hand-right` | 0 marked                        | 5    | Four true names the alert does not give, one end, see section 4                                                                                                                                 |
 
 ## 2. A second opinion on many random inputs
 
@@ -137,7 +140,7 @@ Read them with this in mind:
 
 - The labellers were language models, not emergency managers and not the public. **No person has labelled anything.**
 - The person writing the rules had already seen one feed's headlines. The Hindi rules were widened after the first
-  unseen run. The unseen half holds only 6 Hindi items.
+  unseen run. The unseen half holds only a few Hindi items.
 - The sealed set is United States English only.
 - **The word lists were widened on 25 December 2026, after the sealed run.** The scores above are about the lists before
   that, and are kept as stored answers. A fair score for the wider lists needs a new sealed set, which does not exist yet.
@@ -161,7 +164,9 @@ The 75 are a repair list, not a test on unseen text: the lists were changed unti
 ## 4. "Did the rewrite keep it?"
 
 `compareRewrite` puts an official alert beside a shortened or translated one and says for each fact whether it was kept.
-Three tests, on 25 December 2026. `node scripts/rewrite-check.mjs` prints every number in this section and every miss.
+Four tests, on 25 December 2026. The last, on rewrites written by hand, says most about real use.
+`node scripts/rewrite-check.mjs` prints the numbers in this section and every miss, apart from the first runs of rounds 1
+and 2 of the last test, which the rules of today no longer give.
 
 ### Two texts by one office about one alert
 
@@ -235,12 +240,50 @@ Why eight were not marked:
 
 Read the table with this in mind:
 
-- **The rewrites are easy.** One program built them all, with whole sentences taken from the alert. A person or an AI model
-  changes the words, and more will be missed there. How much more was not measured.
-- Two other seeds, 1 and 20261225, were used while the rules were mended. This seed was run once after that. One word,
-  "outage" as a kind of alert, was added later and changed none of these numbers. The seed is new, the 971 alerts are not.
+- **The rewrites are easy.** One program built them all, with whole sentences taken from the alert. On rewrites in free
+  words more is missed and more is marked for nothing. The next test shows how much.
+- Two other seeds, 1 and 20261225, were used while the rules were mended. This seed was first run after that. The rules were
+  mended again later, see below. Run once more, this seed gives the same numbers in every row, and so does seed 1. The seed
+  is new, the 971 alerts are not.
 - The same AI model wrote the rules, the planting program and this page.
 - Only two alerts drawn give a phone number. That row says almost nothing.
+
+### Rewrites written by hand
+
+A reviewing AI agent tried rewrites in free words and found that many correct ones were marked. "The warning expires at
+10 a.m. Thursday" was read as a warning that is over, and "until 10 tonight" was not read at all. Those faults were
+mended, and each has a test with another alert than the one it was found on.
+
+Then we measured both kinds of error on text the rules had not seen. For 40 alerts drawn by a new seed, at most four of one
+kind, we wrote a rewrite by hand: headlines, radio lines, short posts. Six of the 120 are in Spanish or Hindi. Each was also stored with one slip in it,
+of the kind a hurried writer makes. The texts were committed before the rules had seen them, and run once.
+
+| Round, first run             | Slips marked | Only a question | Missed | Right rewrites marked all the same |
+| ---------------------------- | ------------ | --------------- | ------ | ---------------------------------- |
+| 1 (seed 20261227)            | 30 of 40     | 2               | 8      | 6 of 40                            |
+| 2 (seed 20261228)            | 31 of 40     | 3               | 6      | 9 of 40                            |
+| **3 (seed 20261229), today** | **32 of 40** | 1               | 7      | **5 of 40**                        |
+| 95% interval of round 3      | 65 to 90%    |                 |        | 5 to 26%                           |
+
+After rounds 1 and 2 we mended rules with what they showed, so those two test nothing any more. After round 3 nothing was
+changed. Its numbers are the ones on the proof page.
+
+What round 3 missed: a gale warning that became a storm warning; "major" for "minor" flooding; "south-facing" for
+"north-facing"; two towns after "between"; "below zero" for "into the teens"; and two pieces of advice turned into their
+opposite. A wrong county became a question.
+
+What it marked for nothing: four true names that the alert does not give (Western Lake Superior, Lake Superior, Port
+Angeles, and the Panhandle with Destin), and one end, where the words of the alert say "through Friday afternoon" and its file
+ends at 1 PM.
+
+In round 2, two of the nine marks were deserved. We had written "60 miles" for 60 nautical miles, without noticing.
+
+Read this with care:
+
+- **The AI model that wrote the rules wrote the rewrites and chose the slips.** It knew what the rules look for. Somebody
+  else's rewrites may fare worse.
+- 40 is a small number, and the intervals are wide.
+- The alerts are of the same two days and the same service as all the others.
 
 ## 5. The other checks
 
@@ -273,12 +316,12 @@ repository; `data/rewrite/us-alerts.json` holds twelve fields of each US one.
 ## 7. Speed
 
 `tests/speed.test.ts` holds the limits: an ordinary alert under 5 ms, a 4.8 MB file under a second. The opening
-example took 0.19 ms per full check on the laptop above. It is a shorter alert than the one that stood there before,
-which took 0.35 ms. No measurement was made on a phone.
+example took 0.19 ms per full check on the laptop above. It is a short alert. No measurement was made on a phone.
 
 ## 8. Not tested at all
 
-- The rewrite page on rewrites that real newsrooms or agencies published, and on Spanish or Hindi beyond the templates.
+- The rewrite page on rewrites that real newsrooms or agencies published, and on Spanish or Hindi beyond the templates and a
+  few rewrites of our own.
 - Whether any mark helps a person write a better warning, or a reader act.
 - Any message sent over any network, with or without a national table.
 - What a particular country's system actually puts on the phone.

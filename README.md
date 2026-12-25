@@ -5,7 +5,7 @@ It is a proofreader for the duty officer who has to sign off a public warning at
 who builds the software that officer uses.
 
 **Open it: https://warnproof.vercel.app** (English and Hindi, works offline after the first visit, nothing you paste
-leaves your device)
+leaves your device. The proof page needs one visit of its own, because its 971 test alerts are stored only then)
 
 ![An invented landslide warning on a printer's sheet. Blue pencil marks ask where, which four districts, until when and what to do. A keypad phone beside it shows the same words.](docs/screenshot.png)
 
@@ -86,8 +86,8 @@ network carries it has to be asked and tested first. We have not sent one.
 ## How we know it is right
 
 Press one button on the [proof page](https://warnproof.vercel.app/proof) and your browser runs every check.
-87 of the 109 checks compare with a value from somebody else's publication: printed in it, or counted from it in the way
-the row says. 22 use our own labels, sentences or reading, and say so. 4 of those show stored answers from an earlier
+87 of the 111 checks compare with a value from somebody else's publication: printed in it, or counted from it in the way
+the row says. 24 use our own labels, sentences or reading, and say so. 4 of those show stored answers from an earlier
 version of the word lists. `npm run proof` prints the same list and the same counts:
 
 | Group                                                 | Checks  | Match  | Differ |
@@ -100,15 +100,19 @@ version of the word lists. `npm run proof` prints the same list and the same cou
 | Languages                                             | 5       | 5      | 0      |
 | Does it say what to do                                | 11      | 7      | 4      |
 | A real warning with nothing to mend                   | 3       | 3      | 0      |
-| Did the rewrite keep it?                              | 15      | 9      | 6      |
-| **Total**                                             | **109** | **98** | **11** |
+| Did the rewrite keep it?                              | 17      | 9      | 8      |
+| **Total**                                             | **111** | **98** | **13** |
 
-The eleven that differ are shown with their reasons. We did not change an expected value to hide one.
+The thirteen that differ are shown with their reasons. We did not change an expected value to hide one.
 
 "Did the rewrite keep it?" tests the rewrite page. In 60 short rewrites of US alerts a program moved the end to another
 hour, and 59 were marked. With another level all 60 were, with another number 57, with another place 58, and with the
-advice dropped 58. Of 60 in which nothing was changed, none was marked. **Those rewrites are plain and all built alike,
-by the author of the rules.** People and AI models write in more ways than that.
+advice dropped 58. Of 60 in which nothing was changed, none was marked. Those rewrites are plain and all built alike.
+
+**On rewrites written freely it does worse, in both directions.** We wrote 40 by hand, in many styles, and stored them
+before the rules had seen them. With one slip put into each, 32 of the 40 slips were marked, one became a question and
+seven were missed. Without the slip, 5 of the 40 were marked all the same. So expect it to miss about one slip in five and to
+mark about one right text in eight. The AI model that wrote the rules wrote these rewrites too.
 
 "Does it say what to do" is the only judgement in the tool. On 71 alerts sealed until the rules were frozen, it found
 45 of the 46 that had an instruction, and all 45 were right. The word lists were widened after that test, so a new set

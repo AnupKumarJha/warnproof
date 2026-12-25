@@ -1,7 +1,8 @@
-// Prints what docs/VALIDATION.md says about the rewrite comparison: the official pairs, the planted changes, every miss.
+// Prints what docs/VALIDATION.md says about the rewrite comparison: the official pairs, the planted changes,
+// the rewrites written by hand, and every miss.
 //   npm run build:lib && node scripts/rewrite-check.mjs [--seed=N]
 import { readFileSync } from 'node:fs';
-import { changedIn, interval, PLANTS, plantedRun, SEED, usAlerts } from '../lib/planted.js';
+import { changedIn, handRun, interval, PLANTS, plantedRun, SEED, usAlerts } from '../lib/planted.js';
 
 const read = JSON.parse(readFileSync('data/rewrite/read-pairs.json', 'utf8'));
 const flat = (text) => text.replace(/\s+/g, ' ');
@@ -52,4 +53,19 @@ console.log(`  ${'nothing changed'.padEnd(28)}${share(wrong.length, unchanged.le
 console.log('\nThe ones that were not marked');
 for (const t of trials.filter((x) => x.result !== 'marked'))
   console.log(`  ${t.plant}, ${t.result}, ${t.alert.id}\n    ${t.text}`);
+
+for (const round of [1, 2, 3]) {
+  const cases = await handRun(usAlerts, round);
+  const of = cases.length;
+  const count = (result) => cases.filter((c) => c.result === result).length;
+  const wrongly = cases.filter((c) => c.marked.length);
+  // Rules were mended after rounds 1 and 2. What those gave on their first run stands in docs/VALIDATION.md.
+  console.log(`\nWritten by hand, round ${round}${round < 3 ? ', with the rules as mended since' : ''}`);
+  console.log(`  slips marked      ${share(count('marked'), of)}, and ${count('asked')} only as a question`);
+  console.log(`  nothing wrong     ${share(wrongly.length, of)} marked all the same`);
+  for (const c of cases.filter((x) => x.result !== 'marked'))
+    console.log(`  ${c.kind}, ${c.result}\n    ${c.wrong}`);
+  for (const c of wrongly)
+    console.log(`  marked for nothing: ${c.marked.map((f) => f.values.said).join(', ')}\n    ${c.right}`);
+}
 process.exit(unread ? 1 : 0);

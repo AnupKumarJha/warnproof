@@ -52,13 +52,24 @@ mechanical checks found nothing.
   - It reads English, Spanish and Hindi. For other languages it compares digits, links and phone numbers and says so. In
     Hindi it does not compare places. The Spanish and Hindi rules were tried on 18 official templates and a few examples only.
   - It does not know what a number measures. If a wave height is swapped for another height in the same alert, it may say nothing.
-  - It says whether there is advice at all, never whether it is the same advice.
-  - A place made of common words, such as "Northwest Valley", can be replaced or invented without a mark.
+  - A sum is not a changed amount. "2.5 feet above flood stage" is kept when two official heights lie that far apart, and is
+    at most a question when they do not. The rules cannot tell which two heights were meant.
+  - A number that fits another official number is not marked: "45 mph" for "45 knots", where the alert also gives 40 knots.
+  - It says whether there is advice at all, never whether it is the same advice. Advice turned into its opposite is not noticed.
+  - It does not compare how sure or how severe something is: "possible" and "certain", "minor" and "major" flooding.
+  - A warning for another danger of the same family passes as long as the level is the same: a gale warning that became a
+    storm warning, a winter storm warning that became a blizzard warning.
+  - It does not notice that a rewrite says an alert still runs when the official text says it was replaced.
+  - A direction or a side is not compared: "south of" and "north of", "north-facing" and "south-facing".
+  - A place made of common words, such as "Northwest Valley", can be replaced or invented without a mark. In a line like a
+    headline, where every word has a capital, a name is only looked for after a small word such as "for" or beside "county".
+  - A true name that the official text does not give, such as "Lake Superior", is marked as new. It is new, and may be right.
   - An alert that speaks of a second alert, or gives other hours for other areas, can hide a wrong level or hour, and can
     also be marked for nothing.
   - "Left out" is a question. A short text has to leave things out.
-  - How often it is wrong on rewrites by people or by AI models is not known from the tests in
-    [VALIDATION.md](VALIDATION.md): those were planted by a program.
+  - **It is wrong in both directions.** On 40 rewrites written by hand it marked 32 of 40 slips, and it marked 5 of the 40
+    that had none. They were written by the AI model that wrote the rules. How often it is wrong on the rewrites of
+    newsrooms and agencies is not known. See [VALIDATION.md](VALIDATION.md).
 - **Names that look like a place.** An office called "Regional Warning Office" in the headline is read as a named place, so
   "Which 4? Name them" is not asked.
 - **Vague times pass.** "When it ends" asks "Until when?" only if the phone text has no clock time, date, day or length of
@@ -79,7 +90,7 @@ mechanical checks found nothing.
 | A clean result is read as "send it"                | The best it says is "No problems found by the 11 checks that apply here", with the real count, followed by what was not checked. Where a language could not be judged, the site and the command line both say how many checks could not be made instead |
 | A forged alert is polished here                    | It cannot send. The only status it writes is `Draft`, and the draft's headline says so                                                                                                                                                                  |
 | A wrong translation is trusted                     | It never translates and never calls two versions equal                                                                                                                                                                                                  |
-| A real agency is recognised in the opening example | The opening example is invented and says so. A real alert, made anonymous, stood there until 25 December 2026 and is still in the history of the repository. A test looks through every version of it for the two traces that would lead to its sender  |
+| A real agency is recognised in the opening example | The opening example is invented and says so                                                                                                                                                                                                             |
 | An agency is shamed with the counts                | They are counts of marks, not errors, and not a ranking. Only the US National Weather Service is named, because its alerts are in the public domain                                                                                                     |
 
 ## Privacy

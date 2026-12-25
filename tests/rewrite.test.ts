@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest';
 import examples from '../data/rewrite/examples.json';
 import read from '../data/rewrite/read-pairs.json';
 import { compareRewrite, explainFact, type FactKind, type RewriteOptions } from '../src/core/index.ts';
-import { MARKED } from '../src/proof/groups/rewrites.ts';
+import { BY_HAND, MARKED } from '../src/proof/groups/rewrites.ts';
+import { handRun } from '../src/proof/handwritten.ts';
 import { changedIn, usAlerts } from '../src/proof/pairs.ts';
 import { type Plant, plantedRun } from '../src/proof/planted.ts';
 import { cap } from './helpers.ts';
@@ -735,4 +736,14 @@ it('the planted changes are marked as often as the proof page says', async () =>
   const marked = (plant: Plant) => trials.filter((t) => t.plant === plant && t.result === 'marked').length;
   for (const plant of Object.keys(MARKED) as Plant[])
     expect([plant, marked(plant)]).toEqual([plant, MARKED[plant]]);
+});
+it('the rewrites written by hand are marked as often as the proof page says', async () => {
+  const cases = await handRun(usAlerts);
+  expect(cases).toHaveLength(40);
+  expect(cases.filter((c) => c.result === 'marked')).toHaveLength(BY_HAND.slips);
+  expect(cases.filter((c) => c.marked.length)).toHaveLength(BY_HAND.right);
+  // Every slip is really in the text, and no alert is used twice.
+  const all = [...cases, ...(await handRun(usAlerts, 1)), ...(await handRun(usAlerts, 2))];
+  expect(all.filter((c) => c.right === c.wrong)).toEqual([]);
+  expect(new Set(all.map((c) => c.alert.id)).size).toBe(120);
 });

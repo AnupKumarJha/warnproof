@@ -41,7 +41,7 @@ texts.
 - `wording/` turns a fact into a sentence, in English or Hindi. The page `/rewrite` and `warnproof rewrite` print the same
   sentences.
 - `scripts/us-alerts.mjs` writes the 971 alerts, `src/proof/pairs.ts` pairs them, `src/proof/planted.ts` plants the changes,
-  and `scripts/rewrite-check.mjs` prints the results. The first page does not load any of this.
+  `src/proof/handwritten.ts` runs the rewrites written by hand, and `scripts/rewrite-check.mjs` prints the results. The first page does not load any of this.
 
 ## The fourteen checks
 
