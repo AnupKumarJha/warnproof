@@ -71,6 +71,16 @@ describe('who is speaking, in Hindi', () => {
     ]);
     expect(marks('District Magistrate Purnia: Flood until 6 pm. Leave now.', 'WHO-1')).toEqual([]);
   });
+  it.each([
+    'ज़िला आपदा प्रबंधन, सुपौल: ',
+    'जिला आपदा प्रबन्धन, सुपौल: ',
+    'सुपौल आपदा प्रबंधन की ओर से: ',
+    'आपदा प्रबंधन विभाग की चेतावनी: ',
+  ])('%s', (name) => expect(marks(`${name}${flood}`, 'WHO-1')).toEqual([]));
+  it.each(['आपदा प्रबंधन के निर्देश मानें।', 'आपदा प्रबंधन विभाग से संपर्क करें।', 'आपदा प्रबंधन प्राधिकरण की सलाह मानें।'])(
+    '"%s" names somebody else',
+    (order) => expect(marks(`${flood} ${order}`, 'WHO-1')).toEqual(['0 ask sender.none']),
+  );
   it('whatever a person typed as their office counts', () => {
     const { alert } = readAlert(`राहत दल: ${flood}`);
     if (!alert) throw new Error('not read');

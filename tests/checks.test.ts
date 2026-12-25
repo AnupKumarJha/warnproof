@@ -39,6 +39,28 @@ describe('who', () => {
     expect(reasons(proofread(cap({ ...nobody, headline: `${nobody.headline} DOA` })), 'WHO-1')).toEqual([]);
     expect(reasons(proofread(`${nobody.headline} Police`), 'WHO-1')).toEqual([]);
   });
+  it.each([
+    'Butte County Sheriff',
+    "Butte County Sheriff's Office",
+    'Butte County Fire',
+    'CAL FIRE',
+    'LAFD',
+    'Chico Fire Department',
+    'Mumbai Fire Brigade',
+    'Kent Fire and Rescue',
+    'District Disaster Management, Supaul',
+    'Butte County Emergency Management',
+  ])('knows %s as a sender', (name) =>
+    expect(reasons(proofread(`${name}: Danger near Paradise until 6 pm. Leave now.`), 'WHO-1')).toEqual([]),
+  );
+  it.each([
+    'Forest Fire: near Paradise until 6 pm. Leave now.',
+    'Fire in Butte County until 6 pm. Leave now.',
+    'Fire near Paradise until 6 pm. Leave now and follow instructions from the sheriff.',
+    'Fire near Paradise until 6 pm. Leave now. Call the fire brigade if you are trapped.',
+  ])('does not take the danger or a helper for the sender: %s', (text) =>
+    expect(reasons(proofread(text), 'WHO-1')).toEqual(['ask sender.none']),
+  );
 });
 
 describe('where', () => {
