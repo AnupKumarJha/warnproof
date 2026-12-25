@@ -9,6 +9,9 @@ The first version.
 - Marks what is missing or contradictory with fourteen checks, each with its rule.
 - Tells the schema of CAP apart from the written rules of the standard, and checks both.
 - Compares "until 23:00" with the end in the file, and the ends of two languages with each other.
+- Every time from a file is shown with its zone. The end of a file in UTC goes into the public words only after somebody
+  has said which clock the readers use, and the words are shown first.
+- "Until when?" is asked when the words say only "now" or तुरंत, which is how fast to act and not how long it lasts.
 - Repairs: fill the gap, name the area, settle the hours, write the instruction, correct the language code, swap costly
   characters. The result can be copied, downloaded or printed, always as a draft.
 - Shows how many messages a warning in ten South Asian languages would take with the standard's own alphabet tables.

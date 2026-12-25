@@ -332,7 +332,7 @@ const hi: Words = {
   fileInUtc: (end) => `समाप्ति ${end}। UTC लोगों की घड़ी से कई घंटे अलग हो सकता है। वे कौन सी घड़ी देखते हैं?`,
   chooseClock: 'उनकी घड़ी चुनें',
   sameAsUtc: 'UTC, कोई अंतर नहीं',
-  thisDevice: (zone) => `${zone} (इस फ़ोन या कंप्यूटर की घड़ी)`,
+  thisDevice: (zone) => `${zone} (यह डिवाइस)`,
   localEnd: (end) => `उस घड़ी से समाप्ति: ${end}।`,
   useUntil: 'यह शब्दों में लिखें',
   doHint: 'एक काम जो आदमी अभी कर सके। सबसे ज़रूरी पहले।',

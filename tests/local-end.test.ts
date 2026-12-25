@@ -131,8 +131,7 @@ describe('the page', () => {
     expect(page()).toContain('17:30 UTC on 25 December');
     expect(page()).toContain('The end becomes 14:30 UTC on 25 December');
     expect(page()).not.toMatch(/until \d+:\d\d [ap]m/);
-    await press('Put this in the words');
-    expect(page()).toContain('in next 3 hours');
+    expect(button('Put this in the words')).toBeUndefined();
 
     await choose('330');
     expect(page()).toContain('The words become "until 11:00 pm on 25 December"');

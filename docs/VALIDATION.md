@@ -157,6 +157,11 @@ The 75 are a repair list, not a test on unseen text: the lists were changed unti
 - **A vague place.** Against the labels, 13 of 13 places it marked were vague, and it found 13 of 22 vague ones. It
   misses the name of a whole country and codes such as "A5".
 - **Who and what** (WHO-1, WHAT-1) use fixed lists of agency and hazard words. **Their error rate was not measured.**
+- **Is there any time in the words** (WHEN-1). Until 25 December 2026 this check took "now" and तुरंत for a time, and found
+  कल (tomorrow) inside निकलें (go out), so it stayed silent on messages with no end. A reviewing AI agent found the first,
+  and looking for its like found the second. Both are mended and have tests. In the three samples it changed the answer
+  for three Hindi headlines. The counts below did not move, because the English half of each of those alerts was marked
+  already. The error rate of this check was not measured.
 - **The end in the words against the file** (WHEN-2). It asks 4 times on the 971 US alerts and 3 times on the world
   sample. In all 7 the words and the file do name different ends. In 3 of the US ones the words say until when the
   danger lasts and the file ends about 7 hours sooner, which may be meant: the sender can plan to replace the alert by

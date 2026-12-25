@@ -30,7 +30,7 @@ en  1 message, 124 characters, GSM-7
   mend  WHERE-1  Where? The place is missing after "over". The sentence runs on as if a name had been there.
   mend  WHERE-2  Which 4? Name them. The area field says "4 districts of the State".
   mend  DO-1     What should I do? We found no instruction. We looked in the headline, the description and the instruction.
-  ask   WHEN-2   3 hours, or 6? The text says "next 3 hours". The file ends at 01:00 on 11 December, 6 hours after it starts.
+  ask   WHEN-2   3 hours, or 6? The text says "next 3 hours". The file ends at 01:00 UTC on 11 December, 6 hours after it starts.
 ```
 
 The exit code is 1 when something needs mending and 2 when the input could not be read. `--json` gives the same result

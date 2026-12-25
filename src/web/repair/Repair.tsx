@@ -181,11 +181,7 @@ function LocalEnd({
       <p role="status">
         {local && (until && onUse ? t.hoursFileAbout(until) : t.localEnd(momentName(local, language)))}
       </p>
-      {onUse && (
-        <button type="submit" aria-disabled={!until}>
-          {t.useUntil}
-        </button>
-      )}
+      {onUse && until && <button type="submit">{t.useUntil}</button>}
     </form>
   );
 }

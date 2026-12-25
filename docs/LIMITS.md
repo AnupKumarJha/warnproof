@@ -39,8 +39,17 @@ mechanical checks found nothing.
   identifier is unique, whether an earlier alert exists, whether codes such as SAME or UGC are real, whether a picture
   or link can be opened, and the hash and size of a file it carries.
 - **Clock times.** "Until 23:00" is compared with the end in the file only if both are in the same time zone or the words
-  name theirs. A file in UTC with words in local time is not compared. "Until tomorrow evening" is not read. A date in
-  the past is asked about in the words only, not in the fields of an old file.
+  name theirs. A file in UTC with words in local time is not compared, so a wrong local time in the words of such a file
+  is not noticed. "Until tomorrow evening" is not read. A date in the past is asked about in the words only, not in the
+  fields of an old file.
+- **Files in UTC.** The end of such a file is never offered as words for the public until you say which clock the readers
+  use. The tool converts by the difference from UTC that you choose and cannot tell if you chose the right one: check
+  it against summer time and the place of the danger, not only against this device. `+00:00` is read as UTC too, so a
+  sender whose own clock is on UTC is asked as well. When a file has another offset, the tool takes that to be the
+  local clock.
+- **Vague times pass.** "When it ends" asks "Until when?" only if the phone text has no clock time, date, day or length of
+  time at all. "Today", "tonight", "tomorrow", "this week", "on Sunday", आज, कल, शाम or रात are enough for it, and so is
+  a start with no end, such as "from 6 pm". "Now", "immediately", तुरंत and तत्काल are not: they say how fast to act.
 - **Two languages.** Numbers, blanks and end times are compared, and only when both blocks seem to be about the same
   place and danger. Otherwise it says that it did not compare them.
 - **Advice taken back.** "No action is required" is asked about when nothing else tells people what to do. A sentence
