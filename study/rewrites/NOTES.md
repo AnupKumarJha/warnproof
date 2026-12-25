@@ -11,3 +11,7 @@ What was added after the first call stands here, with the time and the reason. `
    The main result stays as the rule has it, 15 of 240. `today.py` counts again and lets a finding fall if its words hold today, tonight or this morning, afternoon or evening
    and agree with the official text on the day of the call: **9 of 240**. Every text that gives the first number gives the second one too.
 3. **One of the 15 rests on a reading that can be argued about.** "2 to 4 feet below low water datum" became "below normal" in two rewrites (alert 26). Both are findings by two of the three readers. They stay.
+4. **Mending the check (25 December 2026, 12:19 UTC).** Against the readers the check of this repository did badly (`the_check_against_the_readers` in `RESULTS.json`, commit in `check-commit.txt`): it noticed 8 of
+   the 15 short versions with a changed fact and 0 of 2 translations, and it marked 61 of 225 short versions and 52 of 238 translations in which the readers found nothing. Those numbers stay as they are. Now we mend it, and
+   to know what the mending is worth on texts it was not mended with: **only the replies to the alerts with an odd number are looked at; those with an even number are the test**, on which the mended check
+   runs once at the end. Until this note only the four totals had been seen, and the readers' findings for all alerts, but no mark of the check.
