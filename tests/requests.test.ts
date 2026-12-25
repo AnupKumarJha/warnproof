@@ -9,8 +9,8 @@ const files = (folder: string) =>
   readdirSync(join(study, folder)).map((name) => readFileSync(join(study, folder, name), 'utf8'));
 const alertIn = (prompt: string) => prompt.slice(prompt.indexOf('\n\n') + 2);
 
-it('asks for a short English version in the words of study/english-line', () => {
-  const prompts = files('english-line/prompts');
+it('asks for a short English version in the words of study/rewrites', () => {
+  const prompts = files('rewrites/prompts/A');
   expect(prompts).toHaveLength(40);
   for (const prompt of prompts) expect(askForShort(alertIn(prompt))).toBe(prompt);
 });

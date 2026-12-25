@@ -37,8 +37,10 @@ The first version.
 - A newsroom that has settled its own Spanish words for the levels can have its texts held to them: on `/rewrite`, where the
   address keeps the choice, with `--words` on the command line and with `words` in the library.
 - The page `/rewrite` copies the whole request to the newsroom's own AI, with the alert in it: for a Spanish translation with the
-  words for the levels, or for a short English version that names the level, both hours and the units. The library has them as
-  `askForSpanish` and `askForShort`. Nothing is sent.
+  words for the levels, or for a short English version. The library has them as `askForSpanish` and `askForShort`. Nothing is sent.
+- For a few hours the short request also asked for the level, both hours and the units. A fifth study (`study/english-line`) showed
+  that this makes texts worse, so it is gone: the exact end came back (152 of 156 instead of 122), but the models gave the time
+  of issue as the start, and 28 of 160 texts had a wrong time or number instead of 10.
 - `/newsroom.mp4` shows that page in 90 seconds, with captions and without sound. The site does not store it on a phone.
 - A question for a second AI, of another maker: to copy on `/rewrite`, with `warnproof rewrite --ask` on the command line and
   as `askSecondReader` in the library. The page shows each point of the answer at the words it means, and says so when the
