@@ -737,13 +737,18 @@ it('the planted changes are marked as often as the proof page says', async () =>
   for (const plant of Object.keys(MARKED) as Plant[])
     expect([plant, marked(plant)]).toEqual([plant, MARKED[plant]]);
 });
-it('the rewrites written by hand are marked as often as the proof page says', async () => {
-  const cases = await handRun(usAlerts);
-  expect(cases).toHaveLength(40);
-  expect(cases.filter((c) => c.result === 'marked')).toHaveLength(BY_HAND.slips);
-  expect(cases.filter((c) => c.marked.length)).toHaveLength(BY_HAND.right);
-  // Every slip is really in the text, and no alert is used twice.
-  const all = [...cases, ...(await handRun(usAlerts, 1)), ...(await handRun(usAlerts, 2))];
+it.each(['en', 'es'] as const)(
+  'the rewrites written by hand are marked as often as the proof page says: %s',
+  async (language) => {
+    const cases = await handRun(usAlerts, 4, language);
+    const { of, slips, right } = BY_HAND[language];
+    expect(cases).toHaveLength(of);
+    expect(cases.filter((c) => c.result === 'marked')).toHaveLength(slips);
+    expect(cases.filter((c) => c.marked.length)).toHaveLength(right);
+  },
+);
+it('every slip is really in the text, and no alert is used twice', async () => {
+  const all = (await Promise.all([1, 2, 3, 4].map((round) => handRun(usAlerts, round)))).flat();
   expect(all.filter((c) => c.right === c.wrong)).toEqual([]);
-  expect(new Set(all.map((c) => c.alert.id)).size).toBe(120);
+  expect(new Set(all.map((c) => c.alert.id)).size).toBe(180);
 });

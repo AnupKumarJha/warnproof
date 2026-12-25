@@ -50,7 +50,14 @@ mechanical checks found nothing.
 - **"Did the rewrite keep it?"** compares words and numbers, not meaning. A line that says "kept" is not a judgement on the
   sentence around it.
   - It reads English, Spanish and Hindi. For other languages it compares digits, links and phone numbers and says so. In
-    Hindi it does not compare places. The Spanish and Hindi rules were tried on 18 official templates and a few examples only.
+    Hindi it does not compare places, and in Spanish it does not notice a place that the alert does not give. The Hindi rules
+    were tried on 18 official templates and a few examples only.
+  - It knows the common ways to say that there is no alert ("no watch is in effect", "has not issued", "is not under"). A
+    rare way, a question or irony passes as "kept", and an ordinary sentence with "not" can be marked for nothing.
+  - A day counts for the hours in its own sentence. "Friday will be windy. The advisory is up from 7 a.m. to 4 p.m." shows
+    a question about the end and no wrong day.
+  - "Starts Friday at 8 a.m. and ends at 1 p.m." leaves the day of the end as a question, also when it is right.
+  - Hours that the alert gives for another place or time zone are asked about and not marked.
   - It does not know what a number measures. If a wave height is swapped for another height in the same alert, it may say nothing.
   - A sum is not a changed amount. "2.5 feet above flood stage" is kept when two official heights lie that far apart, and is
     at most a question when they do not. The rules cannot tell which two heights were meant.
@@ -67,8 +74,9 @@ mechanical checks found nothing.
   - An alert that speaks of a second alert, or gives other hours for other areas, can hide a wrong level or hour, and can
     also be marked for nothing.
   - "Left out" is a question. A short text has to leave things out.
-  - **It is wrong in both directions.** On 40 rewrites written by hand it marked 32 of 40 slips, and it marked 5 of the 40
-    that had none. They were written by the AI model that wrote the rules. How often it is wrong on the rewrites of
+  - **It is wrong in both directions.** On 40 English rewrites written by hand it marked 34 of 40 slips, and it marked 2 of
+    the 40 that had none. In Spanish it marked 19 of 20 slips and 1 of 20 right texts. They were written by the AI model
+    that wrote the rules. Of 42 right texts by a reviewing AI agent it marked 10, before the last repairs. How often it is wrong on the rewrites of
     newsrooms and agencies is not known. See [VALIDATION.md](VALIDATION.md).
 - **Names that look like a place.** An office called "Regional Warning Office" in the headline is read as a named place, so
   "Which 4? Name them" is not asked.

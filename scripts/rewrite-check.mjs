@@ -54,13 +54,15 @@ console.log('\nThe ones that were not marked');
 for (const t of trials.filter((x) => x.result !== 'marked'))
   console.log(`  ${t.plant}, ${t.result}, ${t.alert.id}\n    ${t.text}`);
 
-for (const round of [1, 2, 3]) {
-  const cases = await handRun(usAlerts, round);
+for (const [round, language] of [[1], [2], [3], [4, 'en'], [4, 'es']]) {
+  const cases = await handRun(usAlerts, round, language);
   const of = cases.length;
   const count = (result) => cases.filter((c) => c.result === result).length;
   const wrongly = cases.filter((c) => c.marked.length);
-  // Rules were mended after rounds 1 and 2. What those gave on their first run stands in docs/VALIDATION.md.
-  console.log(`\nWritten by hand, round ${round}${round < 3 ? ', with the rules as mended since' : ''}`);
+  // Rules were mended after rounds 1, 2 and 3. What those gave on their first run stands in docs/VALIDATION.md.
+  console.log(
+    `\nWritten by hand, round ${round}${language ? `, ${language}` : ', with the rules as mended since'}`,
+  );
   console.log(`  slips marked      ${share(count('marked'), of)}, and ${count('asked')} only as a question`);
   console.log(`  nothing wrong     ${share(wrongly.length, of)} marked all the same`);
   for (const c of cases.filter((x) => x.result !== 'marked'))

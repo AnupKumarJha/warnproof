@@ -86,8 +86,8 @@ network carries it has to be asked and tested first. We have not sent one.
 ## How we know it is right
 
 Press one button on the [proof page](https://warnproof.vercel.app/proof) and your browser runs every check.
-87 of the 111 checks compare with a value from somebody else's publication: printed in it, or counted from it in the way
-the row says. 24 use our own labels, sentences or reading, and say so. 4 of those show stored answers from an earlier
+87 of the 113 checks compare with a value from somebody else's publication: printed in it, or counted from it in the way
+the row says. 26 use our own labels, sentences or reading, and say so. 4 of those show stored answers from an earlier
 version of the word lists. `npm run proof` prints the same list and the same counts:
 
 | Group                                                 | Checks  | Match  | Differ |
@@ -100,19 +100,26 @@ version of the word lists. `npm run proof` prints the same list and the same cou
 | Languages                                             | 5       | 5      | 0      |
 | Does it say what to do                                | 11      | 7      | 4      |
 | A real warning with nothing to mend                   | 3       | 3      | 0      |
-| Did the rewrite keep it?                              | 17      | 9      | 8      |
-| **Total**                                             | **111** | **98** | **13** |
+| Did the rewrite keep it?                              | 19      | 9      | 10     |
+| **Total**                                             | **113** | **98** | **15** |
 
-The thirteen that differ are shown with their reasons. We did not change an expected value to hide one.
+The fifteen that differ are shown with their reasons. We did not change an expected value to hide one.
 
 "Did the rewrite keep it?" tests the rewrite page. In 60 short rewrites of US alerts a program moved the end to another
 hour, and 59 were marked. With another level all 60 were, with another number 57, with another place 58, and with the
 advice dropped 58. Of 60 in which nothing was changed, none was marked. Those rewrites are plain and all built alike.
 
-**On rewrites written freely it does worse, in both directions.** We wrote 40 by hand, in many styles, and stored them
-before the rules had seen them. With one slip put into each, 32 of the 40 slips were marked, one became a question and
-seven were missed. Without the slip, 5 of the 40 were marked all the same. So expect it to miss about one slip in five and to
-mark about one right text in eight. The AI model that wrote the rules wrote these rewrites too.
+**On rewrites written freely it does worse, in both directions.** We wrote 60 by hand, 40 in English and 20 in Spanish, in
+many styles, and stored them before the rules had seen them. Each was tried as it was, and once more with one slip in it:
+
+|                                              | English              | Spanish              |
+| -------------------------------------------- | -------------------- | -------------------- |
+| Slips that were marked                       | 34 of 40 (71 to 93%) | 19 of 20 (76 to 99%) |
+| Right rewrites that were marked all the same | 2 of 40 (1 to 17%)   | 1 of 20 (1 to 24%)   |
+
+The ranges are 95% intervals. The AI model that wrote the rules wrote these rewrites too, so expect worse on yours. When a
+reviewing AI agent wrote its own, before the last repairs, 10 of its 42 right texts were marked: about one in four. For
+Hindi we have no such figure.
 
 "Does it say what to do" is the only judgement in the tool. On 71 alerts sealed until the rules were frozen, it found
 45 of the 46 that had an instruction, and all 45 were right. The word lists were widened after that test, so a new set

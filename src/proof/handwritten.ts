@@ -1,7 +1,8 @@
 /**
- * Rewrites written by hand, sentence by sentence, and the same ones with one slip each: three rounds of forty, each on
- * alerts drawn by a new seed. Each round was committed before the rules had seen it, and then run once. After the first
- * and the second round rules were mended, so those two test nothing any more. After the third nothing was changed.
+ * Rewrites written by hand, sentence by sentence, and the same ones with one slip each: three rounds of forty and a fourth
+ * of forty in English and twenty in Spanish, each on alerts drawn by a new seed. Each round was committed before the rules
+ * had seen it, and then run once. After each of the first three, rules were mended, so those test nothing any more. After
+ * the fourth nothing was changed.
  */
 import cases from '../../data/rewrite/hand-written.json';
 import { compareRewrite, type Fact, type FactKind } from '../core/index.ts';
@@ -22,10 +23,14 @@ export interface HandCase {
 /** A slip in the end may be shown as an end or as another time. */
 const LOOK: Partial<Record<FactKind, FactKind[]>> = { end: ['end', 'time'] };
 
-export async function handRun(alerts: () => Promise<UsAlert[]>, round = 3): Promise<HandCase[]> {
+export async function handRun(
+  alerts: () => Promise<UsAlert[]>,
+  round = 4,
+  only?: 'en' | 'es',
+): Promise<HandCase[]> {
   const byId = new Map((await alerts()).map((a) => [a.id, a]));
   return cases
-    .filter((c) => c.round === round)
+    .filter((c) => c.round === round && (!only || c.language === only))
     .map(({ alert: id, language, right, slip }) => {
       const alert = byId.get(id) as UsAlert;
       const kind = slip.kind as FactKind;

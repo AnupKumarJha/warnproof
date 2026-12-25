@@ -72,13 +72,41 @@ const range = (hits: number, of: number): string =>
     .map((share) => Math.round(share * 100))
     .join(' to ')}%`;
 /** How many are marked today, for the intervals. A test compares them with a run. */
-export const BY_HAND = { slips: 32, right: 5 };
+export const BY_HAND = { en: { of: 40, slips: 34, right: 2 }, es: { of: 20, slips: 19, right: 1 } };
 const HAND = (where: string): Source => ({
   title: 'Our own rewrites of US alerts, written by hand by the AI model that wrote the rules',
   where,
   url: `${REPO}/data/rewrite/hand-written.json`,
   own: 'sentences',
 });
+/** Two rows for one language: the slips that are found, and the right rewrites that are marked all the same. */
+const byHand = (language: 'en' | 'es', missed: string, wrongly: string): Check[] => {
+  const { of, slips, right } = BY_HAND[language];
+  const name = language === 'en' ? 'English' : 'Spanish';
+  const id = language === 'en' ? '' : `-${language}`;
+  return [
+    {
+      id: `rewrite-hand-slips${id}`,
+      claim: `Rewrites written by hand in ${name}, each with one slip. How many slips are marked?`,
+      source: HAND(
+        `${of} alerts drawn by seed, committed before the rules had seen them, run once; ${range(slips, of)}`,
+      ),
+      expected: of,
+      unit: `of ${of}`,
+      knownDifference: missed,
+      run: async () => (await handRun(usAlerts, 4, language)).filter((c) => c.result === 'marked').length,
+    },
+    {
+      id: `rewrite-hand-right${id}`,
+      claim: `The same ${name} rewrites without the slip. How many are marked all the same?`,
+      source: HAND(`The same ${of}, with nothing wrong in them; ${range(right, of)}`),
+      expected: 0,
+      unit: `of ${of}`,
+      knownDifference: wrongly,
+      run: async () => (await handRun(usAlerts, 4, language)).filter((c) => c.marked.length).length,
+    },
+  ];
+};
 const planted = (kind: Plant, expected: number): Check => ({
   id: `rewrite-${kind}`,
   claim: `${NAMES[kind]}. How often is it marked?`,
@@ -98,7 +126,7 @@ export const rewrites: Group = {
   id: 'rewrites',
   title: 'Did the rewrite keep it?',
   about:
-    'The rewrite page compares an official alert with a shortened or translated one. Four tests. Two texts by the same office about the same alert should agree. Official templates in two languages should agree. And a change that a program plants should be found, while a rewrite without one should stay unmarked. The planted rewrites are plain and all built alike, so the last two rows use rewrites written by hand, in many styles, before the rules had seen them.',
+    'The rewrite page compares an official alert with a shortened or translated one. Four tests. Two texts by the same office about the same alert should agree. Official templates in two languages should agree. And a change that a program plants should be found, while a rewrite without one should stay unmarked. The planted rewrites are plain and all built alike, so the last four rows use rewrites written by hand, in many styles, before the rules had seen them: two rows for English, two for Spanish.',
   checks: [
     {
       id: 'rewrite-words',
@@ -162,27 +190,15 @@ export const rewrites: Group = {
       unit: 'of 60',
       run: async () => (await plantedRun(usAlerts)).unchanged.filter((u) => u.marked.length).length,
     },
-    {
-      id: 'rewrite-hand-slips',
-      claim: 'Rewrites written by hand, each with one slip. How many slips are marked?',
-      source: HAND(
-        `40 alerts drawn by seed, committed before the rules had seen them, run once; ${range(BY_HAND.slips, 40)}`,
-      ),
-      expected: 40,
-      unit: 'of 40',
-      knownDifference:
-        'Eight. One became a question. The other seven: a gale warning that became a storm warning, which is another danger with the same level; "major" for "minor" flooding; "south-facing" for "north-facing"; two towns after "between"; "below zero" for "into the teens"; and two pieces of advice turned into their opposite.',
-      run: async () => (await handRun(usAlerts)).filter((c) => c.result === 'marked').length,
-    },
-    {
-      id: 'rewrite-hand-right',
-      claim: 'The same rewrites without the slip. How many are marked all the same?',
-      source: HAND(`The same 40, with nothing wrong in them; ${range(BY_HAND.right, 40)}`),
-      expected: 0,
-      unit: 'of 40',
-      knownDifference:
-        'Five. Four use a true name that the official text does not give, such as "Lake Superior" or "Port Angeles". In one the words of the alert give a later end than its file, and the rewrite follows the words.',
-      run: async () => (await handRun(usAlerts)).filter((c) => c.marked.length).length,
-    },
+    ...byHand(
+      'en',
+      'Six. One became a question. The other five: a wrong day that stands in the sentence before the hours; "through Thursday night" for Thursday morning, because the alert speaks of rain until Thursday evening; a storm warning that became a gale warning, which is another danger with the same level; a closed alert said to be in effect; and advice turned into its opposite.',
+      'Two. Both use true names that the official text does not give: "Iowa", "Martha’s Vineyard" and "Cape Cod".',
+    ),
+    ...byHand(
+      'es',
+      'One. A wrong county. Places that the alert does not give are not looked for in Spanish.',
+      'One. "Mediodía" for the official "midday" was taken for the hour 12:00, which the alert does not give.',
+    ),
   ],
 };
