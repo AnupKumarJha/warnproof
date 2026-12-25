@@ -1,0 +1,844 @@
+/**
+ * Did the warning survive the rewrite? Compares an official alert with what somebody is about to publish and says for
+ * each fact whether it was kept. Rules only. It never says that a rewrite is right: it cannot know.
+ */
+import { findActions, judgedLanguage } from '../actions/index.ts';
+import { primary } from '../language.ts';
+import type { FileFault } from '../types.ts';
+import { normaliseLines } from '../xml.ts';
+import { type AmountSaid, amountsSaid, inBase, type Match, matches } from './amounts.ts';
+import { type ContactSaid, contactsSaid } from './contacts.ts';
+import { fold, overlaps, spanOf, without } from './fold.ts';
+import { type LevelSaid, levelsEnglish, levelsHindi, levelsSpanish, SPANISH } from './levels.ts';
+import { meaningOf, momentOf, relate, within } from './moments.ts';
+import { languageOf, type Official, readOfficial } from './official.ts';
+import { isNamed, knownWords, sharedNames, strangePlaces, wordsIn } from './places.ts';
+import { FURTHER_NOTICE, hasDay, type TimeSaid, timesSaid } from './said.ts';
+import {
+  FACT_KINDS,
+  type Fact,
+  type FactKind,
+  type FactOutcome,
+  type Reach,
+  type RewriteOptions,
+  type RewriteReport,
+  type Span,
+} from './types.ts';
+
+const HOUR = 3_600_000;
+const WEIGHT: Record<FactOutcome, Fact['weight']> = {
+  kept: undefined,
+  changed: 'mend',
+  'less exact': 'ask',
+  'left out': 'ask',
+  'not in the official text': 'mend',
+};
+
+function fact(
+  kind: FactKind,
+  outcome: FactOutcome,
+  reason: string,
+  official: readonly Span[],
+  rewrite: readonly Span[],
+  values: Fact['values'] = {},
+  weight = WEIGHT[outcome],
+): Fact {
+  const plain = ({ from, to, text }: Span): Span => ({ from, to, text });
+  return {
+    kind,
+    outcome,
+    ...(weight ? { weight } : {}),
+    reason,
+    official: official.filter((s) => s.to > s.from).map(plain),
+    rewrite: rewrite.map(plain),
+    values,
+  };
+}
+
+/* Levels */
+
+/** "Be alert for possible Flood Warnings", "if a warning is issued": a level that is not in force. */
+const NOT_IN_FORCE =
+  /(?:\b(?:if|should|when|unless|until|before|alert for|prepared? (?:for|if)|possible|potential|latest|future|may be|could be|might be|later|upgraded?|listen for|means?|monitor|additional|further|follow|heed)\b)[^.!?;:\n]{0,50}$/;
+/** "A High Wind Warning means ..." explains the word. */
+const EXPLAINED = /^\s*(?:means?|is issued when|is issued if|may be issued|could be issued)\b/;
+const OVER =
+  /^(?:\s+(?:for|in|and|that|which|issued)\b[^.!?;\n]{0,60}?)?\s*(?:(?:is|are|was|were|has|have|had|will|been|be|now)\s+){0,4}(?:cancel?led|expired?s?|ended|over|replaced|lifted|dropped|allowed to expire|no longer in effect)\b/;
+const OVER_BEFORE =
+  /\b(?:replac(?:es|ed|ing)|cancel(?:s|led|ed|ling|ing)|lift(?:s|ed)|instead of) (?:the |a |an )?$/;
+const around = (text: string, l: LevelSaid): [string, string] => {
+  const flat = (words: string) => fold(words).replace(/\n(?!\n)/g, ' ');
+  return [flat(text.slice(Math.max(0, l.from - 70), l.from)), flat(text.slice(l.to, l.to + 100))];
+};
+/** "The Flood Watch has been cancelled", "replaces the Flood Advisory". */
+const isOver = (text: string, l: LevelSaid): boolean => {
+  const [lead, tail] = around(text, l);
+  return OVER.test(tail) || OVER_BEFORE.test(lead);
+};
+const inForce = (text: string, l: LevelSaid): boolean => {
+  const [lead, tail] = around(text, l);
+  return !NOT_IN_FORCE.test(lead) && !EXPLAINED.test(tail) && !OVER.test(tail) && !OVER_BEFORE.test(lead);
+};
+/** The same kind of alert: the same level, and a danger in common when both name one. */
+const sameAlert = (a: LevelSaid, b: LevelSaid): boolean =>
+  a.level === b.level &&
+  (!a.hazard.length || !b.hazard.length || a.hazard.some((h) => b.hazard.includes(h) && h !== 'weather'));
+
+/** Whose time is it? "For the Flood Watch, from Friday morning": the last level named before it in the sentence. */
+function alertOf(t: TimeSaid, text: string, levels: readonly LevelSaid[]): LevelSaid | undefined {
+  const before = levels.filter((l) => l.to <= t.from).at(-1);
+  if (!before) return undefined;
+  return /[.!?](?:\s|$)|\.{3}|\n\s*(?:\n|\*)/.test(
+    text.slice(before.to, t.from).replace(/\b[ap]\.m\./gi, 'xm'),
+  )
+    ? undefined
+    : before;
+}
+
+const levelsIn = (text: string, language: string): (LevelSaid & { general?: boolean })[] => {
+  const tag = primary(language);
+  return tag === 'es'
+    ? levelsSpanish(text)
+    : tag === 'hi'
+      ? [...levelsHindi(text), ...levelsEnglish(text)]
+      : levelsEnglish(text);
+};
+
+/** The levels of the official text whose danger words fit best. With none in common, all of them. */
+function rivals(said: LevelSaid, official: readonly LevelSaid[]): readonly LevelSaid[] {
+  const shared = (o: LevelSaid) => o.hazard.filter((h) => said.hazard.includes(h)).length;
+  const best = Math.max(0, ...official.map(shared));
+  return best ? official.filter((o) => shared(o) === best) : official;
+}
+
+function levelFacts(official: Official, text: string, language: string): Fact[] {
+  const named = levelsIn(official.event, 'en').map((l) => ({ ...l, from: 0, to: 0 }));
+  const inText = levelsIn(official.text, official.language).filter((l) => inForce(official.text, l));
+  const all = [...named, ...inText];
+  const main = all.find((l) => l.level !== 'Alert') ?? all[0];
+  const said = levelsIn(text, language).filter((l) => inForce(text, l));
+  if (!main) {
+    const strong = said.filter((l) => l.level !== 'Alert' && !l.word);
+    return strong.length
+      ? [
+          fact('level', 'not in the official text', 'level.none', [], strong, {
+            said: strong[0]?.level ?? '',
+          }),
+        ]
+      : [];
+  }
+  const where = inText.filter((l) => l.level === main.level);
+  const values = { level: main.level };
+  const over = primary(language) === 'en' ? levelsIn(text, 'en').filter((l) => isOver(text, l)) : [];
+  if (
+    !said.some((l) => l.level === main.level) &&
+    over.some((l) => sameAlert(l, main)) &&
+    !levelsIn(official.text, official.language).some((l) => isOver(official.text, l))
+  )
+    return [fact('level', 'changed', 'level.over', where, over, values)];
+  if (!said.length) return [fact('level', 'left out', 'level.left', where, [], values)];
+  if (primary(language) === 'es' && primary(official.language) !== 'es')
+    return [spanishLevel(main, where, said)];
+  if (primary(language) === 'hi' && primary(official.language) !== 'hi') {
+    const exact = said.filter((l) => !(l as { general?: boolean }).general || l.level === main.level);
+    const same = exact.filter((l) => l.level === main.level);
+    if (same.length) return [fact('level', 'kept', 'level.kept', where, same, values)];
+    if (exact.length)
+      return [
+        fact('level', 'changed', 'level.changed', where, exact, { ...values, said: exact[0]?.text ?? '' }),
+      ];
+    if (main.level === 'Warning') return [fact('level', 'kept', 'level.kept', where, said, values)];
+    return [
+      fact('level', 'less exact', 'level.general', where, said, { ...values, word: said[0]?.text ?? '' }),
+    ];
+  }
+  const fits = (l: LevelSaid) => rivals(l, all).some((o) => o.level === l.level);
+  const kept = said.filter((l) => l.level === main.level && fits(l));
+  const odd = said.filter((l) => l.level !== 'Alert' && !fits(l));
+  const out: Fact[] = [];
+  const oddValues = {
+    ...values,
+    said: odd[0]?.level ?? '',
+    hazard: rivals(odd[0] ?? main, all)[0]?.level ?? main.level,
+  };
+  if (kept.length) {
+    out.push(fact('level', 'kept', 'level.kept', where, kept, values));
+    if (odd.length) out.push(fact('level', 'not in the official text', 'level.other', where, odd, oddValues));
+  } else if (odd.length) {
+    const against = rivals(odd[0] as LevelSaid, all).filter((o) => o.to > o.from);
+    out.push(
+      fact('level', 'changed', 'level.changed', against.length ? against : where, odd, {
+        ...oddValues,
+        level: oddValues.hazard,
+      }),
+    );
+  } else if (said.every((l) => l.level === 'Alert'))
+    out.push(fact('level', 'less exact', 'level.alert', where, said, values));
+  else out.push(fact('level', 'left out', 'level.left', where, said, values));
+  return out;
+}
+
+/** Spanish has no agreed words for the levels, so the fact says which agency uses the word for what. */
+function spanishLevel(main: LevelSaid, where: readonly Span[], said: readonly LevelSaid[]): Fact {
+  const uses = (l: LevelSaid) => SPANISH[l.word ?? '']?.uses ?? [];
+  const fits = said.filter((l) => uses(l).some(([, level]) => level === main.level));
+  const shown = fits.length
+    ? fits
+    : said.filter((l) => l.word !== 'alerta').length
+      ? said.filter((l) => l.word !== 'alerta')
+      : said;
+  const word = shown[0]?.word ?? '';
+  const values = { level: main.level, word };
+  const same = shown.filter((l) => l.word === word);
+  if (word === 'alerta' && !fits.length)
+    return fact('level', 'less exact', 'level.spanish-alerta', where, same, values);
+  if (!fits.length) return fact('level', 'changed', 'level.spanish-other', where, same, values);
+  // "Advertencia" is a Warning for one agency and an Advisory for another, so somebody should look.
+  const divided = (SPANISH[word]?.uses ?? []).some(([, level]) => level !== main.level);
+  return fact(
+    'level',
+    'kept',
+    divided ? 'level.spanish-divided' : 'level.spanish',
+    where,
+    same,
+    values,
+    divided ? 'ask' : undefined,
+  );
+}
+
+/* Times */
+
+interface Judged {
+  outcome: 'kept' | 'less exact' | 'changed';
+  reason: string;
+}
+function judgeTime(said: TimeSaid, official: TimeSaid, { setting }: Official): Judged {
+  switch (relate(said, official, setting)) {
+    case 'same':
+      return { outcome: 'kept', reason: 'kept' };
+    case 'finer':
+      return { outcome: 'less exact', reason: 'finer' };
+    case 'wider':
+      return { outcome: 'less exact', reason: 'wider' };
+    case 'dayless':
+      return { outcome: 'less exact', reason: 'dayless' };
+    case 'zone':
+      return { outcome: 'changed', reason: 'zone' };
+    case 'day':
+      return { outcome: 'changed', reason: 'day' };
+    default:
+      return { outcome: 'changed', reason: 'clock' };
+  }
+}
+const RANK = { kept: 0, 'less exact': 1, changed: 2 } as const;
+/** Of two ways to be different, the one that says more: the same clock in another zone, the same clock on another day. */
+const TELLS = ['kept', 'dayless', 'wider', 'finer', 'zone', 'day', 'clock'];
+
+function best(said: readonly TimeSaid[], official: Official, targets: readonly TimeSaid[]) {
+  let found: (Judged & { said: TimeSaid; target: TimeSaid }) | undefined;
+  for (const t of said)
+    for (const target of targets) {
+      const judged = judgeTime(t, target, official);
+      const better =
+        !found ||
+        RANK[judged.outcome] < RANK[found.outcome] ||
+        (judged.outcome === found.outcome && TELLS.indexOf(judged.reason) < TELLS.indexOf(found.reason));
+      if (better) found = { ...judged, said: t, target };
+    }
+  return found;
+}
+
+/** All the words of the official text that give the same moment, for marking. */
+const saying = (official: Official, target: TimeSaid, role: TimeSaid['role']): TimeSaid[] => {
+  const same = official.times.filter(
+    (t) =>
+      t === target ||
+      (t.role !== 'issued' &&
+        relate(t, target, official.setting) === 'same' &&
+        (t.minutes !== undefined || target.minutes === undefined)),
+  );
+  const inRole = same.filter((t) => t.role === role);
+  return inRole.length ? inRole : same;
+};
+
+/** A time for the explanation when no words of the official text give it: "2026-12-25T03:00-07:00". */
+const written = (t: TimeSaid): string => {
+  if (t.text) return t.text;
+  const zone = t.zones?.[0] ?? 0;
+  const two = (n: number) => String(Math.floor(Math.abs(n))).padStart(2, '0');
+  const m = t.minutes?.[0] ?? 0;
+  return `${t.year}-${two(t.month ?? 0)}-${two(t.day ?? 0)}T${two(m / 60)}:${two(m % 60)}:00${zone < 0 ? '-' : '+'}${two(zone / 60)}:${two(zone % 60)}`;
+};
+
+function timeFacts(official: Official, text: string, language: string): Fact[] {
+  const said = timesSaid(text);
+  const { times, setting } = official;
+  const out: Fact[] = [];
+  const used = new Set<TimeSaid>();
+  const textEnds = times.filter((t) => t.role === 'end');
+  const open = [...fold(official.text).matchAll(FURTHER_NOTICE)].map((m) =>
+    spanOf(official.text, m.index, m.index + m[0].length),
+  );
+  const openSaid = [...fold(text).matchAll(FURTHER_NOTICE)].map((m) =>
+    spanOf(text, m.index, m.index + m[0].length),
+  );
+
+  // The end of the event: from its own field, else from the first words that give one, else the end of the message.
+  const mainEnd =
+    official.ends ??
+    textEnds.find((t) => t.minutes && t.day) ??
+    textEnds[0] ??
+    (open.length ? undefined : official.expires);
+  const mainStart = startOf(official, mainEnd);
+  // One text for several alerts gives each its own hours. Those of another alert are no version of this one.
+  const both = primary(language) === 'en' && primary(official.language) === 'en';
+  const theirs = both ? levelsEnglish(official.text) : [];
+  const ours = both ? levelsEnglish(text) : [];
+  const alert = both
+    ? (levelsEnglish(official.event)[0] ?? theirs.find((l) => inForce(official.text, l)))
+    : undefined;
+  const ofAnother = (t: TimeSaid): boolean => {
+    const about = alert && alertOf(t, text, ours);
+    if (!alert || !about || sameAlert(about, alert)) return false;
+    return ours.some((l) => sameAlert(l, alert)) || theirs.some((l) => sameAlert(l, about));
+  };
+
+  const compare = (kind: 'end' | 'start', main: TimeSaid, others: readonly TimeSaid[]) => {
+    const mine = said.filter((t) => t.role === kind && !used.has(t) && !ofAnother(t));
+    const found = best(mine, official, [main]);
+    const at = saying(official, main, kind);
+    const values = { official: written(at[0] ?? main), said: found?.said.text ?? '' };
+    if (found && found.outcome !== 'changed') {
+      used.add(found.said);
+      for (const t of mine) if (judgeTime(t, main, official).outcome === 'kept') used.add(t);
+      out.push(fact(kind, found.outcome, `${kind}.${found.reason}`, at, [found.said], values));
+      return;
+    }
+    const loose = best(
+      said.filter((t) => t.role !== kind && t.minutes && !ofAnother(t)),
+      official,
+      [main],
+    );
+    if (!found && loose?.outcome === 'kept') {
+      used.add(loose.said);
+      out.push(fact(kind, 'kept', `${kind}.kept`, at, [loose.said], { ...values, said: loose.said.text }));
+      return;
+    }
+    if (!found) {
+      if (kind === 'end' && openSaid.length) {
+        out.push(
+          fact('end', 'changed', 'end.open', at, openSaid, { ...values, said: openSaid[0]?.text ?? '' }),
+        );
+        return;
+      }
+      out.push(fact(kind, 'left out', `${kind}.left`, at, [], values));
+      return;
+    }
+    // The end of another part of the same alert, or the end of the message, is no invention.
+    const other = best(mine, official, others);
+    if (other && other.outcome !== 'changed') {
+      used.add(other.said);
+      const message = other.target === official.expires;
+      const reason = message ? `${kind}.message` : `${kind}.other`;
+      out.push(
+        fact(kind, message ? 'changed' : 'left out', reason, at, [other.said], {
+          ...values,
+          said: other.said.text,
+        }),
+      );
+      return;
+    }
+    for (const t of mine) if (best([t], official, [main])?.outcome === 'changed' && !known(t)) used.add(t);
+    out.push(fact(kind, 'changed', `${kind}.${found.reason}`, at, [found.said], values));
+  };
+
+  const from = setting.sent;
+  const until = mainEnd && momentOf(mainEnd, setting);
+  const fields = [official.ends, official.expires, official.starts, official.sent].filter(
+    (t) => t !== undefined,
+  );
+  /** Is the time anywhere in the official text, or, for words without a clock, inside the time the alert covers? */
+  const known = (t: TimeSaid): boolean => {
+    const match = best([t], official, [...times, ...fields]);
+    if (match && match.outcome !== 'changed' && match.reason !== 'finer') return true;
+    if (t.minutes) return false;
+    if (!hasDay(t)) return true;
+    return from !== undefined && until !== undefined
+      ? within(t, from, until, setting)
+      : from === undefined || t.offset?.[0] === 0;
+  };
+
+  if (mainEnd)
+    compare(
+      'end',
+      mainEnd,
+      [...textEnds, ...(official.expires && official.expires !== mainEnd ? [official.expires] : [])].filter(
+        (t) => t !== mainEnd,
+      ),
+    );
+  else if (open.length) {
+    const ends = said.filter((t) => t.role === 'end' && !known(t));
+    if (openSaid.length)
+      out.push(fact('end', 'kept', 'end.kept', open, openSaid, { official: open[0]?.text ?? '' }));
+    else if (ends.length) {
+      for (const t of ends) used.add(t);
+      out.push(
+        fact('end', 'changed', 'end.notice', open, ends, {
+          official: open[0]?.text ?? '',
+          said: ends[0]?.text ?? '',
+        }),
+      );
+    } else out.push(fact('end', 'left out', 'end.left', open, [], { official: open[0]?.text ?? '' }));
+  }
+  if (mainStart)
+    compare(
+      'start',
+      mainStart,
+      times.filter((t) => t.role === 'start' && t !== mainStart),
+    );
+
+  for (const t of said) {
+    if (used.has(t) || known(t)) continue;
+    const finer = best([t], official, times)?.reason === 'finer';
+    const twin = said.some(
+      (o) => o !== t && used.has(o) && o.role === t.role && relate(t, o, setting) === 'same',
+    );
+    if (twin) continue;
+    out.push(
+      fact('time', 'not in the official text', finer ? 'time.finer' : 'time.new', [], [t], { said: t.text }),
+    );
+  }
+  return out;
+}
+
+/** The start is a fact only while it lies ahead: a warning that is already in force needs no "from". */
+function startOf(official: Official, end: TimeSaid | undefined): TimeSaid | undefined {
+  const { starts, setting, times } = official;
+  const sent = setting.sent;
+  if (starts) {
+    const moment = momentOf(starts, setting);
+    return moment !== undefined && sent !== undefined && moment - sent < HOUR ? undefined : starts;
+  }
+  const said = times.filter((t) => t.role === 'start');
+  const partner =
+    said.find((t) => end && t.partner && relate(t.partner, end, setting) === 'same') ??
+    said.find((t) => t.minutes);
+  if (!partner) return undefined;
+  const stretches = meaningOf(partner, setting).stretches.filter((s) => s.ahead >= -1 && s.ahead < 8);
+  return sent !== undefined && stretches.length && stretches.every((s) => s.hi - sent < HOUR)
+    ? undefined
+    : partner;
+}
+
+/* Amounts */
+
+const MATCH_REASON: Record<Match, string> = {
+  same: 'amount.kept',
+  converted: 'amount.converted',
+  rounded: 'amount.rounded',
+  rough: 'amount.rough',
+};
+const MATCHES: Match[] = ['same', 'converted', 'rounded', 'rough'];
+
+/** "15 to 25 mph" is one amount with two numbers. */
+function grouped(amounts: readonly AmountSaid[]): AmountSaid[][] {
+  const out: AmountSaid[][] = [];
+  let open = false;
+  for (const a of amounts) {
+    if (open) out.at(-1)?.push(a);
+    else out.push([a]);
+    open = Boolean(a.joined);
+  }
+  return out;
+}
+const across = (text: string, group: readonly AmountSaid[]): Span =>
+  spanOf(text, group[0]?.from ?? 0, group.at(-1)?.to ?? 0);
+
+function amountFacts(official: Official, text: string, theirs: AmountSaid[], ours: AmountSaid[]): Fact[] {
+  const out: Fact[] = [];
+  const lengths = lengthsOf(official);
+  const counts = new Set([official.places.length, ...(official.setting.year ? [official.setting.year] : [])]);
+  const matchOf = (a: AmountSaid): { match: Match; with: AmountSaid[] } | undefined => {
+    for (const kind of MATCHES) {
+      const found = theirs.filter((b) => matches(a, b) === kind);
+      if (found.length) return { match: kind, with: found };
+    }
+    // A number without its unit on one side is still the same number.
+    const bare = theirs.filter(
+      (b) => (a.dimension === 'count' || b.dimension === 'count') && Math.abs(a.value - b.value) < 1e-6,
+    );
+    return bare.length ? { match: 'same', with: bare } : undefined;
+  };
+  const given = new Set<string>();
+  /** Shown next to an amount that differs, so not listed again as left out. */
+  const shownBeside = new Set<string>();
+  const key = (b: AmountSaid) => `${b.dimension} ${b.value} ${b.unit}`;
+  for (const group of grouped(ours)) {
+    const span = across(text, group);
+    const found = group.map(matchOf);
+    for (const f of found) for (const b of f?.with ?? []) given.add(key(b));
+    const lost = group.filter((_, k) => !found[k]);
+    if (!lost.length) {
+      const worst = MATCHES[Math.max(...found.map((f) => MATCHES.indexOf(f?.match ?? 'same')))] as Match;
+      const first = found.find((f) => f?.match === worst)?.with[0];
+      const outcome = worst === 'rough' ? 'less exact' : 'kept';
+      out.push(
+        fact(
+          'amount',
+          outcome,
+          MATCH_REASON[worst],
+          found.flatMap((f) => f?.with.slice(0, 4) ?? []),
+          [span],
+          { said: span.text, official: first?.text ?? '' },
+        ),
+      );
+      continue;
+    }
+    if (
+      lost.every(
+        (a) =>
+          a.dimension === 'duration' && lengths.some((h) => Math.abs(h - inBase(a)) <= Math.max(1, h * 0.1)),
+      )
+    )
+      continue;
+    if (lost.every((a) => a.dimension === 'count' && counts.has(a.value))) continue;
+    const kin = theirs.filter(
+      (b) =>
+        b.dimension === lost[0]?.dimension &&
+        b.from < official.area &&
+        b.dimension !== 'count' &&
+        b.dimension !== 'duration' &&
+        comparable(b, lost[0]),
+    );
+    if (!kin.length) {
+      out.push(
+        fact(
+          'amount',
+          'not in the official text',
+          lost.every((a) => a.dimension === 'duration') ? 'amount.duration' : 'amount.new',
+          [],
+          [span],
+          { said: span.text },
+        ),
+      );
+      continue;
+    }
+    const near = [...kin].sort(
+      (a, b) => Math.abs(a.value - (lost[0]?.value ?? 0)) - Math.abs(b.value - (lost[0]?.value ?? 0)),
+    );
+    const shown = grouped(theirs)
+      .filter((g) => g.some((b) => b.value === near[0]?.value && b.unit === near[0]?.unit))
+      .slice(0, 2);
+    const spans = shown.map((g) => across(official.text, g));
+    for (const b of shown.flat()) shownBeside.add(key(b));
+    out.push(
+      fact('amount', 'changed', 'amount.changed', spans, [span], {
+        said: span.text,
+        official: spans[0]?.text ?? '',
+      }),
+    );
+  }
+  const wanted = theirs.filter(
+    (b) => b.dimension !== 'count' && b.dimension !== 'duration' && b.from < official.area,
+  );
+  const all = new Set(wanted.map(key));
+  const kept = [...all].filter((k) => given.has(k)).length;
+  const missing = wanted.filter((b) => !given.has(key(b)) && !shownBeside.has(key(b)));
+  if (missing.length)
+    out.push(
+      fact(
+        'amount',
+        'left out',
+        kept || shownBeside.size ? 'amount.some' : 'amount.none',
+        grouped(missing)
+          .slice(0, 12)
+          .map((g) => across(official.text, g)),
+        [],
+        { missing: new Set(missing.map(key)).size, of: all.size },
+      ),
+    );
+  return out;
+}
+
+/** 4,500 feet of height is no wrong version of 8 inches of snow. */
+const comparable = (a: AmountSaid, b: AmountSaid): boolean => {
+  if (a.dimension !== 'length') return true;
+  const ratio = inBase(a) / inBase(b);
+  return ratio > 0.08 && ratio < 12;
+};
+
+/** Hours the alert lasts, counted from every start a writer may have in mind. */
+function lengthsOf({ ends, expires, starts, sent, times, setting }: Official): number[] {
+  const at = (t: TimeSaid | undefined) => (t ? momentOf(t, setting) : undefined);
+  const stops = [ends, expires, ...times.filter((t) => t.role === 'end')]
+    .map(at)
+    .filter((m) => m !== undefined);
+  const begins = [starts, sent, ...times.filter((t) => t.role === 'start')]
+    .map(at)
+    .filter((m) => m !== undefined);
+  return stops.flatMap((s) => begins.map((b) => (s - b) / HOUR)).filter((h) => h > 0);
+}
+
+/* Places, advice, contacts */
+
+function placeFacts(official: Official, text: string, language: string): Fact[] {
+  const { places } = official;
+  const out: Fact[] = [];
+  const words = wordsIn(text);
+  const known = primary(language) === 'en' ? knownWords(`${official.text}\n${official.extra}`) : undefined;
+  if (places.length) {
+    const named = places.filter((p) => isNamed(p, words));
+    const spans = (named.length ? named : places).flatMap((p) => (p.span ? [p.span] : []));
+    const mine = [...text.matchAll(/[\p{L}\p{M}'’-]+/gu)]
+      .filter((m) => named.some((p) => p.core.includes(fold(m[0]).replace(/'s$/, ''))))
+      .map((m) => spanOf(text, m.index, m.index + m[0].length));
+    const outcome = named.length === places.length ? 'kept' : 'left out';
+    // Towns from the description, when the list of areas names counties.
+    const others = named.length || !known ? [] : sharedNames(text, known);
+    out.push(
+      fact(
+        'place',
+        outcome,
+        named.length === places.length
+          ? 'place.kept'
+          : named.length
+            ? 'place.some'
+            : others.length
+              ? 'place.mentioned'
+              : 'place.none',
+        spans.slice(0, 40),
+        named.length ? mine : others,
+        {
+          named: named.length,
+          of: places.length,
+          ...(others.length
+            ? {
+                also: others
+                  .slice(0, 4)
+                  .map((s) => s.text)
+                  .join(', '),
+              }
+            : {}),
+        },
+      ),
+    );
+  }
+  if (!known) return out;
+  for (const span of strangePlaces(text, known))
+    out.push(fact('place', 'not in the official text', 'place.new', [], [span], { said: span.text }));
+  return out;
+}
+
+function adviceFacts(official: Official, text: string, language: string): Fact[] {
+  const theirs = findActions(official.text, official.language) ?? [];
+  const ours = findActions(text, language) ?? [];
+  const actions = theirs.filter((a) => a.kind === 'action');
+  const mine = ours.filter((a) => a.kind === 'action');
+  if (!actions.length)
+    return mine.length
+      ? [fact('advice', 'not in the official text', 'advice.new', [], mine, { said: mine[0]?.text ?? '' })]
+      : [];
+  if (mine.length) return [fact('advice', 'kept', 'advice.kept', actions, mine)];
+  const general = ours.filter((a) => a.kind === 'general');
+  return [
+    fact(
+      'advice',
+      general.length ? 'less exact' : 'left out',
+      general.length ? 'advice.general' : 'advice.left',
+      actions,
+      general,
+    ),
+  ];
+}
+
+function contactFacts(official: Official, theirs: ContactSaid[], ours: ContactSaid[]): Fact[] {
+  const out: Fact[] = [];
+  const all = [...theirs, ...contactsSaid(official.extra).map((c) => ({ ...c, from: 0, to: 0 }))];
+  const host = (value: string) => value.split('/')[0] as string;
+  const given = new Set<string>();
+  for (const c of ours) {
+    const same = all.filter((o) => o.what === c.what && o.value === c.value);
+    const wider = all.filter(
+      (o) => c.what === 'link' && o.what === 'link' && host(o.value) === host(c.value),
+    );
+    for (const o of same.length ? same : wider) given.add(o.value);
+    const values = { said: c.text };
+    if (same.length) out.push(fact('contact', 'kept', 'contact.kept', same, [c], values));
+    else if (wider.length)
+      out.push(
+        fact('contact', 'less exact', 'contact.wider', wider, [c], {
+          ...values,
+          official: wider[0]?.text ?? '',
+        }),
+      );
+    else {
+      const kin = theirs.filter(
+        (o) => o.what === c.what && c.what === 'phone' && !ours.some((x) => x.value === o.value),
+      );
+      out.push(
+        fact(
+          'contact',
+          kin.length ? 'changed' : 'not in the official text',
+          kin.length ? 'contact.changed' : `contact.new-${c.what}`,
+          kin,
+          [c],
+          { ...values, official: kin[0]?.text ?? '' },
+        ),
+      );
+    }
+  }
+  const lost = theirs.filter(
+    (o) =>
+      !given.has(o.value) &&
+      !out.some((f) => f.outcome === 'changed' && f.official.some((s) => s.from === o.from)),
+  );
+  if (lost.length)
+    out.push(
+      fact('contact', 'left out', 'contact.left', lost, [], {
+        official: [...new Set(lost.map((o) => o.text))].slice(0, 3).join(', '),
+      }),
+    );
+  return out;
+}
+
+/* A language the tool cannot read */
+
+/** Digits, clock times and phone numbers only. */
+function digitFacts(official: Official, text: string, theirs: AmountSaid[], ours: AmountSaid[]): Fact[] {
+  const out: Fact[] = [];
+  const clocks = timesSaid(text).filter((t) => t.minutes);
+  const times = [...official.times, official.ends, official.starts, official.expires, official.sent].filter(
+    (t) => t !== undefined,
+  );
+  const same = (a: TimeSaid, b: TimeSaid) =>
+    a.minutes?.some((m) => b.minutes?.some((n) => Math.abs((m % 1440) - (n % 1440)) <= 1)) ?? false;
+  const end = official.ends ?? official.times.find((t) => t.role === 'end' && t.minutes);
+  if (end?.minutes) {
+    const hits = clocks.filter((c) => same(c, end));
+    const at = saying(official, end, 'end');
+    out.push(
+      fact('end', hits.length ? 'kept' : 'left out', hits.length ? 'end.digits' : 'end.left', at, hits, {
+        official: written(at[0] ?? end),
+        said: hits[0]?.text ?? '',
+      }),
+    );
+  }
+  for (const c of clocks)
+    if (!times.some((t) => same(c, t)))
+      out.push(fact('time', 'not in the official text', 'time.new', [], [c], { said: c.text }));
+  const numbers = new Set<number>();
+  for (const b of theirs) numbers.add(Math.abs(b.value));
+  for (const t of times) {
+    for (const n of [t.day, t.month, t.year]) if (n !== undefined) numbers.add(n);
+    for (const m of t.minutes ?? [])
+      for (const n of [Math.floor(m / 60) % 24, Math.floor(m / 60) % 12 || 12, m % 60]) numbers.add(n);
+  }
+  if (official.setting.year) numbers.add(official.setting.year);
+  numbers.add(official.places.length);
+  if (/\bzero\b/.test(fold(official.text))) numbers.add(0);
+  for (const group of grouped(ours)) {
+    const lost = group.filter(
+      (a) =>
+        !numbers.has(Math.abs(a.value)) &&
+        !theirs.some((b) => matches(a, b)) &&
+        !convertible(a.value, theirs),
+    );
+    const span = across(text, group);
+    if (lost.length)
+      out.push(fact('amount', 'not in the official text', 'amount.new', [], [span], { said: span.text }));
+  }
+  return out;
+}
+/** A number whose unit could not be read, or only half of it ("Kilometer pro Stunde"), may be one of the official amounts in metric units. */
+const convertible = (value: number, theirs: readonly AmountSaid[]): boolean =>
+  theirs.some((b) => {
+    const units =
+      { speed: ['km/h', 'mph', 'm/s'], length: ['m', 'cm', 'km', 'mm'], temperature: ['°C', '°F'] }[
+        b.dimension as 'speed'
+      ] ?? [];
+    return units.some((unit) =>
+      matches({ ...b, value, unit, decimals: String(value).split('.')[1]?.length ?? 0 }, b),
+    );
+  });
+
+/** What was compared with what. */
+export type { Fact, FactKind, FactOutcome, Reach, RewriteOptions, RewriteReport, Span };
+export { FACT_KINDS };
+
+/** The words "full" stands for: the languages whose times, levels and units the tool reads. */
+const READS = new Set(['en', 'es', 'hi']);
+
+/**
+ * Compares the official alert (CAP XML or plain text) with a rewrite or a translation of it. Never throws, uses no
+ * network and no clock. An empty list of marks is not a statement that the rewrite is right.
+ */
+export function compareRewrite(
+  official: string | Uint8Array,
+  rewrite: string,
+  options: RewriteOptions = {},
+): RewriteReport {
+  const text = normaliseLines(rewrite).trim();
+  const language = options.language ?? languageOf(text);
+  const report = (
+    o: RewriteReport['official'],
+    reach: Reach,
+    facts: Fact[],
+    notJudged: FactKind[],
+  ): RewriteReport => ({
+    version: 1,
+    official: o,
+    rewrite: { text, language },
+    reach,
+    facts,
+    notJudged,
+  });
+  const read = readOfficial(official, language, options);
+  if (Array.isArray(read))
+    return report({ kind: 'text', text: '', language: 'und', faults: read as FileFault[] }, 'full', [], []);
+  const shown = { kind: read.kind, text: read.text, language: read.language, faults: read.faults };
+  if (!text) return report(shown, 'full', [], []);
+
+  const amountsOf = (words: string, times: readonly TimeSaid[], contacts: readonly ContactSaid[]) =>
+    amountsSaid(words, without(fold(words), [...times, ...contacts]));
+  const theirContacts = contactsSaid(read.text);
+  const ourContacts = contactsSaid(text);
+  const theirs = amountsOf(read.text, read.times, theirContacts);
+  const ours = amountsOf(
+    text,
+    timesSaid(text).filter((t) => !ourContacts.some((c) => overlaps(c, t))),
+    ourContacts,
+  );
+  const contacts = contactFacts(read, theirContacts, ourContacts);
+
+  const reach: Reach = READS.has(primary(language)) && READS.has(primary(read.language)) ? 'full' : 'digits';
+  if (reach === 'digits')
+    return report(shown, reach, inOrder([...digitFacts(read, text, theirs, ours), ...contacts]), [
+      'level',
+      'start',
+      'place',
+      'advice',
+    ]);
+
+  const sameLetters =
+    primary(language) !== 'hi' || primary(read.language) === 'hi' || !/\p{Script=Devanagari}/u.test(text);
+  const advises = judgedLanguage(language) !== undefined && judgedLanguage(read.language) !== undefined;
+  const facts = [
+    ...levelFacts(read, text, language),
+    ...timeFacts(read, text, language),
+    ...(sameLetters ? placeFacts(read, text, language) : []),
+    ...amountFacts(read, text, theirs, ours),
+    ...(advises ? adviceFacts(read, text, language) : []),
+    ...contacts,
+  ];
+  return report(shown, reach, inOrder(facts), [
+    ...(sameLetters ? [] : (['place'] as const)),
+    ...(advises ? [] : (['advice'] as const)),
+  ]);
+}
+
+const inOrder = (facts: Fact[]): Fact[] => {
+  const added = (f: Fact) => (f.outcome === 'not in the official text' ? 1 : 0);
+  return [...facts].sort(
+    (a, b) => added(a) - added(b) || FACT_KINDS.indexOf(a.kind) - FACT_KINDS.indexOf(b.kind),
+  );
+};

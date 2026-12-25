@@ -44,7 +44,7 @@ const monthNumber = (word: string): number =>
     ? MONTHS_EN.indexOf(word.slice(0, 3).toLowerCase()) + 1
     : MONTHS_HI.findIndex((names) => names.split('|').includes(word)) + 1;
 
-const daysIn = (month: number, year = 2024): number => new Date(Date.UTC(year, month, 0)).getUTCDate();
+export const daysIn = (month: number, year = 2024): number => new Date(Date.UTC(year, month, 0)).getUTCDate();
 
 type Draft = Partial<Omit<StatedEnd, 'from' | 'to' | 'text' | 'minutes'>> & { minutes?: number[] };
 

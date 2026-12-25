@@ -1,0 +1,254 @@
+/** Numbers with their units, and whether one is a correct conversion of another. */
+import { NUMBER_WORDS } from '../digits.ts';
+import { fold, spanOf } from './fold.ts';
+import type { Span } from './types.ts';
+
+export type Dimension = 'speed' | 'length' | 'temperature' | 'share' | 'duration' | 'count';
+
+export interface AmountSaid extends Span {
+  value: number;
+  /** Written unit in its plain form, for example "mph". Empty for a bare number. */
+  unit: string;
+  dimension: Dimension;
+  /** Places after the point, for judging a rounded conversion. */
+  decimals: number;
+  /** True for "15" in "15 to 25 mph": the next number belongs to it. */
+  joined?: boolean;
+}
+
+/** Each unit in the base unit of its dimension: km/h, metres, degrees Celsius, percent, hours. */
+const UNITS: [unit: string, dimension: Dimension, size: number, words: string][] = [
+  [
+    'mph',
+    'speed',
+    1.609344,
+    'mph|m\\.p\\.h\\.?|miles? (?:per|an) hour|mile-per-hour|millas? por hora|mi/h|मील प्रति घंटे|मील प्रति घंटा|मील प्रति घंटा|मील/घंटा',
+  ],
+  [
+    'km/h',
+    'speed',
+    1,
+    'km/h|kmh|kph|km/hr|kmph|kilomet(?:er|re)s? (?:per|an) hour|kilometros? por hora|किलोमीटर प्रति घंटे|किलोमीटर प्रति घंटा|किमी प्रति घंटा|किमी प्रति घंटे|किमी/घंटा',
+  ],
+  ['m/s', 'speed', 3.6, 'm/s|met(?:er|re)s? per second|metros? por segundo'],
+  ['kt', 'speed', 1.852, 'kts?|kn|knots?|nudos?|नॉट|नॉट्स|समुद्री मील प्रति घंटा'],
+  ['nm', 'length', 1852, 'nm|nmi|nautical miles?|millas? nauticas?|m\\.n\\.|नॉटिकल मील|समुद्री मील'],
+  ['km', 'length', 1000, 'km|kms|kilomet(?:er|re)s?|kilometros?|किमी|किलोमीटर'],
+  ['mi', 'length', 1609.344, 'miles?|mi|millas?|मील'],
+  ['ft', 'length', 0.3048, "feet|foot|ft|pies?|फीट|फ़ीट|फ़ीट|फुट|फ़ुट|फ़ुट|'(?=\\s|[,.;)]|$)"],
+  [
+    'in',
+    'length',
+    0.0254,
+    'inch(?:es)?|in\\.(?=\\s|$)|in(?=\\s*(?:[,;)]|$|of (?:snow|rain|ice)))|pulgadas?|pulg\\.?|इंच|"',
+  ],
+  ['yd', 'length', 0.9144, 'yards?|yds?|yardas?|गज'],
+  ['cm', 'length', 0.01, 'cm|cms|centimet(?:er|re)s?|centimetros?|सेमी|सेंटीमीटर'],
+  ['mm', 'length', 0.001, 'mm|millimet(?:er|re)s?|milimetros?|मिमी|मिलीमीटर'],
+  ['m', 'length', 1, 'met(?:er|re)s?|metros?|m|मीटर'],
+  [
+    '°F',
+    'temperature',
+    1,
+    '°\\s?f|º\\s?f|degrees fahrenheit|degrees f|grados fahrenheit|grados f|f(?=\\s|[,.;)]|$)|डिग्री फ़ारेनहाइट|डिग्री फारेनहाइट|डिग्री फ़ारेनहाइट',
+  ],
+  [
+    '°C',
+    'temperature',
+    1,
+    '°\\s?c|º\\s?c|degrees celsius|degrees c|grados celsius|grados centigrados|grados c|c(?=\\s|[,.;)]|$)|डिग्री सेल्सियस',
+  ],
+  ['°', 'temperature', 1, 'degrees?|grados?|°|º|डिग्री'],
+  ['%', 'share', 1, '%|percent|per cent|por ciento|प्रतिशत|फ़ीसदी|फीसदी'],
+  ['h', 'duration', 1, 'hours?|hrs?|horas?|घंटे|घंटा|घंटों|घंटे|घंटा|घंटों'],
+  ['min', 'duration', 1 / 60, 'minutes?|mins?|minutos?|मिनट|मिनटों'],
+  ['d', 'duration', 24, 'days?|dias?|दिनों|दिन'],
+  ['s', 'duration', 1 / 3600, 'seconds?|secs?|segundos?|सेकंड'],
+];
+const WORDS: Record<string, number> = {
+  a: 1,
+  an: 1,
+  one: 1,
+  two: 2,
+  three: 3,
+  four: 4,
+  five: 5,
+  six: 6,
+  seven: 7,
+  eight: 8,
+  nine: 9,
+  ten: 10,
+  eleven: 11,
+  twelve: 12,
+  fifteen: 15,
+  twenty: 20,
+  thirty: 30,
+  forty: 40,
+  fifty: 50,
+  sixty: 60,
+  un: 1,
+  una: 1,
+  uno: 1,
+  dos: 2,
+  tres: 3,
+  cuatro: 4,
+  cinco: 5,
+  seis: 6,
+  siete: 7,
+  ocho: 8,
+  nueve: 9,
+  diez: 10,
+  doce: 12,
+  quince: 15,
+  veinte: 20,
+};
+for (const [name, value] of NUMBER_WORDS) if (/\p{Script=Devanagari}/u.test(name)) WORDS[name] = value;
+const FRACTIONS: Record<string, number> = {
+  half: 0.5,
+  quarter: 0.25,
+  third: 1 / 3,
+  tenth: 0.1,
+  hundredth: 0.01,
+  hundreth: 0.01,
+  media: 0.5,
+  medio: 0.5,
+  cuarto: 0.25,
+  decima: 0.1,
+  centesima: 0.01,
+  आधा: 0.5,
+  आधे: 0.5,
+};
+const partOf = (word: string): number => FRACTIONS[word] ?? FRACTIONS[word.replace(/s$/, '')] ?? 0;
+const NAMES = Object.keys(WORDS)
+  .sort((a, b) => b.length - a.length)
+  .join('|');
+const PART = `(?:${Object.keys(FRACTIONS).join('|')})s?`;
+const GLYPHS: Record<string, number> = { '½': 0.5, '¼': 0.25, '¾': 0.75, '⅓': 1 / 3, '⅔': 2 / 3, '⅛': 0.125 };
+const GLYPH = `[${Object.keys(GLYPHS).join('')}]`;
+
+const NUMBER = [
+  `\\d+(?:\\s+|-)\\d+/\\d+`,
+  `\\d+/\\d+`,
+  `\\d+\\s?${GLYPH}`,
+  GLYPH,
+  `\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?`,
+  `\\d+(?:[.,]\\d+)?`,
+  `\\.\\d+`,
+  `(?:${NAMES})\\s+(?:and|y)\\s+(?:a |one |un |una )?${PART}`,
+  `(?:(?:${NAMES})[\\s-]+)?${PART}`,
+  `(?:${NAMES})`,
+].join('|');
+
+function numberIn(words: string): { value: number; decimals: number } | undefined {
+  const text = words.trim();
+  const glyph = new RegExp(`^(\\d*)\\s?(${GLYPH})$`).exec(text);
+  if (glyph) return { value: Number(glyph[1] || 0) + (GLYPHS[glyph[2] as string] as number), decimals: 2 };
+  const fraction = /^(?:(\d+)(?:\s+|-))?(\d+)\/(\d+)$/.exec(text);
+  if (fraction) {
+    const value = Number(fraction[1] ?? 0) + Number(fraction[2]) / Number(fraction[3]);
+    return Number.isFinite(value) ? { value, decimals: 2 } : undefined;
+  }
+  if (/^[\d.,]+$/.test(text)) {
+    // 24,000 is a thousand mark; 0,6 is a Spanish point.
+    const plain = /^\d{1,3}(?:,\d{3})+/.test(text) ? text.replace(/,/g, '') : text.replace(',', '.');
+    return { value: Number(plain), decimals: plain.split('.')[1]?.length ?? 0 };
+  }
+  const mixed = new RegExp(`^(${NAMES})\\s+(?:and|y)\\s+(?:a |one |un |una )?(${PART})$`, 'u').exec(text);
+  if (mixed) return { value: (WORDS[mixed[1] as string] ?? 0) + partOf(mixed[2] as string), decimals: 2 };
+  const part = new RegExp(`^(?:(${NAMES})[\\s-]+)?(${PART})$`, 'u').exec(text);
+  if (part) return { value: (part[1] ? (WORDS[part[1]] ?? 1) : 1) * partOf(part[2] as string), decimals: 2 };
+  const value = WORDS[text];
+  return value === undefined ? undefined : { value, decimals: 0 };
+}
+
+/** What joins the two ends of "15 to 25 kt", "one to two inches" and "2-4 ft". The unit then counts for both. */
+const LINK =
+  /^\s*(?:-|–|—|to|and|or|a|y|o|e|से|या|और|up to|to locally|to around|to near|to as much as|to as high as|hasta)\s*(?:locally |around |near |about |up to )?$/u;
+/** Chinese and Japanese write no space between a word and a number, so their letters are no edge. */
+const LETTERS = '\\p{Script=Latin}\\p{Script=Devanagari}\\p{M}';
+const NUMBER_AND_UNIT = new RegExp(
+  `(?<![${LETTERS}\\p{N}.,/])(?<sign>-|minus |negative |menos )?(?<number>${NUMBER})(?:(?:(?<=[\\d½¼¾⅓⅔⅛])\\s*-?\\s*|[\\s-]+)(?:of an? |of a |an? |de )?(?<unit>${UNITS.map(([, , , words]) => words).join('|')})(?![${LETTERS}\\p{N}/]))?`,
+  'gu',
+);
+const BELOW =
+  /^\s*(?:degrees? |grados? )?(?:below(?=\s*(?:zero|[,.;)]|$|in |expected|with |could|or |and |to ))|bajo cero)|^\s*(?:डिग्री )?शून्य से नीचे/u;
+
+interface Piece extends Omit<AmountSaid, 'unit' | 'dimension'> {
+  unit?: string;
+  below: boolean;
+  spelled: boolean;
+}
+
+/** Every number with a unit, and every bare number in digits. `text` may have stretches blanked out. */
+export function amountsSaid(raw: string, text = fold(raw)): AmountSaid[] {
+  const pieces: Piece[] = [];
+  for (const m of text.matchAll(NUMBER_AND_UNIT)) {
+    const { sign, number = '', unit } = m.groups ?? {};
+    const read = numberIn(number);
+    if (!read) continue;
+    const from = m.index;
+    const to = from + m[0].trimEnd().length;
+    // "2-4 feet" is a range, "gusts -10" is cold: a dash straight after a number or a letter joins.
+    const negative = Boolean(sign) && !(sign === '-' && /[\p{L}\p{N}]\s?$/u.test(text.slice(0, from)));
+    pieces.push({
+      ...spanOf(raw, from, to),
+      ...read,
+      value: negative ? -read.value : read.value,
+      below: BELOW.test(text.slice(to, to + 24)),
+      spelled: !/[\d½¼¾⅓⅔⅛]/.test(number),
+      ...(unit
+        ? { unit: UNITS.find(([, , , words]) => new RegExp(`^(?:${words})$`, 'u').test(unit))?.[0] ?? '' }
+        : {}),
+    });
+  }
+  // From the end, so that a range of three takes the unit of the last.
+  for (let k = pieces.length - 2; k >= 0; k--) {
+    const [a, b] = [pieces[k], pieces[k + 1]] as [Piece, Piece];
+    if (a.unit !== undefined || !LINK.test(text.slice(a.to, b.from))) continue;
+    if (b.unit !== undefined) a.unit = b.unit;
+    if (b.below) a.below = true;
+    if (a.unit !== undefined) a.joined = true;
+  }
+  return pieces.flatMap(({ below, spelled, unit, ...p }): AmountSaid[] => {
+    const named = UNITS.find(([u]) => u === unit);
+    if (!named && !below && spelled) return [];
+    const cold = below && (!named || named[1] === 'temperature');
+    return [
+      {
+        ...p,
+        value: cold ? -Math.abs(p.value) : p.value,
+        unit: named?.[0] ?? (below ? '°' : ''),
+        dimension: named?.[1] ?? (below ? 'temperature' : 'count'),
+      },
+    ];
+  });
+}
+
+const sizeOf = (unit: string): number => UNITS.find(([u]) => u === unit)?.[2] ?? 1;
+/** Bare degrees in a US text are Fahrenheit, but the text did not say so. */
+const celsius = (a: AmountSaid): number => (a.unit === '°C' ? a.value : ((a.value - 32) * 5) / 9);
+
+export type Match = 'same' | 'converted' | 'rounded' | 'rough';
+
+/** Is `a`, from the rewrite, the amount `b` of the official text? Undefined when it is not. */
+export function matches(a: AmountSaid, b: AmountSaid): Match | undefined {
+  if (a.dimension !== b.dimension) return undefined;
+  const plain = a.unit === b.unit || (a.dimension === 'temperature' && (a.unit === '°' || b.unit === '°'));
+  if (plain) return Math.abs(a.value - b.value) < 1e-6 ? 'same' : undefined;
+  if (a.dimension === 'count' || a.dimension === 'share') return undefined;
+  if (a.dimension === 'temperature') {
+    // Both name their scale, and the scales differ.
+    const target = a.unit === '°C' ? celsius(b) : (celsius(b) * 9) / 5 + 32;
+    const off = Math.abs(a.value - target);
+    return off <= 0.5 * 10 ** -a.decimals + 1e-9 ? 'converted' : off <= 1.5 ? 'rounded' : undefined;
+  }
+  const target = (b.value * sizeOf(b.unit)) / sizeOf(a.unit);
+  const off = Math.abs(a.value - target);
+  if (off <= 0.5 * 10 ** -a.decimals + 1e-9 && (target >= 5 || off / target <= 0.05)) return 'converted';
+  const share = off / Math.max(target, 1e-9);
+  if (share <= 0.05) return 'rounded';
+  return share <= 0.1 || (off <= 0.5 && target >= 1) ? 'rough' : undefined;
+}
+
+/** In the base unit of its dimension: hours, metres, km/h. */
+export const inBase = (a: AmountSaid): number => a.value * sizeOf(a.unit);

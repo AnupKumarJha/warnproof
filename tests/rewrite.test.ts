@@ -1,0 +1,348 @@
+/** Did the warning survive the rewrite? One alert, many ways to say it. */
+import { describe, expect, it } from 'vitest';
+import { compareRewrite, explainFact, type FactKind, type RewriteOptions } from '../src/core/index.ts';
+import { cap } from './helpers.ts';
+
+const alert = (fields: Partial<Record<string, string>> = {}, ends = '2026-12-25T10:00:00-08:00') =>
+  cap(
+    {
+      language: 'en-US',
+      event: 'Winter Storm Warning',
+      sent: '2026-12-23T11:42:00-08:00',
+      expires: '2026-12-24T00:00:00-08:00',
+      senderName: 'NWS Example',
+      headline: 'Winter Storm Warning issued December 23 at 11:42AM PST until December 25 at 10:00AM PST',
+      description:
+        '* WHAT...Heavy snow. Accumulations of 10 to 20 inches. Winds gusting as high as 70 mph.\n\n* WHEN...From 4 PM Thursday to 10 AM PST Friday.',
+      instruction: 'Do not travel. Road conditions are at 5 1 1.',
+      areaDesc:
+        'Lassen; Plumas; Sierra; Nevada County; Placer; El Dorado; Alpine; Mono; Butte; Shasta; Modoc; Siskiyou',
+      ...fields,
+    },
+    ends ? `<parameter><valueName>eventEndingTime</valueName><value>${ends}</value></parameter>` : '',
+  ).replace('<expires>', `<onset>${fields.onset ?? '2026-12-24T16:00:00-08:00'}</onset><expires>`);
+
+/** "changed end.clock" for one kind of fact, or undefined when nothing is said about it. */
+const found = (kind: FactKind, rewrite: string, official = alert(), options: RewriteOptions = {}) =>
+  compareRewrite(official, rewrite, options)
+    .facts.filter((f) => f.kind === kind)
+    .map((f) => `${f.outcome} ${f.reason}`)
+    .join(', ');
+const table = (kind: FactKind, rows: [rewrite: string, expected: string][], official?: string) =>
+  it.each(rows)('%s', (rewrite, expected) => {
+    expect(found(kind, rewrite, official)).toBe(expected);
+  });
+
+describe('level', () => {
+  table('level', [
+    ['A winter storm warning is in effect.', 'kept level.kept'],
+    ['WINTER STORM WARNING for the Sierra', 'kept level.kept'],
+    ['The warning ends on Friday.', 'kept level.kept'],
+    ['A winter storm watch is in effect.', 'changed level.changed'],
+    ['Winter weather advisory until Friday', 'changed level.changed'],
+    ['Weather alert for the mountains', 'less exact level.alert'],
+    ['Heavy snow is coming. Watch for ice, and watch out for others.', 'left out level.left'],
+    ['Heavy snow is coming. In an emergency, call for help.', 'left out level.left'],
+    ['The storm may hit without warning.', 'left out level.left'],
+    ['Heavy snow is coming. If a warning is issued, stay at home.', 'left out level.left'],
+    ['The Winter Storm Warning has been cancelled.', 'changed level.over'],
+    [
+      'A Winter Storm Warning is in force, and so is a Flood Watch.',
+      'kept level.kept, not in the official text level.other',
+    ],
+    ['The Winter Storm Watch was replaced by a Winter Storm Warning.', 'kept level.kept'],
+  ]);
+  it('knows which agency uses a Spanish word for what, and calls none of them wrong', () => {
+    const say = (rewrite: string, event = 'Winter Storm Warning') => {
+      const [fact] = compareRewrite(
+        alert({ event, headline: `${event} until December 25 at 10:00AM PST` }),
+        rewrite,
+        { language: 'es' },
+      ).facts;
+      return `${fact?.outcome} ${fact?.reason} ${fact?.weight ?? '-'} ${fact ? explainFact(fact) : ''}`;
+    };
+    expect(say('Aviso de tormenta invernal hasta el viernes.')).toBe(
+      'kept level.spanish - The official text says Warning. Yours says "aviso". The US National Weather Service uses it for Warning.',
+    );
+    expect(say('Advertencia de tormenta invernal')).toMatch(
+      /^kept level.spanish-divided ask .*National Weather Service uses it for Advisory\. The FCC, in its alert templates, uses it for Warning\.$/,
+    );
+    expect(say('Vigilancia de tormenta invernal')).toMatch(
+      /^changed level.spanish-other mend .*for Watch.*writes "aviso"/,
+    );
+    expect(say('Alerta por tormenta invernal')).toMatch(/^less exact level.spanish-alerta ask/);
+    expect(say('Vigilancia de tormenta invernal', 'Winter Storm Watch')).toMatch(/^kept level.spanish -/);
+    expect(say('Aviso de tormenta invernal', 'Winter Storm Watch')).toMatch(
+      /^changed level.spanish-other mend/,
+    );
+    // "Hasta nuevo aviso" is a time and "servicios de emergencia" are people.
+    expect(say('Nieve hasta nuevo aviso. Llame a los servicios de emergencia.')).toMatch(
+      /^left out level.left/,
+    );
+    for (const text of ['Aviso', 'Advertencia', 'Vigilancia', 'Alerta'])
+      expect(say(`${text} de tormenta invernal`)).not.toMatch(/wrong|correct|safe/i);
+  });
+  it('reads the level in Hindi', () => {
+    expect(found('level', 'बर्फ़ीले तूफ़ान की चेतावनी शुक्रवार तक')).toBe('kept level.kept');
+    const watch = alert({ event: 'Winter Storm Watch', headline: 'Winter Storm Watch' });
+    expect(found('level', 'बर्फ़ीले तूफ़ान की चेतावनी शुक्रवार तक', watch)).toBe('less exact level.general');
+    expect(found('level', 'विंटर स्टॉर्म वॉर्निंग जारी', watch)).toBe('changed level.changed');
+  });
+});
+
+describe('until when', () => {
+  table('end', [
+    ['Snow until 10 AM Friday.', 'kept end.kept'],
+    ['Snow until 10 a.m. PST on Friday, Dec. 25.', 'kept end.kept'],
+    // The same moment by another clock.
+    ['Snow until 11 AM MST Friday.', 'kept end.kept'],
+    ['Snow until 1 p.m. Eastern time on Friday.', 'kept end.kept'],
+    ['Snow until 10:00 on 25 December.', 'kept end.kept'],
+    ['Snow from 4 p.m. Thursday to 10 a.m. Friday.', 'kept end.kept'],
+    ['Nieve hasta las 10 de la mañana del viernes.', 'kept end.kept'],
+    ['शुक्रवार सुबह 10 बजे तक बर्फ़बारी', 'kept end.kept'],
+    ['Snow until Friday.', 'less exact end.wider'],
+    ['Snow until Friday morning.', 'less exact end.wider'],
+    ['Snow until 10 a.m.', 'less exact end.dayless'],
+    ['Snow until 10 AM MST Friday.', 'changed end.zone'],
+    // "Mountain Time" is standard time in December.
+    ['Snow until 10 a.m. Mountain Time on Friday.', 'changed end.zone'],
+    ['Snow until 11 a.m. Mountain Time on Friday.', 'kept end.kept'],
+    ['Snow until 10 AM Saturday.', 'changed end.day'],
+    ['Snow until 10 PM Friday.', 'changed end.clock'],
+    ['Snow until 11 AM Friday.', 'changed end.clock'],
+    ['Nieve hasta las 10 de la noche del viernes.', 'changed end.clock'],
+    ['Snow until midnight Wednesday night.', 'changed end.message'],
+    ['Snow until further notice.', 'changed end.open'],
+    ['Snow is coming.', 'left out end.left'],
+  ]);
+  it('midnight and noon count, and midnight may belong to either day', () => {
+    const official = alert(
+      { headline: 'Winter Storm Warning until midnight PST Thursday night' },
+      '2026-12-25T00:00:00-08:00',
+    );
+    for (const text of [
+      'midnight Thursday',
+      'midnight tonight and tomorrow, that is 12 AM Friday',
+      '12 AM Friday',
+      '3 AM Eastern Friday',
+    ])
+      expect(found('end', `Snow until ${text}.`, official), text).toMatch(/^kept|^changed/);
+    expect(found('end', 'Snow until 12 AM Friday.', official)).toBe('kept end.kept');
+    expect(found('end', 'Snow until midnight Thursday.', official)).toBe('kept end.kept');
+    expect(found('end', 'Snow until noon Friday.', official)).toBe('changed end.clock');
+  });
+  it('an alert without an end stays without one', () => {
+    const official =
+      'Flood Warning for Example County until further notice. The maximum stage in the 24 hours ending at 4 PM was 12 feet.';
+    expect(found('end', 'Flooding in Example County until further notice.', official)).toBe('kept end.kept');
+    expect(found('end', 'Flooding in Example County until 9 PM Friday.', official)).toBe(
+      'changed end.notice',
+    );
+  });
+  it('the hours of another alert in the same text are not taken for this one', () => {
+    const both = alert({
+      description:
+        'For the Winter Storm Warning, until 10 AM PST Friday. For the High Wind Watch, from Friday evening through Saturday morning.',
+    });
+    expect(
+      found(
+        'end',
+        'Winter storm warning until 10 a.m. Friday. For the high wind watch, through Saturday morning.',
+        both,
+      ),
+    ).toBe('kept end.kept');
+    expect(
+      found('end', 'Winter storm warning. For the high wind watch, through Saturday morning.', both),
+    ).toMatch(/^left out/);
+  });
+  it('a line of a sea forecast is no end', () => {
+    expect(found('end', 'Winter storm warning.\n.FRI THROUGH SUN...N wind 20 kt.')).toBe('left out end.left');
+  });
+});
+
+describe('from when, and other times', () => {
+  table('start', [
+    ['Snow starts at 4 p.m. Thursday.', 'kept start.kept'],
+    ['Snow from 5 PM MST Thursday until 10 AM PST Friday.', 'kept start.kept'],
+    ['Snow from Thursday afternoon.', 'less exact start.wider'],
+    ['Snow from 6 PM Thursday until 10 AM Friday.', 'changed start.clock'],
+    ['Snow until 10 AM Friday.', 'left out start.left'],
+  ]);
+  it('a warning already in force needs no start', () => {
+    const official = alert({ onset: '2026-12-23T11:42:00-08:00', description: '' });
+    expect(found('start', 'Snow until 10 AM Friday.', official)).toBe('');
+  });
+  table('time', [
+    ['Snow until 10 AM Friday, worst at 7:30 PM Thursday.', 'not in the official text time.new'],
+    ['Issued Wednesday at 11:42 a.m. Snow until 10 AM Friday.', ''],
+  ]);
+});
+
+describe('where', () => {
+  table('place', [
+    ['Snow in Plumas and Sierra counties.', 'left out place.some'],
+    ['Snow is coming.', 'left out place.none'],
+    [
+      'Lassen, Plumas, Sierra, Nevada, Placer, El Dorado, Alpine, Mono, Butte, Shasta, Modoc and Siskiyou counties',
+      'kept place.kept',
+    ],
+    ['Snow in Plumas and near Fresno.', 'left out place.some, not in the official text place.new'],
+  ]);
+  it('sees names from the description that are not in the list of areas', () => {
+    const official = alert({
+      description: 'Heavy snow. Places affected include Truckee, Portola and Chester.',
+    });
+    expect(found('place', 'Snow in Truckee and Portola.', official)).toBe('left out place.mentioned');
+  });
+  it('says how many', () => {
+    const [fact] = compareRewrite(alert(), 'Snow in Plumas, Sierra and Mono counties.').facts.filter(
+      (f) => f.kind === 'place',
+    );
+    expect(fact?.values).toEqual({ named: 3, of: 12 });
+    expect(fact?.weight).toBe('ask');
+    expect(explainFact(fact as NonNullable<typeof fact>)).toBe('Yours names 3 of 12 places.');
+  });
+});
+
+describe('how much', () => {
+  const only = (rewrite: string) => found('amount', rewrite).replace(', left out amount.some', '');
+  it.each([
+    ['Winds to 70 mph', 'kept amount.kept'],
+    ['Winds to 113 km/h', 'kept amount.converted'],
+    ['Winds to 110 km/h', 'kept amount.rounded'],
+    ['Winds to 60 mph', 'changed amount.changed'],
+    ['Winds to 130 km/h', 'changed amount.changed'],
+    ['10 to 20 inches of snow', 'kept amount.kept'],
+    ['25 to 51 cm of snow', 'kept amount.converted'],
+    ['10 to 30 inches of snow', 'changed amount.changed'],
+    ['diez a 20 pulgadas de nieve', 'kept amount.kept'],
+    ['Snow for 18 hours', 'left out amount.none'],
+    ['Snow for 30 hours', 'left out amount.none, not in the official text amount.duration'],
+    ['Snow, with 12,000 homes without power', 'left out amount.none, not in the official text amount.new'],
+  ])('%s', (rewrite, expected) => {
+    expect(only(rewrite)).toBe(expected);
+  });
+  it('a height is no wrong version of a depth of snow', () => {
+    expect(only('Snow above 6000 feet')).toMatch(/not in the official text amount.new$/);
+  });
+});
+
+describe('what to do, phone numbers and addresses', () => {
+  table('advice', [
+    ['Do not travel.', 'kept advice.kept'],
+    ['यात्रा न करें।', 'kept advice.kept'],
+    ['Stay alert.', 'less exact advice.general'],
+    ['Snow is coming.', 'left out advice.left'],
+  ]);
+  it('is not judged in Spanish', () => {
+    const report = compareRewrite(alert(), 'Aviso de tormenta invernal. No viaje.');
+    expect(report.notJudged).toEqual(['advice']);
+    expect(report.facts.some((f) => f.kind === 'advice')).toBe(false);
+  });
+  table('contact', [
+    ['Call 511.', 'kept contact.kept'],
+    ['Call 5-1-1.', 'kept contact.kept'],
+    ['Call 211.', 'changed contact.changed'],
+    ['Snow is coming.', 'left out contact.left'],
+    [
+      'Dial 5 1 1 or see weather.gov/example.',
+      'kept contact.kept, not in the official text contact.new-link',
+    ],
+  ]);
+  it('911 is an invention when the official text does not give it', () => {
+    expect(found('contact', 'Call 911.', alert({ instruction: 'Do not travel.' }))).toBe(
+      'not in the official text contact.new-phone',
+    );
+  });
+});
+
+describe('a language it cannot read', () => {
+  it('compares digits, clock times and phone numbers, and says so', () => {
+    const report = compareRewrite(
+      alert(),
+      'Schneesturmwarnung bis Freitag 10:00 Uhr, Wind bis 113 km/h. Telefon 511.',
+      { language: 'de' },
+    );
+    expect(report.reach).toBe('digits');
+    expect(report.notJudged).toEqual(['level', 'start', 'place', 'advice']);
+    expect(report.facts.map((f) => f.reason)).toEqual(['end.digits', 'contact.kept']);
+    expect(explainFact(report.facts[0] as never)).toContain('were not compared');
+  });
+  it('shows a number that stands nowhere in the official text', () => {
+    const { facts } = compareRewrite(alert(), 'Wind bis 160 km/h bis 11:00 Uhr', { language: 'de' });
+    expect(facts.map((f) => f.reason)).toEqual(['end.left', 'contact.left', 'time.new', 'amount.new']);
+  });
+});
+
+describe('the report', () => {
+  it('points at the exact words in both texts', () => {
+    const report = compareRewrite(alert(), '  Winter storm warning until 11 PM Friday.\r\nDo not travel. ');
+    for (const f of report.facts) {
+      for (const s of f.official) expect(report.official.text.slice(s.from, s.to)).toBe(s.text);
+      for (const s of f.rewrite) expect(report.rewrite.text.slice(s.from, s.to)).toBe(s.text);
+    }
+    expect(report.facts.find((f) => f.kind === 'end')?.rewrite[0]?.text).toBe('11 PM Friday.');
+  });
+  it('weighs: changed and invented to mend, left out and less exact to ask', () => {
+    const report = compareRewrite(alert(), 'Winter storm watch until Friday in Fresno. Winds of 70 mph.');
+    for (const f of report.facts)
+      expect(f.weight, f.reason).toBe(
+        {
+          kept: undefined,
+          changed: 'mend',
+          'not in the official text': 'mend',
+          'left out': 'ask',
+          'less exact': 'ask',
+        }[f.outcome],
+      );
+  });
+  it('takes two plain texts, and needs no date to compare days of the week', () => {
+    const official =
+      'Flood Warning for Example County until 7:15 PM EST Thursday. Do not drive on flooded roads.';
+    expect(found('end', 'Flood warning until 7:15 p.m. Thursday', official)).toBe('kept end.kept');
+    expect(found('end', 'Flood warning until 7:15 p.m. Friday', official)).toBe('changed end.day');
+    expect(found('end', 'Flood warning until 7:15 a.m. Thursday', official)).toBe('changed end.clock');
+    expect(found('end', 'Flood warning until 7:15 p.m. Central on Thursday', official)).toBe(
+      'changed end.zone',
+    );
+    expect(found('end', 'Flood warning until 6:15 p.m. Central on Thursday', official)).toBe('kept end.kept');
+  });
+  it('compares with the block in the language of the rewrite', () => {
+    const info = (language: string, headline: string) =>
+      cap({ language, headline, description: '', instruction: '' }).match(/<info>[\s\S]*<\/info>/)?.[0] ?? '';
+    const two = cap().replace(
+      /<info>[\s\S]*<\/info>/,
+      info('en', 'Flood until 4 pm today') + info('hi', 'बाढ़ आज शाम 5 बजे तक'),
+    );
+    expect(compareRewrite(two, 'आज शाम 5 बजे तक बाढ़').official.text).toContain('बाढ़');
+    expect(compareRewrite(two, 'Flood until 4 pm').official.text).toContain('Flood until');
+  });
+  it('does not throw on empty or broken input', () => {
+    expect(compareRewrite('', 'Snow').facts).toEqual([]);
+    expect(compareRewrite('', 'Snow').official.faults.length).toBeGreaterThan(0);
+    expect(compareRewrite(alert(), '').facts).toEqual([]);
+    expect(compareRewrite('<alert', 'Snow until 5 PM').official.faults.length).toBeGreaterThan(0);
+  });
+  it('finds nothing changed when the words are the official ones', () => {
+    const { official } = compareRewrite(alert(), 'x');
+    expect(compareRewrite(alert(), official.text).facts.filter((f) => f.outcome !== 'kept')).toEqual([]);
+  });
+  it('has words in both languages for every finding, and never approves a rewrite', () => {
+    const texts = [
+      'Winter storm watch until Friday in Fresno. Winds of 60 mph. Call 911 or see example.org.',
+      'Winter storm warning until 11 AM MST Friday. Winds of 113 km/h and 25 inches. Do not travel.',
+      'Snow until 10 AM MST Friday. Stay alert.',
+      'Vigilancia de tormenta invernal',
+      'बर्फ़ीले तूफ़ान की चेतावनी शुक्रवार तक',
+    ];
+    for (const text of texts)
+      for (const fact of compareRewrite(alert(), text).facts)
+        for (const language of ['en', 'hi'] as const) {
+          const words = explainFact(fact, language);
+          expect(words, fact.reason).not.toMatch(/[{}]|undefined|^$/);
+          expect(words).not.toMatch(/\b(?:safe|approved|correct|certified|guaranteed)\b/i);
+          if (language === 'hi') expect(words).toMatch(/[\u0900-\u097f]/);
+        }
+  });
+});

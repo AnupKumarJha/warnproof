@@ -2,7 +2,8 @@
  * Warnproof as a library. Pure functions only: no page, network, clock or randomness.
  *
  * Start with `proofread(input)`. Show each mark with `explain(mark)`. Repair with `applyEdits`, check again with
- * `proofreadAlert`, and hand over with `draftCap` or `draftText`.
+ * `proofreadAlert`, and hand over with `draftCap` or `draftText`. `compareRewrite` compares an official alert with a
+ * shortened or translated version of it, and `explainFact` puts each finding into words.
  */
 export const version = '0.1.0';
 
@@ -26,6 +27,17 @@ export {
   viewOnPhone,
 } from './proofread.ts';
 export { guessLanguage, readAlert } from './read.ts';
+export {
+  compareRewrite,
+  FACT_KINDS,
+  type Fact,
+  type FactKind,
+  type FactOutcome,
+  type Reach,
+  type RewriteOptions,
+  type RewriteReport,
+  type Span,
+} from './rewrite/index.ts';
 export { validDate } from './structure.ts';
 export { addHours, clockIn, inZone, isUtc, offsetOf, offsetText, statedHours } from './time.ts';
 export * from './types.ts';
@@ -42,3 +54,4 @@ export {
   ruleFor,
   zoneName,
 } from './wording/index.ts';
+export { explainFact, FACT_NAMES, OUTCOME_NAMES, REWRITE_NOTES } from './wording/rewrite.ts';

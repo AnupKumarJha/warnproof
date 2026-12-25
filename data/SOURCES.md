@@ -107,6 +107,27 @@ checksum here, because the test suite compares it line by line with those pages.
 | `fixtures.json`           | `60a965b257cd3fafe77578058085774a41ff66b7d87a62ef96643d1c6d08ac4d` |
 | `examples.json`           | `1ebc9df7a5702d78ba96ea5a4574543295b00fda975f836a08dbdb913f5f78a9` |
 
+## Spanish words for the levels of a US alert
+
+`src/core/rewrite/levels.ts` says which agency uses which word for what. No agreed list exists, so each entry was read at
+its publisher on 25 December 2026. Nothing was copied but the words themselves.
+
+| Word          | Used for                                                                           | Where                                                                                                                                                                                                                  |
+| ------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `aviso`       | Warning, by the National Weather Service                                           | English-Spanish dictionary of NWS Miami, https://www.weather.gov/mfl/EngSpaDict ; newsletter of NWS San Juan, volume 1 issue 1, 2013, page 3, https://www.weather.gov/media/sju/sju/2013_Vol1_Issue1.pdf                |
+| `vigilancia`  | Watch, by the National Weather Service                                             | The same two                                                                                                                                                                                                           |
+| `advertencia` | Advisory, by the National Weather Service; Warning, by the FCC                     | The same two; `fcc-templates.json`                                                                                                                                                                                     |
+| `comunicado`  | Statement, by the National Weather Service                                         | NWS Miami; product names of NWS Mobile, https://www.weather.gov/mob/translation                                                                                                                                        |
+| `perspectiva` | Outlook, by the National Weather Service                                           | NWS San Juan                                                                                                                                                                                                           |
+| `emergencia`  | Emergency, and also the Tornado Warning and the Flash Flood Warning, by the FCC     | `fcc-templates.json`                                                                                                                                                                                                   |
+| `alerta`      | Boil Water Alert and 9-1-1 Outage Alert, by the FCC                                | `fcc-templates.json`                                                                                                                                                                                                   |
+
+The Weather Service is not of one mind either. NWS Mobile writes "Advertencia" for a Flood Warning and a Red Flag Warning
+and "Aviso" for a Tornado Warning. A focus-group report for the service (ERG, 10 July 2019,
+https://www.weather.gov/hazardsimplification/ ) found that people use aviso, advertencia and alerta for one another. The
+study "¿Aviso o alerta?" (Trujillo-Falcón and others, Bulletin of the American Meteorological Society 103(12), 2022,
+https://doi.org/10.1175/BAMS-D-22-0050.1 ) proposes other words; we read its abstract only.
+
 ## Typefaces
 
 The files in `public/fonts/` are unaltered copies from the npm packages `@fontsource-variable/anek-devanagari` 5.3.1
