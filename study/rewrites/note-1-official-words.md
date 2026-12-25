@@ -1,6 +1,6 @@
 # Note 1: one more count, written down before anybody had seen a reply
 
-25 December 2026, 12:05 UTC. The 480 replies are sealed (`replies.sha256`, stamped at 11:59:06 UTC). The two readers are at work. Whoever
+25 December 2026, 12:02 UTC. The 480 replies are sealed (`replies.sha256`, stamped at 11:59:06 UTC). The two readers are at work. Whoever
 writes this has opened no reply, no form and no answer of a reader, only counted them.
 
 The rule never calls a Spanish word for a level wrong, because the agencies use the words differently. That stays so. But one can say whose
