@@ -48,13 +48,15 @@ const saysAction = (words: Words, language: string) =>
 describe('"does it say what to do" gives the stored answer for every labelled alert', () => {
   const items = [...first200, ...sealed71] as (Partial<Words> & {
     id: string;
-    language: string;
+    language?: string;
     rule: string;
   })[];
   it('all US texts, which are in this repository', () => {
     const known = items.filter((i) => i.description !== undefined);
     expect(known).toHaveLength(151);
-    expect(known.filter((i) => saysAction(i as Words, i.language) !== i.rule).map((i) => i.id)).toEqual([]);
+    expect(known.filter((i) => saysAction(i as Words, i.language ?? '') !== i.rule).map((i) => i.id)).toEqual(
+      [],
+    );
   });
   const file = 'data/private/labelled-set.json';
   it.skipIf(!existsSync(file))('the other texts, which are not (skipped without them)', () => {
@@ -65,8 +67,17 @@ describe('"does it say what to do" gives the stored answer for every labelled al
     expect(others).toHaveLength(120);
     const wrong = others.filter((i) => {
       const text = texts.get(i.id);
-      return !text || saysAction(text, i.language) !== i.rule || saysAction(text, text.lang) !== i.rule;
+      return !text || saysAction(text, text.lang) !== i.rule;
     });
     expect(wrong.map((i) => i.id)).toEqual([]);
   });
+});
+
+it('a labelled alert from outside the US tells neither its source nor its language', () => {
+  const named = new Set(
+    (first200 as { source: string; language?: string }[])
+      .filter((row) => row.source !== 'us-nws')
+      .map((row) => `${row.source} ${row.language}`),
+  );
+  expect([...named]).toEqual(['elsewhere undefined']);
 });

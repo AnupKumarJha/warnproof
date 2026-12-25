@@ -9,7 +9,8 @@ import { alertIn, australia, CAP, FCC, file, GOOGLE, LABELS, TEMPLATES, template
 type Answer = 'yes' | 'no';
 interface Labelled {
   split: string;
-  language: string;
+  /** Given for the US alerts, whose words are here too. */
+  language?: string;
   a: string[];
   b: string[];
   rule: string;
@@ -25,7 +26,9 @@ const hasAction = (text: string, language: string): boolean =>
 /** Only alerts on which the two labellers agreed count. */
 const settled = (items: Labelled[]): Labelled[] => items.filter((i) => i.a[0] === i.b[0]);
 const live = (i: Labelled): Answer =>
-  hasAction([i.headline, i.description, i.instruction].filter(Boolean).join('\n'), i.language) ? 'yes' : 'no';
+  hasAction([i.headline, i.description, i.instruction].filter(Boolean).join('\n'), i.language ?? '')
+    ? 'yes'
+    : 'no';
 
 function tally(items: Labelled[], says: (i: Labelled) => string | null | undefined) {
   const judged = settled(items);
