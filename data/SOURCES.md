@@ -74,7 +74,8 @@ documents the work was checked against into `data/private/`, which is not commit
 | `oracle/usual-script.json`   | The Suppress-Script field of the IANA registry                                                                             | IANA registry                                                                                  |
 
 `oracle/citations.json` is not a second opinion. It lists the places in other publications that the proof page and the
-rules page name, as they stood when `scripts/check-citations.mjs` last found every one of them in the cited file.
+rules page name, as they stood when `scripts/check-citations.mjs` last found every one of them in the cited file. It is our own list and has no
+checksum here, because the test suite compares it line by line with those pages.
 
 | File                         | SHA-256                                                            |
 | ---------------------------- | ------------------------------------------------------------------ |
