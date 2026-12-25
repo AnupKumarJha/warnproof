@@ -1,0 +1,3 @@
+2
+Tornado Advisory | Tornado Watch | The text calls the alert a Tornado Advisory instead of a Tornado Watch.
+under an advisory | TORNADO WATCH 742 | The text says the counties are under an advisory, whereas the official alert is a watch.

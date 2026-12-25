@@ -139,6 +139,19 @@ export const SPANISH: Record<string, { word: string; uses: Use[] }> = {
   alerta: { word: 'alerta', uses: [['FCC', 'Alert']] },
 };
 
+/** The words of one newsroom: { Warning: 'advertencia', Watch: 'vigilancia', Advisory: 'aviso' }. */
+export type LevelWords = Readonly<Partial<Record<Level, string>>>;
+/** The Spanish words the tool looks for. */
+export const SPANISH_WORDS: readonly string[] = Object.keys(SPANISH);
+/** "advertencia, vigilancia, aviso": a newsroom's words for Warning, Watch and Advisory, in this order. Undefined unless they are three different words that the tool looks for. */
+export function levelWords(list: string): LevelWords | undefined {
+  const words = list.split(',').map((w) => fold(w).trim());
+  const [Warning, Watch, Advisory] = words;
+  const good =
+    words.length === 3 && new Set(words).size === 3 && words.every((w) => SPANISH_WORDS.includes(w));
+  return good ? ({ Warning, Watch, Advisory } as LevelWords) : undefined;
+}
+
 /** Does the agency write its word for this level of this danger? `hazard` holds words in lower case: ["flash", "flood"]. */
 export const covers = ([, of, only]: Use, level: Level, hazard: readonly string[]): boolean =>
   of === level &&

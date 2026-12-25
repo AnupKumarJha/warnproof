@@ -1,0 +1,2 @@
+1
+until 1 p.m. CST tonight | until December 23 at 8:00PM CST | The text gives the end time as 1 p.m. CST, but the alert runs until 8 p.m. CST.

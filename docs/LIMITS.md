@@ -77,8 +77,10 @@ mechanical checks found nothing.
   - **It is wrong in both directions.** On 40 English rewrites written by hand it marked 34 of 40 slips, and it marked 2 of
     the 40 that had none. In Spanish it marked 19 of 20 slips and, on the first run, 1 of 20 right texts. They were written by the AI model
     that wrote the rules. On 480 texts that six AI models wrote it first marked 113 of 463 right ones and noticed 8 of 17 wrong ones; it has been
-    mended since, and still overlooks 11 of those 17. How often it is wrong on the rewrites of newsrooms and agencies is not
+    mended since, and still overlooks 11 of those 17. A second AI, asked with the question on the page, noticed 13 to 17 of them. How often it is wrong on the rewrites of newsrooms and agencies is not
     known. See [VALIDATION.md](VALIDATION.md).
+  - Your own Spanish words for the levels can only be some of the seven it looks for: aviso, advertencia, vigilancia, comunicado,
+    perspectiva, emergencia and alerta. They count for Warning, Watch and Advisory. "Boletín" or "alarma" is not found.
   - "Today" is taken from the day the alert was sent. A text that means the day on which it is read may be right and marked, or wrong and not.
   - What an AI writes to the editor around its text ("Here is the rewrite", "52 words", "Before publishing") is set apart by its wording. A note in other words
     is compared like the text, and a sentence for readers that sounds like a note is not.

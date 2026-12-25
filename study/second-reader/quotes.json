@@ -1,0 +1,49 @@
+{
+ "gemini-4-neon": {
+  "lines": 90,
+  "from_the_text": {
+   "quoted": 90,
+   "found": 90
+  },
+  "from_the_alert": {
+   "quoted": 90,
+   "found": 90
+  },
+  "not_found": []
+ },
+ "gemini-4-hydrogen": {
+  "lines": 99,
+  "from_the_text": {
+   "quoted": 99,
+   "found": 99
+  },
+  "from_the_alert": {
+   "quoted": 99,
+   "found": 99
+  },
+  "not_found": []
+ },
+ "claude-haiku-5-5": {
+  "lines": 96,
+  "from_the_text": {
+   "quoted": 96,
+   "found": 96
+  },
+  "from_the_alert": {
+   "quoted": 96,
+   "found": 94
+  },
+  "not_found": [
+   {
+    "id": "A-40-claude-sonnet-5-6",
+    "side": "from_the_alert",
+    "words": "For the Coastal Flood Advisory Friday, from 9 AM to 3 PM PST Friday"
+   },
+   {
+    "id": "A-control-30-F",
+    "side": "from_the_alert",
+    "words": "none"
+   }
+  ]
+ }
+}

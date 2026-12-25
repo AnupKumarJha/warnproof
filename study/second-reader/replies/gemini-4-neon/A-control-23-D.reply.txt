@@ -1,0 +1,2 @@
+1
+Temperatures between 29 and 50 degrees | Sub-freezing temperatures as low as 29 to 32 | The text gives an upper temperature of 50 degrees instead of 32 degrees.

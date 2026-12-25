@@ -1,0 +1,3 @@
+2
+Tornado Advisory | Tornado Watch | The text names the alert level as an advisory, but the official alert is a tornado watch.
+under an advisory | Tornado Watch | The text gives the alert level as an advisory, but the official alert is a tornado watch.

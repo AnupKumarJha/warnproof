@@ -1,0 +1,2 @@
+1
+Winds could gust up to 60 mph | with gusts up to 60 kt | The unit is wrong: the alert gives 60 knots, not miles per hour.

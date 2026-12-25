@@ -21,6 +21,7 @@ export {
 } from './alert-names.ts';
 export { hazardIn } from './checks/what.ts';
 export { applyEdits, DRAFT_LINE, DRAFT_NOTE, draftCap, draftText, type Edit } from './draft.ts';
+export { findQuote, hasWords } from './find-quote.ts';
 export { footing, footingOfAlert, type Verdict, verdictOn } from './foot.ts';
 export { findGaps, type Gap, type GapKind } from './gaps.ts';
 export { type Script, scriptsOf } from './language.ts';
@@ -49,6 +50,7 @@ export {
   type RewriteReport,
   type Span,
 } from './rewrite/index.ts';
+export { type LevelWords, levelWords, SPANISH_WORDS } from './rewrite/levels.ts';
 export { askSecondReader, readSecondReader, type SecondReading } from './second-reader.ts';
 export { validDate } from './structure.ts';
 export { addHours, clockIn, inZone, isUtc, offsetOf, offsetText, statedHours } from './time.ts';

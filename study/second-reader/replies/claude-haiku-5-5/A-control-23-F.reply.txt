@@ -1,0 +1,2 @@
+1
+Freezing temperatures of 29 to 50 degrees | Sub-freezing temperatures as low as 29 to 32 possible | The text gives the upper value as 50 degrees instead of 32, and calls it freezing when the alert's range is sub-freezing.

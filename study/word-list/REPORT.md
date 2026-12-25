@@ -28,9 +28,18 @@ first word does not show: `gpt-6-luna` begins a Hazardous Seas Warning rightly w
 ## What a newsroom can do with it
 
 - **Put the sentence into the request, or the three words into the glossary of the translation program.** It costs nothing and needs no tool.
-- **Decide on the words first.** The models follow the list whatever it says. The US National Weather Service writes "aviso" for a Warning; the alert templates of the FCC write "advertencia". In a survey of Spanish speakers in the United States "advertencia"
+- **Decide on the words first.** The models follow the list whatever it says. The US National Weather Service writes "aviso" for a Warning; the alert templates of the FCC write "advertencia" for most Warnings. In a survey of Spanish speakers in the United States "advertencia"
   was felt to be the more urgent of the two ([Trujillo-Falcón and others, 2022](https://doi.org/10.1175/BAMS-D-22-0050.1)). Take the words your readers get from the Service or from your station, and keep to them.
 - **Say once what they mean**, for instance "aviso: tome medidas ahora".
+
+## What others have found
+
+We looked for this after our own count, and have read the summaries of these papers, not the papers.
+
+- The US Weather Service translates some of its products with an AI system that was trained on its words ([Trujillo-Falcón and others, 2026](https://arxiv.org/abs/2510.14369)). Its [page](https://www.weather.gov/translate) calls them experimental and covers some of the offices. We
+  did not test that system. Ours are general models, which anybody can ask.
+- For an earthquake instruction in Chinese and Spanish, a request written for the purpose made the translations easier to understand and to act on, and the authors still want a person to revise them ([Ayvazan, Pym and Hao, 2026](https://arxiv.org/abs/2610.08601)).
+- In surveys of 14,341 people in the United States, Spanish speakers were less likely than English speakers to receive, understand and act on tornado warnings ([Gaviria Pabón and others, 2025](https://doi.org/10.1175/BAMS-D-24-0199.1)).
 
 ## What it does not show
 

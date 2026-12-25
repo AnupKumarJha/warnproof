@@ -1,0 +1,3 @@
+2
+Viento del este con rachas de temporal de hasta 35 nudos | E gale to 35 kt | The text gives 35 knots as gusts ("rachas"), whereas the official alert forecasts predominant east gale wind up to 35 knots.
+Viento del sur con rachas de temporal de hasta 35 nudos | S gale to 35 kt | The text gives 35 knots as gusts ("rachas"), whereas the official alert forecasts predominant south gale wind up to 35 knots.

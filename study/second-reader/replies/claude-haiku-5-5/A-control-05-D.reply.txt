@@ -1,0 +1,2 @@
+1
+45 to 90 mph gusts | gusts 45 to 55 mph | The upper gust value of 90 mph contradicts the alert's 55 mph.

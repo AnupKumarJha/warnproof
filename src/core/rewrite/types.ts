@@ -1,5 +1,6 @@
 /** What `compareRewrite` gives back. */
 import type { FileFault, Weight } from '../types.ts';
+import type { LevelWords } from './levels.ts';
 
 export const FACT_KINDS = ['level', 'end', 'start', 'time', 'place', 'amount', 'advice', 'contact'] as const;
 /** end: until when. start: from when. time: any other time or day. contact: phone numbers and web addresses. */
@@ -58,4 +59,9 @@ export interface RewriteOptions {
   /** When the event starts and ends, in CAP form, if the caller knows it from elsewhere. */
   starts?: string;
   ends?: string;
+  /**
+   * The newsroom's own Spanish words for the levels, as `levelWords` reads them. A Spanish rewrite is then held to this list and not to what the
+   * agencies write.
+   */
+  words?: LevelWords;
 }

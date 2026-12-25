@@ -36,8 +36,13 @@ texts.
   file and the words, and either is enough.
 - `levels.ts`, `said.ts` with `moments.ts`, `places.ts`, `amounts.ts` and `contacts.ts` each find one kind of fact.
   `notes.ts` sets apart what an AI writes to the editor. `index.ts` compares them. Whether there is advice comes from the same word lists as DO-1.
+- Spanish has no agreed words for the levels, so `spanishLevel` says which agency uses a word for what. With `words` in the options,
+  the newsroom's own list decides instead (`ownLevel`).
 - In English, Spanish and Hindi the words are read. In any other language only digits, links and phone numbers are, and the
   result says so (`reach`).
+- `src/core/second-reader.ts` holds the question for a second AI, word for word as `study/second-reader` counted it, and reads an
+  answer that keeps to the form. `find-quote.ts` looks up the quoted words in the text, because an AI can quote words that are not there.
+  Nothing in this repository calls a model, apart from the scripts of the studies.
 - `wording/` turns a fact into a sentence, in English or Hindi. The page `/rewrite` and `warnproof rewrite` print the same
   sentences.
 - `scripts/us-alerts.mjs` writes the 971 alerts, `src/proof/pairs.ts` pairs them, `src/proof/planted.ts` plants the changes,
@@ -87,7 +92,8 @@ untouched field, so an authoring tool can underline the very characters. From an
 
 ## Choices
 
-- **No language model.** The same input always gives the same marks, offline, and each mark can be traced to a line.
+- **No language model.** The same input always gives the same marks, offline, and each mark can be traced to a line. The question
+  for a second AI is text to copy, and what comes back is never mixed with the marks.
 - **Word lists only where needed**, widened after the sealed test, whose scores are kept as
   stored answers (see VALIDATION.md).
 - **National tables as sets of characters.** Only membership changes a count.

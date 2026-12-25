@@ -12,7 +12,9 @@ import { fold, overlaps, spanOf, without } from './fold.ts';
 import { type Force, forceOf } from './force.ts';
 import {
   covers,
+  LEVELS,
   type LevelSaid,
+  type LevelWords,
   levelsEnglish,
   levelsHindi,
   levelsSpanish,
@@ -139,7 +141,7 @@ function rivals(said: LevelSaid, official: readonly LevelSaid[]): readonly Level
   return best ? official.filter((o) => shared(o) === best) : official;
 }
 
-function levelFacts(official: Official, text: string, language: string): Fact[] {
+function levelFacts(official: Official, text: string, language: string, words?: LevelWords): Fact[] {
   const named = levelsIn(official.event, 'en').map((l) => ({ ...l, from: 0, to: 0 }));
   const inText = levelsIn(official.text, official.language).filter((l) =>
     inForce(official.text, l, official.language),
@@ -182,7 +184,7 @@ function levelFacts(official: Official, text: string, language: string): Fact[] 
     if (denied.length) return [fact('level', 'changed', 'level.denied', where, denied, values)];
     if (over.length) return [fact('level', 'changed', 'level.over', where, over, values)];
   }
-  const facts = levelsKept(official, main, all, where, said, language);
+  const facts = levelsKept(official, main, all, where, said, language, words);
   return denied.length
     ? [...facts, fact('level', 'not in the official text', 'level.denied-too', [], denied, values, 'ask')]
     : facts;
@@ -208,11 +210,14 @@ function levelsKept(
   where: readonly Span[],
   said: readonly LevelSaid[],
   language: string,
+  words?: LevelWords,
 ): Fact[] {
   const values = { level: main.level };
   if (!said.length) return [fact('level', 'left out', 'level.left', where, [], values)];
   if (primary(language) === 'es' && primary(official.language) !== 'es')
-    return [spanishLevel(main, where, said)];
+    return words?.[main.level]
+      ? ownLevel(official, main, all, where, said, words)
+      : [spanishLevel(main, where, said)];
   if (primary(language) === 'hi' && primary(official.language) !== 'hi') {
     const exact = said.filter((l) => !(l as { general?: boolean }).general || l.level === main.level);
     const same = exact.filter((l) => l.level === main.level);
@@ -250,6 +255,48 @@ function levelsKept(
     out.push(fact('level', 'less exact', 'level.alert', where, said, values));
   else out.push(fact('level', 'left out', 'level.left', where, said, values));
   return out;
+}
+
+/** The newsroom has settled its words. So its list decides: its word for this level, its word for another one, or a word that is not on it. */
+function ownLevel(
+  official: Official,
+  main: LevelSaid,
+  all: readonly LevelSaid[],
+  where: readonly Span[],
+  said: readonly LevelSaid[],
+  words: LevelWords,
+): Fact[] {
+  const own = words[main.level] ?? '';
+  const meant = (l: LevelSaid) => LEVELS.find((level) => words[level] === l.word);
+  const values = { level: main.level, own };
+  const about = (l: LevelSaid) => ({ ...values, word: l.word ?? '', said: meant(l) ?? '' });
+  const like = (l: LevelSaid) => said.filter((o) => o.word === l.word);
+  const right = said.filter((l) => l.word === own);
+  /** Its word for a level that the official text does not give for this danger. */
+  const other = said.find(
+    (l) =>
+      meant(l) &&
+      meant(l) !== main.level &&
+      sameDanger(l.hazard, main.hazard) &&
+      !all.some((o) => o.level === meant(l)),
+  );
+  if (right.length) {
+    const kept = fact('level', 'kept', 'level.own', where, right, { ...values, word: own });
+    // "Monitor the latest forecasts and warnings" names no alert, in neither language.
+    const spoken = other && fold(official.text).includes((meant(other) ?? '').toLowerCase().slice(0, 6));
+    return other && !spoken
+      ? [
+          kept,
+          fact('level', 'not in the official text', 'level.own-too', [], like(other), about(other), 'ask'),
+        ]
+      : [kept];
+  }
+  if (other) return [fact('level', 'changed', 'level.own-other', where, like(other), about(other))];
+  const stray = said.find((l) => !meant(l));
+  if (stray) return [fact('level', 'less exact', 'level.own-none', where, like(stray), about(stray))];
+  // Its word for another alert of the official text, which may or may not be the one that is meant.
+  const [first] = said;
+  return first ? [fact('level', 'left out', 'level.own-other', where, like(first), about(first))] : [];
 }
 
 /** Spanish has no agreed words for the levels, so the fact says which agency uses the word for what. */
@@ -1120,7 +1167,7 @@ export function compareRewrite(
     primary(language) !== 'hi' || primary(read.language) === 'hi' || !/\p{Script=Devanagari}/u.test(text);
   const advises = judgedLanguage(language) !== undefined && judgedLanguage(read.language) !== undefined;
   const facts = [
-    ...levelFacts(read, text, language),
+    ...levelFacts(read, text, language, options.words),
     ...timeFacts(read, text, language),
     ...(sameLetters ? placeFacts(read, text, language) : []),
     ...amountFacts(read, text, theirs, ours),

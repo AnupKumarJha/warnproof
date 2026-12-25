@@ -1,0 +1,3 @@
+2
+to 4 PM Monday | to 4 PM EST Thursday | The advisory ends on Thursday, not Monday.
+4 AM to 2 PM Monday | between 4 AM and 2 PM on Thursday | The strongest winds are expected on Thursday, not Monday.

@@ -1,0 +1,2 @@
+1
+until 6 a.m. CST | Until 600 PM CST | The text gives 6 a.m. instead of 6 p.m.

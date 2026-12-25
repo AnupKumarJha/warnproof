@@ -1,0 +1,2 @@
+1
+gusts up to 55 knots | frequent gusts up to 35 kt | The text gives the maximum wind gusts as 55 knots instead of 35 knots.

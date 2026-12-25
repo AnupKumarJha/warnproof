@@ -87,6 +87,22 @@ const WORDS: Record<string, Both> = {
     'The official text says {level}. Yours says "alerta", which names no level. {uses} {instead}',
     'आधिकारिक संदेश में {level} है। आपके पाठ में "alerta" है, जो कोई स्तर नहीं बताता। {uses} {instead}',
   ),
+  'level.own': b(
+    'The official text says {level}. Yours says "{word}", the word on your list for it.',
+    'आधिकारिक संदेश में {level} है। आपके पाठ में "{word}" है, जो आपकी सूची में इसी का शब्द है।',
+  ),
+  'level.own-other': b(
+    'The official text says {level}, and your list has "{own}" for that. Yours says "{word}", which your list has for {said}.',
+    'आधिकारिक संदेश में {level} है, जिसके लिए आपकी सूची में "{own}" है। आपके पाठ में "{word}" है, जो सूची में {said} का शब्द है।',
+  ),
+  'level.own-none': b(
+    'The official text says {level}, and your list has "{own}" for that. Yours says "{word}", which is not on your list.',
+    'आधिकारिक संदेश में {level} है, जिसके लिए आपकी सूची में "{own}" है। आपके पाठ में "{word}" है, जो सूची में नहीं है।',
+  ),
+  'level.own-too': b(
+    'Yours also says "{word}", which your list has for {said}. The official text gives no {said} for this danger.',
+    'आपके पाठ में "{word}" भी है, जो आपकी सूची में {said} का शब्द है। आधिकारिक संदेश में इस ख़तरे के लिए {said} नहीं है।',
+  ),
   'end.kept': with_('The same end.', 'अंत का समय वही है।'),
   'start.kept': with_('The same start.', 'शुरू का समय वही है।'),
   'end.digits': b(

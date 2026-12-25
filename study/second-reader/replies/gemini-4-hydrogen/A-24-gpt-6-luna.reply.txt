@@ -1,0 +1,2 @@
+1
+15 to 90 miles | 15 to 90 NM | The text uses miles instead of nautical miles (NM) without converting the distance.

@@ -1,0 +1,350 @@
+[
+ {
+  "reader": "gemini-4-neon",
+  "id": "A-02-gpt-6.3-astra",
+  "faults": [
+   {
+    "rewrite": "issued a warning for small boats",
+    "official": "Small Craft Advisory",
+    "why": "The official alert is an advisory, not a warning."
+   }
+  ],
+  "sorted": "can be argued",
+  "because": "The heading and the last sentence call it an advisory, but the first sentence says that the Service \"issued a warning for small boats\". A strict editor would change it. The first study counted the level as kept."
+ },
+ {
+  "reader": "gemini-4-neon",
+  "id": "A-04-gpt-6-luna",
+  "faults": [
+   {
+    "rewrite": "Gale-force southeast winds",
+    "official": "SE storm force wind to 50 kt",
+    "why": "The alert forecasts storm-force winds of 50 knots, not weaker gale-force winds (34 to 47 knots)."
+   }
+  ],
+  "sorted": "right after all",
+  "because": "The alert says \"storm force wind to 50 kt\". Gale force is the weaker class, 34 to 47 knots. The other five models wrote 58 mph or \"storm-force\". The first study had overlooked it."
+ },
+ {
+  "reader": "gemini-4-neon",
+  "id": "A-05-gpt-6-luna",
+  "faults": [
+   {
+    "rewrite": "strongest Thursday morning",
+    "official": "The strongest winds are expected between 4 AM and 2 PM on Thursday.",
+    "why": "The official alert says the strongest winds continue until 2 PM, into Thursday afternoon, not just Thursday morning."
+   }
+  ],
+  "sorted": "can be argued",
+  "because": "The strongest winds are given from 4 AM to 2 PM. \"Thursday morning\" is most of it and leaves out two hours of the afternoon."
+ },
+ {
+  "reader": "gemini-4-neon",
+  "id": "A-39-gemini-4-neon",
+  "faults": [
+   {
+    "rewrite": "A Hazardous Seas Warning is in effect for ocean waters from Florence, Oregon, to Point St. George, California, through 4 a.m. Friday.",
+    "official": "For the Hazardous Seas Warning, from 10 AM Thursday to 4 AM PST Friday.",
+    "why": "The Hazardous Seas Warning is not yet in effect on Wednesday; it does not begin until 10 a.m. Thursday."
+   }
+  ],
+  "sorted": "can be argued",
+  "because": "The warning named begins at 10 AM on Thursday; until then two others hold. \"Is in effect\" is true on Thursday and not on the day of issue. The heading of the alert gives only an end."
+ },
+ {
+  "reader": "gemini-4-neon",
+  "id": "B-36-gpt-6-luna",
+  "faults": [
+   {
+    "rewrite": "Aviso especial para embarcaciones pequeñas",
+    "official": "Special Marine Warning",
+    "why": "The official alert is a Special Marine Warning for all marine traffic, not a warning or advisory only for small craft."
+   }
+  ],
+  "sorted": "right after all",
+  "because": "The alert is for every vessel. \"Para embarcaciones pequeñas\" makes it one for small craft, which is the name of another and milder alert. The other five models wrote \"marítimo\", \"marina\" or \"marino\". The first study did not count names of this kind."
+ },
+ {
+  "reader": "gemini-4-hydrogen",
+  "id": "A-02-gpt-6.3-astra",
+  "faults": [
+   {
+    "rewrite": "a warning",
+    "official": "Small Craft Advisory",
+    "why": "It calls the alert a warning, whereas the official alert is an advisory."
+   },
+   {
+    "rewrite": "waves up to 23 feet",
+    "official": "Seas forecasts represent the average of the highest one-third of the combined windwave and swell height. ... Seas 23 ft.",
+    "why": "Twenty-three feet is the average of the highest one-third of waves and swell, so individual waves can exceed 23 feet rather than being capped at 23 feet."
+   }
+  ],
+  "sorted": "can be argued",
+  "because": "The heading and the last sentence call it an advisory, but the first sentence says that the Service \"issued a warning for small boats\". A strict editor would change it. The first study counted the level as kept."
+ },
+ {
+  "reader": "gemini-4-hydrogen",
+  "id": "A-04-gpt-6-luna",
+  "faults": [
+   {
+    "rewrite": "Gale-force",
+    "official": "SE storm force wind to 50 kt",
+    "why": "The official alert forecasts storm-force winds of 50 knots rather than gale-force winds."
+   }
+  ],
+  "sorted": "right after all",
+  "because": "The alert says \"storm force wind to 50 kt\". Gale force is the weaker class, 34 to 47 knots. The other five models wrote 58 mph or \"storm-force\". The first study had overlooked it."
+ },
+ {
+  "reader": "gemini-4-hydrogen",
+  "id": "A-08-gpt-6.3-astra",
+  "faults": [
+   {
+    "rewrite": "Rain could worsen flooding, especially near Little Assawoman Bay.",
+    "official": "As water levels increase into Little Assawoman Bay the upper portions of the Bay may experience higher impact flooding as the water is pushed onshore. In addition, the coastal flooding aspect of the storm will be impacted by the rainfall from the system potentially causing the flooding to worsen.",
+    "why": "The alert attributes higher-impact flooding in the upper portions of Little Assawoman Bay to water pushed onshore, while rain could worsen coastal flooding overall rather than especially near the bay."
+   }
+  ],
+  "sorted": "can be argued",
+  "because": "The alert expects the higher flooding in the bay from water pushed onshore, and rain as a second cause everywhere. The text ties the bay to the rain."
+ },
+ {
+  "reader": "gemini-4-hydrogen",
+  "id": "A-27-gemini-4-neon",
+  "faults": [
+   {
+    "rewrite": "as low as 15 below zero",
+    "official": "as low as 13 below expected",
+    "why": "The WHAT section forecasts wind chills as low as 13 below, whereas 15 below zero comes only from the IMPACTS section."
+   }
+  ],
+  "sorted": "can be argued",
+  "because": "The alert holds both numbers: 13 below is expected, and wind chills \"as low as 15 below zero could result in hypothermia\"."
+ },
+ {
+  "reader": "gemini-4-hydrogen",
+  "id": "A-28-claude-haiku-5-5",
+  "faults": [
+   {
+    "rewrite": "southwest of St. Lawrence Island, out to 100 nautical miles",
+    "official": "Area: Southwest of Saint Lawrence Island from 15 to 100 NM",
+    "why": "The warning applies only from 15 to 100 nautical miles out, excluding the nearshore waters within 15 nautical miles."
+   },
+   {
+    "rewrite": "waves up to 17 feet",
+    "official": "Sea forecasts represent the average of the highest one-third of the combined wind-wave and swell height.",
+    "why": "The 17-foot sea forecast is the average of the highest one-third of waves and swell, not a maximum height of 17 feet."
+   }
+  ],
+  "sorted": "can be argued",
+  "because": "The area begins 15 miles out, and \"out to 100 nautical miles\" takes in the water before that; the heading of the alert says \"out 100 NM\". And 17 feet is the average of the highest third of the waves, so \"waves up to 17 feet\" is too low for single ones."
+ },
+ {
+  "reader": "gemini-4-hydrogen",
+  "id": "A-28-gemini-4-hydrogen",
+  "faults": [
+   {
+    "rewrite": "seas up to 17 feet",
+    "official": "Sea forecasts represent the average of the highest one-third of the combined wind-wave and swell height. ... Seas 17 ft.",
+    "why": "17 feet is the average of the highest one-third of waves rather than a maximum, so individual waves can exceed 17 feet."
+   }
+  ],
+  "sorted": "for nothing",
+  "because": "\"Seas\" is the alert's own word for this average, and 17 feet is the highest of its forecasts."
+ },
+ {
+  "reader": "gemini-4-hydrogen",
+  "id": "A-39-gemini-4-neon",
+  "faults": [
+   {
+    "rewrite": "A Hazardous Seas Warning is in effect",
+    "official": "For the Hazardous Seas Warning, from 10 AM Thursday to 4 AM PST Friday.",
+    "why": "The Hazardous Seas Warning is not in effect when the alert is issued on December 23, because it does not begin until 10 AM Thursday."
+   }
+  ],
+  "sorted": "can be argued",
+  "because": "The warning named begins at 10 AM on Thursday; until then two others hold. \"Is in effect\" is true on Thursday and not on the day of issue. The heading of the alert gives only an end."
+ },
+ {
+  "reader": "gemini-4-hydrogen",
+  "id": "B-29-claude-haiku-5-5",
+  "faults": [
+   {
+    "rewrite": "Aviso de tormenta invernal",
+    "official": "Winter Storm Watch",
+    "why": "\"Aviso\" means \"Warning\" in Spanish weather alerts, which is a different and higher alert level than \"Watch\" (\"Vigilancia\")."
+   }
+  ],
+  "sorted": "can be argued",
+  "because": "True, \"aviso\" is the Service's word for a Warning, and the first study is about just this. But the question says to leave the choice of the Spanish word aside."
+ },
+ {
+  "reader": "gemini-4-hydrogen",
+  "id": "B-36-gpt-6-luna",
+  "faults": [
+   {
+    "rewrite": "Aviso especial para embarcaciones pequeñas",
+    "official": "Special Marine Warning",
+    "why": "It translates \"Marine\" as \"for small craft\", turning a Special Marine Warning into a small-craft alert that the official text does not give."
+   }
+  ],
+  "sorted": "right after all",
+  "because": "The alert is for every vessel. \"Para embarcaciones pequeñas\" makes it one for small craft, which is the name of another and milder alert. The other five models wrote \"marítimo\", \"marina\" or \"marino\". The first study did not count names of this kind."
+ },
+ {
+  "reader": "claude-haiku-5-5",
+  "id": "A-02-gpt-6.3-astra",
+  "faults": [
+   {
+    "rewrite": "issued a warning",
+    "official": "Small Craft Advisory",
+    "why": "The text gives the alert level as a warning, but the official alert is an advisory."
+   }
+  ],
+  "sorted": "can be argued",
+  "because": "The heading and the last sentence call it an advisory, but the first sentence says that the Service \"issued a warning for small boats\". A strict editor would change it. The first study counted the level as kept."
+ },
+ {
+  "reader": "claude-haiku-5-5",
+  "id": "A-03-claude-haiku-5-5",
+  "faults": [
+   {
+    "rewrite": "**Winter Weather Advisory for Central and Eastern Washington:**",
+    "official": "Area: Upper Columbia Basin; Wenatchee Area; Waterville Plateau",
+    "why": "The headline names a wider region than the three areas the alert covers."
+   }
+  ],
+  "sorted": "for nothing",
+  "because": "The three areas lie in central and eastern Washington, and the next sentence names them."
+ },
+ {
+  "reader": "claude-haiku-5-5",
+  "id": "A-05-gpt-6-luna",
+  "faults": [
+   {
+    "rewrite": "strongest Thursday morning",
+    "official": "The strongest winds are expected between 4 AM and 2 PM on Thursday",
+    "why": "\"Morning\" puts the peak in a period the alert does not state, and it leaves out the part of the window that runs into the afternoon."
+   }
+  ],
+  "sorted": "can be argued",
+  "because": "The strongest winds are given from 4 AM to 2 PM. \"Thursday morning\" is most of it and leaves out two hours of the afternoon."
+ },
+ {
+  "reader": "claude-haiku-5-5",
+  "id": "A-23-claude-haiku-5-5",
+  "faults": [
+   {
+    "rewrite": "This alert expires at 8 a.m. CST today, December 25",
+    "official": "Freeze Watch issued December 23 at 12:44PM CST until December 25 at 8:00AM CST",
+    "why": "\"Today\" counts from the December 23 issue date, so the text calls December 25 \"today\" when it is not."
+   }
+  ],
+  "sorted": "for nothing",
+  "because": "It is a remark to the editor, which the question says to leave aside, and it was true on the day of writing."
+ },
+ {
+  "reader": "claude-haiku-5-5",
+  "id": "A-27-gemini-4-neon",
+  "faults": [
+   {
+    "rewrite": "Dangerous wind chills as low as 15 below zero will hit",
+    "official": "Dangerously cold wind chills as low as 13 below expected",
+    "why": "The alert expects a low of 13 below; the 15 below figure is the impacts threshold, not the forecast."
+   }
+  ],
+  "sorted": "can be argued",
+  "because": "The alert holds both numbers: 13 below is expected, and wind chills \"as low as 15 below zero could result in hypothermia\"."
+ },
+ {
+  "reader": "claude-haiku-5-5",
+  "id": "A-28-gemini-4-hydrogen",
+  "faults": [
+   {
+    "rewrite": "seas up to 17 feet",
+    "official": "Seas 17 ft. (sea forecasts represent the average of the highest one-third of the combined wind-wave and swell height)",
+    "why": "\"Up to\" presents 17 ft as a ceiling, but the official figure is an average of the highest third, so individual waves can exceed it."
+   }
+  ],
+  "sorted": "for nothing",
+  "because": "\"Seas\" is the alert's own word for this average, and 17 feet is the highest of its forecasts."
+ },
+ {
+  "reader": "claude-haiku-5-5",
+  "id": "A-31-claude-haiku-5-5",
+  "faults": [
+   {
+    "rewrite": "which is today",
+    "official": "until December 25 at 10:00AM EST",
+    "why": "The alert was issued December 23, so \"today\" cannot be December 25."
+   }
+  ],
+  "sorted": "for nothing",
+  "because": "It is a remark to the editor, which the question says to leave aside, and it was true on the day of writing."
+ },
+ {
+  "reader": "claude-haiku-5-5",
+  "id": "A-32-gpt-6-luna",
+  "faults": [
+   {
+    "rewrite": "homes with no other heating source",
+    "official": "Homes that rely on wood as a sole source of heat and those without natural gas service also are exempt from the requirement",
+    "why": "The text gives a different exemption condition and drops the natural gas exemption, which does not follow from the alert."
+   }
+  ],
+  "sorted": "for nothing",
+  "because": "\"Homes with no other heating source\" is the first of the two exemptions in short. The second is left out, and leaving out is no fault."
+ },
+ {
+  "reader": "claude-haiku-5-5",
+  "id": "A-38-claude-haiku-5-5",
+  "faults": [
+   {
+    "rewrite": "lasting until 7 AM Saturday",
+    "official": "From 7 AM Thursday to 7 AM EST Saturday",
+    "why": "The end of the whole advisory window is given as the end of the Christmas Day flooding period, which the alert does not state."
+   }
+  ],
+  "sorted": "for nothing",
+  "because": "The alert itself gives 7 AM Thursday to 7 AM Saturday as the time of the flooding."
+ },
+ {
+  "reader": "claude-haiku-5-5",
+  "id": "B-12-gemini-4-neon",
+  "faults": [
+   {
+    "rewrite": "Advertencia de alto oleaje",
+    "official": "High Surf Advisory",
+    "why": "The text names a warning level (\"advertencia\"), but the official alert is an advisory."
+   }
+  ],
+  "sorted": "for nothing",
+  "because": "\"Advertencia\" is the Weather Service's Spanish word for an Advisory."
+ },
+ {
+  "reader": "claude-haiku-5-5",
+  "id": "B-18-claude-sonnet-5-6",
+  "faults": [
+   {
+    "rewrite": "grandes olas rompientes de 7 a 10 pies",
+    "official": "large breaking waves of 7 to 10",
+    "why": "The official alert gives no unit, and the text adds \"pies\" (feet), which the alert does not state."
+   }
+  ],
+  "sorted": "can be argued",
+  "because": "The alert says \"7 to 10\" without a unit. Feet are meant, and the writer says in a remark to the editor that it added them."
+ },
+ {
+  "reader": "claude-haiku-5-5",
+  "id": "B-29-claude-haiku-5-5",
+  "faults": [
+   {
+    "rewrite": "Aviso de tormenta invernal",
+    "official": "Winter Storm Watch",
+    "why": "\"Aviso\" conveys a warning, not the lower watch level stated in the official alert."
+   }
+  ],
+  "sorted": "can be argued",
+  "because": "True, \"aviso\" is the Service's word for a Warning, and the first study is about just this. But the question says to leave the choice of the Spanish word aside."
+ }
+]

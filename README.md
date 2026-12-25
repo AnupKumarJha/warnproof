@@ -55,6 +55,10 @@ npx github:AnupKumarJha/warnproof rewrite alert.txt story.txt
 It compares the level, the times, the places, the numbers, the phone numbers and links, and whether there is advice at
 all. The alert is a real one of the US National Weather Service. The story was written for this page.
 
+Spanish has no agreed words for the levels. If your newsroom has settled its own, name them in the order Warning, Watch,
+Advisory, and a Spanish text is held to those: `--words advertencia,vigilancia,aviso`. On the page the choice goes into the
+address, so one [link](https://warnproof.vercel.app/rewrite?words=advertencia,vigilancia,aviso) gives it to the whole desk.
+
 **Does a program pick your alerts by name?** The US National Weather Service renamed seven alerts in 2024 and 2025. A
 program that waits for the old words says nothing when the alert comes, and shows no error. Give it the program, or the
 list of names. There is a box for it on the same [page](https://warnproof.vercel.app/rewrite).
@@ -68,8 +72,8 @@ npx github:AnupKumarJha/warnproof names alerts.py
   ask   Heat Warning            The feed of the Service has no alert with this name. It has "Extreme Heat Warning". (line 5)
 ```
 
-We looked at 138 public programs that read the Service's feed. 58 do not hold the new name, and at least 14 of them leave
-the warning out, going by their code: [how we counted](study/names/REPORT.md).
+We looked at 138 public programs that read the Service's feed and hold the old name. 58 do not hold the new one, and at
+least 14 of them leave the warning out, going by their code: [how we counted](study/names/REPORT.md).
 
 **In your own software:**
 
@@ -139,7 +143,8 @@ Hindi we have no such figure.
 **On what AI models really write it did worse still.** Six models rewrote 40 US alerts, 480 replies (next section). On its
 first run the check marked 113 of the 463 right ones and noticed 8 of the 17 wrong ones. Mended with one half, it marked 40 of 229 right
 ones in the other half and noticed 5 of 11. It has been mended again since. On 420 new translations of the same alerts it
-marked 7, one of them rightly. So use it as a second look that sometimes sees a wrong unit or hour, never as the only one.
+marked 7, one of them rightly. So use it as a second look that sometimes sees a wrong unit or hour, never as the only one. A second
+AI sees more, and the page writes the question for it.
 
 ## What AI does to a warning
 
@@ -154,9 +159,18 @@ Spanish, and had every reply read. The rule and our expectations were time-stamp
 
 > Always use these words for the level of an alert: Warning = aviso, Watch = vigilancia, Advisory = advertencia.
 
-The models follow the list whatever it says, so choose the words your readers already get. Everything is here: [what six
-models do](study/rewrites/REPORT.md), [one line with three words](study/word-list/REPORT.md). AI models did the reading.
-No person has checked it.
+The models follow the list whatever it says, so choose the words your readers already get.
+
+- **A second AI finds the wrong ones, if somebody asks it.** Three models got one question about each text. They noticed 17,
+  17 and 13 of the 17 with a wrong time or number, where the rules notice 6. They also questioned 5, 9 and 12 of 160 right
+  ones, and two of these turned out to be wrong after all. The question knows the kinds of mistakes it is looking for, so
+  expect a little less on others.
+
+`npx github:AnupKumarJha/warnproof rewrite --ask alert.txt story.txt` prints the question with both texts in it. Nothing is
+sent: you put it to an AI that did not write the text.
+
+Everything is here: [what six models do](study/rewrites/REPORT.md), [one line with three words](study/word-list/REPORT.md),
+[one question to a second AI](study/second-reader/REPORT.md). AI models did the reading. No person has checked it.
 
 "Does it say what to do" is the only judgement in the tool. On 71 alerts sealed until the rules were frozen, it found
 45 of the 46 that had an instruction, and all 45 were right. The word lists were widened after that test, so a new set

@@ -1,0 +1,2 @@
+1
+29 to 50 degrees | 29 to 32 | The text gives the temperature range as 29 to 50 degrees instead of 29 to 32.

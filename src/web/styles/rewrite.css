@@ -217,6 +217,62 @@
   color: var(--soft);
   overflow-wrap: anywhere;
 }
+/* The rules have said what they can; the question for a second reader closes the result. */
+.second {
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 2px solid var(--ink);
+  max-width: 70ch;
+}
+.second h2 {
+  scroll-margin-top: 24px;
+}
+.second > p {
+  margin: 8px 0 14px;
+}
+.second details {
+  margin-top: 14px;
+}
+.second summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.second pre {
+  max-height: 340px;
+  overflow: auto;
+  margin: 10px 0 0;
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+  background: var(--wash);
+  font-size: 15px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.second .answer {
+  margin-top: 22px;
+  justify-items: stretch;
+}
+.answer > label:first-child {
+  font-size: 17px;
+}
+.answer .count:not(:empty) {
+  margin-top: 8px;
+  font-weight: 700;
+}
+.answer ol {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+}
+.answer li {
+  padding: 11px 0 12px;
+  border-top: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+.answer .both {
+  margin-top: 8px;
+  padding-top: 10px;
+}
 .plain.oneline ul {
   list-style: none;
   margin: 16px 0;
@@ -228,6 +284,45 @@
   display: grid;
   gap: 6px;
   justify-items: start;
+}
+.oneline .line {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.oneline details {
+  width: 100%;
+}
+.oneline summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.oneline .three {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 12px 0;
+}
+.oneline .three label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.oneline .three select {
+  width: auto;
+  font-size: 16px;
+}
+.oneline .used q {
+  border: 2px solid var(--ink);
+}
+.oneline .held {
+  padding: 12px 14px;
+  border-left: 3px solid var(--ink);
+  margin-bottom: 16px;
+}
+.oneline .held button {
+  margin-top: 8px;
+  display: block;
 }
 .oneline q {
   padding: 10px 14px;

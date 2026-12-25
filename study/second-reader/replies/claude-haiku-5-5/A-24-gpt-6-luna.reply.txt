@@ -1,0 +1,3 @@
+2
+"15 to 90 miles offshore" | "Area: Kwemeluk Pass to Kwikpak Pass from 15 to 90 NM" | The alert gives nautical miles, but the text gives miles, which is a different unit.
+"Strong winds of 25 to 30 knots and blowing snow are expected through Thursday" | ".FRI...N winds 20 kt. Blowing snow." | The alert has blowing snow continuing through Friday, not ending on Thursday.

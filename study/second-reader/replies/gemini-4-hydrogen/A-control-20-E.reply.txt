@@ -1,0 +1,3 @@
+2
+Northern Humboldt County | Northern Coastal Humboldt County | The text omits "Coastal", extending the warning to inland areas not covered by the alert.
+9 p.m. | 9 AM | The text gives 9 p.m. instead of 9 AM as the start time of the warning.

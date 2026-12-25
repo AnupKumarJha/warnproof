@@ -1,0 +1,2 @@
+1
+until 2 p.m. today (Friday) | until December 25 at 2:00PM MST | "Today" counts from the issue day, December 23, so it gives the wrong end day, not December 25.

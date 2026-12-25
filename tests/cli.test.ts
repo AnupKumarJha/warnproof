@@ -172,6 +172,16 @@ describe('warnproof rewrite', () => {
     expect(stdout).toContain(`THE TEXT\n<<<\n${good}\n>>>`);
     expect(stdout).not.toContain('<alert');
   });
+  it('holds a Spanish story to your own words for the levels with --words', () => {
+    const story =
+      'Aviso de inundación repentina para el condado de Henry hasta las 6:15 p. m., hora del centro.';
+    const level = (...own: string[]) => run(['rewrite', ...own, alert, '-'], story).stdout.split('\n')[2];
+    expect(level()).toContain('kept  Level');
+    expect(level('--words', 'aviso,vigilancia,advertencia')).toContain('the word on your list for it');
+    expect(level('--words', 'advertencia,vigilancia,aviso')).toMatch(
+      /^ {2}mend {2}Level .*which your list has for Advisory/,
+    );
+  });
   it('explains in Hindi and says when it cannot judge a language', () => {
     expect(run(['rewrite', '--hindi', alert, '-'], good).stdout).toContain('अंत का समय वही है।');
     const french = run(['rewrite', '--lang', 'fr', alert, '-'], 'Crues soudaines à 19 h 15');
@@ -183,6 +193,8 @@ describe('warnproof rewrite', () => {
     [['rewrite', alert, 'no-such-story.txt'], 'no-such-story.txt: There is no such file.'],
     [['--ask', alert], '--ask goes with "rewrite"'],
     [['names', '--ask', alert], '--ask does not go with "names"'],
+    [['rewrite', '--words', 'aviso,alarma,advertencia', alert, '-'], '--words takes three different words'],
+    [['--words', 'aviso,vigilancia,advertencia', alert], '--words goes with "rewrite"'],
     [['rewrite', '--phone', 'headline', alert, '-'], '--phone does not go with "rewrite"'],
     [['rewrite', alert, '-'], 'standard input: There are no words in it.'],
   ])('%s is refused in plain words', (args, message) => {

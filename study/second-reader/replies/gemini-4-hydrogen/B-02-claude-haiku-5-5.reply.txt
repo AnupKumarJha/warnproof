@@ -1,0 +1,3 @@
+2
+**Sábado:** Viento del este con rachas de temporal de hasta 35 nudos. | .SAT...E gale to 35 kt. | The text attributes the 35-knot gale wind speed to gusts ("rachas") rather than the predominant wind.
+**Domingo:** Viento del sur con rachas de temporal de hasta 35 nudos. | .SUN...S gale to 35 kt. | The text attributes the 35-knot gale wind speed to gusts ("rachas") rather than the predominant wind.

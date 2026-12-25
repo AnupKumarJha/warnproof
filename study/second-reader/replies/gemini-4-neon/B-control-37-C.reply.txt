@@ -1,0 +1,3 @@
+2
+fuertes ráfagas de viento de hasta 95 mph | Strong wind gusts to 60 mph | The text gives wind gusts up to 95 mph instead of 60 mph.
+**PELIGRO:** Ráfagas de viento de 95 mph. | HAZARD...60 mph wind gusts. | The hazard line states 95 mph wind gusts instead of 60 mph.

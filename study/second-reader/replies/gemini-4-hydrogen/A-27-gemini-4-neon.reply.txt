@@ -1,0 +1,2 @@
+1
+as low as 15 below zero | as low as 13 below expected | The WHAT section forecasts wind chills as low as 13 below, whereas 15 below zero comes only from the IMPACTS section.

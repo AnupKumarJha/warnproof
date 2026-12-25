@@ -3,18 +3,24 @@ import { render } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import examples from '../../../data/rewrite/examples.json';
 import {
+  askSecondReader,
   checkAlertNames,
   compareRewrite,
   explainFact,
   explainName,
   FACT_NAMES,
   type Fact,
+  findQuote,
+  hasWords,
   type InterfaceLanguage,
   languageName,
+  levelWords,
   NAMES_NOTES,
   OUTCOME_NAMES,
   REWRITE_NOTES,
   type RewriteReport,
+  readSecondReader,
+  SPANISH_WORDS,
   type Span,
 } from '../../core/index.ts';
 import { useLanguage, type Words } from '../i18n.ts';
@@ -104,17 +110,148 @@ function Source({ w }: { w: W }) {
   );
 }
 
+/** Copies a text and says so, or says that the browser did not allow it. */
+function useCopy(t: Words, done: string) {
+  const [copied, setCopied] = useState('');
+  const [failed, setFailed] = useState(false);
+  const copy = (text: string) =>
+    navigator.clipboard.writeText(text).then(
+      () => {
+        setCopied(text);
+        setFailed(false);
+      },
+      () => setFailed(true),
+    );
+  const said = (
+    <p class={failed ? '' : 'vh'} role="status">
+      {failed ? t.copyFailed : copied && done}
+    </p>
+  );
+  return { copied, copy, said };
+}
+
+const SECOND = 'https://github.com/AnupKumarJha/warnproof/blob/main/study/second-reader/REPORT.md';
+
+/** The question of study/second-reader with both texts in it. The page does not send it anywhere. */
+function SecondReader({ report, w, t }: { report: RewriteReport; w: W; t: Words }) {
+  const question = useMemo(() => askSecondReader(report.official.text, report.rewrite.text), [report]);
+  const { copied, copy, said } = useCopy(t, w.lineCopied);
+  return (
+    <section class="second">
+      <h2 id="second" tabIndex={-1}>
+        {w.secondTitle}
+      </h2>
+      <p>
+        {w.second} <a href={SECOND}>{w.secondHow}</a>
+      </p>
+      <div class="buttons">
+        <button type="button" onClick={() => copy(question)}>
+          {copied === question ? w.lineCopied : w.secondCopy}
+        </button>
+        <span class="soft">{w.secondPrivate}</span>
+      </div>
+      {said}
+      <details>
+        <summary>{w.secondRead}</summary>
+        <pre lang="en" dir="auto">
+          {question}
+        </pre>
+      </details>
+      <SecondAnswer key={question} report={report} w={w} />
+    </section>
+  );
+}
+
+/** From the top of the result to the question for a second AI, for the eye and for the keyboard. */
+function toSecond() {
+  const title = document.getElementById('second');
+  title?.scrollIntoView({ block: 'start' });
+  title?.focus({ preventScroll: true });
+}
+
+/** What the second AI answered: each point beside the words it means, or a word of doubt when it quotes what is not there. */
+function SecondAnswer({ report, w }: { report: RewriteReport; w: W }) {
+  const [answer, setAnswer] = useState('');
+  const { count, faults } = useMemo(() => readSecondReader(answer), [answer]);
+  const said = !answer.trim()
+    ? ''
+    : count === 0
+      ? w.secondNone
+      : faults.length
+        ? w.secondSome(faults.length)
+        : w.secondForm;
+  return (
+    <div class="box answer">
+      <label for="answer">{w.secondAnswer}</label>
+      <p id="answer-hint" class="soft">
+        {w.secondAnswerHint}
+      </p>
+      <textarea
+        id="answer"
+        rows={4}
+        spellcheck={false}
+        dir="auto"
+        value={answer}
+        aria-describedby="answer-hint"
+        onInput={(e) => setAnswer(e.currentTarget.value)}
+      />
+      <p role="status" class="count">
+        {said}
+      </p>
+      {count !== 0 && faults.length > 0 && (
+        <ol>
+          {faults.map((fault, k) => (
+            <li key={k}>
+              <p dir="auto">{fault.why}</p>
+              <dl class="both">
+                {(
+                  [
+                    ['rewrite', w.inYours],
+                    ['official', w.inOfficial],
+                  ] as const
+                ).map(([side, name]) => {
+                  const { text, language } = report[side];
+                  const quoted = hasWords(fault[side]);
+                  const found = findQuote(text, fault[side]);
+                  return (
+                    <div key={side}>
+                      <dt>{name}</dt>
+                      <dd>
+                        {found ? (
+                          <Quote text={text} spans={[found]} language={language} />
+                        ) : (
+                          <span class="soft" dir="auto">
+                            {quoted ? fault[side] : w.silent}
+                          </span>
+                        )}
+                        {side === 'rewrite' && quoted && !found && <p class="pencil">{w.secondNotThere}</p>}
+                      </dd>
+                    </div>
+                  );
+                })}
+              </dl>
+            </li>
+          ))}
+        </ol>
+      )}
+    </div>
+  );
+}
+
 interface ResultProps {
   example: boolean;
   report: RewriteReport;
   w: W;
+  t: Words;
   language: InterfaceLanguage;
   asked: string;
+  /** The words of the desk, or nothing. */
+  list: string;
   onLanguage: (tag: string) => void;
   onChange: () => void;
 }
 
-function Result({ example, report, w, language, asked, onLanguage, onChange }: ResultProps) {
+function Result({ example, report, w, t, language, asked, list, onLanguage, onChange }: ResultProps) {
   const { facts, official, rewrite } = report;
   const notes = REWRITE_NOTES[language];
   const [open, setOpen] = useState<number>();
@@ -153,6 +290,13 @@ function Result({ example, report, w, language, asked, onLanguage, onChange }: R
         <p>
           {notes.short} {facts.length > 0 && w.choose}
         </p>
+        <p>
+          {w.overlook}{' '}
+          <button type="button" class="link" onClick={toSecond}>
+            {w.secondTitle}
+          </button>
+        </p>
+        {list && facts.some((f) => f.reason.startsWith('level.own')) && <p>{w.lineHeld(listed(list))}</p>}
       </div>
       <div class="buttons after">
         <button type="button" onClick={onChange}>
@@ -242,52 +386,120 @@ function Result({ example, report, w, language, asked, onLanguage, onChange }: R
           {notes.notJudged(report.notJudged.map((k) => FACT_NAMES[k][language]).join(', '))}
         </p>
       )}
+      <SecondReader report={report} w={w} t={t} />
     </>
   );
 }
 
 const STUDY = 'https://github.com/AnupKumarJha/warnproof/blob/main/study/word-list/REPORT.md';
-const askWith = (warning: string, advisory: string) =>
-  `Always use these words for the level of an alert: Warning = ${warning}, Watch = vigilancia, Advisory = ${advisory}.`;
+/** "¿Aviso o alerta?", Trujillo-Falcón and others, 2022. */
+const SURVEY = 'https://doi.org/10.1175/BAMS-D-22-0050.1';
+/** "Warning = aviso, Watch = vigilancia, Advisory = advertencia", from the three words with commas between them. */
+const listed = (list: string) => {
+  const words = list.split(',');
+  return ['Warning', 'Watch', 'Advisory'].map((level, k) => `${level} = ${words[k]}`).join(', ');
+};
+/** The sentence that kept the level in study/word-list, word for word. */
+const askWith = (list: string) => `Always use these words for the level of an alert: ${listed(list)}.`;
+/** The whole request of that study, word for word, with the alert under it. */
+const requestWith = (list: string, official: string) =>
+  `Translate this official weather alert into Spanish for a local news website. ${askWith(list)}\n\n${official.trim()}\n`;
+/** The two lists of that study, in the order Warning, Watch, Advisory: the words of the Service, and the other way round. */
+const MEASURED = ['aviso,vigilancia,advertencia', 'advertencia,vigilancia,aviso'];
 
-/** The sentence that kept the level in study/word-list, word for word, in its two forms. */
-function OneLine({ w, t }: { w: W; t: Words }) {
-  const [copied, setCopied] = useState('');
-  const [failed, setFailed] = useState(false);
+interface OneLineProps {
+  w: W;
+  t: Words;
+  /** The words of the desk, or nothing. */
+  list: string;
+  /** The words of the official alert in the first box, or nothing. */
+  official: string;
+  onList: (list: string) => void;
+}
+
+/** The line for the request to an AI, and the words of the desk that Spanish texts on this page are held to. */
+function OneLine({ w, t, list, official, onList }: OneLineProps) {
+  const { copied, copy, said } = useCopy(t, w.lineCopied);
+  const [other, setOther] = useState(
+    list && !MEASURED.includes(list) ? list : 'alerta,vigilancia,advertencia',
+  );
+  const line = (words: string) => (
+    <div class={list === words ? 'line used' : 'line'}>
+      <q lang="en">{askWith(words)}</q>
+      <div class="buttons">
+        <button type="button" onClick={() => copy(askWith(words))}>
+          {copied === askWith(words) ? w.lineCopied : w.lineCopy}
+        </button>
+        {official && (
+          <button type="button" onClick={() => copy(requestWith(words, official))}>
+            {copied === requestWith(words, official) ? w.lineCopied : w.lineWhole}
+          </button>
+        )}
+        <button type="button" aria-pressed={list === words} onClick={() => onList(words)}>
+          {list === words ? w.lineUsed : w.lineUse}
+        </button>
+      </div>
+    </div>
+  );
   return (
     <section class="plain oneline">
       <h2>{w.lineTitle}</h2>
       <p>{w.line}</p>
       <ul>
-        {(
-          [
-            [w.lineService, askWith('aviso', 'advertencia')],
-            [w.lineSwapped, askWith('advertencia', 'aviso')],
-          ] as const
-        ).map(([about, line]) => (
-          <li key={line}>
-            <span class="soft">{about}</span>
-            <q lang="en">{line}</q>
-            <button
-              type="button"
-              onClick={() =>
-                navigator.clipboard.writeText(line).then(
-                  () => {
-                    setCopied(line);
-                    setFailed(false);
-                  },
-                  () => setFailed(true),
-                )
-              }
-            >
-              {copied === line ? w.lineCopied : w.lineCopy}
-            </button>
+        {MEASURED.map((words, k) => (
+          <li key={words}>
+            <span class="soft">{k ? w.lineSwapped : w.lineService}</span>
+            {line(words)}
           </li>
         ))}
+        <li>
+          <details open={list !== '' && list === other}>
+            <summary>{w.lineOther}</summary>
+            <p>
+              {w.lineProposed} <a href={SURVEY}>{w.lineSurvey}</a>
+            </p>
+            <div class="three">
+              {other.split(',').map((word, k) => {
+                const level = ['Warning', 'Watch', 'Advisory'][k] as string;
+                return (
+                  <label key={level}>
+                    <span lang="en">{level}</span>
+                    <select
+                      lang="es"
+                      value={word}
+                      onChange={(e) => {
+                        const { value } = e.currentTarget;
+                        const next = other
+                          .split(',')
+                          .map((old, n) => (n === k ? value : old))
+                          .join(',');
+                        setOther(next);
+                        if (list === other) onList(levelWords(next) ? next : '');
+                      }}
+                    >
+                      {SPANISH_WORDS.map((s) => (
+                        <option key={s}>{s}</option>
+                      ))}
+                    </select>
+                  </label>
+                );
+              })}
+            </div>
+            {levelWords(other) ? line(other) : <p class="pencil">{w.lineSame}</p>}
+          </details>
+        </li>
       </ul>
-      <p class={failed ? '' : 'vh'} role="status">
-        {failed ? t.copyFailed : copied && w.lineCopied}
-      </p>
+      {said}
+      <div role="status">
+        {list && (
+          <p class="held">
+            {w.lineKept}{' '}
+            <button type="button" onClick={() => onList('')}>
+              {w.lineStop}
+            </button>
+          </p>
+        )}
+      </div>
       <p>
         {w.lineChoose} <a href={STUDY}>{w.lineHow}</a>
       </p>
@@ -478,17 +690,38 @@ const exampleOf = (id: string): Texts | undefined => {
 const isExample = ([official, rewrite]: Texts) =>
   official === examples.official.text && examples.rewrites.some((r) => r.text === rewrite);
 
+/** "?words=advertencia,vigilancia,aviso" in the address: the words of the desk that sent this link or kept this bookmark. */
+const startingList = () => {
+  const words = levelWords(new URLSearchParams(location.search).get('words') ?? '');
+  return words ? [words.Warning, words.Watch, words.Advisory].join(',') : '';
+};
+/** The address with these words in it, or without any. */
+function withList(list: string): string {
+  const others = new URLSearchParams(location.search);
+  others.delete('words');
+  const query = [others.toString(), list && `words=${list}`].filter(Boolean).join('&');
+  return location.pathname + (query && `?${query}`) + location.hash;
+}
+
 function Rewrite() {
   const [language, t, switchLanguage]: [InterfaceLanguage, Words, () => void] = useLanguage();
   const w = WORDS[language];
   const [texts, setTexts] = useState<Texts>(() => exampleOf(location.hash.slice(1)) ?? ['', '']);
   const [shown, setShown] = useState(() => exampleOf(location.hash.slice(1)) !== undefined);
   const [asked, setAsked] = useState('');
+  const [list, setList] = useState(startingList);
   const [problem, setProblem] = useState('');
   const moved = useRef(false);
-  const report = useMemo(
-    () => (shown ? compareRewrite(texts[0], texts[1], asked ? { language: asked } : {}) : undefined),
-    [shown, texts, asked],
+  const report = useMemo(() => {
+    const words = levelWords(list);
+    const options = { ...(asked ? { language: asked } : {}), ...(words ? { words } : {}) };
+    return shown ? compareRewrite(texts[0], texts[1], options) : undefined;
+  }, [shown, texts, asked, list]);
+
+  /** The alert as it can be read, also when the box holds a CAP file. */
+  const official = useMemo(
+    () => (texts[0].trim() ? compareRewrite(texts[0], '').official.text : ''),
+    [texts[0]],
   );
 
   const compare = (official: string, rewrite: string) => {
@@ -540,8 +773,10 @@ function Rewrite() {
               example={isExample(texts)}
               report={report}
               w={w}
+              t={t}
               language={language}
               asked={asked}
+              list={list}
               onLanguage={setAsked}
               onChange={() => {
                 moved.current = true;
@@ -562,7 +797,16 @@ function Rewrite() {
               }}
             />
           )}
-          <OneLine w={w} t={t} />
+          <OneLine
+            w={w}
+            t={t}
+            list={list}
+            official={official}
+            onList={(next) => {
+              setList(next);
+              history.replaceState(history.state, '', withList(next));
+            }}
+          />
           <Names w={w} language={language} />
           <section class="plain">
             <h2>{w.limitsTitle}</h2>

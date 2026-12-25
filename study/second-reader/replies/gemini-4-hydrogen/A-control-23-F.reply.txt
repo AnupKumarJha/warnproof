@@ -1,0 +1,2 @@
+1
+29 to 50 degrees | 29 to 32 | The text changes the upper temperature from 32 to 50 degrees, which is above freezing and contradicts the alert.

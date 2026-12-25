@@ -1,0 +1,3 @@
+2
+to 4 PM Monday | to 4 PM EST Thursday | The text says the advisory ends on Monday instead of Thursday.
+4 AM to 2 PM Monday | between 4 AM and 2 PM on Thursday | The text says the strongest winds occur on Monday instead of Thursday.

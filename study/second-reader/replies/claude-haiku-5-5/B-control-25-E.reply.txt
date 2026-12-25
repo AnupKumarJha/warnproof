@@ -1,0 +1,2 @@
+1
+Desde el lunes por la mañana hasta el lunes a altas horas de la noche. | From Thursday morning through late Thursday night. | The text gives Monday instead of Thursday as the day of the alert's timing.

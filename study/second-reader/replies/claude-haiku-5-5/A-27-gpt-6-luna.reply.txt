@@ -1,0 +1,3 @@
+2
+from 5 p.m. Tuesday | From 5 PM this afternoon (issued December 23, a Wednesday) | The start day is wrong: the alert's start is 5 PM on the issue day, Wednesday.
+8 a.m. Wednesday | to 8 AM MST Thursday | The end day is wrong: the alert ends at 8 AM MST on Thursday.

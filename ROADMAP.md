@@ -7,6 +7,8 @@ What is missing from 0.1.0, why, and what would be needed.
 - **A review by someone who issues warnings.** Nobody has watched a duty officer use it.
 - **Labels made by people** for "does it say what to do". The present ones were made by two language models.
 - **A native reader for the Hindi** of the interface.
+- **An editor who tries the comparison of a rewrite** on a real day. No newsroom has used it.
+- **A Spanish speaker who knows weather warnings** for the words of the levels and for the marks on a translation.
 - **A test on real phones and a real network** of the alphabet tables for Hindi and nine other languages.
 
 ## Next in the tool
@@ -29,7 +31,9 @@ What is missing from 0.1.0, why, and what would be needed.
 
 - Sending, scheduling or approving. A tool that sends needs accounts, rights and an audit trail, and this one should
   stay harmless.
-- Translation, and any language model inside the tool. A wrong word here can cost a life, and nobody could check it.
+- A language model inside the tool, or one that has the last word. A wrong word here can cost a life. Since December 2026
+  the page writes a request for an AI and a question for a second one. You put them to an AI yourself, and whatever it
+  answers stays a question to you.
 - A score or grade. It would be read as permission.
 - Checking digital signatures. It says that a file is signed and that the signature was not checked.
 - Reading live feeds in the browser. Feeds do not allow it, and it would point at agencies.

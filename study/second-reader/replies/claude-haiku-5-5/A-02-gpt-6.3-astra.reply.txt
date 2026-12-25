@@ -1,0 +1,2 @@
+1
+issued a warning | Small Craft Advisory | The text gives the alert level as a warning, but the official alert is an advisory.

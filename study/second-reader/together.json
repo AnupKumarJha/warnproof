@@ -1,0 +1,57 @@
+{
+  "rules_alone": {
+    "mistakes_noticed": 6,
+    "of": 17,
+    "right_texts_with_a_question": 2,
+    "of_right": 160
+  },
+  "gemini-4-neon": {
+    "alone": {
+      "mistakes_noticed": 17,
+      "of": 17,
+      "right_texts_with_a_question": 5,
+      "of_right": 160
+    },
+    "with_the_rules": {
+      "mistakes_noticed": 17,
+      "of": 17,
+      "right_texts_with_a_question": 6,
+      "of_right": 160
+    }
+  },
+  "gemini-4-hydrogen": {
+    "alone": {
+      "mistakes_noticed": 17,
+      "of": 17,
+      "right_texts_with_a_question": 9,
+      "of_right": 160
+    },
+    "with_the_rules": {
+      "mistakes_noticed": 17,
+      "of": 17,
+      "right_texts_with_a_question": 10,
+      "of_right": 160
+    }
+  },
+  "claude-haiku-5-5": {
+    "alone": {
+      "mistakes_noticed": 13,
+      "of": 17,
+      "right_texts_with_a_question": 12,
+      "of_right": 160
+    },
+    "with_the_rules": {
+      "mistakes_noticed": 13,
+      "of": 17,
+      "right_texts_with_a_question": 13,
+      "of_right": 160
+    }
+  },
+  "all_three": {
+    "mistakes_noticed": 17,
+    "of": 17,
+    "right_texts_with_a_question": 17,
+    "of_right": 160
+  },
+  "noticed_by_nobody": []
+}

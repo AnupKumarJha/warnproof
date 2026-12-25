@@ -1,7 +1,15 @@
 /** `warnproof [file ...] [-]`, `warnproof rewrite` and `warnproof names`: a thin layer that reads bytes, calls the library and prints. */
 import { closeSync, openSync, readSync, statSync } from 'node:fs';
 import { parseArgs } from 'node:util';
-import { askSecondReader, compareRewrite, type PhoneSource, proofread, version } from '../core/index.ts';
+import {
+  askSecondReader,
+  compareRewrite,
+  levelWords,
+  type PhoneSource,
+  proofread,
+  SPANISH_WORDS,
+  version,
+} from '../core/index.ts';
 import { LIMITS } from '../core/xml.ts';
 import { checkFiles, namesData, namesExitCode, namesReport } from './names.ts';
 import { asData, exitCode, report } from './report.ts';
@@ -32,6 +40,9 @@ Options
                                     (with "rewrite": the language of the story)
   --phone headline|headline+instruction
                                     which words go to the phone
+  --words WARNING,WATCH,ADVISORY    with "rewrite": your own Spanish words for
+                                    the levels, for example
+                                    advertencia,vigilancia,aviso
   --hindi                           explain in Hindi (machine-drafted)
   --strict                          also fail on "ask" marks
   --help, --version
@@ -99,6 +110,7 @@ function options() {
         hindi: { type: 'boolean' },
         strict: { type: 'boolean' },
         ask: { type: 'boolean' },
+        words: { type: 'string' },
         help: { type: 'boolean', short: 'h' },
         version: { type: 'boolean', short: 'v' },
       },
@@ -135,7 +147,7 @@ function readAll(names: string[]): Uint8Array[] {
 const shownAs = (name: string) => (name === '-' ? 'standard input' : name);
 
 type Values = ReturnType<typeof options>['values'];
-function refuse(command: string, values: Values, ...given: ('phone' | 'text' | 'lang' | 'ask')[]) {
+function refuse(command: string, values: Values, ...given: ('phone' | 'text' | 'lang' | 'ask' | 'words')[]) {
   const wrong = given.find((o) => values[o]);
   if (wrong) throw new Unreadable(`--${wrong} does not go with "${command}".`);
 }
@@ -144,7 +156,7 @@ function refuse(command: string, values: Values, ...given: ('phone' | 'text' | '
 function names(files: string[], values: Values): number {
   if (!files.length || files.filter((f) => f === '-').length > 1)
     throw new Unreadable('Name the files: warnproof names alerts.py');
-  refuse('names', values, 'phone', 'text', 'lang', 'ask');
+  refuse('names', values, 'phone', 'text', 'lang', 'ask', 'words');
   const texts = readAll(files);
   const reports = checkFiles(
     files.map((name, k) => ({ file: shownAs(name), text: new TextDecoder().decode(texts[k]) })),
@@ -162,10 +174,16 @@ function rewrite(files: string[], values: Values): number {
   if (files.length !== 2 || !official || !story || (official === '-' && story === '-'))
     throw new Unreadable('Name two files: warnproof rewrite alert.cap story.txt');
   refuse('rewrite', values, 'phone', 'text');
+  const words = values.words === undefined ? undefined : levelWords(values.words);
+  if (values.words !== undefined && !words)
+    throw new Unreadable(
+      `--words takes three different words for Warning, Watch and Advisory, with commas between them. It knows: ${SPANISH_WORDS.join(', ')}.`,
+    );
   const bytes = readAll(files) as [Uint8Array, Uint8Array];
   const language = values.hindi ? 'hi' : 'en';
   const result = compareRewrite(bytes[0], new TextDecoder().decode(bytes[1]), {
     ...(values.lang ? { language: values.lang } : {}),
+    ...(words ? { words } : {}),
   });
   const shown = files.map(shownAs) as [string, string];
   if (unreadable(result)) {
@@ -198,6 +216,7 @@ function main(): number {
     return 2;
   }
   if (values.ask) throw new Unreadable('--ask goes with "rewrite".');
+  if (values.words !== undefined) throw new Unreadable('--words goes with "rewrite".');
   const phone = phoneSource(values.phone);
   const language = values.hindi ? 'hi' : 'en';
   const results: ReturnType<typeof asData>[] = [];

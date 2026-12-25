@@ -1,0 +1,2 @@
+1
+**Breaking-news box (56 words):** | none | The box has 57 words, not 56, and the official alert gives no word count.

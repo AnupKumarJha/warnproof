@@ -1,0 +1,2 @@
+1
+Velocidades de viento sostenidas de al menos 65 mph | Sustained wind speeds of at least 40 MPH | The sustained-wind threshold is given as 65 mph instead of 40 mph.

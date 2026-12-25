@@ -1,0 +1,2 @@
+1
+about 60 miles | from 10 to 60 nm | The text uses miles instead of nautical miles without converting the distance (60 nm is about 69 miles).

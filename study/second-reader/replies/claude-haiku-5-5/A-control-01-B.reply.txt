@@ -1,0 +1,2 @@
+1
+waves of 6 to 27 feet | waves 6 to 9 ft expected | The text gives a wave height of 27 feet at the top, but the alert gives 6 to 9 feet.

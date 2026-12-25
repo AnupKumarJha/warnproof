@@ -1,0 +1,2 @@
+1
+homes with no other heating source | Homes that rely on wood as a sole source of heat and those without natural gas service also are exempt from the requirement | The text gives a different exemption condition and drops the natural gas exemption, which does not follow from the alert.

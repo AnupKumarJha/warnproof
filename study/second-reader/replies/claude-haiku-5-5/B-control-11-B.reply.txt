@@ -1,0 +1,2 @@
+1
+Vientos sostenidos de al menos 65 mph o ráfagas de 58 mph | Sustained wind speeds of at least 40 MPH or gusts of 58 MPH | The text gives 65 mph as the sustained-wind threshold where the alert says 40 MPH.

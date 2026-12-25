@@ -329,6 +329,25 @@ time, a number, a place or, in English, a level is called changed or not in the 
   findings that stand, one of the two had raised 12.
 - **Planted slips are an easy test.** The first version of the check marks all 60 of them, and 8 of the 17 real ones.
 
+### A question for a second AI
+
+The page and the command line write one question with both texts in it, for an AI that did not write the rewrite.
+`study/second-reader` put it to three models about 237 of the texts above. Rule and expectations were time-stamped first.
+
+| Reader                              | Real mistakes noticed | Planted slips noticed | Right texts questioned |
+| ----------------------------------- | --------------------- | --------------------- | ---------------------- |
+| `gemini-4-neon`                     | 17 of 17              | 54 of 54              | 5 of 160               |
+| `gemini-4-hydrogen`                 | 17 of 17              | 54 of 54              | 9 of 160               |
+| `claude-haiku-5-5`                  | 13 of 17              | 54 of 54              | 12 of 160              |
+| The rules, which have seen them all | 6 of 17               | 54 of 54              | 2 of 160               |
+
+- We had expected at least 10, at least 50, and at most 8. The last was wrong for two of the three.
+- Claude read the 26 questions about right texts: 4 are right after all, 14 can be argued, 8 are for nothing. The four are
+  about two texts in which the readers above had seen no mistake.
+- **Whoever wrote the question knew the 17 mistakes**, and its examples name the kinds of 13 of them. It has not been tried on mistakes that
+  nobody had thought of, nor on texts of a newsroom.
+- Together with a second AI the rules notice nothing more here, and ask one more needless question.
+
 ## 5. The other checks
 
 - **Blanks in a sentence.** Template slots are exact (1,041 of 1,041 in the official templates). Missing words are
@@ -366,7 +385,7 @@ example took 0.19 ms per full check on the laptop above. It is a short alert. No
 
 - The rewrite page on rewrites that real newsrooms or agencies published, and on Hindi beyond the templates and two
   rewrites of our own.
-- Whether any mark helps a person write a better warning, or a reader act.
+- Whether any mark, or any answer of a second AI, helps a person write a better warning, or a reader act.
 - Any message sent over any network, with or without a national table.
 - What a particular country's system actually puts on the phone.
 - The Hindi wording of the interface, which is machine-drafted and awaits a native reviewer.

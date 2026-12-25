@@ -29,3 +29,6 @@ What was added after the first call stands here, with the time and the reason. `
 8. **What one reader alone would have been worth (25 December 2026, 14:48 UTC).** `readers-alone.py` counts from the sealed files which of the 17 replies with a changed or invented fact each of the first two readers had raised, and in how many
    of the 463 others it had raised something: reader one 10 of 17 and 0 of 463, reader two 17 of 17 and 1 of 463; the check by rules, in its first run, 8 of 17 and 113 of 463. The list of the 17 was made from what these two
    readers raised, so a slip that both overlooked is not in it, and the comparison flatters them. `../second-reader` asks other models again, with a shorter question.
+9. **Two texts that both readers had let pass (25 December 2026, 15:50 UTC).** In `../second-reader` three other readers got 160 of the 463 texts without a finding again. Two of these have a mistake: 04 of `gpt-6-luna` in request A says "Gale-force" for "storm force wind
+   to 50 kt", and 36 of `gpt-6-luna` in request B makes a Special Marine Warning one "para embarcaciones pequeñas". `RULE.md` counts times, levels, numbers and places, and leaves adjectives and names of hazards aside, so whether the first belongs into the count can be
+   argued and the second does not. The totals stay as they are. The other 303 texts have not been read again.

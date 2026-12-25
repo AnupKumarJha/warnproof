@@ -34,6 +34,13 @@ The first version.
 - What an AI writes to the editor around its rewrite is set apart and not compared.
 - Two studies: what six AI models do to 40 official alerts (`study/rewrites`), and one line that keeps the level in Spanish
   (`study/word-list`). The page `/rewrite` has the line to copy.
+- A newsroom that has settled its own Spanish words for the levels can have its texts held to them: on `/rewrite`, where the
+  address keeps the choice, with `--words` on the command line and with `words` in the library.
+- The page `/rewrite` copies the whole request for a Spanish translation, with the alert and the words for the levels in it.
+- A question for a second AI, of another maker: to copy on `/rewrite`, with `warnproof rewrite --ask` on the command line and
+  as `askSecondReader` in the library. The page shows each point of the answer at the words it means, and says so when the
+  AI quotes words that are not in the text. Nothing is sent. A fourth study (`study/second-reader`) counts what three models
+  find with it: 17, 17 and 13 of 17 wrong rewrites, where the rules find 6.
 - Does a program pick alerts by name? The command `warnproof names`, the function `checkAlertNames` and a box on `/rewrite`
   find names that the US National Weather Service no longer uses. A third study (`study/names`) counts how many public
   programs still wait for one.

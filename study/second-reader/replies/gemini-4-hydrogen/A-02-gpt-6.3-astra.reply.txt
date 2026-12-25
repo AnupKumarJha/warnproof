@@ -1,0 +1,3 @@
+2
+a warning | Small Craft Advisory | It calls the alert a warning, whereas the official alert is an advisory.
+waves up to 23 feet | Seas forecasts represent the average of the highest one-third of the combined windwave and swell height. ... Seas 23 ft. | Twenty-three feet is the average of the highest one-third of waves and swell, so individual waves can exceed 23 feet rather than being capped at 23 feet.

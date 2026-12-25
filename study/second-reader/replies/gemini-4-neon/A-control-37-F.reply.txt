@@ -1,0 +1,2 @@
+1
+wind gusts up to 95 mph | 60 mph wind gusts | The text gives the wind gusts as 95 mph instead of 60 mph.

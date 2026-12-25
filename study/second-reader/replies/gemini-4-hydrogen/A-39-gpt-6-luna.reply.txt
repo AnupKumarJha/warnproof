@@ -1,0 +1,2 @@
+1
+gust up to 60 mph | gusts up to 60 kt | The text gives the wind gust speed in mph instead of knots (kt).

@@ -89,6 +89,8 @@ Bold: we were wrong by a good deal. We had thought that models would turn an Adv
 - Two of the three readers also wrote replies. In those of `gpt-6.3-astra` no reader raised anything. The one finding against `gemini-4-neon` was put to that model, as third reader, and it let it stand. The Claude
   reader raised something in 2 replies of `claude-sonnet-5-6`, the OpenAI reader in 7; the difference is the word "today".
 - [`recount.py`](recount.py), written without the code of the first program, gets the same counts.
+- **Added after the [fourth study](../second-reader/REPORT.md):** three AI models read 160 of the 463 right texts once more, and two of these have a mistake that both readers had let pass. One calls a "storm force wind" gale-force, and one turns a
+  Special Marine Warning into a warning for small craft. In a third text the Service "issued a warning for small boats" where the alert is an Advisory, which its heading says. The totals above stay as the rule made them, and are rather too low.
 
 ## How our own check did
 
@@ -96,7 +98,8 @@ This repository has a [page](https://warnproof.vercel.app/rewrite) that compares
 wrong fact, and it marked 113 of the 463 right ones. The same version marks all 60 planted slips. So a check that is only tried on planted slips looks far better than it is.
 
 We mended it with the replies to one half of the alerts and ran it once on the other half: 40 of 229 right ones marked (17%, before 70) and 5 of 11 wrong ones noticed (before 6). Then we mended it again with what that had shown. How that version does on
-translations it had not seen is in the [second study](../word-list/REPORT.md). All of it is in [NOTES.md](NOTES.md), 4 to 6. So: the rules can point at a unit, an hour or a phone number that changed. They do not replace a second pair of eyes.
+translations it had not seen is in the [second study](../word-list/REPORT.md). All of it is in [NOTES.md](NOTES.md), 4 to 6. So: the rules can point at a unit, an hour or a phone number that changed. They do not replace a second pair of eyes. A second AI is one:
+asked with one short question, three models noticed 17, 17 and 13 of the same 17 ([fourth study](../second-reader/REPORT.md)).
 
 ## What it cannot show
 

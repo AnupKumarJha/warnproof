@@ -1,0 +1,2 @@
+1
+Hasta el domingo. | Through Thursday. | The text says the alert lasts through Sunday instead of Thursday.
