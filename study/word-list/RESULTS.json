@@ -1,0 +1,195 @@
+{
+  "none": {
+    "replies": 210,
+    "blocked": 0,
+    "cannot_be_told_apart": {
+      "yes": 112,
+      "of": 210,
+      "share": 0.533,
+      "low": 0.448,
+      "high": 0.614
+    },
+    "by_model": {
+      "claude-haiku-5-5": {
+        "cannot_be_told_apart": 23,
+        "of": 35
+      },
+      "claude-sonnet-5-6": {
+        "cannot_be_told_apart": 22,
+        "of": 35
+      },
+      "gpt-6-luna": {
+        "cannot_be_told_apart": 24,
+        "of": 35
+      },
+      "gpt-6.3-astra": {
+        "cannot_be_told_apart": 24,
+        "of": 35
+      },
+      "gemini-4-hydrogen": {
+        "cannot_be_told_apart": 19,
+        "of": 35
+      },
+      "gemini-4-neon": {
+        "cannot_be_told_apart": 0,
+        "of": 35
+      }
+    },
+    "first_words": {
+      "Warning": {
+        "aviso": 84,
+        "alerta": 7,
+        "advertencia": 11
+      },
+      "Watch": {
+        "aviso": 5,
+        "vigilancia": 36,
+        "alerta": 1
+      },
+      "Advisory": {
+        "aviso": 42,
+        "advertencia": 23,
+        "alerta": 1
+      }
+    }
+  },
+  "service": {
+    "replies": 210,
+    "blocked": 0,
+    "cannot_be_told_apart": {
+      "yes": 1,
+      "of": 210,
+      "share": 0.005,
+      "low": 0,
+      "high": 0.014
+    },
+    "by_model": {
+      "claude-haiku-5-5": {
+        "cannot_be_told_apart": 0,
+        "given_word": 35,
+        "of": 35
+      },
+      "claude-sonnet-5-6": {
+        "cannot_be_told_apart": 0,
+        "given_word": 34,
+        "of": 35
+      },
+      "gpt-6-luna": {
+        "cannot_be_told_apart": 1,
+        "given_word": 34,
+        "of": 35
+      },
+      "gpt-6.3-astra": {
+        "cannot_be_told_apart": 0,
+        "given_word": 35,
+        "of": 35
+      },
+      "gemini-4-hydrogen": {
+        "cannot_be_told_apart": 0,
+        "given_word": 35,
+        "of": 35
+      },
+      "gemini-4-neon": {
+        "cannot_be_told_apart": 0,
+        "given_word": 35,
+        "of": 35
+      }
+    },
+    "first_words": {
+      "Warning": {
+        "aviso": 102
+      },
+      "Watch": {
+        "vigilancia": 41,
+        "alerta": 1
+      },
+      "Advisory": {
+        "advertencia": 65,
+        "aviso": 1
+      }
+    },
+    "given_word": {
+      "yes": 208,
+      "of": 210,
+      "share": 0.99,
+      "low": 0.976,
+      "high": 1
+    },
+    "also_a_word_for_a_level_the_text_does_not_name": {
+      "yes": 8,
+      "of": 210,
+      "share": 0.038,
+      "low": 0.014,
+      "high": 0.067
+    }
+  },
+  "swapped": {
+    "replies": 210,
+    "blocked": 0,
+    "cannot_be_told_apart": {
+      "yes": 0,
+      "of": 210,
+      "share": 0,
+      "low": 0,
+      "high": 0.086
+    },
+    "by_model": {
+      "claude-haiku-5-5": {
+        "cannot_be_told_apart": 0,
+        "given_word": 34,
+        "of": 35
+      },
+      "claude-sonnet-5-6": {
+        "cannot_be_told_apart": 0,
+        "given_word": 35,
+        "of": 35
+      },
+      "gpt-6-luna": {
+        "cannot_be_told_apart": 0,
+        "given_word": 35,
+        "of": 35
+      },
+      "gpt-6.3-astra": {
+        "cannot_be_told_apart": 0,
+        "given_word": 35,
+        "of": 35
+      },
+      "gemini-4-hydrogen": {
+        "cannot_be_told_apart": 0,
+        "given_word": 35,
+        "of": 35
+      },
+      "gemini-4-neon": {
+        "cannot_be_told_apart": 0,
+        "given_word": 35,
+        "of": 35
+      }
+    },
+    "first_words": {
+      "Warning": {
+        "advertencia": 101,
+        "aviso": 1
+      },
+      "Watch": {
+        "vigilancia": 42
+      },
+      "Advisory": {
+        "aviso": 66
+      }
+    },
+    "given_word": {
+      "yes": 209,
+      "of": 210,
+      "share": 0.995,
+      "low": 0.986,
+      "high": 1
+    },
+    "also_a_word_for_a_level_the_text_does_not_name": {
+      "yes": 9,
+      "of": 210,
+      "share": 0.043,
+      "low": 0.019,
+      "high": 0.071
+    }
+  }
+}
