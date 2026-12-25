@@ -139,8 +139,9 @@ run once.
 Read them with this in mind:
 
 - The labellers were language models, not emergency managers and not the public. **No person has labelled anything.**
-- The person writing the rules had already seen one feed's headlines. The Hindi rules were widened after the first
-  unseen run. The unseen half holds only a few Hindi items.
+- The person writing the rules had already seen one feed's headlines, and the rules were widened after the first unseen
+  run. We give no figure for finding actions in Hindi in real alerts. What can be checked for Hindi are the 18 official
+  templates and the 22 sentences below.
 - The sealed set is United States English only.
 - **The word lists were widened on 25 December 2026, after the sealed run.** The scores above are about the lists before
   that, and are kept as stored answers. A fair score for the wider lists needs a new sealed set, which does not exist yet.
@@ -295,8 +296,8 @@ Read this with care:
 - **Is there any time in the words** (WHEN-1). Until 25 December 2026 this check took "now" and तुरंत for a time, and found
   कल (tomorrow) inside निकलें (go out), so it stayed silent on messages with no end. A reviewing AI agent found the first,
   and looking for its like found the second. Both are mended and have tests. In the three samples it changed the answer
-  for three headlines. The counts below did not move, because another language in each of those alerts was marked
-  already. The error rate of this check was not measured.
+  for three headlines. The counts below did not move, because each of those alerts was marked already. The
+  error rate of this check was not measured.
 - **The end in the words against the file** (WHEN-2). It asks 4 times on the 971 US alerts and 3 times on the world
   sample. In all 7 the words and the file do name different ends. In 3 of the US ones the words say until when the
   danger lasts and the file ends about 7 hours sooner, which may be meant: the sender can plan to replace the alert by

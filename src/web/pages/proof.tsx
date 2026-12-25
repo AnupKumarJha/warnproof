@@ -40,7 +40,7 @@ const EN = {
   thin: 'Where the evidence is thin',
   thinText: [
     'The check for “what to do” is measured against labels made by two language models. No emergency manager and no member of the public has labelled anything.',
-    'What it does with Hindi actions rests on 6 unseen alerts and 18 official templates.',
+    'We give no figure for finding actions in Hindi in real alerts. What you can check here are 18 official templates and 22 sentences of our own.',
     'Nobody has tested whether any of these marks helps a reader.',
     'The alphabet tables are proven as arithmetic, not as something a network will carry.',
   ],
@@ -72,7 +72,7 @@ const HI: typeof EN = {
   thin: 'जहाँ सबूत कमज़ोर है',
   thinText: [
     '“क्या करना है” वाली जाँच को दो भाषा मॉडलों के लगाए लेबल से परखा गया है। किसी आपदा अधिकारी या आम आदमी ने कोई लेबल नहीं लगाया।',
-    'हिन्दी में काम की सलाह पहचानने का आधार 6 नई चेतावनियाँ और 18 सरकारी नमूने हैं।',
+    'असली चेतावनियों में हिन्दी की काम की सलाह कितनी बार पहचानी जाती है, इसका कोई आँकड़ा हम नहीं देते। यहाँ 18 सरकारी नमूने और हमारे अपने 22 वाक्य जाँचे जा सकते हैं।',
     'किसी ने यह नहीं परखा कि इन निशानों से पढ़ने वाले को मदद मिलती है या नहीं।',
     'वर्ण तालिकाएँ हिसाब के तौर पर सही साबित हैं, इस तौर पर नहीं कि नेटवर्क उन्हें पहुँचाएगा।',
   ],
