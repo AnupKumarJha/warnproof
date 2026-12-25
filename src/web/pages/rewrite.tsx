@@ -29,11 +29,24 @@ const LANGUAGES = ['en', 'es', 'hi', 'fr', 'ht', 'pt', 'de', 'it', 'ru', 'vi', '
 const RANK = ['kept', 'ask', 'mend'] as const;
 const weightOf = (fact: Fact): (typeof RANK)[number] => fact.weight ?? 'kept';
 
-function Marked({ report, side, open }: { report: RewriteReport; side: Side; open: number | undefined }) {
+interface MarkedProps {
+  report: RewriteReport;
+  side: Side;
+  open: number | undefined;
+  name: string;
+}
+function Marked({ report, side, open, name }: MarkedProps) {
   const { text, language } = report[side];
   const parts = useMemo(() => pieces(text, report.facts, side), [report, side]);
   return (
-    <div class="words" lang={language === 'und' ? undefined : language} dir="auto">
+    <section
+      class="words"
+      // biome-ignore lint/a11y/noNoninteractiveTabindex: a long text scrolls inside its box, and the keyboard has to get there.
+      tabIndex={0}
+      aria-label={name}
+      lang={language === 'und' ? undefined : language}
+      dir="auto"
+    >
       {parts.map(({ from, words, of }) => {
         if (!of.length) return words;
         const weight = RANK[Math.max(...of.map((n) => RANK.indexOf(weightOf(report.facts[n] as Fact))))];
@@ -43,7 +56,7 @@ function Marked({ report, side, open }: { report: RewriteReport; side: Side; ope
           </mark>
         );
       })}
-    </div>
+    </section>
   );
 }
 
@@ -198,11 +211,11 @@ function Result({ example, report, w, language, asked, onLanguage, onChange }: R
         <div class="texts" ref={texts}>
           <section>
             <h2>{w.yours}</h2>
-            <Marked report={report} side="rewrite" open={open} />
+            <Marked report={report} side="rewrite" open={open} name={w.yours} />
           </section>
           <section>
             <h2>{w.official}</h2>
-            <Marked report={report} side="official" open={open} />
+            <Marked report={report} side="official" open={open} name={w.official} />
           </section>
           {example && (
             <div class="caption">
@@ -220,19 +233,25 @@ function Result({ example, report, w, language, asked, onLanguage, onChange }: R
   );
 }
 
+type Texts = [official: string, rewrite: string];
+/** What the browser keeps for its Back button: whether the result was on the screen. The texts are never put there. */
+interface Kept {
+  shown: boolean;
+}
+
 interface EntryProps {
   w: W;
-  start: [string, string];
+  texts: Texts;
   problem: string;
+  onTexts: (texts: Texts) => void;
   onCompare: (official: string, rewrite: string) => void;
   onExample: (id: string) => void;
 }
 
-function Entry({ w, start, problem, onCompare, onExample }: EntryProps) {
-  const [texts, setTexts] = useState(start);
+function Entry({ w, texts, problem, onTexts, onCompare, onExample }: EntryProps) {
   const boxes = [useRef<HTMLTextAreaElement>(null), useRef<HTMLTextAreaElement>(null)] as const;
   const ready = texts.every((x) => x.trim());
-  const put = (k: 0 | 1, value: string) => setTexts(k ? [texts[0], value] : [value, texts[1]]);
+  const put = (k: 0 | 1, value: string) => onTexts(k ? [texts[0], value] : [value, texts[1]]);
   return (
     <>
       <h1 class="hazard long">{w.title}</h1>
@@ -315,18 +334,18 @@ function Entry({ w, start, problem, onCompare, onExample }: EntryProps) {
   );
 }
 
-const exampleOf = (id: string): [string, string] | undefined => {
+const exampleOf = (id: string): Texts | undefined => {
   const found = examples.rewrites.find((r) => r.id === id);
   return found && [examples.official.text, found.text];
 };
 
-const isExample = ([official, rewrite]: [string, string]) =>
+const isExample = ([official, rewrite]: Texts) =>
   official === examples.official.text && examples.rewrites.some((r) => r.text === rewrite);
 
 function Rewrite() {
   const [language, t, switchLanguage]: [InterfaceLanguage, Words, () => void] = useLanguage();
   const w = WORDS[language];
-  const [texts, setTexts] = useState<[string, string]>(() => exampleOf(location.hash.slice(1)) ?? ['', '']);
+  const [texts, setTexts] = useState<Texts>(() => exampleOf(location.hash.slice(1)) ?? ['', '']);
   const [shown, setShown] = useState(() => exampleOf(location.hash.slice(1)) !== undefined);
   const [asked, setAsked] = useState('');
   const [problem, setProblem] = useState('');
@@ -343,7 +362,29 @@ function Rewrite() {
     setProblem(read.text ? '' : (read.faults[0]?.message ?? ''));
     setShown(read.text !== '');
     moved.current = read.text !== '';
+    // The address loses its "#level": a reload would open that example and not these texts.
+    if (read.text) history.pushState({ shown: true } satisfies Kept, '', location.pathname + location.search);
   };
+
+  // Back leads from the result to the two boxes, with both texts still in them, and Forward to the result.
+  const latest = useRef({ shown, texts });
+  latest.current = { shown, texts };
+  useEffect(() => {
+    history.replaceState({ shown } satisfies Kept, '');
+    const onPop = ({ state }: PopStateEvent) => {
+      // An address with another "#example" was typed or chosen.
+      const example = state ? undefined : exampleOf(location.hash.slice(1));
+      const full = latest.current.texts.every((x) => x.trim());
+      const next = Boolean(example) || (Boolean((state as Kept | null)?.shown) && full);
+      if (!example && next === latest.current.shown) return;
+      if (example) setTexts(example);
+      setProblem('');
+      moved.current = true;
+      setShown(next);
+    };
+    addEventListener('popstate', onPop);
+    return () => removeEventListener('popstate', onPop);
+  }, []);
 
   // The button that was pressed is gone, so the keyboard is taken to what took its place.
   useEffect(() => {
@@ -369,13 +410,15 @@ function Rewrite() {
               onChange={() => {
                 moved.current = true;
                 setShown(false);
+                history.pushState({ shown: false } satisfies Kept, '', location.pathname + location.search);
               }}
             />
           ) : (
             <Entry
               w={w}
-              start={texts}
+              texts={texts}
               problem={problem}
+              onTexts={setTexts}
               onCompare={compare}
               onExample={(id) => {
                 const both = exampleOf(id);

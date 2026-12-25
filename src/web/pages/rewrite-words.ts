@@ -4,8 +4,8 @@ import type { InterfaceLanguage } from '../../core/index.ts';
 const en = {
   title: 'Did the warning survive the rewrite?',
   intro:
-    'You shortened or translated an official alert, or an AI did it for you. Put both texts here. Rules compare the level, the hours, the places, the numbers, the advice and the phone numbers, and show you each one that is not the same.',
-  short: 'A short text has to leave things out. This page only shows you what.',
+    'You shortened or translated an official alert, or an AI did it for you. Put both texts here. Rules compare the level, the hours, the places, the numbers, the advice and the phone numbers, and show you the differences they find. They miss some, and they mark some things that are fine.',
+  short: 'A short text has to leave things out. That is a question here, not a fault.',
   official: 'The official alert',
   officialHint: 'CAP XML, or the published words',
   yours: 'What you are about to publish',
@@ -20,7 +20,10 @@ const en = {
   names: {
     kept: ['Everything kept', 'the end is given by another clock'],
     clock: ['The right hour on the wrong clock', '8 a.m. Eastern became 8 a.m. Central'],
-    level: ['A watch became a warning', 'and an hour, a number, a place and a phone number changed'],
+    level: [
+      'A watch became a warning',
+      'an hour, a number and a place changed too, and a phone number was added',
+    ],
     vague: ['Short and vague', 'nothing is false, and a lot is gone'],
     spanish: ['In Spanish', 'which word stands for which level'],
     hindi: ['In Hindi', 'one word for every level'],
@@ -41,7 +44,7 @@ const en = {
   unread: 'The official alert could not be read:',
   spanishTitle: 'Spanish has no agreed words for the levels',
   spanish:
-    'The US National Weather Service writes “aviso” for a Warning and “advertencia” for an Advisory. The alert templates of the FCC write “advertencia” for a Warning. So the page never calls a Spanish word wrong. It says which agency uses it for what.',
+    'The US National Weather Service writes “aviso” for a Warning and “advertencia” for an Advisory. The alert templates of the FCC write “advertencia” for a Warning. So the page says which agency uses your word for what. It counts a word as changed only when neither of the two uses it for the level of the official text.',
   how: 'How well does it work?',
   howAbout:
     'The proof page shows what it noticed and what it missed on official alerts with one planted change.',
@@ -51,8 +54,8 @@ type Words = typeof en;
 const hi: Words = {
   title: 'क्या चेतावनी बदलने के बाद भी वही रही?',
   intro:
-    'आपने किसी आधिकारिक चेतावनी को छोटा किया या उसका अनुवाद किया, या AI ने किया। दोनों पाठ यहाँ रखें। नियम स्तर, समय, जगहों, संख्याओं, सलाह और फ़ोन नंबरों की तुलना करते हैं और जो वैसा नहीं रहा उसे दिखाते हैं।',
-  short: 'छोटे पाठ में कुछ न कुछ छूटेगा ही। यह पन्ना सिर्फ़ दिखाता है कि क्या छूटा।',
+    'आपने किसी आधिकारिक चेतावनी को छोटा किया या उसका अनुवाद किया, या AI ने किया। दोनों पाठ यहाँ रखें। नियम स्तर, समय, जगहों, संख्याओं, सलाह और फ़ोन नंबरों की तुलना करते हैं और जो अंतर उन्हें मिलते हैं उन्हें दिखाते हैं। कुछ अंतर उनसे छूट जाते हैं, और कुछ ठीक बातों पर भी निशान लग जाता है।',
+  short: 'छोटे पाठ में कुछ न कुछ छूटेगा ही। यहाँ वह सवाल है, ग़लती नहीं।',
   official: 'आधिकारिक चेतावनी',
   officialHint: 'CAP XML, या एजेंसी के प्रकाशित शब्द',
   yours: 'जो आप प्रकाशित करने वाले हैं',
@@ -67,7 +70,7 @@ const hi: Words = {
   names: {
     kept: ['सब कुछ वही', 'अंत का समय दूसरी घड़ी से लिखा है'],
     clock: ['घंटा सही, घड़ी ग़लत', 'ईस्टर्न के 8 बजे सेंट्रल के 8 बजे हो गए'],
-    level: ['Watch की जगह Warning', 'और एक घंटा, एक संख्या, एक जगह और एक फ़ोन नंबर बदला'],
+    level: ['Watch की जगह Warning', 'एक घंटा, एक संख्या और एक जगह भी बदली, और एक फ़ोन नंबर जोड़ा गया'],
     vague: ['छोटा और अस्पष्ट', 'कुछ ग़लत नहीं, पर बहुत कुछ छूटा'],
     spanish: ['स्पेनी में', 'कौन सा शब्द किस स्तर के लिए है'],
     hindi: ['हिन्दी में', 'हर स्तर के लिए एक ही शब्द'],
@@ -88,7 +91,7 @@ const hi: Words = {
   unread: 'आधिकारिक चेतावनी पढ़ी नहीं जा सकी:',
   spanishTitle: 'स्पेनी में स्तरों के लिए कोई एक तय शब्द नहीं है',
   spanish:
-    'अमेरिका की राष्ट्रीय मौसम सेवा Warning के लिए “aviso” और Advisory के लिए “advertencia” लिखती है। FCC के साँचे Warning के लिए “advertencia” लिखते हैं। इसलिए यह पन्ना किसी स्पेनी शब्द को ग़लत नहीं कहता। वह बताता है कि कौन सी एजेंसी उसे किसके लिए लिखती है।',
+    'अमेरिका की राष्ट्रीय मौसम सेवा Warning के लिए “aviso” और Advisory के लिए “advertencia” लिखती है। FCC के साँचे Warning के लिए “advertencia” लिखते हैं। इसलिए यह पन्ना बताता है कि कौन सी एजेंसी आपके शब्द को किसके लिए लिखती है। शब्द को बदला हुआ तभी गिना जाता है जब दोनों में से कोई भी उसे आधिकारिक पाठ वाले स्तर के लिए नहीं लिखती।',
   how: 'यह कितना ठीक काम करता है?',
   howAbout: 'सबूत वाला पन्ना दिखाता है कि आधिकारिक चेतावनियों में एक-एक बदलाव डालने पर इसने क्या पकड़ा और क्या छोड़ा।',
 };

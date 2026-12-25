@@ -1,4 +1,8 @@
 /** The parts of the site that decide something: where the pencil goes, what a repair changes, and the rule examples. */
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
 import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import examples from '../data/rewrite/examples.json';
@@ -8,6 +12,7 @@ import {
   compareRewrite,
   findActions,
   proofreadAlert,
+  REWRITE_NOTES,
   readAlert,
 } from '../src/core/index.ts';
 import { type Result, totals } from '../src/proof/harness.ts';
@@ -51,6 +56,71 @@ describe('the rewrite page', () => {
       expect(WORDS.en.names[id]).toHaveLength(2);
       expect(WORDS.hi.names[id]).toHaveLength(2);
     });
+  }
+});
+
+describe('what the rewrite page promises', () => {
+  const words = (w: typeof WORDS.en) =>
+    `${w.intro} ${w.short} ${w.spanish} ${Object.values(w.names).join(' ')}`;
+  it('says that the rules miss some and mark some for nothing, in both languages', () => {
+    expect(WORDS.en.intro).toMatch(/They miss some, and they mark some things that are fine\./);
+    expect(WORDS.hi.intro).toMatch(/छूट जाते हैं.*ठीक बातों पर भी/);
+    expect(REWRITE_NOTES.en.limits).toMatch(
+      /^The rules miss some changes, and they mark some things that are fine\./,
+    );
+    expect(REWRITE_NOTES.hi.limits).toMatch(/^नियमों से कुछ बदलाव छूट जाते हैं/);
+    expect(words(WORDS.en)).not.toMatch(/\b(each|every) (one|change|difference)\b|\bnever\b/);
+  });
+  it('says of each example what the comparison says of it', () => {
+    const of = (id: string) => {
+      const text = examples.rewrites.find((r) => r.id === id)?.text ?? '';
+      return compareRewrite(examples.official.text, text).facts;
+    };
+    const kinds = (id: string, weight: string) =>
+      [
+        ...new Set(
+          of(id)
+            .filter((f) => f.weight === weight)
+            .map((f) => `${f.kind} ${f.outcome}`),
+        ),
+      ].sort();
+    // "Nothing is false": no fact to mend. The official text says "possible", and so does the example.
+    expect(kinds('vague', 'mend')).toEqual([]);
+    expect(examples.rewrites.find((r) => r.id === 'vague')?.text).toMatch(/^Freezing weather is possible/);
+    // "An hour, a number and a place changed too, and a phone number was added."
+    expect(kinds('level', 'mend')).toEqual([
+      'amount changed',
+      'contact not in the official text',
+      'end changed',
+      'level changed',
+      'place not in the official text',
+    ]);
+    // The Spanish example is marked, so the page may not say that no Spanish word ever is.
+    expect(kinds('spanish', 'mend')).toEqual(['level changed']);
+  });
+});
+
+it('a phone stores the test alerts only when the proof page is opened', () => {
+  const folder = mkdtempSync(join(tmpdir(), 'warnproof-'));
+  try {
+    const page = '<!doctype html><html><head></head><body></body></html>';
+    const files = {
+      'index.html': page,
+      'proof.html': page,
+      'assets/app-1.js': '1',
+      'assets/us-alerts-Xy_9.js': '2',
+    };
+    for (const [name, text] of Object.entries({ ...files, '../package.json': '{"name":"warnproof"}' })) {
+      mkdirSync(dirname(join(folder, 'dist', name)), { recursive: true });
+      writeFileSync(join(folder, 'dist', name), text);
+    }
+    execFileSync(process.execPath, [resolve('scripts/service-worker.mjs')], { cwd: folder });
+    const worker = readFileSync(join(folder, 'dist/sw.js'), 'utf8');
+    const list = (name: string) => JSON.parse(worker.match(new RegExp(`${name} = (\\[.*\\]);`))?.[1] ?? '[]');
+    expect(list('FILES')).toEqual(['./assets/app-1.js', './index.html', './offline.js', './proof.html']);
+    expect(list('LATE')).toEqual(['./assets/us-alerts-Xy_9.js']);
+  } finally {
+    rmSync(folder, { recursive: true });
   }
 });
 
