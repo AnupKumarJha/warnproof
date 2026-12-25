@@ -62,6 +62,7 @@ describe('the places cited in other publications', () => {
     // A line missing here was changed after the last run of scripts/check-citations.mjs. Run it again.
     const found: string[] = JSON.parse(readFileSync('data/oracle/citations.json', 'utf8'));
     expect(citationLines()).toEqual(found);
+    expect(readFileSync('docs/VALIDATION.md', 'utf8')).toContain(`${found.length} citations, all found`);
   });
   it('are in the test files of others that are kept here', () => {
     const kept = citations().filter((c) => /^(?:testdata|sc|tg)\//.test(c.where));

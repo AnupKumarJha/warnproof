@@ -75,8 +75,8 @@ node scripts/fetch-sources.mjs && npm run build:lib && node scripts/check-citati
 ```
 
 The script opens the cited document and looks for the words, the page, the clause, the title or the test name given on the
-proof page and the rules page: 104 citations, all found. The first time it was needed, on 25 December 2026, it was not
-there yet: three rows named the wrong test, five gave a title that was not word for word, one pointed to the wrong section
+proof page and the rules page: 104 citations, all found. A reviewer found rows that were wrong on 25 December 2026,
+which is why the script exists. Three rows named the wrong test, five gave a title that was not word for word, one pointed to the wrong section
 of the CAP standard, and one said 132 languages where the registry has 134. No expected value and no result was affected.
 The test suite now refuses a citation that was changed and not looked up again. Whether a passage supports the claim beside
 it is still our reading.

@@ -1,7 +1,7 @@
 # Sources
 
 Every file in this folder: where it came from, on what terms, what was changed and its SHA-256.
-Everything was fetched or made on 24 December 2026. `node scripts/fetch-sources.mjs` downloads the published
+Everything was fetched or made on 24 December 2026, and `oracle/citations.json` on 25 December. `node scripts/fetch-sources.mjs` downloads the published
 documents the work was checked against into `data/private/`, which is not committed, and compares their hashes.
 
 ## Example alerts
