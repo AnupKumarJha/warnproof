@@ -200,9 +200,11 @@ describe('where', () => {
     const [fact] = compareRewrite(alert(), 'Snow in Plumas, Sierra and Mono counties.').facts.filter(
       (f) => f.kind === 'place',
     );
-    expect(fact?.values).toEqual({ named: 3, of: 12 });
+    expect(fact?.values).toMatchObject({ named: 3, of: 12 });
     expect(fact?.weight).toBe('ask');
-    expect(explainFact(fact as NonNullable<typeof fact>)).toBe('Yours names 3 of 12 places.');
+    expect(explainFact(fact as NonNullable<typeof fact>)).toBe(
+      'Yours names 3 of 12 places. Not named: Lassen, Nevada County, Placer, El Dorado …',
+    );
   });
 });
 

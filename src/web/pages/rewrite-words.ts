@@ -1,0 +1,96 @@
+/** The words of the rewrite page. What each finding says comes from the library. The Hindi is machine-drafted. */
+import type { InterfaceLanguage } from '../../core/index.ts';
+
+const en = {
+  title: 'Did the warning survive the rewrite?',
+  intro:
+    'You shortened or translated an official alert, or an AI did it for you. Put both texts here. Rules compare the level, the hours, the places, the numbers, the advice and the phone numbers, and show you each one that is not the same.',
+  short: 'A short text has to leave things out. This page only shows you what.',
+  official: 'The official alert',
+  officialHint: 'CAP XML, or the published words',
+  yours: 'What you are about to publish',
+  yoursHint: 'Your post, bulletin, message or translation',
+  private: 'Both texts stay on this device. Nothing is sent and nothing is kept.',
+  file: 'Open a file',
+  compare: 'Compare',
+  first: 'Put a text in both boxes first.',
+  examples: 'Or open an example',
+  examplesAbout: 'The alert is real:',
+  written: 'The six rewrites were written for this page. Nobody published them.',
+  names: {
+    kept: ['Everything kept', 'the end is given by another clock'],
+    clock: ['The right hour on the wrong clock', '8 a.m. Eastern became 8 a.m. Central'],
+    level: ['A watch became a warning', 'and an hour, a number, a place and a phone number changed'],
+    vague: ['Short and vague', 'nothing is false, and a lot is gone'],
+    spanish: ['In Spanish', 'which word stands for which level'],
+    hindi: ['In Hindi', 'one word for every level'],
+  } as Record<string, [string, string]>,
+  mend: (n: number) => `${n} to mend`,
+  ask: (n: number) => `${n} to ask yourself`,
+  kept: (n: number) => `${n} kept`,
+  nothing: 'We found no fact in the official text that the rules can compare.',
+  choose: 'Choose a line to see its words in both texts.',
+  change: 'Change the texts',
+  readAs: 'Your text is read as',
+  other: 'another language',
+  inOfficial: 'Official',
+  inYours: 'Yours',
+  silent: 'It is not there.',
+  facts: 'What was compared',
+  limitsTitle: 'What this cannot tell you',
+  unread: 'The official alert could not be read:',
+  spanishTitle: 'Spanish has no agreed words for the levels',
+  spanish:
+    'The US National Weather Service writes “aviso” for a Warning and “advertencia” for an Advisory. The alert templates of the FCC write “advertencia” for a Warning. So the page never calls a Spanish word wrong. It says which agency uses it for what.',
+  how: 'How well does it work?',
+  howAbout:
+    'The proof page shows what it noticed and what it missed on official alerts with one planted change.',
+};
+type Words = typeof en;
+
+const hi: Words = {
+  title: 'क्या चेतावनी बदलने के बाद भी वही रही?',
+  intro:
+    'आपने किसी आधिकारिक चेतावनी को छोटा किया या उसका अनुवाद किया, या AI ने किया। दोनों पाठ यहाँ रखें। नियम स्तर, समय, जगहों, संख्याओं, सलाह और फ़ोन नंबरों की तुलना करते हैं और जो वैसा नहीं रहा उसे दिखाते हैं।',
+  short: 'छोटे पाठ में कुछ न कुछ छूटेगा ही। यह पन्ना सिर्फ़ दिखाता है कि क्या छूटा।',
+  official: 'आधिकारिक चेतावनी',
+  officialHint: 'CAP XML, या एजेंसी के प्रकाशित शब्द',
+  yours: 'जो आप प्रकाशित करने वाले हैं',
+  yoursHint: 'आपकी पोस्ट, बुलेटिन, संदेश या अनुवाद',
+  private: 'दोनों पाठ इसी उपकरण पर रहते हैं। कुछ भेजा या रखा नहीं जाता।',
+  file: 'फ़ाइल खोलें',
+  compare: 'तुलना करें',
+  first: 'पहले दोनों ख़ानों में पाठ रखें।',
+  examples: 'या कोई उदाहरण खोलें',
+  examplesAbout: 'चेतावनी असली है:',
+  written: 'छहों पाठ इसी पन्ने के लिए लिखे गए हैं। इन्हें किसी ने प्रकाशित नहीं किया।',
+  names: {
+    kept: ['सब कुछ वही', 'अंत का समय दूसरी घड़ी से लिखा है'],
+    clock: ['घंटा सही, घड़ी ग़लत', 'ईस्टर्न के 8 बजे सेंट्रल के 8 बजे हो गए'],
+    level: ['Watch की जगह Warning', 'और एक घंटा, एक संख्या, एक जगह और एक फ़ोन नंबर बदला'],
+    vague: ['छोटा और अस्पष्ट', 'कुछ ग़लत नहीं, पर बहुत कुछ छूटा'],
+    spanish: ['स्पेनी में', 'कौन सा शब्द किस स्तर के लिए है'],
+    hindi: ['हिन्दी में', 'हर स्तर के लिए एक ही शब्द'],
+  },
+  mend: (n) => `${n} सुधारने हैं`,
+  ask: (n) => `${n} ख़ुद से पूछने हैं`,
+  kept: (n) => `${n} वही हैं`,
+  nothing: 'आधिकारिक पाठ में हमें ऐसी कोई बात नहीं मिली जिसकी नियम तुलना कर सकें।',
+  choose: 'किसी पंक्ति को चुनें और दोनों पाठों में उसके शब्द देखें।',
+  change: 'पाठ बदलें',
+  readAs: 'आपका पाठ इस भाषा में पढ़ा गया',
+  other: 'कोई और भाषा',
+  inOfficial: 'आधिकारिक',
+  inYours: 'आपका',
+  silent: 'यहाँ नहीं है।',
+  facts: 'किन बातों की तुलना हुई',
+  limitsTitle: 'यह क्या नहीं बता सकता',
+  unread: 'आधिकारिक चेतावनी पढ़ी नहीं जा सकी:',
+  spanishTitle: 'स्पेनी में स्तरों के लिए कोई एक तय शब्द नहीं है',
+  spanish:
+    'अमेरिका की राष्ट्रीय मौसम सेवा Warning के लिए “aviso” और Advisory के लिए “advertencia” लिखती है। FCC के साँचे Warning के लिए “advertencia” लिखते हैं। इसलिए यह पन्ना किसी स्पेनी शब्द को ग़लत नहीं कहता। वह बताता है कि कौन सी एजेंसी उसे किसके लिए लिखती है।',
+  how: 'यह कितना ठीक काम करता है?',
+  howAbout: 'सबूत वाला पन्ना दिखाता है कि आधिकारिक चेतावनियों में एक-एक बदलाव डालने पर इसने क्या पकड़ा और क्या छोड़ा।',
+};
+
+export const WORDS: Record<InterfaceLanguage, Words> = { en, hi };

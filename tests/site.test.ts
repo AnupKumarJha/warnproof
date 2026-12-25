@@ -1,11 +1,21 @@
 /** The parts of the site that decide something: where the pencil goes, what a repair changes, and the rule examples. */
 import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { type Alert, applyEdits, findActions, proofreadAlert, readAlert } from '../src/core/index.ts';
+import examples from '../data/rewrite/examples.json';
+import {
+  type Alert,
+  applyEdits,
+  compareRewrite,
+  findActions,
+  proofreadAlert,
+  readAlert,
+} from '../src/core/index.ts';
 import { type Result, totals } from '../src/proof/harness.ts';
 import { type Anchor, draw, type Rect } from '../src/web/galley/ink.ts';
 import { putIn } from '../src/web/galley/marks.ts';
 import { runExamples } from '../src/web/pages/examples.ts';
+import { pieces } from '../src/web/pages/pieces.ts';
+import { WORDS } from '../src/web/pages/rewrite-words.ts';
 import { HINDI_ADVICE, officialAdvice } from '../src/web/repair/advice.ts';
 import { addSentence, fromDateBox, spanStart, untilInEnglish, withTwins } from '../src/web/repair/edits.ts';
 
@@ -15,6 +25,33 @@ describe('the examples on the rules page', () => {
       expect(shot.mark).toBeDefined();
       if (shot.check !== 'LANG-3') expect(shot.goodMarked).toBe(false);
     });
+});
+
+describe('the rewrite page', () => {
+  for (const { id, text } of examples.rewrites) {
+    it(`cuts both texts of the example "${id}" without losing a letter`, () => {
+      const { facts, official, rewrite } = compareRewrite(examples.official.text, text);
+      for (const [side, whole] of [
+        ['official', official.text],
+        ['rewrite', rewrite.text],
+      ] as const) {
+        const cut = pieces(whole, facts, side);
+        expect(cut.map((p) => p.words).join('')).toBe(whole);
+        for (const [n, fact] of facts.entries())
+          for (const span of fact[side])
+            expect(
+              cut
+                .filter((p) => p.of.includes(n) && p.from >= span.from && p.from < span.to)
+                .map((p) => p.words)
+                .join(''),
+            ).toBe(whole.slice(span.from, span.to));
+      }
+    });
+    it(`names the example "${id}" in both languages`, () => {
+      expect(WORDS.en.names[id]).toHaveLength(2);
+      expect(WORDS.hi.names[id]).toHaveLength(2);
+    });
+  }
 });
 
 describe('repairs', () => {

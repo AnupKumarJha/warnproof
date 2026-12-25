@@ -1,0 +1,221 @@
+/* Two texts in, one list out. */
+.two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 32px;
+  margin-top: 30px;
+}
+.box {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  justify-items: start;
+}
+.box > label:first-child {
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.25;
+}
+.box textarea {
+  font-size: 17px;
+}
+.box .button {
+  position: relative;
+  margin-top: 4px;
+}
+.problem {
+  color: var(--pencil);
+  font-weight: 600;
+}
+.go {
+  grid-column: 1 / -1;
+}
+.go span {
+  flex: 1 1 260px;
+}
+.plain.cases ul {
+  list-style: none;
+  margin: 18px 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: 16px 28px;
+  padding: 0;
+}
+.cases li {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+  align-content: start;
+  font-size: 16px;
+}
+.plain.cases {
+  max-width: none;
+}
+.plain.cases p {
+  max-width: 70ch;
+}
+
+.tallies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+  margin: 14px 0 12px;
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.2;
+  font-weight: 450;
+  outline: none;
+}
+.tallies b {
+  font-weight: 800;
+}
+.tallies .some {
+  color: var(--pencil);
+}
+.after {
+  margin-top: 16px;
+}
+.readas {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.readas select {
+  width: auto;
+  font-size: 16px;
+}
+.result {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 28px 44px;
+  align-items: start;
+  margin-top: 24px;
+}
+.facts {
+  list-style: none;
+  border-top: 1.5px solid var(--ink);
+}
+.facts li {
+  border-bottom: 1px solid var(--rule);
+}
+.fact {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 14px;
+  width: 100%;
+  padding: 13px 10px 11px;
+  border: 0;
+  font-weight: 400;
+}
+.fact .kind {
+  font-weight: 700;
+  font-size: 18px;
+}
+.fact .outcome {
+  font-size: 15.5px;
+  color: var(--soft);
+  align-self: center;
+}
+.mend .outcome {
+  color: var(--pencil);
+  font-weight: 700;
+}
+.ask .outcome {
+  color: var(--ink);
+  text-decoration: underline dotted 2px;
+  text-underline-offset: 4px;
+}
+.fact .says {
+  grid-column: 1 / -1;
+  font-size: 17px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.kept .says {
+  color: var(--soft);
+}
+.fact[aria-expanded="true"],
+.both {
+  background: var(--wash);
+}
+.both {
+  display: grid;
+  gap: 8px;
+  padding: 4px 10px 14px;
+  font-size: 16px;
+}
+.both > div {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 10px;
+}
+.both dt {
+  color: var(--soft);
+}
+.quotes {
+  display: grid;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+
+.texts {
+  position: sticky;
+  top: 14px;
+  display: grid;
+  gap: 18px;
+}
+.texts h2 {
+  font-size: 18px;
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+.texts .words {
+  position: relative;
+  max-height: 40vh;
+  overflow-y: auto;
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.texts mark,
+.quotes mark {
+  text-underline-offset: 4px;
+}
+.texts mark.mend {
+  text-decoration: underline 2px var(--pencil);
+}
+.texts mark.ask {
+  text-decoration: underline dotted 2px var(--rule);
+}
+.texts mark[data-open="true"] {
+  background: var(--wash);
+  font-weight: 700;
+  text-decoration: underline 3px var(--pencil);
+}
+.quotes mark {
+  color: var(--pencil);
+  font-weight: 700;
+}
+.unjudged {
+  margin-top: 16px;
+  font-weight: 600;
+}
+
+@media (max-width: 899px) {
+  .two,
+  .result {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .box textarea {
+    height: 190px;
+  }
+  .texts {
+    position: static;
+  }
+  .texts .words {
+    max-height: none;
+  }
+}

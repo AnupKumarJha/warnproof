@@ -121,7 +121,10 @@ const WORDS: Record<string, Both> = {
     'आधिकारिक संदेश में इतना सटीक समय नहीं है: "{said}"।',
   ),
   'place.kept': b('Yours names every place.', 'आपके पाठ में सभी जगहों के नाम हैं।'),
-  'place.some': b('Yours names {named} of {of} places.', 'आपके पाठ में {of} में से {named} जगहों के नाम हैं।'),
+  'place.some': b(
+    'Yours names {named} of {of} places. Not named: {missing}.',
+    'आपके पाठ में {of} में से {named} जगहों के नाम हैं। ये नहीं हैं: {missing}।',
+  ),
   'place.none': b(
     'Yours names no place from the list in the official text ({of}).',
     'आधिकारिक सूची ({of}) की कोई जगह आपके पाठ में नहीं है।',
@@ -243,6 +246,7 @@ export function explainFact(fact: Fact, language: InterfaceLanguage = 'en'): str
     .replace('{uses}', usesOf(String(values.word ?? ''), language))
     .replace('{instead}', insteadOf(String(values.level ?? ''), language))
     .replace(/\{(\w+)\}/g, (_, name: string) => flat(values[name]))
+    .replace(/…([.।])/, '…')
     .replace(/\s+/g, ' ')
     .trim();
 }

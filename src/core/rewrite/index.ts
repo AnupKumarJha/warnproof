@@ -589,7 +589,9 @@ function placeFacts(official: Official, text: string, language: string): Fact[] 
   const known = primary(language) === 'en' ? knownWords(`${official.text}\n${official.extra}`) : undefined;
   if (places.length) {
     const named = places.filter((p) => isNamed(p, words));
-    const spans = (named.length ? named : places).flatMap((p) => (p.span ? [p.span] : []));
+    const missing = places.filter((p) => !named.includes(p));
+    // The words to look at: what is missing or, when nothing is, what was found.
+    const spans = (missing.length ? missing : named).flatMap((p) => (p.span ? [p.span] : []));
     const mine = [...text.matchAll(/[\p{L}\p{M}'’-]+/gu)]
       .filter((m) => named.some((p) => p.core.includes(fold(m[0]).replace(/'s$/, ''))))
       .map((m) => spanOf(text, m.index, m.index + m[0].length));
@@ -612,6 +614,15 @@ function placeFacts(official: Official, text: string, language: string): Fact[] 
         {
           named: named.length,
           of: places.length,
+          ...(named.length && missing.length
+            ? {
+                missing:
+                  missing
+                    .slice(0, 4)
+                    .map((p) => p.name)
+                    .join(', ') + (missing.length > 4 ? ' …' : ''),
+              }
+            : {}),
           ...(others.length
             ? {
                 also: others

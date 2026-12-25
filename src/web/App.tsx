@@ -488,6 +488,9 @@ export function App() {
                   </button>
                 </p>
               )}
+              <p class="caption">
+                <a href="./rewrite">{t.rewriteLink}</a>
+              </p>
             </div>
           )}
         </div>

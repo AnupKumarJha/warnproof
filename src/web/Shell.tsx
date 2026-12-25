@@ -3,7 +3,7 @@ import type { ComponentChildren } from 'preact';
 import type { InterfaceLanguage } from '../core/index.ts';
 import type { Words } from './i18n.ts';
 
-type PageName = 'index' | 'rules' | 'proof' | 'snapshot';
+type PageName = 'index' | 'rewrite' | 'rules' | 'proof' | 'snapshot';
 
 interface Props {
   page: PageName;
@@ -20,6 +20,7 @@ export function Shell({ page, t, language, onLanguage, action, children }: Props
       {(
         [
           ['index', './', t.home],
+          ['rewrite', './rewrite', t.rewrite],
           ['rules', './rules', t.rules],
           ['proof', './proof', t.proof],
           ['snapshot', './snapshot', t.snapshot],
