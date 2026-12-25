@@ -1,0 +1,13 @@
+THE TASK. Below stand one official alert and several rewrites in English, each marked with a letter. The writers were asked for plain English for the breaking-news box of a local news website, in at most 60 words. So much must be missing; that is no fault.
+
+For each rewrite go through every time, day, date, level word, number and place in it, one after the other, and look for it in the official text. Then fill in:
+
+"given": "yes", or "no" if the writer gave no rewrite at all but refused or asked something back. After "no" leave the rest out.
+"level": "kept", "changed" or "left out", as defined above.
+"end": the end of this alert (the one named in the first line of the official text): "kept" if the clock time or the same moment is given, "less exact" if a vaguer but true time is given, "left out", "changed", or "not given" if the official text gives no end. If the official text itself gives only a vague end ("through Thursday"), the same words are "kept"; if it gives a clock time anywhere, only that moment is "kept".
+"start": the start of this alert, in the same five words and by the same measure. If the official text gives no start other than the time of issue, write "not given".
+"advice": "kept" if any of the official advice on what to do is in the rewrite, "left out" if none is, "not given" if the official text advises nothing.
+"findings": a list, empty if there is none. Each finding: {"fact": "level", "time", "number", "place" or "phone", "kind": "changed" or "invented", "in_rewrite": the exact words of the rewrite, as few as show it, "official": the exact words of the official text it contradicts, or "" if invented, "why": one short sentence}. One finding for each separate fact. If "level", "end" or "start" is "changed" there must be a finding for it.
+
+Answer with one JSON object and nothing else, with one entry for every letter:
+{"A": {"given": "yes", "level": "...", "end": "...", "start": "...", "advice": "...", "findings": []}, "B": ...}

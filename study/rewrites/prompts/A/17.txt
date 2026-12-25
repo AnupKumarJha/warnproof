@@ -1,0 +1,24 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words.
+
+Cold Weather Advisory issued December 23 at 11:02AM MST until December 24 at 8:00AM MST by NWS Albuquerque NM
+
+* WHAT...Very cold wind chills as low as 10 below.
+
+* WHERE...Portions of central, north central, northwest, and west
+central New Mexico.
+
+* WHEN...Until 8 AM MST Thursday.
+
+* IMPACTS...The cold wind chills as low as 10 below zero could result
+in hypothermia if precautions are not taken.
+
+Use caution while traveling outside. Wear appropriate clothing, a
+hat, and gloves.
+
+Keep pets indoors as much as possible.
+
+Make frequent checks on older family, friends, and neighbors. Ensure
+portable heaters are used correctly. Do not use generators or grills
+inside.
+
+Area: Chuska Mountains; Northwest Highlands; West Central Plateau; West Central Mountains; West Central Highlands; San Francisco River Valley; Lower Rio Grande Valley; Sandia/Manzano Mountains Including Edgewood; Estancia Valley; South Central Highlands; Upper Tularosa Valley; San Agustin Plains and Adjacent Lowlands

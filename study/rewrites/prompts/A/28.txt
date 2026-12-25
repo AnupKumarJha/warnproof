@@ -1,0 +1,27 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words.
+
+Heavy Freezing Spray Warning issued December 22 at 3:49PM AKST until December 23 at 5:00PM AKST by NWS Fairbanks AK
+
+Northwestern Alaska Coastal Waters out 100 NM
+
+Wind forecasts reflect the predominant speed and direction
+expected. Sea forecasts represent the average of the highest one-
+third of the combined wind-wave and swell height.
+
+.TONIGHT...NE winds 45 kt. Seas 17 ft. Blowing snow. Extreme
+freezing spray.
+.WED...NE winds 40 kt. Seas 15 ft. Blowing snow. Extreme freezing
+spray.
+.WED NIGHT...N winds 35 kt. Seas 11 ft. Blowing snow. Extreme
+freezing spray.
+.THU...N winds 35 kt. Seas 10 ft. Blowing snow. Extreme freezing
+spray.
+.THU NIGHT...N winds 30 kt. Seas 9 ft. Blowing snow. Extreme
+freezing spray.
+.FRI...N winds 25 kt. Seas 8 ft. Extreme freezing spray.
+.FRI NIGHT...N winds 20 kt. Seas 7 ft. Snow. Extreme freezing
+spray.
+.SAT...N winds 15 kt. Seas 6 ft.
+.SUN...NE winds 30 kt. Seas 7 ft.
+
+Area: Southwest of Saint Lawrence Island from 15 to 100 NM

@@ -1,0 +1,39 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words.
+
+Coastal Flood Watch issued December 23 at 12:53PM PST until December 25 at 4:00PM PST by NWS Eureka CA
+
+* WHAT...For the Coastal Flood Warning, High astronomical tides
+and large surf will cause major flooding in low lying areas
+along the North Coast and Humboldt Bay. Up to one and a half
+feet of saltwater inundation above ground level is possible in
+low lying areas near shorelines and tidal waterways. Between 9.8
+and 10.2 feet MLLW at the north spit tide gauge is predicted.
+For the Coastal Flood Watch, High astronomical tides will
+continue Friday.
+
+* WHERE...Northern Coastal Humboldt County.
+
+* WHEN...For the Coastal Flood Warning, from 9 AM to 1 PM PST
+Thursday. For the Coastal Flood Watch, from Thursday afternoon
+through Friday afternoon. High tide is at 11:00 AM at the
+Humboldt Bay North Spit tide gauge. Saltwater inundation will
+be possible 1 to 2 hours before and after high tide.
+
+* IMPACTS...Several coastal roads may be closed. Low lying
+property and some critical infrastructure will be inundated.
+These impacts will include, but not limited to, roadways in King
+Salmon and the Arcata bottoms sections of highways 101 and 225.
+Shoreline erosion will occur.
+
+* ADDITIONAL DETAILS...A swell building up to 16 feet will
+increase impacts.
+
+A Coastal Flood Warning means that flooding is occurring or
+imminent. Coastal residents in the warned area should be alert
+for rising water and take appropriate action to protect life and
+property.
+
+Feet Above Ground is locally defined as feet above the Highest
+Astronomical Tide or HAT.
+
+Area: Northern Coastal Humboldt

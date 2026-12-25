@@ -1,0 +1,26 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words.
+
+Wind Advisory issued December 23 at 1:10PM EST until December 24 at 4:00PM EST by NWS Burlington VT
+
+* WHAT...Southeast winds 20 to 30 mph with gusts 45 to 55 mph
+expected.
+
+* WHERE...Saint Lawrence County in New York, as well as the Champlain
+Valley, the Western Slopes of the central and southern Green
+Mountains, and Washington and Orleans counties.
+
+* WHEN...From 7 PM this evening to 4 PM EST Thursday.
+
+* IMPACTS...Gusty winds will blow around unsecured objects, including
+outdoor holiday decorations. Tree limbs could be blown down and a
+few power outages may result.
+
+* ADDITIONAL DETAILS...The strongest winds are expected between 4 AM
+and 2 PM on Thursday.
+
+Winds this strong can make driving difficult, especially for high
+profile vehicles. Use extra caution.
+
+Secure outdoor objects.
+
+Area: Northern St. Lawrence; Eastern Clinton; Southeastern St. Lawrence; Eastern Essex; Southwestern St. Lawrence; Grand Isle; Western Franklin; Orleans; Western Chittenden; Washington; Western Addison; Western Rutland; Eastern Addison; Eastern Rutland

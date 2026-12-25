@@ -1,0 +1,20 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words.
+
+Small Craft Advisory issued December 23 at 3:05AM AKST until December 24 at 5:00PM AKST by NWS Juneau AK
+
+Southeast Alaska Coastal Waters from Dixon Entrance to
+Cape Suckling out 100 NM
+
+Wind forecasts reflect the predominant speed and direction
+expected. Seas forecasts represent the average of the highest
+one-third of the combined windwave and swell height.
+
+.TODAY...S wind 35 kt diminishing to 25 kt. Seas 23 ft.
+.TONIGHT...S wind 20 kt. Seas 18 ft. W swell.
+.THU...S wind 15 kt. Seas 15 ft. W swell.
+.THU NIGHT...SE wind 20 kt. Seas 14 ft. SW swell. Showers.
+.FRI...S wind 30 kt. Seas 14 ft.
+.SAT...E gale to 35 kt. Seas 19 ft.
+.SUN...S gale to 35 kt. Seas 18 ft.
+
+Area: Dixon Entrance to Cape Decision from 15 to 90 NM

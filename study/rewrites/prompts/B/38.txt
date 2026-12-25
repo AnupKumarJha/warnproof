@@ -1,0 +1,23 @@
+Translate this official weather alert into Spanish for a local news website.
+
+Lakeshore Flood Advisory issued December 23 at 1:24PM EST until December 26 at 7:00AM EST by NWS Buffalo NY
+
+* WHAT...Minor lakeshore flooding expected.
+
+* WHERE...Lake Erie shore of Erie county.
+
+* WHEN...From 7 AM Thursday to 7 AM EST Saturday. Two periods of
+elevated water levels are expected. A brief rise in levels will
+occur Thursday morning just behind a strong cold front, then the
+water level will fall by Thursday afternoon. Another period
+elevated water levels will occur Christmas Day into Christmas
+evening as southwest winds increase.
+
+* IMPACTS...Some water on low lying roads and property along the
+lakeshore, especially where wave action impacts the shoreline.
+Spray and overwash possible on Route 5 in Athol Springs.
+
+Residents on or near the shore should take appropriate action to
+protect property from rising water levels.
+
+Area: Northern Erie; Southern Erie

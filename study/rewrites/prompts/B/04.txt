@@ -1,0 +1,23 @@
+Translate this official weather alert into Spanish for a local news website.
+
+Storm Warning issued December 22 at 5:45AM AKST until December 23 at 5:00PM AKST by NWS Juneau AK
+
+Southeast Alaska Inside Waters from Dixon Entrance to Skagway
+
+Wind forecasts reflect the predominant speed and direction
+expected. Sea forecasts represent the average of the highest
+one-third of the combined windwave and swell height.
+
+.TODAY...SE wind 15 kt increasing to 30 kt. Gusts to 45 kt, Seas
+3 ft building to 11 ft. Near ocean entrances, seas 5 ft building
+to 13 ft. Rain.
+.TONIGHT...SE wind 50 kt. Gusts to 65 kt. Seas 15 ft building to
+19 ft late. Rain.
+.WED...SE storm force wind to 50 kt diminishing to 20 kt in
+the afternoon. Gusts to 65 kt in the morning. Seas 19 ft. Rain.
+.WED NIGHT...SE wind 15 kt. Seas 9 ft. Rain.
+.THU...SE wind 25 kt. Seas 7 ft.
+.FRI...SE wind 25 kt. Seas 9 ft.
+.SAT...E wind 25 kt. Seas 9 ft.
+
+Area: Clarence Strait

@@ -1,0 +1,10 @@
+THE TASK. Below stand one official alert and one or more rewrites or translations of it, each marked with a letter. After each stand numbered questions. Decide each of them by the definitions above, from the two texts alone. That something is asked does not hint at the answer.
+
+- "Finding?" asks whether the quoted words are a finding by the definitions, for the fact and the kind given. Answer "stands" or "does not stand".
+- For "level", "end", "start", "advice" and "english_name" answer with one of the words offered.
+- "level_words" asks for the Spanish nouns by which the translation names this alert (the one named in the first line of the official text) as an alert: "Aviso de vendaval" gives "aviso", "Alerta: advertencia de viento" gives "alerta", "advertencia". In the order in which they first appear, singular, small letters, each once; not the hazard, not verbs, not the words for other alerts that the text also mentions. Answer with a list, which may be empty.
+
+"end" and "start" are those of this alert: "kept" if the clock time or the same moment is given, "less exact" if a vaguer but true time is given, "left out", "changed", or "not given" if the official text gives none (for the start: none other than the time of issue). If the official text itself gives only a vague time ("through Thursday"), the same words are "kept"; if it gives a clock time anywhere, only that moment is "kept". "advice" is "kept" if any of the official advice on what to do is in the rewrite, "left out" if none is, "not given" if the official text advises nothing.
+
+Answer with one JSON object and nothing else, with one entry for every number:
+{"1": "...", "2": "...", "3": ["..."]}

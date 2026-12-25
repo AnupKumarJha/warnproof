@@ -1,0 +1,18 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words.
+
+Freeze Watch issued December 23 at 12:44PM CST until December 25 at 8:00AM CST by NWS Corpus Christi TX
+
+* WHAT...Sub-freezing temperatures as low as 29 to 32 possible.
+
+* WHERE...Duval, Inland Calhoun, Inland Kleberg, Inland Nueces,
+Inland Refugio, Inland San Patricio, Jim Wells, and Webb Counties.
+
+* WHEN...From late Thursday night through Friday morning.
+
+* IMPACTS...Frost and freeze conditions could kill crops, other
+sensitive vegetation and possibly damage unprotected outdoor
+plumbing.
+
+Take steps now to protect tender plants from the cold.
+
+Area: Webb; Duval; Jim Wells; Inland Kleberg; Inland Nueces; Inland San Patricio; Inland Refugio; Inland Calhoun

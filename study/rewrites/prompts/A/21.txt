@@ -1,0 +1,26 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words.
+
+Special Weather Statement issued December 23 at 4:38PM EST by NWS Raleigh NC
+
+At 438 PM EST, Doppler radar was tracking a strong thunderstorm 10
+miles south of Godwin, or 12 miles east of Fayetteville, moving
+northeast at 30 mph.
+
+HAZARD...Wind gusts up to 40 mph.
+
+SOURCE...Radar indicated.
+
+IMPACT...Gusty winds could knock down tree limbs and blow around
+unsecured objects.
+
+Locations impacted include...
+Godwin, Eastover, Stedman, Newton Grove, Wade, Falcon, Autryville,
+Spivey's Corner and Vander.
+
+Monitor the weather situation closely and be alert for threatening
+weather conditions.
+
+Torrential rainfall is also occurring with this storm and may lead to
+flash flooding. Do not drive your vehicle through flooded roadways.
+
+Area: Johnston; Harnett; Cumberland; Sampson

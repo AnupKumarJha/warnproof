@@ -1,0 +1,21 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words.
+
+High Surf Advisory issued December 24 at 3:08AM ChST until December 25 at 3:00PM ChST by NWS Tiyan GU
+
+* WHAT...Large breaking waves of 9 to 11 feet.
+
+* WHERE...North and east facing reefs of Pohnpei.
+
+* WHEN...Until 3 PM ChST Friday.
+
+* IMPACTS...Dangerous swimming and surfing conditions and
+localized beach erosion.
+
+* ADDITIONAL DETAILS...Elevated northeast trade swell and long-
+period north swell continues to produce hazardous surf along
+north- and east-facing reefs through Friday afternoon.
+
+Inexperienced swimmers should remain out of the water due to
+dangerous surf conditions.
+
+Area: Pohnpei

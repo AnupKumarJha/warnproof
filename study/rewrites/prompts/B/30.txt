@@ -1,0 +1,30 @@
+Translate this official weather alert into Spanish for a local news website.
+
+Coastal Flood Statement issued December 23 at 1:50PM EST until December 25 at 12:00AM EST by NWS Caribou ME
+
+* WHAT....For the coastal flood statement, minor splashover is
+possible. For the coastal flood watch, overtopping of exposed
+coastal roads is possible. Up to 2 feet of inundation is
+possible along the immediate shoreline. Major beach erosion
+with overtopping to dune structures is expected.
+
+* WHERE...Coastal Hancock and Coastal Washington Counties.
+
+* WHEN...For the Coastal Flood Statement, Thursday evening. For
+the Coastal Flood Watch, from Friday morning through Friday
+afternoon.
+
+* IMPACTS...For the coastal flood statement, persistent southeast
+winds and enhanced swells will bring minor splash-over to
+coastal roads, but inundation is not expected. For the coastal
+flood watch, large breaking waves may cause overtopping of
+exposed coastal roads. In addition, road debris and minor road
+damage could close some roadways. Major beach erosion with
+overtopping to dune structures is expected.
+
+A Coastal Flood Watch means that conditions favorable for
+flooding are expected to develop. Coastal residents should be
+alert for later statements or warnings, and take action to
+protect property.
+
+Area: Coastal Hancock; Coastal Washington
