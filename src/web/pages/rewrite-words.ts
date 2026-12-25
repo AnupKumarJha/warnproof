@@ -17,6 +17,7 @@ const en = {
   intro:
     'You shortened or translated an official alert, or an AI did it for you. Put both texts here. Rules compare the level, the hours, the places, the numbers, the advice and the phone numbers, and show you the differences they find. They miss some, and they mark some things that are fine.',
   short: 'A short text has to leave things out. That is a question here, not a fault.',
+  film: 'See how it works: a film of 90 seconds, without sound',
   official: 'The official alert',
   officialHint: 'CAP XML, or the published words',
   yours: 'What you are about to publish',
@@ -129,6 +130,7 @@ const hi: Words = {
   intro:
     'आपने किसी आधिकारिक चेतावनी को छोटा किया या उसका अनुवाद किया, या AI ने किया। दोनों पाठ यहाँ रखें। नियम स्तर, समय, जगहों, संख्याओं, सलाह और फ़ोन नंबरों की तुलना करते हैं और जो अंतर उन्हें मिलते हैं उन्हें दिखाते हैं। कुछ अंतर उनसे छूट जाते हैं, और कुछ ठीक बातों पर भी निशान लग जाता है।',
   short: 'छोटे पाठ में कुछ न कुछ छूटेगा ही। यहाँ वह सवाल है, ग़लती नहीं।',
+  film: 'यह कैसे काम करता है: 90 सेकंड की अंग्रेज़ी फ़िल्म, बिना आवाज़',
   official: 'आधिकारिक चेतावनी',
   officialHint: 'CAP XML, या एजेंसी के प्रकाशित शब्द',
   yours: 'जो आप प्रकाशित करने वाले हैं',

@@ -37,7 +37,9 @@ The exit code is 1 when something needs mending and 2 when the input could not b
 to another program, and `--hindi` explains in Hindi.
 
 **Did the warning survive the rewrite?** Give it the official alert and what you are about to publish: a short post, a
-bulletin, a translation, or what an AI made of it. There is a [page](https://warnproof.vercel.app/rewrite) for it too.
+bulletin, a translation, or what an AI made of it. There is a [page](https://warnproof.vercel.app/rewrite) for it too, and a
+silent [film of 90 seconds](https://warnproof.vercel.app/newsroom.mp4) that shows it. If you have no text yet, the page copies a
+request with your alert in it for the AI you already use.
 
 ```
 npx github:AnupKumarJha/warnproof rewrite alert.txt story.txt

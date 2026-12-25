@@ -698,6 +698,9 @@ function Entry({ w, t, texts, official, list, problem, onTexts, onCompare, onExa
       <div class="lede">
         <p>{w.intro}</p>
         <p>{w.short}</p>
+        <p>
+          <a href="./newsroom.mp4">{w.film}</a>
+        </p>
       </div>
       <form
         class="two"

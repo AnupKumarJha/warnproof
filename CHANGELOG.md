@@ -39,6 +39,7 @@ The first version.
 - The page `/rewrite` copies the whole request to the newsroom's own AI, with the alert in it: for a Spanish translation with the
   words for the levels, or for a short English version that names the level, both hours and the units. The library has them as
   `askForSpanish` and `askForShort`. Nothing is sent.
+- `/newsroom.mp4` shows that page in 90 seconds, with captions and without sound. The site does not store it on a phone.
 - A question for a second AI, of another maker: to copy on `/rewrite`, with `warnproof rewrite --ask` on the command line and
   as `askSecondReader` in the library. The page shows each point of the answer at the words it means, and says so when the
   AI quotes words that are not in the text. Nothing is sent. A fourth study (`study/second-reader`) counts what three models

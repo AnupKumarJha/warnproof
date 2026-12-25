@@ -140,6 +140,7 @@ it('a phone stores the test alerts only when the proof page is opened', () => {
     const page = '<!doctype html><html><head></head><body></body></html>';
     const files = {
       'index.html': page,
+      'newsroom.mp4': 'a film is only fetched by who wants to see it',
       'proof.html': page,
       'assets/app-1.js': '1',
       'assets/ai-rewrites-Zz.js': '3',
