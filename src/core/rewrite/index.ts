@@ -294,6 +294,8 @@ function judgeTime(said: TimeSaid, official: TimeSaid, { setting }: Official): J
     case 'zone':
       return { outcome: 'changed', reason: 'zone' };
     case 'day':
+      // "From 5 p.m. until 4 a.m. Friday": the right hour, and only the reader's guess is on another day.
+      if (said.role === 'start' && said.inferred) return { outcome: 'less exact', reason: 'dayless' };
       return { outcome: 'changed', reason: 'day' };
     default:
       return { outcome: 'changed', reason: 'clock' };

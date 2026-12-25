@@ -201,13 +201,14 @@ function numberIn(words: string): { value: number; decimals: number } | undefine
 /** What joins the two ends of "15 to 25 kt", "one to two inches" and "2-4 ft". The unit then counts for both. */
 const LINK =
   /^\s*(?:-|–|—|to|and|or|a|y|o|e|से|या|और|up to|to locally|to around|to near|to as much as|to as high as|hasta)\s*(?:locally |around |near |about |up to )?$/u;
+// Three dots open a line, "* WHAT...1 to 2 ft", and are no decimal point.
 const NUMBER_AND_UNIT = new RegExp(
-  `(?<![${LETTERS}\\p{N}.,/])(?<sign>[-–]|minus |negative |menos )?(?<number>${NUMBER})(?:(?:(?<=[\\d½¼¾⅓⅔⅛])\\s*-?\\s*|[\\s-]+)(?:of an? |of a |an? |de )?(?<unit>${UNIT})(?<more>${AND_PART}(?![\\s-]+(?:${UNIT}|of an? |size)))?)?`,
+  `(?<![${LETTERS}\\p{N},/]|(?<!\\.\\.)\\.)(?<sign>[-–]|minus |negative |menos )?(?<number>${NUMBER})(?:(?:(?<=[\\d½¼¾⅓⅔⅛])\\s*-?\\s*|[\\s-]+)(?:of an? |of a |an? |de )?(?<unit>${UNIT})(?<more>${AND_PART}(?![\\s-]+(?:${UNIT}|of an? |size)))?)?`,
   'gu',
 );
-/** The number is a distance from something and no reading of its own. "Above sea level" is a height like any other. */
+/** The number is a distance from something, "3 feet above flood stage" or "two hours longer", and no reading of its own. "Above sea level" is a height like any other. */
 const AGAINST =
-  /^\s*(?:(?:above|below|over|under)\s+(?:(?:the|its|their|minor|moderate|major)\s+)*(?:(?:flood|action|record)\s+stage|(?:river\s+)?banks?|bankfull(?:\s+stage)?|normal|average|the usual|usual|(?<freezing>freezing)|(?:the |its )?(?:record|crest))|(?:higher|lower|deeper|warmer|colder|cooler)\s+than)\b/u;
+  /^\s*(?:(?:above|below|over|under)\s+(?:(?:the|its|their|minor|moderate|major)\s+)*(?:(?:flood|action|record)\s+stage|(?:river\s+)?banks?|bankfull(?:\s+stage)?|normal|average|the usual|usual|(?<freezing>freezing)|(?:the |its )?(?:record|crest))|(?:higher|lower|deeper|warmer|colder|cooler)\s+than|longer|later|earlier|sooner)\b/u;
 const BELOW =
   /^\s*(?:degrees? |grados? )?(?:below(?=\s*(?:zero|[,.;)]|$|in |expected|with |could|or |and |to ))|bajo cero)|^\s*(?:डिग्री )?शून्य से नीचे/u;
 

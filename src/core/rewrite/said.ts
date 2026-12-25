@@ -30,6 +30,8 @@ export interface TimeSaid {
   edge?: -1 | 1;
   /** The other end of "from 5 PM to 9 PM". */
   partner?: TimeSaid;
+  /** The words give no day: it was worked out from the other end of the range. */
+  inferred?: boolean;
 }
 
 type Feature = Omit<TimeSaid, 'from' | 'to' | 'text' | 'role' | 'partner'>;
@@ -178,7 +180,7 @@ const SEASON = 'standard|daylight|daylight saving|estandar|de verano|मान�
 const HM = '(\\d{1,2})(?:[:.]?(\\d\\d))?';
 const AMPM = '\\s?([ap])\\s?\\.?\\s?m(?![\\p{Script=Latin}\\p{N}])(?:\\.(?!\\s*\\n))?';
 /** Not the end of a longer number, a price or a version. Chinese writes no space before a number. */
-const FREE = '(?<![\\p{Script=Latin}\\p{N}:.,$]|\\d/)';
+const FREE = '(?<![\\p{Script=Latin}\\p{N}:,$]|(?<!\\.\\.)\\.|\\d/)';
 const DAY_NAME =
   '(?:sun|mon|tues|wednes|thurs|fri|satur)day|(?:sun|mon|tues?|wed|thu(?:rs?)?|fri|sat)\\b|christmas|new year';
 const PART_NAME = '(?:mid-?)?(?:morning|afternoon)|evening|night';
@@ -572,7 +574,20 @@ export function timesSaid(raw: string): TimeSaid[] {
     b.partner = a;
     // "From 10 PM to 5 AM Thursday" starts on Wednesday, and "from 5 PM Thursday to 3 AM" ends on Friday.
     const overnight = a.minutes && b.minutes && Math.min(...a.minutes) >= Math.max(...b.minutes) ? 1 : 0;
-    if (!hasDay(a)) Object.assign(a, dayOf(b, -overnight));
+    // "Tonight from 10 until 1 p.m. Thursday": the day and its part stand before the small word.
+    const before = said[clusters.indexOf(clusters[j] as Cluster) - 1];
+    if (
+      before &&
+      !hasDay(a) &&
+      !a.part &&
+      !before.minutes &&
+      /^\s*,?\s*(?:from|between)\s+$/.test(text.slice(before.to, a.from))
+    ) {
+      const { part, weekday, day, month, year, offset } = before;
+      const known = { part, weekday, day, month, year, offset };
+      Object.assign(a, Object.fromEntries(Object.entries(known).filter(([, v]) => v !== undefined)));
+    }
+    if (!hasDay(a)) Object.assign(a, dayOf(b, -overnight), { inferred: true });
     else if (!hasDay(b) && !b.part) Object.assign(b, dayOf(a, overnight));
     if (!a.zones && b.zones) a.zones = b.zones;
     if (!b.zones && a.zones) b.zones = a.zones;

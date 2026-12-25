@@ -561,6 +561,37 @@ describe('faults that were found once', () => {
     expect(places('High wind warning for Dunn County and for Sauk Prairie.')).toBe(1);
   });
 
+  it('three dots open a line and are no decimal point', () => {
+    const rain =
+      'Flood Watch until 9 PM CST Friday.\n\n* WHAT...3 to 5 inches of rain.\n\n* WHEN...7 AM to 9 PM CST Friday.';
+    const facts = (rewrite: string) => found('amount', rewrite, rain, { sent: '2026-12-24T10:00:00-06:00' });
+    expect(facts('Three to five inches of rain.')).toBe('kept amount.kept');
+    expect(facts('Two to five inches of rain.')).toMatch(/^changed amount.changed/);
+    expect(found('start', 'From 8 a.m. to 9 p.m. Friday.', rain)).toBe('changed start.clock');
+    expect(facts('Rain of .5 inches.')).toMatch(/^changed amount.changed/);
+  });
+
+  it('the day before "from" belongs to the start', () => {
+    const night = 'Gale Warning until 10 AM CST Friday.\n\n* WHEN...From 9 PM Thursday to 10 AM CST Friday.';
+    const start = (rewrite: string) => found('start', rewrite, night, { sent: '2026-12-24T10:00:00-06:00' });
+    expect(start('Gale warning tonight from 9 until 10 a.m. Friday.')).toBe('kept start.kept');
+    expect(start('Gale warning tonight from 8 until 10 a.m. Friday.')).toBe('changed start.clock');
+  });
+  it('a day that nobody wrote is a question and no mistake', () => {
+    const long =
+      'Gale Warning until 5 AM CST Saturday.\n\n* WHEN...From 8 PM this evening to 5 AM CST Saturday.';
+    const start = (rewrite: string) => found('start', rewrite, long, { sent: '2026-12-24T10:00:00-06:00' });
+    expect(start('Gale warning from 8 p.m. to 5 a.m. Saturday.')).toBe('less exact start.dayless');
+    expect(start('Gale warning from 8 p.m. Friday to 5 a.m. Saturday.')).toBe('changed start.day');
+    expect(start('Gale warning from 7 p.m. to 5 a.m. Saturday.')).toBe('changed start.clock');
+  });
+  it('"two hours longer" is a sum and at most a question', () => {
+    const { facts } = compareRewrite(wind, 'The high wind warning for the hills lasts five hours longer.');
+    expect(facts.filter((f) => f.values.said === 'five hours').map((f) => `${f.reason} ${f.weight}`)).toEqual(
+      ['amount.against ask'],
+    );
+  });
+
   it('counts one place without a wrong plural', () => {
     const one = alert({ areaDesc: 'Lassen', description: 'Heavy snow in Truckee.' });
     const [fact] = compareRewrite(one, 'Snow falls in Truckee.').facts.filter((f) => f.kind === 'place');
