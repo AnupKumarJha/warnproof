@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- This alert is invented. Every slip in it was seen in a real one. -->
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+<identifier>INVENTED-0001</identifier>
+<sender>invented-regional-emergency-office</sender>
+<sent>2026-12-15T06:30:00-00:00</sent>
+<status>Exercise</status>
+<msgType>Alert</msgType>
+<scope>Public</scope>
+<info>
+<language>en</language>
+<category>Geo</category>
+<event>Landslide Warning</event>
+<urgency>Expected</urgency>
+<severity>Severe</severity>
+<certainty>Likely</certainty>
+<onset>2026-12-15T06:30:00-00:00</onset>
+<expires>2026-12-15T12:30:00-00:00</expires>
+<headline>After heavy rain, landslides are likely on the roads near  during the next 3 hours. Regional Emergency Office</headline>
+<area>
+<areaDesc>4 districts in the hills</areaDesc>
+<geocode>
+<valueName>Invented code</valueName>
+<value>H1</value>
+</geocode>
+</area>
+</info>
+<info>
+<language>es</language>
+<category>Geo</category>
+<event>Aviso de deslizamientos</event>
+<urgency>Expected</urgency>
+<severity>Severe</severity>
+<certainty>Likely</certainty>
+<onset>2026-12-15T06:30:00-00:00</onset>
+<expires>2026-12-15T12:30:00-00:00</expires>
+<headline>Tras fuertes lluvias, son probables deslizamientos en carreteras cerca de  en las próximas 3 horas. Oficina Regional de Emergencias</headline>
+<area>
+<areaDesc>4 distritos en las colinas</areaDesc>
+<geocode>
+<valueName>Invented code</valueName>
+<value>H1</value>
+</geocode>
+</area>
+</info>
+</alert>

@@ -83,7 +83,7 @@ it('counts only the checks that had something to look at', () => {
 it('one vague and one named area is enough to know the place', () => {
   const two = cap({ headline: 'District Office Araria: Flood until 4 pm today. Move away now.' }).replace(
     '</info>',
-    '<area><areaDesc>4 districts of the State</areaDesc></area></info>',
+    '<area><areaDesc>4 districts in the north</areaDesc></area></info>',
   );
   expect(marks(two, 'WHERE-2')).toEqual([]);
 });

@@ -1,10 +1,10 @@
 /**
- * The opening example is a real alert made anonymous. No version of it, in the files or in the history that is
- * published with them, may keep a language tag with a region or a time in its local zone: either is enough to find the
- * alert and the office that sent it.
+ * The opening example is invented. Until 25 December 2026 it was a real alert made anonymous, and the history still
+ * holds that one. No version of it may keep a language tag with a region or a time in its local zone: either is enough
+ * to find the alert and the office that sent it. No file of today may quote it.
  */
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 const FILES = ['data/examples/fog.cap', 'data/examples.json', 'data/golden/fog.json'];
@@ -28,15 +28,33 @@ function traces(text: string): string[] {
 const git = (...args: string[]): string =>
   execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 });
 
-describe('the anonymised example', () => {
+describe('the opening example', () => {
   it('would be caught if it kept either trace', () => {
     expect(traces('<language>xx-XX</language>')).toEqual(['a language tag with a region']);
     expect(traces('<sent>2001-02-03T04:05:06+01:00</sent>')).toEqual(['a time in a local zone']);
     expect(traces('<sent>2001-02-03T04:05:06-00:00</sent><language>xx</language>')).toEqual([]);
   });
-  for (const path of FILES)
-    it(`${path} keeps no trace today`, () =>
-      expect(traces(fogIn(path, readFileSync(path, 'utf8')))).toEqual([]));
+  it('is not quoted by any file of today', () => {
+    // Its words in halves, so that this file does not quote it either.
+    const words = ['Very Dense' + ' Fog', 'at a few places' + ' over', '4 districts of' + ' the State'];
+    let files: string[];
+    try {
+      files = git('ls-files').split('\n').filter(Boolean);
+    } catch {
+      return; // Not a git checkout.
+    }
+    const text = files.filter((f) => !/\.(png|woff2|mp4)$/.test(f) && existsSync(f));
+    const quoting = text.filter((f) => {
+      const content = readFileSync(f, 'utf8');
+      return words.some((w) => content.includes(w));
+    });
+    expect(quoting).toEqual([]);
+  });
+  it('says of itself that it is invented', () => {
+    const example = readFileSync('data/examples/landslide.cap', 'utf8');
+    expect(example).toContain('This alert is invented. Every slip in it was seen in a real one.');
+    expect(example).toContain('<status>Exercise</status>');
+  });
   for (const path of FILES)
     it(`${path} never kept one in the history`, () => {
       let commits: string[];

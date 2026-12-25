@@ -23,15 +23,15 @@ const write = (name: string, content: string | Buffer) => {
 
 describe('warnproof on the two examples', () => {
   it('marks what the opening example lacks and exits 1', () => {
-    const { stdout, status } = run(['data/examples/fog.cap']);
+    const { stdout, status } = run(['data/examples/landslide.cap']);
     expect(status).toBe(1);
     expect(stdout).toContain('Passes the CAP 1.2 schema and the rules we can check. Status: Exercise.');
-    expect(stdout).toContain('en  1 message, 124 characters, GSM-7');
-    expect(stdout).toContain('places over  in next');
-    expect(stdout).toContain('PN  2 messages, 109 characters, 16-bit');
-    expect(stdout).toContain('mend  WHERE-1  Where? The place is missing after "over".');
-    expect(stdout).toContain('not judged: WHO-1, WHAT-1');
-    expect(stdout).toContain('4 kinds of mark to mend, 2 to ask. Not checked:');
+    expect(stdout).toContain('en  1 message, 109 characters, GSM-7');
+    expect(stdout).toContain('roads near  during the next');
+    expect(stdout).toContain('es  2 messages, 131 characters, 16-bit');
+    expect(stdout).toContain('mend  WHERE-1  Where? The place is missing after "near".');
+    expect(stdout).toContain('not judged: WHO-1, WHERE-2');
+    expect(stdout).toContain('3 kinds of mark to mend, 3 to ask. Not checked:');
   });
 
   it('finds nothing to mend in the flood warning and exits 0, or 1 when --strict finds a question', () => {
@@ -45,11 +45,11 @@ describe('warnproof on the two examples', () => {
   });
 
   it('gives a program the whole result', () => {
-    const data = JSON.parse(run(['--json', 'data/examples/fog.cap']).stdout);
+    const data = JSON.parse(run(['--json', 'data/examples/landslide.cap']).stdout);
     expect(data.reading.validCap).toBe(true);
     expect(data.marks[0].explanation.note).toContain('Where?');
     expect(data.notChecked).toHaveLength(7);
-    const both = run(['--json', 'data/examples/fog.cap', 'data/examples/flash-flood.cap']);
+    const both = run(['--json', 'data/examples/landslide.cap', 'data/examples/flash-flood.cap']);
     expect(JSON.parse(both.stdout)).toHaveLength(2);
   });
 
@@ -66,7 +66,7 @@ describe('warnproof on the two examples', () => {
   });
 
   it('explains in Hindi', () => {
-    expect(run(['--hindi', 'data/examples/fog.cap']).stdout).toMatch(/निशान सुधारने हैं/);
+    expect(run(['--hindi', 'data/examples/landslide.cap']).stdout).toMatch(/निशान सुधारने हैं/);
   });
 });
 
@@ -118,7 +118,7 @@ describe('warnproof on input from real life', () => {
   });
 
   it('goes on to the next file when one cannot be read', () => {
-    const { stdout, status } = run(['no-such-file.cap', 'data/examples/fog.cap']);
+    const { stdout, status } = run(['no-such-file.cap', 'data/examples/landslide.cap']);
     expect(status).toBe(2);
     expect(stdout).toContain('WHERE-1');
   });

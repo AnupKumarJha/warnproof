@@ -1,14 +1,15 @@
 {
+ "about": "What the rules in docs and on the page say this alert must get, written out by hand. The alert was invented to get them.",
  "marks": [
   {
    "check": "WHERE-1",
    "weight": "mend",
    "info": 0,
    "field": "headline",
-   "from": 56,
-   "to": 58,
-   "quote": "at a few places over  in next 3 ho",
-   "why": "place"
+   "from": 57,
+   "to": 59,
+   "quote": "ly on the roads near  during the n",
+   "why": "no name after \"near\""
   },
   {
    "check": "WHERE-2",
@@ -17,18 +18,18 @@
    "field": "area",
    "from": 0,
    "to": 24,
-   "quote": "4 districts of the State",
-   "why": "count"
+   "quote": "4 districts in the hills",
+   "why": "a count and no name"
   },
   {
    "check": "WHEN-2",
    "weight": "ask",
    "info": 0,
    "field": "headline",
-   "from": 61,
-   "to": 73,
-   "quote": "next 3 hours",
-   "why": "3 h stated, file 6.0 h"
+   "from": 59,
+   "to": 82,
+   "quote": "during the next 3 hours",
+   "why": "3 hours in the words, 6 in the file"
   },
   {
    "check": "DO-1",
@@ -38,27 +39,7 @@
    "from": 0,
    "to": 0,
    "quote": "",
-   "why": "nothing to do is stated"
-  },
-  {
-   "check": "WHERE-2",
-   "weight": "mend",
-   "info": 1,
-   "field": "area",
-   "from": 0,
-   "to": 24,
-   "quote": "4 districts of the State",
-   "why": "count"
-  },
-  {
-   "check": "WHEN-2",
-   "weight": "ask",
-   "info": 1,
-   "field": "headline",
-   "from": 0,
-   "to": 13,
-   "quote": "ਅਗਲੇ 3 ਘੰਟਿਆਂ",
-   "why": "3 h stated, file 6.0 h"
+   "why": "no advice anywhere"
   },
   {
    "check": "DO-1",
@@ -68,17 +49,17 @@
    "from": 0,
    "to": 0,
    "quote": "",
-   "why": "instruction empty, language not read"
+   "why": "instruction empty, and the advice in Spanish words is not read"
   },
   {
-   "check": "LANG-1",
-   "weight": "mend",
+   "check": "PHONE-1",
+   "weight": "ask",
    "info": 1,
-   "field": "language",
-   "from": 0,
-   "to": 2,
-   "quote": "PN",
-   "why": "unknown-code Gurmukhi -> pa"
+   "field": "phone",
+   "from": 84,
+   "to": 85,
+   "quote": "ó",
+   "why": "not in the 7-bit alphabet"
   },
   {
    "check": "PHONE-2",
@@ -143,6 +124,16 @@
    "result": "clear"
   },
   {
+   "check": "LANG-2",
+   "info": 0,
+   "result": "clear"
+  },
+  {
+   "check": "LANG-3",
+   "info": 0,
+   "result": "clear"
+  },
+  {
    "check": "PHONE-1",
    "info": 0,
    "result": "clear"
@@ -160,7 +151,7 @@
   {
    "check": "WHAT-1",
    "info": 1,
-   "result": "not judged"
+   "result": "clear"
   },
   {
    "check": "WHERE-1",
@@ -170,7 +161,7 @@
   {
    "check": "WHERE-2",
    "info": 1,
-   "result": "marked"
+   "result": "not judged"
   },
   {
    "check": "WHERE-3",
@@ -185,7 +176,7 @@
   {
    "check": "WHEN-2",
    "info": 1,
-   "result": "marked"
+   "result": "does not apply"
   },
   {
    "check": "DO-1",
@@ -200,12 +191,22 @@
   {
    "check": "LANG-1",
    "info": 1,
-   "result": "marked"
+   "result": "clear"
+  },
+  {
+   "check": "LANG-2",
+   "info": 1,
+   "result": "clear"
+  },
+  {
+   "check": "LANG-3",
+   "info": 1,
+   "result": "does not apply"
   },
   {
    "check": "PHONE-1",
    "info": 1,
-   "result": "clear"
+   "result": "marked"
   },
   {
    "check": "PHONE-2",

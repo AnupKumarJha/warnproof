@@ -62,7 +62,7 @@ export const EXAMPLES: Example[] = [
     check: 'WHERE-2',
     shown: 'area',
     bad: {
-      ...area('4 districts of the State'),
+      ...area('4 districts in the north'),
       headline: 'Northfield Disaster Office: Flood until 6 pm. Stay indoors.',
     },
     good: area('Easton, Weston, Northfield, Southfield'),

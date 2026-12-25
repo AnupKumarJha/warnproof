@@ -1,18 +1,18 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import flood from '../data/golden/flash-flood.json';
-import fog from '../data/golden/fog.json';
+import landslide from '../data/golden/landslide.json';
 import first200 from '../data/labels/first-200.json';
 import sealed71 from '../data/labels/sealed-71.json';
 import { findActions, type Mark, proofread } from '../src/core/index.ts';
 import { bytesOf } from './helpers.ts';
 
-/** The marks an earlier, separately written program put on the two examples. */
-describe('the two examples get the marks the reference program gave', () => {
+/** The flood warning: the marks of an earlier, separately written program. The invented alert: marks written by hand. */
+describe('the two examples get the marks written down for them', () => {
   const pick = ({ check, weight, info, field, from, to, quote }: Omit<Mark, 'reason' | 'values'>) =>
     JSON.stringify([check, weight, info, field, from, to, quote]);
   for (const [name, golden] of [
-    ['fog.cap', fog],
+    ['landslide.cap', landslide],
     ['flash-flood.cap', flood],
   ] as const)
     it(name, () => {

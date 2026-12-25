@@ -17,7 +17,7 @@ function ms(run: () => unknown, times = 5): number {
 
 describe('speed', () => {
   it('an ordinary alert takes under 5 ms', () => {
-    const bytes = bytesOf('fog.cap');
+    const bytes = bytesOf('landslide.cap');
     expect(ms(() => proofread(bytes), 40)).toBeLessThan(5);
   });
   it('the longest official text is counted three ways in under 5 ms', () => {

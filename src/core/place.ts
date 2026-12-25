@@ -38,7 +38,7 @@ export const YOUR_AREA =
   /\b(?:in|over|across) your (?:area|district|region|locality)\b|(?:आपके|आप के|उक्त|इन)\s+(?:जनपद|जिल|ज़िल|क्षेत्र|इलाक)[\p{L}\p{M}]*/iu;
 
 const HINDI_LIST = /(?<![\p{L}\p{M}-])[\p{L}\p{M}-]+,\s*[\p{L}\p{M} -]+?\s(?:में|के|जिल|जनपद)/u;
-/** "over 4 districts of Jammu and Kashmir" gives a count, so the name after it does not answer "is it me?". */
+/** "over 4 districts of Northfield and Easton" gives a count, so the name after it does not answer "is it me?". */
 const COUNT_OF = /\b\d+\s+districts? of [A-Z][\w&]*(?: (?:and |of )?[A-Z]\w*)*/g;
 const AFTER_PREPOSITION =
   /\b(?:over|in|at|near|around|across|of|for|from|between|along|to)\s+(?:the\s+|plains of\s+|parts of\s+|districts? of\s+)?([A-Z][\p{L}'.-]+)/gu;

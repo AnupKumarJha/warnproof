@@ -22,7 +22,7 @@ import {
   verdictOn,
 } from '../core/index.ts';
 import { Entry } from './Entry.tsx';
-import { type ExampleId, exampleText, fog } from './examples.ts';
+import { type ExampleId, exampleText, landslide } from './examples.ts';
 import { Compare } from './galley/Compare.tsx';
 import { markIds, type Surface } from './galley/marks.ts';
 import { type Mended, Sheet } from './galley/Sheet.tsx';
@@ -69,7 +69,7 @@ interface Work {
   draft: string;
 }
 
-const EXAMPLES: readonly string[] = ['fog', 'flood', 'hindi'];
+const EXAMPLES: readonly string[] = ['landslide', 'flood', 'hindi'];
 
 /** The clock of this device, written the way CAP wants it. */
 function nowInCap(): string {
@@ -101,7 +101,7 @@ export function App() {
   const [language, t, switchLanguage] = useLanguage();
   const [before] = useState(() => (location.hash ? undefined : kept<Work>()));
   const [doc, setDoc] = useState<Doc>(
-    () => before?.doc ?? { reading: readAlert(fog) as Doc['reading'], origin: 'fog' },
+    () => before?.doc ?? { reading: readAlert(landslide) as Doc['reading'], origin: 'landslide' },
   );
   const [steps, setSteps] = useState<Step[]>(
     () => before?.steps ?? [{ alert: doc.reading.alert, mended: [] }],
@@ -184,7 +184,7 @@ export function App() {
   const clear = () => {
     forget();
     setDraft('');
-    load(readAlert(fog), 'fog');
+    load(readAlert(landslide), 'landslide');
     focusResult.current = true;
   };
 
@@ -194,7 +194,7 @@ export function App() {
 
   useEffect(() => {
     const asked = location.hash.slice(1);
-    if (asked !== 'fog' && EXAMPLES.includes(asked)) openExample(asked as ExampleId);
+    if (asked !== 'landslide' && EXAMPLES.includes(asked)) openExample(asked as ExampleId);
   }, []);
 
   // A file can be dropped anywhere on the page.
@@ -336,7 +336,7 @@ export function App() {
   const unlike = proof.marks
     .filter((m) => m.check === 'LANG-2' && m.reason !== 'numbers.differ')
     .map((m) => explain(m, language).note);
-  const origin = { fog: t.fogNote, flood: t.floodNote, hindi: t.hindiNote, own: '' }[doc.origin];
+  const origin = { landslide: t.inventedNote, flood: t.floodNote, hindi: t.hindiNote, own: '' }[doc.origin];
 
   return (
     <Shell
@@ -482,9 +482,9 @@ export function App() {
                   <button
                     type="button"
                     class="link"
-                    onClick={() => openExample(doc.origin === 'fog' ? 'flood' : 'fog')}
+                    onClick={() => openExample(doc.origin === 'landslide' ? 'flood' : 'landslide')}
                   >
-                    {doc.origin === 'fog' ? t.seeFlood : t.seeFog}
+                    {doc.origin === 'landslide' ? t.seeFlood : t.seeInvented}
                   </button>
                 </p>
               )}

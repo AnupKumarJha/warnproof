@@ -20,7 +20,8 @@ direction of Anup Kumar Jha, who chose the problem and is responsible for the pr
   separate runs, and both are by the same company as the author of the code.
 - No native reader has reviewed the Hindi. It is machine-drafted.
 - Nobody has tested whether a mark helps the person who receives a warning.
-- The agency whose fog alert opens the site has not been contacted. Its name, state and codes were removed.
+- The Spanish half of the opening example is machine-drafted. The example is invented; until 25 December 2026 a real alert
+  with its agency, state and codes removed stood there, and that agency has not been contacted.
 
 ## Where the material comes from
 

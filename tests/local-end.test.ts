@@ -154,7 +154,7 @@ describe('the page', () => {
   });
   it('asks the same of the alert that is open at the start', async () => {
     for (let k = 0; k < 9 && !button(/^3 hours is right/); k++) await press('Next mark');
-    expect(page()).toContain('01:00 UTC on 11 December');
+    expect(page()).toContain('12:30 UTC on 15 December');
     expect(page()).not.toMatch(/until \d+:\d\d [ap]m/);
   });
 });

@@ -92,9 +92,9 @@ describe('who is speaking, in Hindi', () => {
 });
 
 it('one end time for both languages: changing it in one changes its twin', () => {
-  const { alert } = readAlert(bytesOf('fog.cap'));
+  const { alert } = readAlert(bytesOf('landslide.cap'));
   if (!alert) throw new Error('not read');
-  const value = '2026-12-10T22:00:00-00:00';
+  const value = '2026-12-15T09:30:00-00:00';
   expect(withTwins(alert, { info: 0, field: 'expires', value })).toEqual([
     { info: 0, field: 'expires', value },
     { info: 1, field: 'expires', value },
@@ -104,7 +104,7 @@ it('one end time for both languages: changing it in one changes its twin', () =>
 
 it('names the danger for a heading', () => {
   expect(hazardIn('SDMA: Flash flood warning for Tilwara')).toBe('Flash flood');
-  expect(hazardIn('Very dense fog is likely')).toBe('Very dense fog');
+  expect(hazardIn('Very heavy snow is likely')).toBe('Very heavy snow');
   expect(hazardIn('तिलवाड़ा में अचानक बाढ़ की चेतावनी')).toBe('अचानक बाढ़');
   expect(hazardIn('Take care')).toBeUndefined();
 });

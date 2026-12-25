@@ -7,14 +7,14 @@ who builds the software that officer uses.
 **Open it: https://warnproof.vercel.app** (English and Hindi, works offline after the first visit, nothing you paste
 leaves your device)
 
-![A real fog alert on a printer's sheet. Blue pencil marks ask where, which four districts, until when and what to do. A keypad phone beside it shows the same words.](docs/screenshot.png)
+![An invented landslide warning on a printer's sheet. Blue pencil marks ask where, which four districts, until when and what to do. A keypad phone beside it shows the same words.](docs/screenshot.png)
 
-The alert in the picture is real, with the agency and place taken out. The file passes the schema of CAP 1.2, the format
-that warning systems use. It still does not say where the fog is or what anyone should do.
+This alert is invented. Every slip in it was seen in a real one. The file passes the schema of CAP 1.2, the format that
+warning systems use. It still does not say where the landslides are or what anyone should do.
 
 ## Try it in 60 seconds
 
-**On the site.** The fog alert is already marked when the page opens. Press "Next mark", type a place, and watch the
+**On the site.** The invented alert is already marked when the page opens. Press "Next mark", type a place, and watch the
 phone change. Then choose "Check your own alert".
 
 **On the command line** (Node 20 or newer; the package is not on npm):
@@ -24,13 +24,13 @@ npx github:AnupKumarJha/warnproof alert.cap
 ```
 
 ```
-en  1 message, 124 characters, GSM-7
-  "Very Dense Fog is possible to occur at a few places over  in next 3 hours.If any emergency call 112.State Disaster Authority"
+en  1 message, 109 characters, GSM-7
+  "After heavy rain, landslides are likely on the roads near  during the next 3 hours. Regional Emergency Office"
 
-  mend  WHERE-1  Where? The place is missing after "over". The sentence runs on as if a name had been there.
-  mend  WHERE-2  Which 4? Name them. The area field says "4 districts of the State".
+  mend  WHERE-1  Where? The place is missing after "near". The sentence runs on as if a name had been there.
+  mend  WHERE-2  Which 4? Name them. The area field says "4 districts in the hills".
   mend  DO-1     What should I do? We found no instruction. We looked in the headline, the description and the instruction.
-  ask   WHEN-2   3 hours, or 6? The text says "next 3 hours". The file ends at 01:00 UTC on 11 December, 6 hours after it starts.
+  ask   WHEN-2   3 hours, or 6? The text says "during the next 3 hours". The file ends at 12:30 UTC on 15 December, 6 hours after it starts.
 ```
 
 The exit code is 1 when something needs mending and 2 when the input could not be read. `--json` gives the same result

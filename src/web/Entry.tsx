@@ -41,7 +41,7 @@ export function Entry({ t, language, start, problem, onRead, onExample, onBack }
   useEffect(() => box.current?.focus(), []);
   const plain = text.trim() !== '' && !/^\s*</.test(text);
   const examples: [ExampleId, string, string][] = [
-    ['fog', t.exFog, t.exFogAbout],
+    ['landslide', t.exInvented, t.exInventedAbout],
     ['flood', t.exFlood, t.exFloodAbout],
     ['hindi', t.exHindi, t.exHindiAbout],
   ];

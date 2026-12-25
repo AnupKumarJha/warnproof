@@ -56,8 +56,8 @@ describe('the rewrite page', () => {
 
 describe('repairs', () => {
   it('puts a word into a gap with one space on each side', () => {
-    const text = 'at a few places over  in next 3 hours';
-    expect(putIn(text, 20, 22, ' Patna ')).toBe('at a few places over Patna in next 3 hours');
+    const text = 'on all of the roads near  in next 3 hours';
+    expect(putIn(text, 24, 26, ' Patna ')).toBe('on all of the roads near Patna in next 3 hours');
     expect(putIn('near .', 5, 5, 'Patna')).toBe('near Patna.');
     expect(putIn('[PLACE]: flood', 0, 7, 'Patna')).toBe('Patna: flood');
   });

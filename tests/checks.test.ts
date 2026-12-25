@@ -70,8 +70,8 @@ describe('where', () => {
     expect(findGaps('Rain in Araria, , Purnia', 'en')).toHaveLength(1);
   });
   it('filling the gap removes the mark, filling it with blank space does not', () => {
-    const { alert } = readAlert(bytesOf('fog.cap'));
-    const mark = proofread(bytesOf('fog.cap')).marks.find((m) => m.check === 'WHERE-1');
+    const { alert } = readAlert(bytesOf('landslide.cap'));
+    const mark = proofread(bytesOf('landslide.cap')).marks.find((m) => m.check === 'WHERE-1');
     const text = alert?.infos[0]?.headline as string;
     const withWords = (words: string) => {
       const value = `${text.slice(0, mark?.from)}${words}${text.slice(mark?.to)}`;
@@ -84,7 +84,7 @@ describe('where', () => {
   });
   it('an area that names no place', () => {
     const vague = { headline: 'District Office Araria: Flood. Move to higher ground now.' };
-    expect(reasons(proofread(cap({ ...vague, areaDesc: '4 districts of the State' })), 'WHERE-2')).toEqual([
+    expect(reasons(proofread(cap({ ...vague, areaDesc: '4 districts in the north' })), 'WHERE-2')).toEqual([
       'mend area.count',
     ]);
     expect(reasons(proofread(cap({ areaDesc: 'Affected areas' })), 'WHERE-2')).toEqual([
@@ -214,7 +214,9 @@ describe('languages', () => {
     );
   });
   it('a label that is no code, or names other letters', () => {
-    const [pn] = proofread(bytesOf('fog.cap')).marks.filter((m) => m.check === 'LANG-1');
+    const [pn] = proofread(cap({ language: 'PN', headline: 'ਈਸਟਨ ਵਿੱਚ ਸ਼ਾਮ 6 ਵਜੇ ਤੱਕ ਹੜ੍ਹ।' })).marks.filter(
+      (m) => m.check === 'LANG-1',
+    );
     expect(explain(pn as NonNullable<typeof pn>).note).toBe('"PN" is not a language code.');
     expect(explain(pn as NonNullable<typeof pn>).repair).toContain('"pa"');
     expect(reasons(proofread(cap({ language: 'hi' })), 'LANG-1')).toEqual(['mend code.script']);
@@ -273,7 +275,7 @@ describe('what the phone shows', () => {
     });
   });
   it('a mark on a field can be found again on the phone', () => {
-    const proof = proofread(bytesOf('fog.cap'));
+    const proof = proofread(bytesOf('landslide.cap'));
     const gap = proof.marks.find((m) => m.check === 'WHERE-1') as NonNullable<Proof['marks'][number]>;
     const phone = proof.phones[0] as NonNullable<Proof['phones'][number]>;
     expect(markOnPhone(phone, gap)).toEqual({ from: gap.from, to: gap.to });

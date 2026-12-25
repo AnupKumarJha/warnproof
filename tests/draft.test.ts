@@ -168,9 +168,9 @@ describe('a draft', () => {
 });
 
 describe('repairs', () => {
-  const fog = () => readAlert(bytesOf('fog.cap')).alert as Alert;
+  const invented = () => readAlert(bytesOf('landslide.cap')).alert as Alert;
   it('leave the original untouched', () => {
-    const alert = fog();
+    const alert = invented();
     const copy = structuredClone(alert);
     applyEdits(alert, [
       { info: 0, field: 'headline', value: 'x' },
@@ -178,13 +178,13 @@ describe('repairs', () => {
     ]);
     expect(alert).toEqual(copy);
   });
-  it('turn the fog example into an alert with nothing to mend', () => {
+  it('turn the opening example into an alert with nothing to mend', () => {
     const headline =
-      'State Disaster Authority: Very dense fog in Araria and Purnia for the next 6 hours. Drive slowly. Emergency: 112';
-    const area = 'Araria, Purnia, Katihar and Kishanganj districts';
-    const mended = applyEdits(fog(), [
+      'Regional Emergency Office: Landslides are likely around Easton and Weston for the next 6 hours. Stay off the hill roads.';
+    const area = 'Easton, Weston, Northfield and Southfield districts';
+    const mended = applyEdits(invented(), [
       { info: 0, field: 'headline', value: headline },
-      { info: 0, field: 'instruction', value: 'Drive slowly and keep your distance.' },
+      { info: 0, field: 'instruction', value: 'Stay off the hill roads. Move away from steep slopes.' },
       { info: 0, field: 'area', value: area },
     ]);
     const { marks } = proofreadAlert(mended);
@@ -198,11 +198,11 @@ describe('repairs', () => {
     const us = applyEdits(flood, [{ info: 0, field: 'phone', value: 'New words' }]);
     expect(us.infos[0]?.headline).toBe(flood.infos[0]?.headline);
     expect(proofreadAlert(us).phones[0]).toMatchObject({ text: 'New words', source: 'CMAMlongtext' });
-    const plain = applyEdits(fog(), [{ info: 1, field: 'phone', value: 'New words' }]);
+    const plain = applyEdits(invented(), [{ info: 1, field: 'phone', value: 'New words' }]);
     expect(plain.infos[1]?.headline).toBe('New words');
   });
   it('can add an area, remove an end and correct a height', () => {
-    const alert = { ...fog() };
+    const alert = { ...invented() };
     alert.infos = alert.infos.map((i) => ({ ...i, areas: [] }));
     const next = applyEdits(alert, [
       { info: 0, field: 'area', value: 'Araria' },
@@ -215,7 +215,9 @@ describe('repairs', () => {
     expect(next.infos[0]?.expires).toBeUndefined();
   });
   it('refuse a block or an area that is not there', () => {
-    expect(() => applyEdits(fog(), [{ info: 7, field: 'headline', value: '' }])).toThrow(RangeError);
-    expect(() => applyEdits(fog(), [{ info: 0, field: 'area', area: 3, value: '' }])).toThrow(RangeError);
+    expect(() => applyEdits(invented(), [{ info: 7, field: 'headline', value: '' }])).toThrow(RangeError);
+    expect(() => applyEdits(invented(), [{ info: 0, field: 'area', area: 3, value: '' }])).toThrow(
+      RangeError,
+    );
   });
 });
