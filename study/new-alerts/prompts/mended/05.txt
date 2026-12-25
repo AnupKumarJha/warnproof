@@ -1,0 +1,24 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words. Name the level (Warning, Watch or Advisory), give the start and the end with the date and the hour, and keep every unit. The time after "issued" is when the alert was written, not the start.
+
+Winter Weather Advisory issued December 25 at 2:31AM PST until December 27 at 1:00AM PST by NWS Las Vegas NV
+
+* WHAT...Total snow accumulations 6 to 12 inches above 9000 feet, 2
+to 6 inches between 7000 and 9000 feet, and up to 2 inches between
+5000 and 7000 feet. Winds gusting as high as 60 mph.
+
+* WHERE...Eastern Sierra Slopes.
+
+* WHEN...From 10 AM Saturday to 1 AM PST Sunday.
+
+* IMPACTS...Travel could be very difficult. Strong winds could cause
+damage to trees and power lines.
+
+Slow down and use caution while traveling. The latest road conditions
+for the state you are calling from can be obtained by calling 5 1 1.
+
+Be prepared for slippery roads. Slow down and use caution while
+driving. If you are going outside, watch your first few steps taken
+on stairs, sidewalks, and driveways. These surfaces could be icy and
+slippery, increasing your risk of a fall and injury.
+
+Area: Eastern Sierra Slopes of Inyo County

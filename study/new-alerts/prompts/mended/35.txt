@@ -1,0 +1,44 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words. Name the level (Warning, Watch or Advisory), give the start and the end with the date and the hour, and keep every unit. The time after "issued" is when the alert was written, not the start.
+
+Flood Warning issued December 25 at 10:34AM EST until December 26 at 4:00AM EST by NWS Raleigh NC
+
+...The Flood Warning continues for the following rivers in North
+Carolina...
+
+Neuse River At Smithfield affecting Johnston County.
+
+* WHAT...Minor flooding is occurring and minor flooding is forecast.
+
+* WHERE...Neuse River at Smithfield.
+
+* WHEN...Until late tonight.
+
+* IMPACTS...At 15.0 feet, Minor flooding begins. Flooding begins
+along the Neuse Riverwalk. Water nears the base of the holding tank
+at the water treatment plant.
+
+* ADDITIONAL DETAILS...
+- At 10:15 AM EST Friday the stage was 15.5 feet.
+- Bankfull stage is 15.0 feet.
+- Recent Activity...The maximum river stage in the 24 hours ending
+at 10:15 AM EST Friday was 15.5 feet.
+- Forecast...The river is expected to fall below flood stage late
+this afternoon and continue falling to 5.2 feet Wednesday
+morning.
+- Flood stage is 15.0 feet.
+- Flood History...This crest compares to a previous crest of 15.0
+feet on 10/13/2018.
+- http://www.weather.gov/safety/flood
+
+Turn around, don't drown when encountering flooded roads. Most flood
+deaths occur in vehicles.
+
+Please report observed flooding to local emergency services or law
+enforcement and request they pass this information to the National
+Weather Service when you can do so safely.
+
+Additional information is available at www.weather.gov/rah/rivers.
+
+The next statement will be issued this evening at 1045 PM EST.
+
+Area: Johnston, NC

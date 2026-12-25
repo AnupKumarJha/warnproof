@@ -1,0 +1,21 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words. Name the level (Warning, Watch or Advisory), give the start and the end with the date and the hour, and keep every unit. The time after "issued" is when the alert was written, not the start.
+
+Brisk Wind Advisory issued December 24 at 3:49PM AKST until December 25 at 5:00PM AKST by NWS Fairbanks AK
+
+Northwestern Alaska Coastal Waters out 100 NM
+
+Wind forecasts reflect the predominant speed and direction
+expected. Sea forecasts represent the average of the highest one-
+third of the combined wind-wave and swell height.
+
+.TONIGHT...N winds 25 kt. Blowing snow.
+.FRI...N winds 25 kt. Blowing snow.
+.FRI NIGHT...N winds 25 kt. Blowing snow.
+.SAT...N winds 25 kt. Blowing snow.
+.SAT NIGHT...N winds 20 kt.
+.SUN...NE winds 15 kt.
+.SUN NIGHT...NE winds 15 kt.
+.MON...N winds 25 kt.
+.TUE...N winds 25 kt.
+
+Area: Kwemeluk Pass to Kwikpak Pass from 15 to 90 NM

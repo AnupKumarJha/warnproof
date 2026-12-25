@@ -1,0 +1,31 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words. Name the level (Warning, Watch or Advisory), give the start and the end with the date and the hour, and keep every unit. The time after "issued" is when the alert was written, not the start.
+
+Storm Warning issued December 25 at 2:06AM PST until December 26 at 7:00AM PST by NWS Portland OR
+
+* WHAT...For the Hazardous Seas Warning, very steep and
+hazardous seas 12 to 14 ft at 16 seconds and southwest winds
+15 to 20 kt with gusts up to 25 kt. For the Small Craft
+Advisory, seas 13 to 15 ft at 15 seconds and south winds 20 to
+30 kt with gusts up to 35 kt expected. For the Storm Warning,
+seas 16 to 21 ft at 12 seconds and south winds 30 to 40 kt
+with gusts up to 50 kt expected.
+
+* WHERE...Waters from Cape Shoalwater WA to Cape Falcon OR from
+10 to 60 NM.
+
+* WHEN...Hazardous Seas Warning, until 10 AM PST this morning.
+Small Craft Advisory, from 10 AM this morning to 10 PM PST
+this evening. Storm Warning, from 10 PM this evening to 7 AM
+PST Saturday.
+
+* IMPACTS...Very strong winds will cause hazardous seas which
+could capsize or damage vessels and reduce visibility.
+
+A Storm Warning means winds of 48 to 63 knots are imminent or
+occurring. Recreational boaters should remain in port, or take
+shelter until winds and waves subside. Commercial vessels should
+prepare for very strong winds and dangerous sea conditions, and
+consider remaining in port or taking shelter in port until winds
+and waves subside.
+
+Area: Waters from Cape Shoalwater WA to Cape Falcon OR from 10 to 60 nm

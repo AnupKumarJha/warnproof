@@ -1,0 +1,21 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words. Name the level (Warning, Watch or Advisory), give the start and the end with the date and the hour, and keep every unit. The time after "issued" is when the alert was written, not the start.
+
+Winter Storm Warning issued December 25 at 7:34AM PST until December 26 at 4:00PM PST by NWS Eureka CA
+
+* WHAT...Heavy snow expected above 3500 feet. Total snow
+accumulations between 8 and 14 inches along high passes such as
+Scott Mountain. 1 to 3 inches of wet snow possible as low as
+Trinity Center. Winds gusting as high as 60 mph on high ridges.
+
+* WHERE...Northeastern Trinity.
+
+* WHEN...From 10 PM this evening to 4 PM PST Saturday.
+
+* IMPACTS...Travel could be very difficult. Chain requirements are
+likely.
+
+If you must travel, keep an extra flashlight, food, and water in your
+vehicle in case of an emergency. The latest road conditions for the
+state you are calling from can be obtained by calling 5 1 1.
+
+Area: Northeastern Trinity

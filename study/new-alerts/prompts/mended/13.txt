@@ -1,0 +1,16 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words. Name the level (Warning, Watch or Advisory), give the start and the end with the date and the hour, and keep every unit. The time after "issued" is when the alert was written, not the start.
+
+High Wind Watch issued December 25 at 10:24AM MST until December 27 at 2:00AM MST by NWS Great Falls MT
+
+* WHAT...South winds 30 to 40 mph with gusts up to 60 mph possible.
+
+* WHERE...Madison River Valley.
+
+* WHEN...From Saturday morning through late Saturday night.
+
+* IMPACTS...Travel could be difficult, especially for high profile
+vehicles.
+
+Monitor the latest forecasts and warnings for updates.
+
+Area: Madison River Valley

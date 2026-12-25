@@ -1,0 +1,20 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words. Name the level (Warning, Watch or Advisory), give the start and the end with the date and the hour, and keep every unit. The time after "issued" is when the alert was written, not the start.
+
+Wind Advisory issued December 25 at 7:52AM PST until December 26 at 4:00AM PST by NWS Eureka CA
+
+* WHAT...Southeast winds 20 to 30 mph with gusts up to 50 mph
+expected.
+
+* WHERE...Northern Coastal Humboldt.
+
+* WHEN...From 7 PM this evening to 4 AM PST Saturday.
+
+* IMPACTS...Wind gusts will be particularly strong along windward
+ridges and exposed coastal headlands. There is an increased risk of
+tree branches and other debris on roadways. Gusty winds will blow
+around unsecured objects. Tree limbs could be blown down and a few
+power outages may result.
+
+Secure outdoor objects.
+
+Area: Northern Coastal Humboldt

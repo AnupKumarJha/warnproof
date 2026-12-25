@@ -1,0 +1,16 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words.
+
+Frost Advisory issued December 25 at 11:54AM EST until December 26 at 9:00AM EST by NWS Jacksonville FL
+
+* WHAT...Temperatures as low as 33 will result in frost formation.
+
+* WHERE...Coastal Nassau, Eastern Clay, and Eastern Putnam Counties.
+
+* WHEN...From midnight tonight to 9 AM EST Saturday.
+
+* IMPACTS...Frost could harm sensitive outdoor vegetation. Sensitive
+outdoor plants may be killed if left uncovered.
+
+Take steps now to protect tender plants from the cold.
+
+Area: Coastal Nassau; Eastern Clay; Eastern Putnam

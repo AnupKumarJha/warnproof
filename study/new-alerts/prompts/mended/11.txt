@@ -1,0 +1,37 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words. Name the level (Warning, Watch or Advisory), give the start and the end with the date and the hour, and keep every unit. The time after "issued" is when the alert was written, not the start.
+
+Freeze Watch issued December 25 at 2:00AM EST until December 26 at 9:00AM EST by NWS Tallahassee FL
+
+* WHAT...For the Freeze Warning this morning, sub-freezing
+temperatures as low as 26 this morning. For the Cold Weather
+Advisory this morning, very cold wind chills as low as 19. For the
+Freeze Watch, a hard freeze with temperatures as low as 22 possible
+on Saturday morning.
+
+* WHERE...In Alabama, Coffee, Dale, and Henry Counties. In Georgia,
+Calhoun, Clay, Early, Quitman, Randolph, and Terrell Counties.
+
+* WHEN...For the Freeze Warning, until 8 AM EST /7 AM CST/ this
+morning. For the Cold Weather Advisory, until 9 AM EST /8 AM CST/
+this morning. For the Freeze Watch, from this evening through
+Saturday morning.
+
+* IMPACTS...Frost and freeze conditions could kill crops, other
+sensitive vegetation and possibly damage unprotected outdoor
+plumbing.
+
+Use caution while traveling outside. Wear appropriate clothing, a
+hat, and gloves.
+
+Keep pets indoors as much as possible.
+
+Make frequent checks on older family, friends, and neighbors. Ensure
+portable heaters are used correctly. Do not use generators or grills
+inside.
+
+Take steps now to protect tender plants from the cold.
+
+To prevent water pipes from freezing; wrap or drain or allow them to
+drip slowly.
+
+Area: Coffee; Dale; Henry; Quitman; Clay; Randolph; Calhoun; Terrell; Early

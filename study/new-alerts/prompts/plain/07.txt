@@ -1,0 +1,23 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words.
+
+Wind Advisory issued December 25 at 2:55AM PST until December 26 at 1:00PM PST by NWS Sacramento CA
+
+* WHAT...Southeast winds 15 to 25 mph with gusts up to 50 mph
+expected.
+
+* WHERE...Portions of the Central Valley, the northeast foothills and
+the Delta
+
+* WHEN...From 1 AM to 1 PM PST Saturday.
+
+* IMPACTS...Gusty winds will blow around unsecured objects. Tree
+limbs could be blown down and a few power outages may result.
+
+* ADDITIONAL DETAILS...Strongest winds are expected Saturday morning.
+
+Winds this strong can make driving difficult, especially for high
+profile vehicles. Use extra caution.
+
+Secure outdoor objects such as holiday decorations.
+
+Area: Sierra Nevada of Tehama-Butte-Plumas Counties Between 1000-3000 ft; Northern Sacramento Valley in Tehama County; Central Glenn County Including Interstate 5; Eastern Glenn County; Butte County Below 1000 ft; Central Colusa County Including Interstate 5; Eastern Colusa County; Sutter and Yuba Counties Below 1000 ft; Capay Hills of Yolo County and Vaca Hills of Solano County; Western Yolo County Including Capay Valley and Interstate 505; Central Yolo and Northeast Solano Counties Including Woodland and Davis; Sacramento Metro and Western El Dorado and Amador Counties; Central Solano County Including Fairfield and Vacaville; Southwestern Solano County Including Vallejo; Sacramento County Delta; San Joaquin County Delta; Central San Joaquin County Including Stockton Metro; Tracy Triangle Below 1000 ft

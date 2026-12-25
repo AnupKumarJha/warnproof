@@ -1,0 +1,59 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words. Name the level (Warning, Watch or Advisory), give the start and the end with the date and the hour, and keep every unit. The time after "issued" is when the alert was written, not the start.
+
+Beach Hazards Statement issued December 25 at 5:06AM PST until December 26 at 4:00PM PST by NWS San Francisco CA
+
+* WHAT...For the Coastal Flood Advisory, up to 2.2 ft of
+inundation above ground level is possible in low-lying areas
+near shorelines and tidal waterways. For the Beach Hazards
+Statement, an increased risk for sneaker waves and strong rip
+currents with breaking waves of 13 to 20 ft. For the High Surf
+Advisory, large breaking waves of 20 to 25 ft on well exposed
+beaches.
+
+* WHERE...The Pacific Coast.
+
+* WHEN...For the Coastal Flood Advisory, until 3 PM PST Saturday.
+For the Beach Hazards Statement, through 4 PM PST Saturday
+afternoon. For the High Surf Advisory, from 4 PM Saturday to 4
+PM PST Sunday.
+
+* IMPACTS...High tides will result in flooding of low-lying
+infrastructure, isolated road closures, and coastal erosion.
+Rising tides will bring water and waves farther up the beach
+than normal, restricting escape from beaches and coastal
+areas. Large breaking waves can overpower swimmers, pulling
+people into the sea from beaches, jetties, and rocks resulting
+in significant physical injury and increasing the risk of
+drowning. Waves can sweep across the shoreline without
+warning, pulling people into the sea from beaches, jetties,
+and rocks.
+
+* ADDITIONAL DETAILS...At the San Francisco tidal gauge, high
+tide is expected to be 2.2 ft above normal (8.0 ft MLLW) at
+11:30 AM Friday, 2.2 ft above normal (8.0 ft MLLW) at 12:24 PM
+Saturday, 1.2 ft above normal (7.0 ft MLLW) at 1:20 pm Sunday,
+1.2 ft above normal (7.0 ft MLLW) at 2:20 PM Monday, 1.1 ft
+above normal (6.9 ft MLLW) at 4:04 AM Tuesday, 2.0 ft above
+normal (7.8 ft MLLW) at 4:49 AM Wednesday, and 2.2 ft above
+normal (8.0 ft MLLW) at 5:35 AM Thursday. These predictions
+include up to 2.1 ft of surge that will enhance the
+astronomical tide and flooding threat. High tide varies up to
+90 minutes earlier or later along the Pacific Coast and
+through the San Francisco Bay, respectively. This is still a
+long range forecast and it will change as we get closer to the
+event due to pressure, storm track, wind, etc.
+
+If travel is required, allow extra time as some roads may be
+closed. Do not drive around barricades or through water of
+unknown depth. Take the necessary actions to protect flood-prone
+property.
+
+Swimmers should remain out of the water due to dangerous surf
+conditions.
+
+Stay off of jetties, piers, rocks, and other waterside
+infrastructure. Remain out of the water to avoid hazardous surf
+and NEVER turn your back on the ocean. Monitor local weather,
+surf and tide forecasts at www.weather.gov/mtr.
+
+Area: Coastal North Bay Including Point Reyes National Seashore; San Francisco Peninsula Coast; Northern Monterey Bay

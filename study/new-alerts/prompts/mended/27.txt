@@ -1,0 +1,17 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words. Name the level (Warning, Watch or Advisory), give the start and the end with the date and the hour, and keep every unit. The time after "issued" is when the alert was written, not the start.
+
+Lakeshore Flood Advisory issued December 25 at 4:29AM EST until December 26 at 7:00AM EST by NWS Buffalo NY
+
+* WHAT...Minor lakeshore flooding.
+
+* WHERE...Erie county.
+
+* WHEN...Until 7 AM EST Saturday.
+
+* IMPACTS...Some water on low lying roads and property along the
+lakeshore.
+
+Residents on or near the shore should take appropriate action to
+protect property from rising water levels.
+
+Area: Northern Erie; Southern Erie

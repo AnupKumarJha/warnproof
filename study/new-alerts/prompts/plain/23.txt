@@ -1,0 +1,34 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words.
+
+Flood Watch issued December 25 at 12:25AM EST until December 26 at 4:00AM EST by NWS Burlington VT
+
+* WHAT...Flooding caused by excessive rainfall continues to be
+possible.
+
+* WHERE...Essex County in northern New York and Addison, Orange,
+Windsor and Rutland Counties in Vermont.
+
+* WHEN...Through late tonight.
+
+* IMPACTS...Excessive runoff may result in flooding of rivers,
+creeks, streams, and other low-lying and flood-prone locations.
+Creeks and streams may rise out of their banks. Flooding may occur
+in poor drainage and urban areas. Low-water crossings may be
+flooded. Area creeks and streams are already running high and could
+flood with additional runoff.
+
+* ADDITIONAL DETAILS...
+- Rainfall amounts of 1.5 to 2.75 inches with localized higher
+amounts have already fallen in Essex County, New York and Eastern
+Rutland, Windsor, and Orange Counties in Vermont which will cause
+sharp rises on local streams and rivers.
+- The Ausable River has already reached Minor Flood stage, with the
+latest River Forecast Center indicating the Otter Creek will
+reach Minor Flood stage by this morning.
+- http://www.weather.gov/safety/flood
+
+You should monitor later forecasts and be alert for possible Flood
+Warnings. Those living in areas prone to flooding should be prepared
+to take action should flooding develop.
+
+Area: Western Essex; Eastern Essex; Western Addison; Orange; Western Rutland; Eastern Addison; Eastern Rutland; Western Windsor; Eastern Windsor

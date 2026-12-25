@@ -1,0 +1,31 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words. Name the level (Warning, Watch or Advisory), give the start and the end with the date and the hour, and keep every unit. The time after "issued" is when the alert was written, not the start.
+
+Coastal Flood Warning issued December 25 at 1:34AM PST until December 25 at 3:00PM PST by NWS Seattle WA
+
+* WHAT...For the Coastal Flood Warning, significant coastal
+flooding expected. Inundation of 2.5 to 3 feet above ground
+level is possible along shorelines and low-lying coastal areas.
+For the Coastal Flood Watch, significant coastal flooding
+possible. Inundation of 3 to 4 feet above ground level is
+possible along shorelines and low-lying coastal areas.
+
+* WHERE...Grays Harbor County Coast zone.
+
+* WHEN...For the Coastal Flood Warning, from 9 AM this morning
+to 3 PM PST this afternoon. For the Coastal Flood Watch, from
+Saturday morning through Saturday afternoon.
+
+* IMPACTS...Significant coastal flooding due to high tides and
+storm surge is expected. This is expected to lead to numerous
+road closures. Low lying property including homes, businesses,
+and some critical infrastructure may be inundated. Shoreline
+erosion or damage may occur.
+
+Take the necessary actions to protect flood-prone property. If
+travel is required, do not drive around barricades or through
+water of unknown depth.
+
+Inundation above ground level refers to the height above the Mean
+Higher High Water (MHHW) level.
+
+Area: Grays Harbor County Coast

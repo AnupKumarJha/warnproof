@@ -1,0 +1,20 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words.
+
+Winter Weather Advisory issued December 25 at 3:50AM PST until December 26 at 10:00PM PST by NWS Medford OR
+
+* WHAT...Snow expected. Total snow accumulations between 3 and 9
+inches. Winds gusting as high as 50 mph.
+
+* WHERE...Northern and Eastern Klamath County and Western Lake
+County. This includes the communities of Crescent and Chemult.
+Affected roadways include highways 97, 31, and 140.
+
+* WHEN...From 3 AM to 10 PM PST Saturday.
+
+* IMPACTS...Travel could be very difficult. Gusty winds could bring
+down tree branches.
+
+Slow down and use caution while traveling. The latest road conditions
+for the state you are calling from can be obtained by calling 5 1 1.
+
+Area: Northern and Eastern Klamath County and Western Lake County

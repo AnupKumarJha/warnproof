@@ -1,0 +1,32 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words. Name the level (Warning, Watch or Advisory), give the start and the end with the date and the hour, and keep every unit. The time after "issued" is when the alert was written, not the start.
+
+Lake Effect Snow Warning issued December 25 at 4:32AM EST until December 26 at 7:00AM EST by NWS Buffalo NY
+
+* WHAT...Heavy lake effect snow expected. Total snow accumulations 8
+to 14 inches in the most persistent lake snows, with very localized
+amounts of 15 to 20 inches. Winds gusting as high as 50 mph will
+produce blowing and drifting snow and very poor visibility,
+especially in open areas.
+
+* WHERE...Erie, Genesee, and Wyoming Counties. The greatest
+accumulations will be across northern Erie County including the
+Buffalo Metro area, and northwest Genesee County. Moderate
+accumulations are possible from the more distant southern suburbs
+of Buffalo to the northwest corner of Wyoming County.
+
+* WHEN...Until 7 AM EST Saturday.
+
+* IMPACTS...Travel will be very difficult within the band of lake
+effect snow with very poor visibility and deep snow cover on roads.
+Gusty winds will down tree branches and cause isolated power
+outages.
+
+* ADDITIONAL DETAILS...The greatest snow accumulations are expected
+from central portions of metro Buffalo to Pembroke and vicinity.
+
+Heavy snow will fall in relatively narrow bands. If traveling, be
+prepared for rapidly changing road conditions and visibilities.
+
+Submit snow reports through our website or social media.
+
+Area: Northern Erie; Genesee; Wyoming; Southern Erie

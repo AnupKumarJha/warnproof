@@ -1,0 +1,18 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words. Name the level (Warning, Watch or Advisory), give the start and the end with the date and the hour, and keep every unit. The time after "issued" is when the alert was written, not the start.
+
+Low Water Advisory issued December 24 at 9:44PM CST until December 25 at 8:00PM CST by NWS Lake Charles LA
+
+* WHAT...Abnormally low water levels of -2.0 to -2.5 feet
+expected.
+
+* WHERE...Sabine Lake and Calcasieu Lake.
+
+* WHEN...From 4 AM to 8 PM CST Friday.
+
+* IMPACTS...Below normal water levels will result in hazardous
+navigating conditions.
+
+Mariners should navigate shallow waters with extreme caution due
+to below normal water levels.
+
+Area: Sabine Lake; Calcasieu Lake

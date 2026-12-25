@@ -1,0 +1,26 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words. Name the level (Warning, Watch or Advisory), give the start and the end with the date and the hour, and keep every unit. The time after "issued" is when the alert was written, not the start.
+
+Air Quality Alert issued December 25 at 9:48AM MST by NWS Phoenix AZ
+
+AQAPSR
+
+The Arizona Department of Environmental Quality (ADEQ) has issued a
+PM-2.5 High Pollution Advisory for the Phoenix Metro Area for today.
+
+This means that ongoing stagnant weather conditions combined with
+existing airborne fine particulate levels may result in local fine
+particulate concentrations that pose a health risk. Adverse health
+effects increase as air quality deteriorates.
+
+Fine particulate matter - also known as PM-2.5 - is an air
+contaminant that can aggravate heart and lung disease conditions,
+especially in older adults, children, and those with asthma. A
+decrease in physical activity is recommended.
+
+Consolidate your travel, reduce or eliminate fireplace use, refrain
+from outdoor burning, and avoid using gas-powered lawn equipment.
+
+For details on this High Pollution Advisory, visit the ADEQ internet
+site at www.azdeq.gov/forecast/phoenix or call 602-771-2300.
+
+Area: Maricopa, AZ

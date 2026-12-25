@@ -1,0 +1,23 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words.
+
+Gale Warning issued December 25 at 8:43AM PST until December 26 at 9:00AM PST by NWS San Francisco CA
+
+* WHAT...For the Small Craft Advisory, southeast winds 10 to 20 kt
+with gusts up to 30 kt and choppy waters expected. For the Gale
+Warning, south winds 15 to 25 kt with gusts up to 35 kt and
+rough waters expected.
+
+* WHERE...San Francisco Bay South of the Bay Bridge.
+
+* WHEN...For the Small Craft Advisory, from 9 PM this evening to
+3 AM PST Saturday. For the Gale Warning, from 3 AM to 9 AM PST
+Saturday.
+
+* IMPACTS...Strong winds will cause hazardous seas which could
+capsize or damage vessels and reduce visibility.
+
+Mariners should alter plans to avoid these hazardous conditions.
+Remain in port, seek safe harbor, alter course, and/or secure the
+vessel for hazardous conditions.
+
+Area: San Francisco Bay South of the Bay Bridge

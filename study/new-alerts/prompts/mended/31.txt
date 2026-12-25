@@ -1,0 +1,22 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words. Name the level (Warning, Watch or Advisory), give the start and the end with the date and the hour, and keep every unit. The time after "issued" is when the alert was written, not the start.
+
+Lake Wind Advisory issued December 25 at 10:00AM EST until December 25 at 2:00PM EST by NWS Charleston SC
+
+* WHAT...West winds 20 to 25 knots with gusts up to 30 knots and
+waves 2 to 3 feet expected on Lake Moultrie.
+
+* WHERE...Lake Moultrie.
+
+* WHEN...Until 2 PM EST this afternoon.
+
+* IMPACTS...Strong winds and rough waves on Lake Moultrie will create
+hazardous conditions for small craft.
+
+* ADDITIONAL DETAILS...Minor lakeshore erosion and some overwash due
+to significant wave action is possible along eastern portions of
+the lake, mainly between Bonneau Beach and Short Stay.
+
+Boaters on Lake Moultrie should use extra caution since strong winds
+and rough waves can overturn small craft.
+
+Area: Inland Berkeley

@@ -1,0 +1,63 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words. Name the level (Warning, Watch or Advisory), give the start and the end with the date and the hour, and keep every unit. The time after "issued" is when the alert was written, not the start.
+
+Flood Warning issued December 25 at 11:31AM EST by NWS Boston/Norton MA
+
+...The Flood Warning is extended for the following rivers in
+Connecticut...Massachusetts...
+
+Connecticut River At Hartford affecting Middlesex and Hartford
+Counties.
+
+Connecticut River At Northampton affecting Hampshire and Hampden
+Counties.
+
+Connecticut River At Middle Haddam affecting Middlesex County.
+
+...The Flood Warning continues for the following rivers in
+Massachusetts...Connecticut...
+
+Connecticut River At Montague affecting Hampshire and Franklin
+Counties.
+
+Connecticut River At Thompsonville affecting Hartford and Hampden
+Counties.
+
+For the Connecticut River...including Montague, Northampton, Holyoke
+Dam, Holyoke, Springfield, Thompsonville, Hartford, Middle Haddam...
+Minor flooding is forecast.
+
+* WHAT...Minor flooding is forecast.
+
+* WHERE...Connecticut River at Middle Haddam.
+
+* WHEN...From Saturday morning until further notice.
+
+* IMPACTS...At 9.5 feet, Flooding closes most of Meadow Road, Route
+17A, in the Gildersleeve section of Portland. Flooding impacts the
+Middletown Marina and Meadow Farms. In Cromwell, portions of River
+Road will be closed. In Rocky Hill, parts of Meadow Road will be
+impassable for a time. Flooding continues along the river southward
+through Essex.
+
+* ADDITIONAL DETAILS...
+- At 10:55 AM EST Friday the stage was 5.7 feet.
+- Forecast...The river will rise to 6.1 feet late this afternoon.
+It will then rise above flood stage late tomorrow morning
+cresting near 9.4 feet Sunday evening.
+- Flood stage is 7.0 feet.
+- http://www.weather.gov/safety/flood
+
+Turn around, don't drown when encountering flooded roads. Most flood
+deaths occur in vehicles.
+
+Motorists should not attempt to drive around barricades or drive cars
+through flooded areas.
+
+Stay tuned to further developments by listening to your local radio,
+television, or NOAA Weather Radio for further information.
+
+Additional information is available at www.weather.gov.
+
+The next statement will be issued this evening at 1145 PM EST.
+
+Area: Middlesex, CT

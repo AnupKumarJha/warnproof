@@ -1,0 +1,47 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words.
+
+Avalanche Watch issued December 25 at 5:43AM PST by NWS Reno NV
+
+AVAREV
+
+The following message is transmitted at the request of the U.S.
+Forest Service Sierra Avalanche Center.
+
+BACKCOUNTRY AVALANCHE WATCH
+
+IMMEDIATE BROADCAST REQUESTED
+
+05:45 PST Fri Dec 25 2026
+
+The Sierra Avalanche Center in Truckee has issued a BACKCOUNTRY
+AVALANCHE WATCH for the following areas:
+NWS Reno NV - NVZ002 (Greater Lake Tahoe)...CAZ072 (Greater Lake Tahoe (CA))
+
+* WHAT...HIGH avalanche danger is anticipated in the backcountry
+Saturday into Saturday night.
+
+* WHERE...Central Sierra Nevada Mountains between Yuba Pass (Hwy
+49) on the north and Ebbetts Pass(Hwy 4) on the south,
+including the greater Lake Tahoe area. This applies only to
+backcountry areas, not to ski areas and highways where avalanche
+mitigation programs exist.
+
+* WHEN...In effect from Fri 05:45 PST to Sat 05:00 PST.
+
+* IMPACTS...High intensity snowfall combined with gale force winds
+may lead to widespread avalanche activity in the mountains.
+Large avalanches capable of burying or injuring people could
+occur in backcountry areas.
+
+* PRECAUTIONARY / PREPAREDNESS ACTIONS...Very dangerous avalanche
+conditions could occur in the backcountry. Traveling in, near,
+or below backcountry avalanche terrain during HIGH avalanche
+danger is not recommended.
+
+Consult https://www.sierraavalanchecenter.org/ or
+www.avalanche.org for more detailed information.
+
+Similar avalanche danger may exist at locations outside
+the coverage area of this or any avalanche center.
+
+Area: Greater Lake Tahoe Area; Greater Lake Tahoe Area

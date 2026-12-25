@@ -1,0 +1,20 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words. Name the level (Warning, Watch or Advisory), give the start and the end with the date and the hour, and keep every unit. The time after "issued" is when the alert was written, not the start.
+
+Small Craft Advisory issued December 25 at 3:48AM AKST until December 26 at 5:00PM AKST by NWS Anchorage AK
+
+Coastal Waters Forecast for Southwest Alaska+Bristol Bay+The
+Alaska Peninsula Waters and the Aleutian Islands up to 100 nm out.
+
+Wind forecasts reflect the predominant speed and direction
+expected. Sea forecasts represent an average of the highest
+one-third of the combined wind wave and swell height.
+
+.TODAY...N wind 25 kt. Seas 9 ft. Heavy freezing spray.
+.TONIGHT...N wind 25 kt. Seas 8 ft. Heavy freezing spray.
+.SAT...N wind 25 kt. Seas 9 ft. Heavy freezing spray.
+.SAT NIGHT...NE wind 35 kt. Seas 9 ft.
+.SUN...E wind 40 kt. Seas 21 ft.
+.MON...NE wind 30 kt. Seas 21 ft.
+.TUE...N wind 25 kt. Seas 13 ft.
+
+Area: Saint Matthew Island Waters

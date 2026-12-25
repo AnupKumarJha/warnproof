@@ -1,0 +1,22 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words. Name the level (Warning, Watch or Advisory), give the start and the end with the date and the hour, and keep every unit. The time after "issued" is when the alert was written, not the start.
+
+Small Craft Advisory issued December 24 at 2:33PM AKST until December 25 at 5:00PM AKST by NWS Juneau AK
+
+Southeast Alaska Coastal Waters from Dixon Entrance to
+Cape Suckling out 100 NM
+
+Wind forecasts reflect the predominant speed and direction
+expected. Seas forecasts represent the average of the highest
+one-third of the combined windwave and swell height.
+
+.TONIGHT...S wind 15 kt becoming E 25 kt late. Seas 13 ft. SW
+swell.
+.FRI...SE wind 25 kt. Seas 12 ft. SW swell.
+.FRI NIGHT...SE wind 25 kt. Seas 12 ft. SW swell.
+.SAT...E wind 20 kt. Seas 10 ft.
+.SAT NIGHT...NW wind 15 kt. Seas 8 ft. SW swell.
+.SUN...E wind 15 kt. Seas 12 ft.
+.MON...SE wind 20 kt. Seas 12 ft.
+.TUE...E wind 20 kt. Seas 12 ft.
+
+Area: Icy Cape to Cape Suckling from 15 to 80 NM

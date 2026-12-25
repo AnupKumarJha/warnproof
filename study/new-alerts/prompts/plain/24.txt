@@ -1,0 +1,15 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words.
+
+Special Weather Statement issued December 25 at 9:59AM EST by NWS Gaylord MI
+
+The threat for heavy snow has ended across northern Michigan, but
+snow showers and flurries will continue through the rest of the
+day. With winds still gusting as high as 35mph at times, reduced
+visibility from blowing snow in addition to snowfall will persist
+through evening. In particular, open areas prone to blowing and
+drifting snow will be most susceptible for the onset of wintry
+travel conditions. As far as additional snowfall, accumulations
+will remain an inch or less. Be cognizant of road conditions, and
+remember to take it slow in ice and snow!
+
+Area: Emmet; Cheboygan; Leelanau; Antrim; Otsego; Benzie; Grand Traverse; Kalkaska; Crawford; Manistee; Wexford; Missaukee; Mackinac Island/Bois Blanc Island; Beaver Island and surrounding islands; Charlevoix

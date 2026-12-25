@@ -1,0 +1,19 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words.
+
+Freeze Warning issued December 25 at 11:54AM EST until December 26 at 9:00AM EST by NWS Jacksonville FL
+
+* WHAT...Sub-freezing temperatures as low as 25 expected.
+
+* WHERE...Portions of northeast and northern Florida and southeast
+Georgia.
+
+* WHEN...From 10 PM this evening to 9 AM EST Saturday.
+
+* IMPACTS...Appropriate action should be taken to ensure tender
+vegetation and outdoor pets have adequate protection from the cold
+temperatures. Young children, the elderly and the homeless are
+especially vulnerable to the cold. Take measures to protect them.
+
+Take steps now to protect tender plants from the cold.
+
+Area: Suwannee; Baker; Inland Nassau; Union; Bradford; Gilchrist; Eastern Hamilton; Eastern Alachua; Eastern Marion; Western Hamilton; Trout River; Western Clay; Western Alachua; Western Putnam; Central Marion; Northern Columbia; Western Marion; Southeastern Columbia; Western Duval; Southwestern Columbia; Coffee; Jeff Davis; Bacon; Appling; Wayne; Atkinson; Pierce; Brantley; Inland Glynn; Coastal Glynn; Echols; Clinch; Inland Camden; Coastal Camden; Northern Ware; Northeastern Charlton; Southern Ware; Western Charlton

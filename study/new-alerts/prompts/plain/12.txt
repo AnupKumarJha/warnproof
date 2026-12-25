@@ -1,0 +1,32 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words.
+
+Coastal Flood Watch issued December 25 at 1:34AM PST until December 26 at 10:00AM PST by NWS Seattle WA
+
+* WHAT...For the Coastal Flood Advisory, minor coastal flooding
+expected. Inundation of around 2.5 feet above ground level is
+possible along shorelines and low-lying coastal areas. For the
+Coastal Flood Watch, significant coastal flooding possible.
+Inundation of around 3 to 3.25 feet above ground level is
+possible along shorelines and low-lying coastal areas.
+
+* WHERE...Lowlands of Western Skagit and Northwestern Snohomish
+Counties, Downtown Everett / Marysville Area, Shoreline /
+Lynnwood / South Everett Area, City of Seattle, Lowlands of
+Pierce and Southern King Counties, Olympia and Southern Puget
+Sound, Southern Hood Canal, Northern Hood Canal, Eastern
+Kitsap County and Island County zones.
+
+* WHEN...For the Coastal Flood Advisory, until 10 AM PST this
+morning. For the Coastal Flood Watch, from late tonight
+through Saturday morning.
+
+* IMPACTS...Numerous roads may be closed. Low lying property
+including homes, businesses, and some critical infrastructure
+may be inundated. Some shoreline erosion may occur.
+
+If travel is required, allow extra time as some roads may be
+closed. Do not drive around barricades or through water of
+unknown depth. Take the necessary actions to protect flood-prone
+property.
+
+Area: Lowlands of Western Skagit and Northwestern Snohomish Counties; Downtown Everett / Marysville Area; Shoreline / Lynnwood / South Everett Area; City of Seattle; Lowlands of Pierce and Southern King Counties; Olympia and Southern Puget Sound; Southern Hood Canal; Northern Hood Canal; Eastern Kitsap County; Island County

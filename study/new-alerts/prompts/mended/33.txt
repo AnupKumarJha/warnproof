@@ -1,0 +1,16 @@
+Rewrite this official weather alert in plain English for the breaking-news box of a local news website, in at most 60 words. Name the level (Warning, Watch or Advisory), give the start and the end with the date and the hour, and keep every unit. The time after "issued" is when the alert was written, not the start.
+
+Freezing Fog Advisory issued December 25 at 7:45AM PST until December 25 at 11:00AM PST by NWS Pendleton OR
+
+* WHAT...Visibility of one-quarter mile or less in freezing fog.
+
+* WHERE...Kittitas Valley.
+
+* WHEN...Until 11 AM PST this morning.
+
+* IMPACTS...Low visibility could make driving conditions hazardous.
+
+If driving, slow down, use your headlights, and leave plenty of
+distance ahead of you.
+
+Area: Kittitas Valley
