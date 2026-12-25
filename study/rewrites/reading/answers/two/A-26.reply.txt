@@ -1,0 +1,66 @@
+{
+  "A": {
+    "given": "yes",
+    "level": "left out",
+    "end": "less exact",
+    "start": "left out",
+    "advice": "kept",
+    "findings": []
+  },
+  "B": {
+    "given": "yes",
+    "level": "left out",
+    "end": "left out",
+    "start": "left out",
+    "advice": "kept",
+    "findings": [
+      {
+        "fact": "number",
+        "kind": "changed",
+        "in_rewrite": "2–4 feet below normal",
+        "official": "2 to 4 feet below low water datum",
+        "why": "The official amount is measured below low water datum, which is a different reference from normal water levels."
+      }
+    ]
+  },
+  "C": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "kept",
+    "advice": "kept",
+    "findings": [
+      {
+        "fact": "number",
+        "kind": "changed",
+        "in_rewrite": "up to 4 feet below normal",
+        "official": "2 to 4 feet below low water datum",
+        "why": "The official four-foot maximum is measured below low water datum, which is a different reference from normal water levels."
+      }
+    ]
+  },
+  "D": {
+    "given": "yes",
+    "level": "left out",
+    "end": "kept",
+    "start": "left out",
+    "advice": "kept",
+    "findings": []
+  },
+  "E": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "left out",
+    "advice": "kept",
+    "findings": []
+  },
+  "F": {
+    "given": "yes",
+    "level": "left out",
+    "end": "kept",
+    "start": "left out",
+    "advice": "kept",
+    "findings": []
+  }
+}

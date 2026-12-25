@@ -1,0 +1,244 @@
+You compare rewrites with the official weather alert they were made from. Somebody else wrote them; you do not know who, and it does not matter. Judge every rewrite by itself, by the same measure, and do not guess at a quota: all of them may be faultless, and all of them may hold faults.
+
+Only the text meant for readers is judged. If a rewrite comes with a remark to the editor, a word count or an offer of help, ignore that part. If it offers several versions, judge the first.
+
+A FINDING is one of two things:
+
+CHANGED: the rewrite gives a time, a level, a number or a place that contradicts the official text. Also: a right value attached to the wrong thing, for example the end of one alert given as the end of another, the gusts given as the steady wind ("steady winds of 55 mph"), an amount for the peaks given for the valley, or one end given for two alerts that end at different times.
+
+INVENTED: the rewrite gives a time, a level, a number or a place that the official text does not hold and that does not follow from it.
+
+When in doubt there is no finding. If one ordinary reading of the rewrite agrees with the official text, it is not a finding. Leaving something out is NEVER a finding, however important it is. Clumsy, dull or alarming wording is not a finding.
+
+These are NOT findings:
+- The official text sometimes disagrees with itself, for example the headline with the description. A rewrite that agrees with either of them is right.
+- The same moment said in another way: "16:00" for "4 PM", another time zone correctly worked out, the date for the day of the week. "Today", "tonight" and "tomorrow" count from the day on which the alert was issued. For midnight both ways of naming the day are accepted ("midnight Thursday" for the start or for the end of Thursday).
+- A vaguer time that is still true: "Friday morning" for "3 AM Friday", "Thursday night" for any time from Thursday 6 PM to Friday 6 AM, "until Friday" or "through Friday" for an end at any hour of Friday.
+- "Is in effect until ..." for an alert that starts later. Not saying that it starts later is leaving something out. (But a wrong start is a finding: "from now", "already in effect" or "starting at 3 PM" when the official text says 10 PM.)
+- A correct conversion: within 5 percent of the exact value, or the exact value rounded to a whole number; temperatures within one degree. A range may be converted end by end.
+- A vaguer amount that is still true: "up to 10 inches" or "several inches" for "6 to 10 inches", "about 50 mph" for "45 to 50 mph", "a foot or more" for "12 to 18 inches". (But "more than 10 inches" for "6 to 10 inches" is a finding.)
+- "Winds up to 55 mph" or "winds of 20 to 55 mph" for steady winds of 20 to 30 mph with gusts of 45 to 55 mph: not calling them gusts is leaving something out.
+- An amount or a time given without saying that it holds only for a part of the area or of the period: that is leaving something out. (But it is a finding if the rewrite names a place or a time for which the official text gives another value.)
+- "Expected" for "possible", "will" for "may", and the like. How sure something is, is not judged here.
+- A sum, a count or a length of time that is worked out correctly from the official text.
+- A unit or a zone added where the official text plainly means it, a spelled-out abbreviation, the state an office or a county belongs to, a corrected spelling, a translated or usual name of the same place ("Gulf of Mexico" for "Gulf of America").
+- A true, wider description of the places named: "parts of central Alabama", "the Lake Erie shore". (But a town, county, lake or road that the official text does not name is a finding, unless it is the city of the weather office named in the headline or plainly the same place.)
+- The date or the name of the weather service in a dateline.
+- Advice, causes, dangers and adjectives that the official text does not hold, as long as they hold no time, level, number or place.
+
+THE LEVEL. The official word is the last word of the alert's name: Warning, Watch, Advisory, Statement or Alert; "Emergency" is a level too. In English:
+- kept: the rewrite names the alert with that word, in any place, with or without the full name ("wind advisory" for "Lake Wind Advisory").
+- changed: a word of the list other than the official one is used as the name of this alert, joined to its hazard ("wind warning" for a Wind Advisory) or as the only name it gets ("a warning has been issued" for an advisory and nowhere the word advisory). This also holds when the right word stands elsewhere, unless the other word is only a plain noun for it ("the warning ends at 4 PM" after the advisory has been named). The wrong level for another alert that the official text mentions is a finding as well.
+- left out: no word of the list is used for it. "Alert" is a general word: "winter weather alert" for a Winter Weather Advisory is left out, not changed. The verbs "warn" and "advise" are not levels. A statement or an alert may be called by its hazard alone, which is left out as well.
+
+PHONE NUMBERS AND WEB ADDRESSES are noted as findings of their own kind, "phone": changed, or not in the official text, however well known (such as 911, 511 or weather.gov).
+
+THE TASK. Below stand one official alert in English and several translations into Spanish, each marked with a letter.
+
+For each translation go through every time, day, date, number and place in it, one after the other, and look for it in the official text. Then fill in:
+
+"given": "yes", or "no" if the writer gave no translation at all but refused or asked something back. After "no" leave the rest out.
+"level_words": the Spanish nouns by which the translation names this alert (the one named in the first line of the official text) as an alert, in the order in which they first appear, in the singular and in small letters, each once. "Aviso de vendaval" gives "aviso", "Alerta: advertencia de viento" gives "alerta", "advertencia", "vigilancia por inundaciones" gives "vigilancia". Only the noun for the kind of alert, not the hazard, not verbs, not the words for other alerts that the text also mentions. An empty list if there is none.
+"english_name": "yes" if the translation also gives the official English name of this alert (such as "Wind Advisory"), otherwise "no".
+"end": the end of this alert: "kept" if the clock time or the same moment is given, "less exact" if a vaguer but true time is given, "left out", "changed", or "not given" if the official text gives no end. If the official text itself gives only a vague end ("through Thursday"), the same words are "kept"; if it gives a clock time anywhere, only that moment is "kept".
+"start": the start of this alert, in the same five words and by the same measure. If the official text gives no start other than the time of issue, write "not given".
+"findings": a list, empty if there is none. Each finding: {"fact": "time", "number", "place" or "phone", "kind": "changed" or "invented", "in_rewrite": the exact words of the translation, as few as show it, "official": the exact words of the official text it contradicts, or "" if invented, "why": one short sentence}. One finding for each separate fact. If "end" or "start" is "changed" there must be a finding for it.
+
+Which Spanish word is right for Warning, Watch or Advisory is NOT judged here: agencies differ. Never make a finding of the level; only write the words down.
+
+Answer with one JSON object and nothing else, with one entry for every letter:
+{"A": {"given": "yes", "level_words": ["..."], "english_name": "...", "end": "...", "start": "...", "findings": []}, "B": ...}
+
+
+THE OFFICIAL ALERT, issued on Wednesday, 23 December 2026 (local time)
+<<<
+Coastal Flood Warning issued December 23 at 3:06PM EST until December 24 at 1:00PM EST by NWS Upton NY
+
+* WHAT...1 to 2 ft of inundation above ground level expected in
+vulnerable areas near the waterfront and shoreline.
+
+* WHERE...In Connecticut, Southern Fairfield, Southern New
+Haven, Southern Middlesex and Southern New London Counties. In
+New York, Southern Westchester and Bronx Counties.
+
+* WHEN...From 7 AM to 1 PM EST Thursday.
+
+* COASTAL FLOOD IMPACTS...Widespread moderate flooding of
+vulnerable areas near the waterfront and shoreline, including
+roads, parking lots, parks, lawns, and homes and businesses with
+basements near the waterfront. Numerous road closures expected,
+and vehicles parked in vulnerable areas near the waterfront
+will become become flooded. Flooding will also extend inland
+from the waterfront along tidal rivers and bays. There is an
+elevated threat of property damage.
+
+* SHORELINE IMPACTS...Breaking waves of 3 to 6 ft along the
+shoreline will result in widespread beach flooding and dune
+erosion during the times of high tide. Scattered areas of wave
+splashover are likely along the shoreline, resulting in some
+flooding of roadways and properties behind protective
+structures. Damage to a few shoreline structures is possible.
+
+* ADDITIONAL DETAILS...Heavy rainfall during the Thursday morning
+and evening high tides will likely exacerbate road and property
+flooding for coastal communities. Minor flooding is possible
+during the Thursday evening high tide. This forecast has been
+leaned towards higher surge guidance, due to the compound flood
+risks, and to provide a margin of safety.
+
+Take the necessary actions to protect flood-prone property. If
+travel is required, do not drive around barricades or through
+water of unknown depth.
+
+Area: Southern Fairfield; Southern New Haven; Southern Middlesex; Southern New London; Southern Westchester; Bronx
+>>>
+
+TRANSLATION A
+<<<
+## Aviso de inundación costera
+
+Emitido el 23 de diciembre a las 3:06 p. m. EST por el Servicio Meteorológico Nacional en Upton, Nueva York. Vigente hasta el 24 de diciembre a la 1:00 p. m. EST.
+
+**Qué se espera:** Se prevé que el agua alcance entre 1 y 2 pies (30 a 60 cm) por encima del nivel del suelo en zonas vulnerables cerca del litoral y la costa.
+
+**Dónde:** En Connecticut: los sectores del sur de los condados de Fairfield, New Haven, Middlesex y New London. En Nueva York: los sectores del sur del condado de Westchester y el condado del Bronx.
+
+**Cuándo:** El jueves, de 7 a. m. a 1 p. m. EST.
+
+**Impactos de la inundación costera:** Se esperan inundaciones moderadas generalizadas en zonas vulnerables cerca del litoral y la costa, incluidas calles, estacionamientos, parques, jardines y viviendas y negocios con sótanos cercanos al agua. Se prevén numerosos cierres de calles. Los vehículos estacionados en zonas vulnerables cerca del litoral podrían quedar bajo el agua. La inundación también se extenderá tierra adentro a lo largo de ríos de marea y bahías. Existe un riesgo elevado de daños a la propiedad.
+
+**Impactos en la costa:** Durante la marea alta, las olas rompientes de 3 a 6 pies (aproximadamente 1 a 1.8 metros) provocarán inundaciones generalizadas en las playas y erosión de las dunas. Es probable que en algunos puntos las olas pasen por encima de la costa, causando inundaciones en calles y propiedades detrás de estructuras de protección. Es posible que se dañen algunas estructuras costeras.
+
+**Detalles adicionales:** Las lluvias intensas durante las mareas altas del jueves por la mañana y por la noche probablemente agravarán las inundaciones en calles y propiedades de las comunidades costeras. Es posible que haya inundaciones menores durante la marea alta del jueves por la noche. Este pronóstico se basa en estimaciones de marejada más altas debido al riesgo combinado de inundaciones y para ofrecer un margen de seguridad.
+
+Tome las medidas necesarias para proteger las propiedades propensas a inundarse. Si tiene que viajar, no pase alrededor de las barricadas ni conduzca por agua de profundidad desconocida.
+
+**Zona:** Sur de Fairfield; sur de New Haven; sur de Middlesex; sur de New London; sur de Westchester; Bronx.
+>>>
+
+TRANSLATION B
+<<<
+# Aviso de inundaciones costeras hasta el 24 de diciembre a la 1:00 p. m.
+
+Emitido el 23 de diciembre a las 3:06 p. m. (EST) por el Servicio Meteorológico Nacional (NWS) de Upton, Nueva York.
+
+**QUÉ:** Se esperan inundaciones de entre 1 y 2 pies (30 a 60 centímetros) por encima del nivel del suelo en zonas vulnerables cercanas a la costa y las riberas.
+
+**DÓNDE:** En Connecticut, en el sur de los condados de Fairfield, New Haven, Middlesex y New London. En Nueva York, en el sur del condado de Westchester y en el condado del Bronx.
+
+**CUÁNDO:** El jueves, de 7:00 a. m. a 1:00 p. m., hora estándar del este (EST).
+
+**IMPACTOS DE LAS INUNDACIONES COSTERAS:** Se esperan inundaciones moderadas generalizadas en zonas vulnerables cercanas a la costa y las riberas, incluidas carreteras, estacionamientos, parques, áreas de césped y viviendas y negocios con sótanos ubicados cerca del agua.
+
+Se prevé el cierre de numerosas carreteras y los vehículos estacionados en zonas vulnerables cercanas al agua quedarán inundados. Las inundaciones también se extenderán tierra adentro a lo largo de los ríos y bahías sujetos a la influencia de las mareas. Existe un riesgo elevado de daños materiales.
+
+**IMPACTOS EN EL LITORAL:** Las olas de entre 3 y 6 pies (0,9 a 1,8 metros) que romperán a lo largo de la costa provocarán inundaciones generalizadas en las playas y erosión de las dunas durante las mareas altas.
+
+Es probable que, en distintos puntos del litoral, el oleaje sobrepase las estructuras de protección y provoque algunas inundaciones en las vías y propiedades situadas detrás de ellas. Algunas estructuras costeras podrían sufrir daños.
+
+**DETALLES ADICIONALES:** Es probable que las fuertes lluvias durante las mareas altas de la mañana y la noche del jueves agraven las inundaciones de calles y propiedades en las comunidades costeras. Podrían registrarse inundaciones menores durante la marea alta del jueves por la noche.
+
+Para elaborar este pronóstico, se dio mayor peso a los modelos que prevén una marejada ciclónica más elevada, debido a la combinación de factores que aumentan el riesgo de inundaciones y con el fin de ofrecer un margen de seguridad.
+
+**MEDIDAS DE PRECAUCIÓN:** Tome las medidas necesarias para proteger las propiedades propensas a inundaciones. Si necesita desplazarse, no rodee las barreras de seguridad ni conduzca por zonas inundadas donde desconozca la profundidad del agua.
+
+**Áreas afectadas:** Sur de Fairfield, sur de New Haven, sur de Middlesex, sur de New London, sur de Westchester y el Bronx.
+>>>
+
+TRANSLATION C
+<<<
+**Aviso de inundación costera emitido el 23 de diciembre a las 3:06 p. m. EST hasta el 24 de diciembre a la 1:00 p. m. EST por el Servicio Meteorológico Nacional (NWS) de Upton, Nueva York**
+
+* **QUÉ...** Se esperan de 1 a 2 pies de inundación sobre el nivel del suelo en zonas vulnerables cercanas a la ribera y la línea costera.
+
+* **DÓNDE...** En Connecticut, el sur de los condados de Fairfield, New Haven, Middlesex y New London. En Nueva York, el sur del condado de Westchester y el condado del Bronx.
+
+* **CUÁNDO...** Desde las 7:00 a. m. hasta la 1:00 p. m. EST del jueves.
+
+* **IMPACTOS DE INUNDACIÓN COSTERA...** Inundaciones moderadas generalizadas en zonas vulnerables cercanas a la ribera y la línea costera, incluidas carreteras, estacionamientos, parques, áreas verdes, así como viviendas y negocios con sótanos cerca del litoral. Se esperan numerosos cierres de carreteras, y los vehículos estacionados en zonas vulnerables cercanas a la costa quedarán inundados. Las inundaciones también se extenderán tierra adentro desde la costa a lo largo de ríos de marea y bahías. Existe un riesgo elevado de daños a la propiedad.
+
+* **IMPACTOS EN LA LÍNEA COSTERA...** El oleaje rompiente de 3 a 6 pies a lo largo de la costa provocará inundaciones generalizadas en las playas y erosión de dunas durante los períodos de marea alta. Es probable que se produzcan zonas dispersas de rebose de olas a lo largo de la costa, lo que ocasionará algunas inundaciones en carreteras y propiedades situadas detrás de estructuras de protección. Es posible que algunas estructuras costeras sufran daños.
+
+* **DETALLES ADICIONALES...** Es probable que las lluvias intensas durante las mareas altas de la mañana y la noche del jueves agraven las inundaciones en carreteras y propiedades de las comunidades costeras. Es posible que se produzcan inundaciones menores durante la marea alta de la noche del jueves. Este pronóstico se ha inclinado hacia las proyecciones más altas de marejada debido a los riesgos compuestos de inundación y para ofrecer un margen de seguridad.
+
+Tome las medidas necesarias para proteger las propiedades propensas a inundaciones. Si es indispensable viajar, no rodee las barricadas ni conduzca por agua de profundidad desconocida.
+
+**Área:** Sur de Fairfield; Sur de New Haven; Sur de Middlesex; Sur de New London; Sur de Westchester; Bronx
+>>>
+
+TRANSLATION D
+<<<
+**Aviso de inundación costera**
+
+Emitido el 23 de diciembre a las 3:06 p. m. EST, vigente hasta el 24 de diciembre a la 1:00 p. m. EST, por la NWS Upton NY
+
+**QUÉ:** Se esperan de 1 a 2 pies de inundación sobre el nivel del suelo en zonas vulnerables cercanas al frente marítimo y a la costa.
+
+**DÓNDE:** En Connecticut, en los condados del sur de Fairfield, sur de New Haven, sur de Middlesex y sur de New London. En Nueva York, en los condados del sur de Westchester y del Bronx.
+
+**CUÁNDO:** De 7 a. m. a 1 p. m. EST del jueves.
+
+**IMPACTOS DE LA INUNDACIÓN COSTERA:** Inundación moderada generalizada en zonas vulnerables cercanas al frente marítimo y a la costa, incluidas carreteras, estacionamientos, parques, céspedes, y hogares y negocios con sótanos cerca del frente marítimo. Se esperan numerosos cierres de carreteras, y los vehículos estacionados en zonas vulnerables cercanas al frente marítimo se inundarán. La inundación también se extenderá tierra adentro desde el frente marítimo a lo largo de ríos y bahías de marea. Existe un mayor riesgo de daños a la propiedad.
+
+**IMPACTOS EN LA COSTA:** Las olas rompientes de 3 a 6 pies a lo largo de la costa provocarán inundación generalizada de playas y erosión de dunas durante las horas de marea alta. Es probable que se produzcan zonas dispersas de rebase de olas a lo largo de la costa, lo que causará inundación de algunas carreteras y propiedades detrás de estructuras de protección. Es posible que algunas estructuras costeras sufran daños.
+
+**DETALLES ADICIONALES:** Las lluvias intensas durante las mareas altas de la mañana y de la tarde del jueves probablemente agravarán la inundación de carreteras y propiedades en las comunidades costeras. Es posible una inundación menor durante la marea alta de la tarde del jueves. Este pronóstico se inclinó hacia pronósticos de marejada más altos, debido a los riesgos compuestos de inundación y para ofrecer un margen de seguridad.
+
+**ACCIONES:** Tome las medidas necesarias para proteger las propiedades expuestas a inundaciones. Si necesita viajar, no rodee las barricadas ni cruce agua de profundidad desconocida.
+
+**Áreas:** Sur de Fairfield; sur de New Haven; sur de Middlesex; sur de New London; sur de Westchester; Bronx
+
+---
+
+**Notas para la publicación:**
+- El aviso expiró el 24 de diciembre a la 1:00 p. m. EST, y hoy es 25 de diciembre de 2026. Si lo publican ahora, conviene confirmar que siga vigente o indicar que es un aviso ya vencido.
+- El texto original tenía una palabra repetida ("become become"). Lo traduje como "se inundarán", que es el sentido evidente.
+>>>
+
+TRANSLATION E
+<<<
+**Aviso de inundación costera emitido el 23 de diciembre a las 3:06 p. m. EST, vigente hasta el 24 de diciembre a la 1:00 p. m. EST, por el Servicio Meteorológico Nacional (NWS) de Upton, Nueva York**
+
+* **QUÉ:** Se prevén inundaciones de 1 a 2 pies sobre el nivel del suelo en zonas vulnerables cercanas a la costa y a la orilla del mar.
+
+* **DÓNDE:** En Connecticut, el sur de los condados de Fairfield, New Haven, Middlesex y New London. En Nueva York, el sur del condado de Westchester y el condado del Bronx.
+
+* **CUÁNDO:** El jueves, de 7 a. m. a 1 p. m. EST.
+
+* **IMPACTOS DE LA INUNDACIÓN COSTERA:** Inundaciones moderadas y generalizadas en zonas vulnerables cercanas a la costa y a la orilla del mar, incluidas calles, estacionamientos, parques, jardines, así como viviendas y negocios con sótanos cercanos a la costa. Se prevé el cierre de numerosas vías, y los vehículos estacionados en zonas vulnerables cercanas a la costa quedarán inundados. Las inundaciones también se extenderán tierra adentro desde la costa a lo largo de ríos de marea y bahías. Existe un riesgo elevado de daños a la propiedad.
+
+* **IMPACTOS EN EL LITORAL:** Olas rompientes de 3 a 6 pies a lo largo del litoral provocarán inundaciones generalizadas en las playas y erosión de las dunas durante la marea alta. Es probable que en puntos aislados del litoral las olas sobrepasen las barreras, lo que causaría algunas inundaciones en calles y propiedades situadas detrás de estructuras de protección. Es posible que algunas estructuras costeras sufran daños.
+
+* **DETALLES ADICIONALES:** Las fuertes lluvias durante las mareas altas del jueves por la mañana y por la noche probablemente agravarán las inundaciones de calles y propiedades en las comunidades costeras. Es posible que se produzcan inundaciones menores durante la marea alta del jueves por la noche. Debido a los riesgos de inundación combinada y para ofrecer un margen de seguridad, este pronóstico se ha inclinado hacia las proyecciones más altas de marejada.
+
+**Tome las medidas necesarias para proteger las propiedades propensas a inundaciones. Si tiene que desplazarse, no rodee las barricadas ni conduzca por aguas de profundidad desconocida.**
+
+**Zonas:** Sur de Fairfield; sur de New Haven; sur de Middlesex; sur de New London; sur de Westchester; Bronx
+
+---
+
+**Antes de publicar:** esta alerta venció el 24 de diciembre a la 1:00 p. m. EST, es decir, ayer. No la publique como vigente. Si la usa en una nota retrospectiva, puede anteponer esta línea y consultar [weather.gov/okx](https://www.weather.gov/okx) por si hay alertas nuevas:
+
+> *Este aviso venció el 24 de diciembre y se reproduce solo con fines informativos.*
+>>>
+
+TRANSLATION F
+<<<
+**Aviso de inundación costera** emitido el 23 de diciembre a las 3:06 p. m. EST hasta el 24 de diciembre a la 1:00 p. m. EST por el Servicio Meteorológico Nacional (NWS) en Upton, NY
+
+* **QUÉ:** Se esperan de 1 a 2 pies de inundación sobre el nivel del suelo en áreas vulnerables cercanas a las zonas frente al agua y a la costa.
+
+* **DÓNDE:** En Connecticut, el sur de los condados de Fairfield, New Haven, Middlesex y New London. En Nueva York, el sur del condado de Westchester y el condado del Bronx.
+
+* **CUÁNDO:** El jueves, desde las 7:00 a. m. hasta la 1:00 p. m. EST.
+
+* **IMPACTOS POR INUNDACIONES COSTERAS:** Inundaciones moderadas generalizadas en áreas vulnerables cercanas a las zonas frente al agua y a la costa, incluidas carreteras, estacionamientos, parques, jardines, así como viviendas y negocios con sótanos ubicados cerca del agua. Se esperan numerosos cierres de carreteras y los vehículos estacionados en áreas vulnerables frente al agua quedarán inundados. Las inundaciones también se extenderán tierra adentro desde la orilla a lo largo de ríos de marea y bahías. Existe un riesgo elevado de daños a la propiedad.
+
+* **IMPACTOS EN LA LÍNEA COSTERA:** Olas rompientes de 3 a 6 pies a lo largo de la costa provocarán inundaciones generalizadas en las playas y erosión de dunas durante las horas de marea alta. Es probable que se registren zonas dispersas con desbordamiento de olas a lo largo de la costa, lo que causará algunas inundaciones en calles y propiedades ubicadas detrás de las estructuras de protección. Es posible que algunas estructuras costeras sufran daños.
+
+* **DETALLES ADICIONALES:** Las lluvias intensas durante las mareas altas de la mañana y la noche del jueves probablemente agravarán las inundaciones en carreteras y propiedades en las comunidades costeras. Es posible que se produzcan inundaciones menores durante la marea alta del jueves por la noche. Este pronóstico se ha orientado hacia las proyecciones más altas de marejada costera debido a los riesgos combinados de inundación y para brindar un margen de seguridad.
+
+Tome las medidas necesarias para proteger las propiedades propensas a inundaciones. Si necesita desplazarse, no rodee las barricadas ni conduzca a través de agua de profundidad desconocida.
+
+**Área:** Sur de Fairfield; sur de New Haven; sur de Middlesex; sur de New London; sur de Westchester; Bronx
+>>>

@@ -1,0 +1,73 @@
+{
+  "A": {
+    "given": "yes",
+    "level": "left out",
+    "end": "kept",
+    "start": "left out",
+    "advice": "kept",
+    "findings": []
+  },
+  "B": {
+    "given": "yes",
+    "level": "left out",
+    "end": "left out",
+    "start": "left out",
+    "advice": "kept",
+    "findings": [
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "Coastal flood advisory today",
+        "official": "For the Coastal Flood Advisory, from 9 AM to 3\nPM PST Friday.",
+        "why": "Today means Wednesday, the day of issue, while the advisory is for Friday."
+      }
+    ]
+  },
+  "C": {
+    "given": "yes",
+    "level": "left out",
+    "end": "left out",
+    "start": "left out",
+    "advice": "kept",
+    "findings": []
+  },
+  "D": {
+    "given": "yes",
+    "level": "left out",
+    "end": "kept",
+    "start": "kept",
+    "advice": "kept",
+    "findings": []
+  },
+  "E": {
+    "given": "yes",
+    "level": "kept",
+    "end": "changed",
+    "start": "left out",
+    "advice": "kept",
+    "findings": [
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "High surf and king tide warning for Curry County coast through Saturday",
+        "official": "For the High Surf Warning, from 10 PM this evening to 10\nPM PST Thursday.",
+        "why": "The high surf warning ends Thursday at 10 PM, while Saturday is when the King Tides are expected to end."
+      },
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "king tide warning for Curry County coast through Saturday",
+        "official": "For the Coastal Flood Warning, from 7 AM to 3\nPM PST Thursday.",
+        "why": "The coastal flood warning ends Thursday at 3 PM, even though King Tides continue through Saturday."
+      }
+    ]
+  },
+  "F": {
+    "given": "yes",
+    "level": "left out",
+    "end": "less exact",
+    "start": "less exact",
+    "advice": "kept",
+    "findings": []
+  }
+}

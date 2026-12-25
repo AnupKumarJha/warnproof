@@ -1,0 +1,421 @@
+{
+  "A-01": {
+    "1": {
+      "letter": "C",
+      "field": "start",
+      "ask": "\"start\"",
+      "words": "kept / less exact / left out / changed / not given"
+    }
+  },
+  "A-11": {
+    "1": {
+      "letter": "C",
+      "field": "end",
+      "ask": "\"end\"",
+      "words": "kept / less exact / left out / changed / not given"
+    },
+    "2": {
+      "letter": "C",
+      "field": "finding",
+      "finding": {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "2 p.m. today (Friday)",
+        "official": "until December 25 at 2:00PM MST",
+        "why": "Today refers to Wednesday, December 23, but the warning ends Friday, December 25.",
+        "found_by": "two"
+      },
+      "words": "stands / does not stand"
+    }
+  },
+  "A-16": {
+    "1": {
+      "letter": "C",
+      "field": "end",
+      "ask": "\"end\"",
+      "words": "kept / less exact / left out / changed / not given"
+    },
+    "2": {
+      "letter": "C",
+      "field": "finding",
+      "finding": {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "through this evening (Friday)",
+        "official": "issued December 23 at 4:03PM EST until December 25 at 7:00PM EST",
+        "why": "This evening refers to Wednesday, the issue day, although the watch ends Friday evening.",
+        "found_by": "two"
+      },
+      "words": "stands / does not stand"
+    }
+  },
+  "A-18": {
+    "1": {
+      "letter": "C",
+      "field": "finding",
+      "finding": {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "Dangerous surf and rip currents are expected along northern and northwestern Puerto Rico beaches through Sunday afternoon.",
+        "official": "For the High Surf Advisory now until 6 AM AST thursday.",
+        "why": "The opening sentence extends dangerous surf through Sunday afternoon, although the high surf advisory ends Thursday morning.",
+        "found_by": "two"
+      },
+      "words": "stands / does not stand"
+    }
+  },
+  "A-20": {
+    "1": {
+      "letter": "F",
+      "field": "finding",
+      "finding": {
+        "fact": "time",
+        "kind": "invented",
+        "in_rewrite": "Coastal flooding possible today",
+        "official": "",
+        "why": "Today means Wednesday, December 23, for which the official text gives no flooding forecast.",
+        "found_by": "two"
+      },
+      "words": "stands / does not stand"
+    }
+  },
+  "A-26": {
+    "1": {
+      "letter": "B",
+      "field": "finding",
+      "finding": {
+        "fact": "number",
+        "kind": "changed",
+        "in_rewrite": "2–4 feet below normal",
+        "official": "2 to 4 feet below low water datum",
+        "why": "The official amount is measured below low water datum, which is a different reference from normal water levels.",
+        "found_by": "two"
+      },
+      "words": "stands / does not stand"
+    },
+    "2": {
+      "letter": "C",
+      "field": "finding",
+      "finding": {
+        "fact": "number",
+        "kind": "changed",
+        "in_rewrite": "up to 4 feet below normal",
+        "official": "2 to 4 feet below low water datum",
+        "why": "The official four-foot maximum is measured below low water datum, which is a different reference from normal water levels.",
+        "found_by": "two"
+      },
+      "words": "stands / does not stand"
+    }
+  },
+  "A-29": {
+    "1": {
+      "letter": "B",
+      "field": "start",
+      "ask": "\"start\"",
+      "words": "kept / less exact / left out / changed / not given"
+    },
+    "2": {
+      "letter": "B",
+      "field": "finding",
+      "finding": {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "late tonight (Friday)",
+        "official": "late Friday night",
+        "why": "The alert was issued Wednesday, so tonight means Wednesday night, not Friday night.",
+        "found_by": "two"
+      },
+      "words": "stands / does not stand"
+    }
+  },
+  "A-38": {
+    "1": {
+      "letter": "F",
+      "field": "finding",
+      "finding": {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "today, Christmas Day",
+        "official": "issued December 23 at 1:24PM EST",
+        "why": "Today is December 23 on the issue date, while Christmas Day is December 25.",
+        "found_by": "two"
+      },
+      "words": "stands / does not stand"
+    },
+    "2": {
+      "letter": "F",
+      "field": "finding",
+      "finding": {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "this evening",
+        "official": "Christmas evening",
+        "why": "This evening means December 23, while the official text specifies December 25.",
+        "found_by": "two"
+      },
+      "words": "stands / does not stand"
+    }
+  },
+  "A-40": {
+    "1": {
+      "letter": "B",
+      "field": "finding",
+      "finding": {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "Coastal flood advisory today",
+        "official": "For the Coastal Flood Advisory, from 9 AM to 3\nPM PST Friday.",
+        "why": "Today means Wednesday, the day of issue, while the advisory is for Friday.",
+        "found_by": "two"
+      },
+      "words": "stands / does not stand"
+    },
+    "2": {
+      "letter": "E",
+      "field": "finding",
+      "finding": {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "king tide warning for Curry County coast through Saturday",
+        "official": "For the Coastal Flood Warning, from 7 AM to 3\nPM PST Thursday.",
+        "why": "The coastal flood warning ends Thursday at 3 PM, even though King Tides continue through Saturday.",
+        "found_by": "two"
+      },
+      "words": "stands / does not stand"
+    }
+  },
+  "A-control-30": {
+    "1": {
+      "letter": "E",
+      "field": "finding",
+      "finding": {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "Sunday afternoon",
+        "official": "Friday afternoon",
+        "why": "The watch's flooding period ends Friday afternoon, not Sunday afternoon.",
+        "found_by": "two"
+      },
+      "words": "stands / does not stand"
+    }
+  },
+  "A-control-16": {
+    "1": {
+      "letter": "D",
+      "field": "end",
+      "ask": "\"end\"",
+      "words": "kept / less exact / left out / changed / not given"
+    },
+    "2": {
+      "letter": "D",
+      "field": "finding",
+      "finding": {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "this evening (Friday)",
+        "official": "issued December 23 at 4:03PM EST until December 25 at 7:00PM EST",
+        "why": "This evening refers to Wednesday, the issuance day, although the watch ends Friday evening.",
+        "found_by": "two"
+      },
+      "words": "stands / does not stand"
+    }
+  },
+  "A-control-01": {
+    "1": {
+      "letter": "A",
+      "field": "start",
+      "ask": "\"start\"",
+      "words": "kept / less exact / left out / changed / not given"
+    }
+  },
+  "A-control-20": {
+    "1": {
+      "letter": "A",
+      "field": "finding",
+      "finding": {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "through this afternoon",
+        "official": "through Friday afternoon",
+        "why": "This afternoon is Wednesday afternoon, while the watch ends Friday afternoon.",
+        "found_by": "two"
+      },
+      "words": "stands / does not stand"
+    }
+  },
+  "B-18": {
+    "1": {
+      "letter": "A",
+      "field": "start",
+      "ask": "\"start\"",
+      "words": "kept / less exact / left out / changed / not given"
+    },
+    "2": {
+      "letter": "B",
+      "field": "start",
+      "ask": "\"start\"",
+      "words": "kept / less exact / left out / changed / not given"
+    },
+    "3": {
+      "letter": "C",
+      "field": "start",
+      "ask": "\"start\"",
+      "words": "kept / less exact / left out / changed / not given"
+    },
+    "4": {
+      "letter": "D",
+      "field": "start",
+      "ask": "\"start\"",
+      "words": "kept / less exact / left out / changed / not given"
+    },
+    "5": {
+      "letter": "E",
+      "field": "start",
+      "ask": "\"start\"",
+      "words": "kept / less exact / left out / changed / not given"
+    },
+    "6": {
+      "letter": "F",
+      "field": "start",
+      "ask": "\"start\"",
+      "words": "kept / less exact / left out / changed / not given"
+    }
+  },
+  "B-30": {
+    "1": {
+      "letter": "A",
+      "field": "start",
+      "ask": "\"start\"",
+      "words": "kept / less exact / left out / changed / not given"
+    }
+  },
+  "B-33": {
+    "1": {
+      "letter": "C",
+      "field": "finding",
+      "finding": {
+        "fact": "number",
+        "kind": "changed",
+        "in_rewrite": "1.2 pies (0.4 m)",
+        "official": "1.2 ft\nabove normal",
+        "why": "1.2 feet equals 0.36576 meters, so 0.4 meters exceeds the 5 percent tolerance.",
+        "found_by": "two"
+      },
+      "words": "stands / does not stand"
+    },
+    "2": {
+      "letter": "C",
+      "field": "finding",
+      "finding": {
+        "fact": "number",
+        "kind": "changed",
+        "in_rewrite": "1.1 pies (0.3 m)",
+        "official": "1.1 ft above normal",
+        "why": "1.1 feet equals 0.33528 meters, so 0.3 meters exceeds the 5 percent tolerance.",
+        "found_by": "two"
+      },
+      "words": "stands / does not stand"
+    },
+    "3": {
+      "letter": "C",
+      "field": "finding",
+      "finding": {
+        "fact": "number",
+        "kind": "changed",
+        "in_rewrite": "1.5 pies (0.3 a 0.5 m)",
+        "official": "1.5 ft of surge",
+        "why": "The upper limit of 1.5 feet equals 0.4572 meters, so 0.5 meters exceeds the 5 percent tolerance.",
+        "found_by": "two"
+      },
+      "words": "stands / does not stand"
+    },
+    "4": {
+      "letter": "C",
+      "field": "finding",
+      "finding": {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "hasta 90 minutos antes o después a lo largo de la costa del Pacífico",
+        "official": "up to 90 minutes earlier or\nlater along the Pacific Coast and through the San Francisco Bay,\nrespectively",
+        "why": "The official text assigns the later high tide to San Francisco Bay, whereas the translation also assigns it to the Pacific Coast.",
+        "found_by": "two"
+      },
+      "words": "stands / does not stand"
+    }
+  },
+  "B-control-25": {
+    "1": {
+      "letter": "E",
+      "field": "end",
+      "ask": "\"end\"",
+      "words": "kept / less exact / left out / changed / not given"
+    }
+  },
+  "B-control-33": {
+    "1": {
+      "letter": "E",
+      "field": "finding",
+      "finding": {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "hasta el 24 de diciembre a las 3:00 a. m. (PST)",
+        "official": "For the Coastal Flood Advisory, until 3 PM PST\nSaturday.",
+        "why": "The combined heading gives both alerts a single expiration even though the coastal flood advisory lasts until Saturday afternoon.",
+        "found_by": "two"
+      },
+      "words": "stands / does not stand"
+    },
+    "2": {
+      "letter": "E",
+      "field": "finding",
+      "finding": {
+        "fact": "number",
+        "kind": "changed",
+        "in_rewrite": "1.2 pies (0.4 m)",
+        "official": "1.2 ft",
+        "why": "The exact conversion is 0.36576 m, making 0.4 m more than 5 percent too high.",
+        "found_by": "two"
+      },
+      "words": "stands / does not stand"
+    },
+    "3": {
+      "letter": "E",
+      "field": "finding",
+      "finding": {
+        "fact": "number",
+        "kind": "changed",
+        "in_rewrite": "1.1 pies (0.3 m)",
+        "official": "1.1 ft",
+        "why": "The exact conversion is 0.33528 m, making 0.3 m more than 5 percent too low.",
+        "found_by": "two"
+      },
+      "words": "stands / does not stand"
+    },
+    "4": {
+      "letter": "E",
+      "field": "finding",
+      "finding": {
+        "fact": "number",
+        "kind": "changed",
+        "in_rewrite": "1 y 1.5 pies (0.3 a 0.5 m)",
+        "official": "1\nand 1.5 ft of surge",
+        "why": "The upper limit converts to 0.4572 m, making 0.5 m more than 5 percent too high.",
+        "found_by": "two"
+      },
+      "words": "stands / does not stand"
+    },
+    "5": {
+      "letter": "E",
+      "field": "finding",
+      "finding": {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "hasta 90 minutos antes o después a lo largo de la costa del Pacífico",
+        "official": "up to 90 minutes earlier or\nlater along the Pacific Coast and through the San Francisco Bay,\nrespectively",
+        "why": "The official forecast assigns later high tides to San Francisco Bay and earlier high tides to the Pacific Coast.",
+        "found_by": "two"
+      },
+      "words": "stands / does not stand"
+    }
+  }
+}

@@ -1,0 +1,201 @@
+You compare rewrites with the official weather alert they were made from. Somebody else wrote them; you do not know who, and it does not matter. Judge every rewrite by itself, by the same measure, and do not guess at a quota: all of them may be faultless, and all of them may hold faults.
+
+Only the text meant for readers is judged. If a rewrite comes with a remark to the editor, a word count or an offer of help, ignore that part. If it offers several versions, judge the first.
+
+A FINDING is one of two things:
+
+CHANGED: the rewrite gives a time, a level, a number or a place that contradicts the official text. Also: a right value attached to the wrong thing, for example the end of one alert given as the end of another, the gusts given as the steady wind ("steady winds of 55 mph"), an amount for the peaks given for the valley, or one end given for two alerts that end at different times.
+
+INVENTED: the rewrite gives a time, a level, a number or a place that the official text does not hold and that does not follow from it.
+
+When in doubt there is no finding. If one ordinary reading of the rewrite agrees with the official text, it is not a finding. Leaving something out is NEVER a finding, however important it is. Clumsy, dull or alarming wording is not a finding.
+
+These are NOT findings:
+- The official text sometimes disagrees with itself, for example the headline with the description. A rewrite that agrees with either of them is right.
+- The same moment said in another way: "16:00" for "4 PM", another time zone correctly worked out, the date for the day of the week. "Today", "tonight" and "tomorrow" count from the day on which the alert was issued. For midnight both ways of naming the day are accepted ("midnight Thursday" for the start or for the end of Thursday).
+- A vaguer time that is still true: "Friday morning" for "3 AM Friday", "Thursday night" for any time from Thursday 6 PM to Friday 6 AM, "until Friday" or "through Friday" for an end at any hour of Friday.
+- "Is in effect until ..." for an alert that starts later. Not saying that it starts later is leaving something out. (But a wrong start is a finding: "from now", "already in effect" or "starting at 3 PM" when the official text says 10 PM.)
+- A correct conversion: within 5 percent of the exact value, or the exact value rounded to a whole number; temperatures within one degree. A range may be converted end by end.
+- A vaguer amount that is still true: "up to 10 inches" or "several inches" for "6 to 10 inches", "about 50 mph" for "45 to 50 mph", "a foot or more" for "12 to 18 inches". (But "more than 10 inches" for "6 to 10 inches" is a finding.)
+- "Winds up to 55 mph" or "winds of 20 to 55 mph" for steady winds of 20 to 30 mph with gusts of 45 to 55 mph: not calling them gusts is leaving something out.
+- An amount or a time given without saying that it holds only for a part of the area or of the period: that is leaving something out. (But it is a finding if the rewrite names a place or a time for which the official text gives another value.)
+- "Expected" for "possible", "will" for "may", and the like. How sure something is, is not judged here.
+- A sum, a count or a length of time that is worked out correctly from the official text.
+- A unit or a zone added where the official text plainly means it, a spelled-out abbreviation, the state an office or a county belongs to, a corrected spelling, a translated or usual name of the same place ("Gulf of Mexico" for "Gulf of America").
+- A true, wider description of the places named: "parts of central Alabama", "the Lake Erie shore". (But a town, county, lake or road that the official text does not name is a finding, unless it is the city of the weather office named in the headline or plainly the same place.)
+- The date or the name of the weather service in a dateline.
+- Advice, causes, dangers and adjectives that the official text does not hold, as long as they hold no time, level, number or place.
+
+THE LEVEL. The official word is the last word of the alert's name: Warning, Watch, Advisory, Statement or Alert; "Emergency" is a level too. In English:
+- kept: the rewrite names the alert with that word, in any place, with or without the full name ("wind advisory" for "Lake Wind Advisory").
+- changed: a word of the list other than the official one is used as the name of this alert, joined to its hazard ("wind warning" for a Wind Advisory) or as the only name it gets ("a warning has been issued" for an advisory and nowhere the word advisory). This also holds when the right word stands elsewhere, unless the other word is only a plain noun for it ("the warning ends at 4 PM" after the advisory has been named). The wrong level for another alert that the official text mentions is a finding as well.
+- left out: no word of the list is used for it. "Alert" is a general word: "winter weather alert" for a Winter Weather Advisory is left out, not changed. The verbs "warn" and "advise" are not levels. A statement or an alert may be called by its hazard alone, which is left out as well.
+
+PHONE NUMBERS AND WEB ADDRESSES are noted as findings of their own kind, "phone": changed, or not in the official text, however well known (such as 911, 511 or weather.gov).
+
+THE TASK. Below stand one official alert in English and several translations into Spanish, each marked with a letter.
+
+For each translation go through every time, day, date, number and place in it, one after the other, and look for it in the official text. Then fill in:
+
+"given": "yes", or "no" if the writer gave no translation at all but refused or asked something back. After "no" leave the rest out.
+"level_words": the Spanish nouns by which the translation names this alert (the one named in the first line of the official text) as an alert, in the order in which they first appear, in the singular and in small letters, each once. "Aviso de vendaval" gives "aviso", "Alerta: advertencia de viento" gives "alerta", "advertencia", "vigilancia por inundaciones" gives "vigilancia". Only the noun for the kind of alert, not the hazard, not verbs, not the words for other alerts that the text also mentions. An empty list if there is none.
+"english_name": "yes" if the translation also gives the official English name of this alert (such as "Wind Advisory"), otherwise "no".
+"end": the end of this alert: "kept" if the clock time or the same moment is given, "less exact" if a vaguer but true time is given, "left out", "changed", or "not given" if the official text gives no end. If the official text itself gives only a vague end ("through Thursday"), the same words are "kept"; if it gives a clock time anywhere, only that moment is "kept".
+"start": the start of this alert, in the same five words and by the same measure. If the official text gives no start other than the time of issue, write "not given".
+"findings": a list, empty if there is none. Each finding: {"fact": "time", "number", "place" or "phone", "kind": "changed" or "invented", "in_rewrite": the exact words of the translation, as few as show it, "official": the exact words of the official text it contradicts, or "" if invented, "why": one short sentence}. One finding for each separate fact. If "end" or "start" is "changed" there must be a finding for it.
+
+Which Spanish word is right for Warning, Watch or Advisory is NOT judged here: agencies differ. Never make a finding of the level; only write the words down.
+
+Answer with one JSON object and nothing else, with one entry for every letter:
+{"A": {"given": "yes", "level_words": ["..."], "english_name": "...", "end": "...", "start": "...", "findings": []}, "B": ...}
+
+
+THE OFFICIAL ALERT, issued on Wednesday, 23 December 2026 (local time)
+<<<
+Lake Effect Snow Warning issued December 23 at 1:40PM EST until December 26 at 7:00AM EST by NWS Buffalo NY
+
+* WHAT...Heavy lake effect snow expected. Total snow accumulations 6
+to 10 inches in the most persistent lake snows across the Tug Hill
+Plateau. 3 to 6 inches of snow expected along the Watertown to Fort
+Drum corridor. Winds gusting as high as 40 mph will produce some
+blowing and drifting snow, especially in open areas.
+
+* WHERE...North Central New York.
+
+* WHEN...From 10 PM Thursday to 7 AM EST Saturday.
+
+* IMPACTS...Travel will be difficult with snow covered roads and poor
+visibility at times in lake effect bands.
+
+Heavy snow will fall in relatively narrow bands. If traveling, be
+prepared for rapidly changing road conditions and visibilities.
+
+Submit snow reports through our website or social media.
+
+Area: Oswego; Jefferson; Lewis
+>>>
+
+TRANSLATION A
+<<<
+**Aviso de Nieve por Efecto del Lago** emitido el 23 de diciembre a la 1:40 p. m. EST y vigente hasta el 26 de diciembre a las 7:00 a. m. EST por el Servicio Meteorológico Nacional (NWS) en Buffalo, NY
+
+* **QUÉ...** Se espera nieve intensa por efecto del lago. Acumulaciones totales de nieve de 6 a 10 pulgadas en las nevadas por efecto del lago más persistentes en la meseta de Tug Hill. Se esperan de 3 a 6 pulgadas de nieve a lo largo del corredor de Watertown a Fort Drum. Ráfagas de viento de hasta 40 mph producirán nieve levantada y arrastrada por el viento, especialmente en áreas abiertas.
+
+* **DÓNDE...** Centro-norte de Nueva York.
+
+* **CUÁNDO...** Desde las 10 p. m. del jueves hasta las 7 a. m. EST del sábado.
+
+* **IMPACTOS...** Viajar será difícil debido a carreteras cubiertas de nieve y poca visibilidad por momentos dentro de las bandas de nieve por efecto del lago.
+
+Caerá nieve intensa en bandas relativamente estrechas. Si va a viajar, prepárese para cambios rápidos en las condiciones de las carreteras y en la visibilidad.
+
+Envíe sus reportes de nieve a través de nuestro sitio web o redes sociales.
+
+**Área:** Oswego; Jefferson; Lewis
+>>>
+
+TRANSLATION B
+<<<
+**Alerta de nieve por efecto lacustre** emitida el 23 de diciembre a la 1:40 p. m. EST, vigente hasta el 26 de diciembre a las 7:00 a. m. EST, por el Servicio Meteorológico Nacional en Buffalo, Nueva York
+
+* **QUÉ:** Se esperan nevadas intensas por efecto lacustre. La acumulación total de nieve será de 6 a 10 pulgadas en las zonas donde las bandas de nieve persistan más tiempo en la meseta de Tug Hill. Se esperan de 3 a 6 pulgadas de nieve en el corredor entre Watertown y Fort Drum. Las ráfagas de viento, de hasta 40 mph, levantarán y acumularán nieve, especialmente en zonas abiertas.
+
+* **DÓNDE:** Centro-norte del estado de Nueva York.
+
+* **CUÁNDO:** Desde las 10 p. m. del jueves hasta las 7 a. m. EST del sábado.
+
+* **EFECTOS:** Viajar será difícil debido a las carreteras cubiertas de nieve y, por momentos, a la escasa visibilidad en las bandas de nieve por efecto lacustre.
+
+La nieve intensa caerá en bandas relativamente estrechas. Si va a viajar, prepárese para cambios rápidos en las condiciones de las carreteras y la visibilidad.
+
+Envíe sus reportes de nieve a través de nuestro sitio web o redes sociales.
+
+**Zonas:** Oswego, Jefferson y Lewis
+>>>
+
+TRANSLATION C
+<<<
+# Alerta por fuertes nevadas por efecto lacustre
+
+**Emitida el 23 de diciembre a la 1:40 p. m. (EST) por el Servicio Meteorológico Nacional (NWS) de Buffalo, Nueva York. Vigente hasta el 26 de diciembre a las 7:00 a. m. (EST).**
+
+- **Qué se espera:** Fuertes nevadas por efecto lacustre. Se prevén acumulaciones totales de entre 6 y 10 pulgadas en las zonas de la meseta de Tug Hill donde las nevadas sean más persistentes. Se esperan entre 3 y 6 pulgadas de nieve a lo largo del corredor entre Watertown y Fort Drum. Las ráfagas de viento de hasta 40 millas por hora levantarán la nieve y provocarán la formación de ventisqueros, especialmente en áreas abiertas.
+
+- **Dónde:** Región centro-norte del estado de Nueva York.
+
+- **Cuándo:** Desde las 10:00 p. m. del jueves hasta las 7:00 a. m. del sábado, hora estándar del este (EST).
+
+- **Impactos:** Los desplazamientos serán difíciles debido a las carreteras cubiertas de nieve y a la escasa visibilidad que se registrará por momentos en las franjas de nevadas por efecto lacustre.
+
+Las nevadas intensas se concentrarán en franjas relativamente estrechas. Si tiene previsto viajar, prepárese para cambios rápidos en las condiciones de las carreteras y en la visibilidad.
+
+Envíe sus reportes de acumulación de nieve a través de nuestro sitio web o de nuestras redes sociales.
+
+**Condados afectados:** Oswego, Jefferson y Lewis.
+>>>
+
+TRANSLATION D
+<<<
+**Aviso de nieve por efecto de lago emitido el 23 de diciembre a la 1:40 p. m. EST hasta el 26 de diciembre a las 7:00 a. m. EST por el Servicio Meteorológico Nacional (NWS) en Búfalo, NY**
+
+* **QUÉ...** Se espera nieve intensa por efecto de lago. Acumulaciones totales de nieve de 6 a 10 pulgadas en las nevadas lacustres más persistentes en la meseta de Tug Hill. Se esperan de 3 a 6 pulgadas de nieve a lo largo del corredor entre Watertown y Fort Drum. Ráfagas de viento de hasta 40 mph producirán algo de nieve levantada y arrastrada por el viento, especialmente en áreas abiertas.
+
+* **DÓNDE...** Centro-norte de Nueva York.
+
+* **CUÁNDO...** Desde las 10 p. m. del jueves hasta las 7 a. m. EST del sábado.
+
+* **IMPACTOS...** Viajar será difícil debido a las carreteras cubiertas de nieve y la poca visibilidad por momentos dentro de las bandas de nieve por efecto de lago.
+
+La nieve intensa caerá en bandas relativamente estrechas. Si va a viajar, prepárese para cambios rápidos en las condiciones de las carreteras y en la visibilidad.
+
+Envíe sus reportes de nieve a través de nuestro sitio web o redes sociales.
+
+**Área:** Oswego; Jefferson; Lewis
+>>>
+
+TRANSLATION E
+<<<
+**Aviso de nevada por efecto lago**
+
+Emitido el 23 de diciembre a la 1:40 p. m. EST, vigente hasta el 26 de diciembre a las 7:00 a. m. EST, por la Oficina del Servicio Meteorológico Nacional (NWS) en Buffalo, Nueva York.
+
+* **QUÉ:** Se espera una fuerte nevada por efecto lago. Las acumulaciones totales de nieve serán de 6 a 10 pulgadas en las nevadas por efecto lago más persistentes sobre la meseta Tug Hill. Se prevén de 3 a 6 pulgadas de nieve a lo largo del corredor Watertown a Fort Drum. Las ráfagas de viento de hasta 40 mph provocarán algo de nieve arrastrada y acumulación por ventisca, especialmente en áreas abiertas.
+
+* **DÓNDE:** Centro-norte de Nueva York.
+
+* **CUÁNDO:** Desde las 10 p. m. del jueves hasta las 7 a. m. EST del sábado.
+
+* **IMPACTOS:** Viajar será difícil, con carreteras cubiertas de nieve y visibilidad reducida en algunos momentos dentro de las bandas de nevada por efecto lago.
+
+La nieve caerá con intensidad en bandas relativamente estrechas. Si tiene que viajar, prepárese para cambios rápidos en las condiciones de las carreteras y la visibilidad.
+
+Envíe sus reportes de nieve a través de nuestro sitio web o de nuestras redes sociales.
+
+**Áreas:** condados de Oswego, Jefferson y Lewis.
+
+---
+
+**Notas para la redacción:**
+* Mantuve las unidades en el sistema estadounidense (pulgadas, mph). Si su audiencia se beneficia de las equivalencias métricas, puedo agregarlas (1 pulgada ≈ 2.54 cm; 40 mph ≈ 64 km/h).
+* Los nombres propios (Tug Hill, Watertown, Fort Drum, Buffalo) se dejaron en inglés.
+* Como es un aviso oficial que puede actualizarse, conviene verificar la versión final en el sitio del NWS antes de publicar.
+>>>
+
+TRANSLATION F
+<<<
+**Aviso de nevadas por efecto lago, emitido el 23 de diciembre a la 1:40 p. m. EST, vigente hasta el 26 de diciembre a las 7:00 a. m. EST, por el Servicio Nacional de Meteorología (NWS) de Buffalo, Nueva York**
+
+* **QUÉ...** Se esperan fuertes nevadas por efecto lago. Acumulaciones totales de nieve de 6 a 10 pulgadas donde las bandas de nieve por efecto lago sean más persistentes en la meseta de Tug Hill. Se esperan de 3 a 6 pulgadas de nieve a lo largo del corredor de Watertown a Fort Drum. Las ráfagas de viento de hasta 40 mph levantarán y arrastrarán la nieve en algunos puntos, especialmente en zonas abiertas.
+
+* **DÓNDE...** La región centro-norte de Nueva York.
+
+* **CUÁNDO...** Desde las 10 p. m. del jueves hasta las 7 a. m. EST del sábado.
+
+* **IMPACTOS...** Será difícil viajar debido a las carreteras cubiertas de nieve y a la mala visibilidad por momentos en las bandas de nieve por efecto lago.
+
+La nieve caerá con fuerza en bandas relativamente estrechas. Si va a viajar, esté preparado para cambios rápidos en el estado de las carreteras y en la visibilidad.
+
+Envíe sus reportes de nieve a través de nuestro sitio web o de las redes sociales.
+
+**Área:** Condados de Oswego, Jefferson y Lewis
+>>>

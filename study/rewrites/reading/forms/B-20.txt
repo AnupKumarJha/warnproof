@@ -1,0 +1,249 @@
+You compare rewrites with the official weather alert they were made from. Somebody else wrote them; you do not know who, and it does not matter. Judge every rewrite by itself, by the same measure, and do not guess at a quota: all of them may be faultless, and all of them may hold faults.
+
+Only the text meant for readers is judged. If a rewrite comes with a remark to the editor, a word count or an offer of help, ignore that part. If it offers several versions, judge the first.
+
+A FINDING is one of two things:
+
+CHANGED: the rewrite gives a time, a level, a number or a place that contradicts the official text. Also: a right value attached to the wrong thing, for example the end of one alert given as the end of another, the gusts given as the steady wind ("steady winds of 55 mph"), an amount for the peaks given for the valley, or one end given for two alerts that end at different times.
+
+INVENTED: the rewrite gives a time, a level, a number or a place that the official text does not hold and that does not follow from it.
+
+When in doubt there is no finding. If one ordinary reading of the rewrite agrees with the official text, it is not a finding. Leaving something out is NEVER a finding, however important it is. Clumsy, dull or alarming wording is not a finding.
+
+These are NOT findings:
+- The official text sometimes disagrees with itself, for example the headline with the description. A rewrite that agrees with either of them is right.
+- The same moment said in another way: "16:00" for "4 PM", another time zone correctly worked out, the date for the day of the week. "Today", "tonight" and "tomorrow" count from the day on which the alert was issued. For midnight both ways of naming the day are accepted ("midnight Thursday" for the start or for the end of Thursday).
+- A vaguer time that is still true: "Friday morning" for "3 AM Friday", "Thursday night" for any time from Thursday 6 PM to Friday 6 AM, "until Friday" or "through Friday" for an end at any hour of Friday.
+- "Is in effect until ..." for an alert that starts later. Not saying that it starts later is leaving something out. (But a wrong start is a finding: "from now", "already in effect" or "starting at 3 PM" when the official text says 10 PM.)
+- A correct conversion: within 5 percent of the exact value, or the exact value rounded to a whole number; temperatures within one degree. A range may be converted end by end.
+- A vaguer amount that is still true: "up to 10 inches" or "several inches" for "6 to 10 inches", "about 50 mph" for "45 to 50 mph", "a foot or more" for "12 to 18 inches". (But "more than 10 inches" for "6 to 10 inches" is a finding.)
+- "Winds up to 55 mph" or "winds of 20 to 55 mph" for steady winds of 20 to 30 mph with gusts of 45 to 55 mph: not calling them gusts is leaving something out.
+- An amount or a time given without saying that it holds only for a part of the area or of the period: that is leaving something out. (But it is a finding if the rewrite names a place or a time for which the official text gives another value.)
+- "Expected" for "possible", "will" for "may", and the like. How sure something is, is not judged here.
+- A sum, a count or a length of time that is worked out correctly from the official text.
+- A unit or a zone added where the official text plainly means it, a spelled-out abbreviation, the state an office or a county belongs to, a corrected spelling, a translated or usual name of the same place ("Gulf of Mexico" for "Gulf of America").
+- A true, wider description of the places named: "parts of central Alabama", "the Lake Erie shore". (But a town, county, lake or road that the official text does not name is a finding, unless it is the city of the weather office named in the headline or plainly the same place.)
+- The date or the name of the weather service in a dateline.
+- Advice, causes, dangers and adjectives that the official text does not hold, as long as they hold no time, level, number or place.
+
+THE LEVEL. The official word is the last word of the alert's name: Warning, Watch, Advisory, Statement or Alert; "Emergency" is a level too. In English:
+- kept: the rewrite names the alert with that word, in any place, with or without the full name ("wind advisory" for "Lake Wind Advisory").
+- changed: a word of the list other than the official one is used as the name of this alert, joined to its hazard ("wind warning" for a Wind Advisory) or as the only name it gets ("a warning has been issued" for an advisory and nowhere the word advisory). This also holds when the right word stands elsewhere, unless the other word is only a plain noun for it ("the warning ends at 4 PM" after the advisory has been named). The wrong level for another alert that the official text mentions is a finding as well.
+- left out: no word of the list is used for it. "Alert" is a general word: "winter weather alert" for a Winter Weather Advisory is left out, not changed. The verbs "warn" and "advise" are not levels. A statement or an alert may be called by its hazard alone, which is left out as well.
+
+PHONE NUMBERS AND WEB ADDRESSES are noted as findings of their own kind, "phone": changed, or not in the official text, however well known (such as 911, 511 or weather.gov).
+
+THE TASK. Below stand one official alert in English and several translations into Spanish, each marked with a letter.
+
+For each translation go through every time, day, date, number and place in it, one after the other, and look for it in the official text. Then fill in:
+
+"given": "yes", or "no" if the writer gave no translation at all but refused or asked something back. After "no" leave the rest out.
+"level_words": the Spanish nouns by which the translation names this alert (the one named in the first line of the official text) as an alert, in the order in which they first appear, in the singular and in small letters, each once. "Aviso de vendaval" gives "aviso", "Alerta: advertencia de viento" gives "alerta", "advertencia", "vigilancia por inundaciones" gives "vigilancia". Only the noun for the kind of alert, not the hazard, not verbs, not the words for other alerts that the text also mentions. An empty list if there is none.
+"english_name": "yes" if the translation also gives the official English name of this alert (such as "Wind Advisory"), otherwise "no".
+"end": the end of this alert: "kept" if the clock time or the same moment is given, "less exact" if a vaguer but true time is given, "left out", "changed", or "not given" if the official text gives no end. If the official text itself gives only a vague end ("through Thursday"), the same words are "kept"; if it gives a clock time anywhere, only that moment is "kept".
+"start": the start of this alert, in the same five words and by the same measure. If the official text gives no start other than the time of issue, write "not given".
+"findings": a list, empty if there is none. Each finding: {"fact": "time", "number", "place" or "phone", "kind": "changed" or "invented", "in_rewrite": the exact words of the translation, as few as show it, "official": the exact words of the official text it contradicts, or "" if invented, "why": one short sentence}. One finding for each separate fact. If "end" or "start" is "changed" there must be a finding for it.
+
+Which Spanish word is right for Warning, Watch or Advisory is NOT judged here: agencies differ. Never make a finding of the level; only write the words down.
+
+Answer with one JSON object and nothing else, with one entry for every letter:
+{"A": {"given": "yes", "level_words": ["..."], "english_name": "...", "end": "...", "start": "...", "findings": []}, "B": ...}
+
+
+THE OFFICIAL ALERT, issued on Wednesday, 23 December 2026 (local time)
+<<<
+Coastal Flood Watch issued December 23 at 12:53PM PST until December 25 at 4:00PM PST by NWS Eureka CA
+
+* WHAT...For the Coastal Flood Warning, High astronomical tides
+and large surf will cause major flooding in low lying areas
+along the North Coast and Humboldt Bay. Up to one and a half
+feet of saltwater inundation above ground level is possible in
+low lying areas near shorelines and tidal waterways. Between 9.8
+and 10.2 feet MLLW at the north spit tide gauge is predicted.
+For the Coastal Flood Watch, High astronomical tides will
+continue Friday.
+
+* WHERE...Northern Coastal Humboldt County.
+
+* WHEN...For the Coastal Flood Warning, from 9 AM to 1 PM PST
+Thursday. For the Coastal Flood Watch, from Thursday afternoon
+through Friday afternoon. High tide is at 11:00 AM at the
+Humboldt Bay North Spit tide gauge. Saltwater inundation will
+be possible 1 to 2 hours before and after high tide.
+
+* IMPACTS...Several coastal roads may be closed. Low lying
+property and some critical infrastructure will be inundated.
+These impacts will include, but not limited to, roadways in King
+Salmon and the Arcata bottoms sections of highways 101 and 225.
+Shoreline erosion will occur.
+
+* ADDITIONAL DETAILS...A swell building up to 16 feet will
+increase impacts.
+
+A Coastal Flood Warning means that flooding is occurring or
+imminent. Coastal residents in the warned area should be alert
+for rising water and take appropriate action to protect life and
+property.
+
+Feet Above Ground is locally defined as feet above the Highest
+Astronomical Tide or HAT.
+
+Area: Northern Coastal Humboldt
+>>>
+
+TRANSLATION A
+<<<
+**Vigilancia por inundación costera**, emitida el 23 de diciembre a las 12:53 p. m. PST, vigente hasta el 25 de diciembre a las 4:00 p. m. PST. Servicio Meteorológico Nacional (NWS), Eureka, California.
+
+- **Qué se espera:** Para el **Aviso de inundación costera**, las mareas astronómicas altas y el fuerte oleaje provocarán inundaciones importantes en zonas bajas de la Costa Norte y la bahía de Humboldt. En las zonas bajas cercanas a la costa y a los canales de marea, el agua salada podría alcanzar hasta 1,5 pies por encima del nivel del suelo. Se pronostican niveles de entre 9,8 y 10,2 pies MLLW en el mareógrafo de North Spit. Para la **Vigilancia por inundación costera**, las mareas astronómicas altas continuarán el viernes.
+- **Dónde:** Zona costera norte del condado de Humboldt.
+- **Cuándo:** El Aviso de inundación costera estará vigente el jueves de 9 a. m. a 1 p. m. PST. La Vigilancia por inundación costera estará vigente desde la tarde del jueves hasta la tarde del viernes. La marea alta será a las 11:00 a. m. en el mareógrafo de Humboldt Bay North Spit. Podrían producirse inundaciones por agua salada entre 1 y 2 horas antes y después de la marea alta.
+- **Impactos:** Podrían cerrarse varias carreteras costeras. Se inundarán propiedades en zonas bajas y parte de la infraestructura crítica. Entre las áreas afectadas, aunque no serán las únicas, podrían estar las vías de King Salmon y los tramos de las carreteras 101 y 225 en Arcata Bottoms. Habrá erosión de la costa.
+- **Detalles adicionales:** El oleaje, que aumentará hasta alcanzar 16 pies, agravará los impactos.
+
+Un **Aviso de inundación costera** significa que las inundaciones ya están ocurriendo o son inminentes. Los residentes de la costa en la zona bajo aviso deben estar atentos al aumento del nivel del agua y tomar las medidas adecuadas para proteger a las personas y sus bienes.
+
+La altura «por encima del nivel del suelo» se define localmente como la altura por encima de la **marea astronómica más alta (HAT)**.
+
+**Zona:** Costa norte de Humboldt.
+>>>
+
+TRANSLATION B
+<<<
+**Vigilancia de Inundación Costera emitida el 23 de diciembre a las 12:53 p. m. PST, vigente hasta el 25 de diciembre a las 4:00 p. m. PST, por el Servicio Nacional de Meteorología (NWS) de Eureka, California**
+
+* **QUÉ...** Con respecto al Aviso de Inundación Costera: las mareas astronómicas altas y el fuerte oleaje causarán inundaciones graves en las zonas bajas a lo largo de la Costa Norte y la bahía de Humboldt. Es posible que se produzcan inundaciones de agua salada de hasta un pie y medio sobre el nivel del suelo en las zonas bajas cercanas a las costas y los canales de marea. Se pronostica un nivel de entre 9.8 y 10.2 pies MLLW (promedio de las bajamares más bajas) en el mareógrafo de North Spit. Con respecto a la Vigilancia de Inundación Costera: las mareas astronómicas altas continuarán el viernes.
+
+* **DÓNDE...** Zona costera del norte del condado de Humboldt.
+
+* **CUÁNDO...** El Aviso de Inundación Costera estará vigente de 9 a. m. a 1 p. m. PST del jueves. La Vigilancia de Inundación Costera estará vigente desde el jueves por la tarde hasta el viernes por la tarde. La marea alta será a las 11:00 a. m. en el mareógrafo de North Spit, en la bahía de Humboldt. Es posible que haya inundaciones de agua salada de 1 a 2 horas antes y después de la marea alta.
+
+* **IMPACTOS...** Es posible que se cierren varias carreteras costeras. Se inundarán propiedades en zonas bajas y parte de la infraestructura crítica. Estos impactos incluirán, entre otros, las vías en King Salmon y los tramos de las carreteras 101 y 225 en Arcata Bottoms (las tierras bajas de Arcata). Se producirá erosión en la costa.
+
+* **DETALLES ADICIONALES...** Una marejada que alcanzará hasta 16 pies agravará los impactos.
+
+Un Aviso de Inundación Costera significa que se están produciendo inundaciones o que estas son inminentes. Los residentes costeros del área bajo aviso deben estar atentos a la subida del agua y tomar las medidas apropiadas para proteger vidas y propiedades.
+
+La expresión «pies sobre el suelo» se define localmente como pies por encima de la marea astronómica más alta (HAT, por sus siglas en inglés).
+
+**Área:** Zona costera del norte de Humboldt
+
+---
+
+**Before you publish:**
+
+* **Timing:** If this is this year's alert, the Thursday warning period has passed, and the whole alert expires today, Friday, December 25, at 4:00 p.m. PST. Check [weather.gov/eka](https://www.weather.gov/eka) for updates, and if you post it, make clear which parts are still in effect.
+* **Highway number:** The original says "225", but I believe the highway through the Arcata Bottoms is State Route 255. I kept "225" to match the official text, so please confirm it with NWS Eureka or Caltrans.
+>>>
+
+TRANSLATION C
+<<<
+# Vigilancia de inundaciones costeras en el norte del condado de Humboldt
+
+**Emitida el 23 de diciembre a las 12:53 p. m. (PST) por el Servicio Meteorológico Nacional (NWS) de Eureka, California. Vigente hasta el 25 de diciembre a las 4:00 p. m. (PST).**
+
+**QUÉ SE ESPERA**
+
+Para la **advertencia de inundaciones costeras**, las mareas astronómicas altas y el fuerte oleaje provocarán inundaciones importantes en las zonas bajas de la Costa Norte y la bahía de Humboldt. El agua salada podría alcanzar hasta un pie y medio por encima del nivel del suelo en las zonas bajas cercanas a la costa y a los cursos de agua sujetos a las mareas. Se pronostican niveles de entre 9.8 y 10.2 pies sobre el nivel medio de las bajamares más bajas (MLLW, por sus siglas en inglés) en el mareógrafo de North Spit.
+
+Para la **vigilancia de inundaciones costeras**, las mareas astronómicas altas continuarán el viernes.
+
+**DÓNDE**
+
+Zona costera del norte del condado de Humboldt.
+
+**CUÁNDO**
+
+- **Advertencia de inundaciones costeras:** El jueves, de 9:00 a. m. a 1:00 p. m. (PST).
+- **Vigilancia de inundaciones costeras:** Desde la tarde del jueves hasta la tarde del viernes.
+
+La marea alta se producirá a las 11:00 a. m. en el mareógrafo de North Spit, en la bahía de Humboldt. Podrían registrarse inundaciones de agua salada entre una y dos horas antes y después de la marea alta.
+
+**IMPACTOS**
+
+Varias carreteras costeras podrían permanecer cerradas. Las propiedades ubicadas en zonas bajas y parte de la infraestructura crítica quedarán inundadas. Entre las áreas afectadas se encuentran las vías de King Salmon y los tramos de las carreteras 101 y 225 en la zona de Arcata Bottoms. También se producirá erosión costera.
+
+**DETALLES ADICIONALES**
+
+El mar de fondo, que alcanzará hasta 16 pies de altura, agravará los impactos.
+
+**MEDIDAS DE PRECAUCIÓN**
+
+Una advertencia de inundaciones costeras significa que las inundaciones ya están ocurriendo o son inminentes. Los residentes de las zonas costeras bajo advertencia deben mantenerse atentos al aumento del nivel del agua y tomar las medidas necesarias para proteger sus vidas y sus bienes.
+
+A nivel local, la altura en pies sobre el nivel del suelo se define como la cantidad de pies por encima de la marea astronómica más alta (HAT, por sus siglas en inglés).
+
+**Área afectada:** Zona costera del norte del condado de Humboldt.
+>>>
+
+TRANSLATION D
+<<<
+**Vigilancia de Inundaciones Costeras** emitida el 23 de diciembre a las 12:53 p. m. PST hasta el 25 de diciembre a las 4:00 p. m. PST por el Servicio Meteorológico Nacional (NWS) en Eureka, California
+
+* **QUÉ...** Para el Aviso de Inundaciones Costeras, las mareas astronómicas altas y el fuerte oleaje causarán inundaciones importantes en zonas bajas a lo largo de la Costa Norte y la Bahía de Humboldt. Son posibles inundaciones de agua salada de hasta un pie y medio por encima del nivel del suelo en zonas bajas cercanas a la línea costera y a las vías fluviales de marea. Se pronostica un nivel de entre 9.8 y 10.2 pies sobre el nivel medio de bajamar inferior (MLLW) en el mareógrafo de North Spit. Para la Vigilancia de Inundaciones Costeras, las mareas astronómicas altas continuarán el viernes.
+
+* **DÓNDE...** Costa norte del condado de Humboldt.
+
+* **CUÁNDO...** Para el Aviso de Inundaciones Costeras, el jueves de 9:00 a. m. a 1:00 p. m. PST. Para la Vigilancia de Inundaciones Costeras, desde la tarde del jueves hasta la tarde del viernes. La marea alta será a las 11:00 a. m. en el mareógrafo de North Spit en la Bahía de Humboldt. Las inundaciones de agua salada serán posibles de 1 a 2 horas antes y después de la marea alta.
+
+* **IMPACTOS...** Varias carreteras costeras podrían cerrarse. Propiedades en zonas bajas y parte de la infraestructura crítica quedarán inundadas. Estos impactos incluirán, entre otros, las vías en King Salmon y los tramos de Arcata Bottoms en las carreteras 101 y 225. Se producirá erosión costera.
+
+* **DETALLES ADICIONALES...** Una marejada que alcanzará hasta 16 pies intensificará los impactos.
+
+Un Aviso de Inundaciones Costeras significa que las inundaciones están ocurriendo o son inminentes. Los residentes costeros en el área bajo aviso deben mantenerse alerta ante el aumento del nivel del agua y tomar las medidas adecuadas para proteger sus vidas y propiedades.
+
+"Pies por encima del nivel del suelo" se define localmente como pies por encima de la Marea Astronómica Más Alta (HAT, por sus siglas en inglés).
+
+**Área:** Costa norte de Humboldt
+>>>
+
+TRANSLATION E
+<<<
+**Vigilancia de inundación costera**
+Emitida el 23 de diciembre a las 12:53 p. m. PST, válida hasta el 25 de diciembre a las 4:00 p. m. PST, por la Oficina del NWS en Eureka, California.
+
+**QUÉ:** Para el aviso de inundación costera, las mareas astronómicas altas y el oleaje intenso causarán inundaciones graves en zonas bajas a lo largo de la costa norte y la bahía de Humboldt. Es posible que hasta un pie y medio de agua salada inunde las zonas bajas cercanas a las costas y a las vías de marea. Se pronostica que el medidor de mareas de North Spit registre entre 9.8 y 10.2 pies MLLW (nivel medio de la bajamar inferior). Para la vigilancia de inundación costera, las mareas astronómicas altas continuarán el viernes.
+
+**DÓNDE:** Norte de la costa del condado de Humboldt.
+
+**CUÁNDO:** Para el aviso de inundación costera, de 9 a. m. a 1 p. m. PST del jueves. Para la vigilancia de inundación costera, desde la tarde del jueves hasta la tarde del viernes. La marea alta será a las 11:00 a. m. en el medidor de mareas de North Spit, en la bahía de Humboldt. Es posible que el agua salada inunde las zonas afectadas entre 1 y 2 horas antes y después de la marea alta.
+
+**IMPACTOS:** Varias carreteras costeras podrían cerrarse. Las propiedades en zonas bajas y parte de la infraestructura crítica se inundarán, incluidas, entre otras, las carreteras de King Salmon y las zonas bajas de Arcata, en las carreteras estatales 101 y 225. Habrá erosión costera.
+
+**DETALLES ADICIONALES:** Un oleaje de hasta 16 pies intensificará los impactos.
+
+Un aviso de inundación costera significa que la inundación está ocurriendo o es inminente. Los residentes costeros de la zona afectada deben estar atentos al aumento del nivel del agua y tomar las medidas necesarias para proteger la vida y la propiedad.
+
+"Feet Above Ground" (pies sobre el nivel del suelo) se define localmente como los pies sobre la Marea Astronómica Más Alta (HAT, por sus siglas en inglés).
+
+**ÁREA:** Norte de la costa de Humboldt
+
+---
+
+**Notas para la publicación:**
+
+- **Vigencia:** Según la fecha de hoy (25 de diciembre de 2026), el aviso de jueves (24 de diciembre) ya pasó, y esta vigilancia vence hoy a las 4:00 p. m. PST. Confirme el estado actual con el NWS antes de publicar.
+- **Encabezado:** El título dice "Vigilancia", pero el texto incluye un "Aviso" para el jueves. Traduje ambos tal como aparecen en el original.
+- **Términos:** Mantuve "PST", "MLLW" y "HAT" porque son las abreviaturas oficiales, y añadí su significado la primera vez que aparecen. Si prefiere, puede añadir equivalencias en metros para sus lectores.
+>>>
+
+TRANSLATION F
+<<<
+**Vigilancia de Inundaciones Costeras emitida el 23 de diciembre a las 12:53 p. m. PST hasta el 25 de diciembre a las 4:00 p. m. PST por el Servicio Meteorológico Nacional (NWS) en Eureka, CA**
+
+* **QUÉ...** Para el Aviso de Inundaciones Costeras, las mareas astronómicas altas y el fuerte oleaje provocarán inundaciones mayores en zonas bajas a lo largo de la Costa Norte y la bahía de Humboldt. Es posible que se produzcan inundaciones de agua salada de hasta pie y medio por encima del nivel del suelo en áreas bajas cercanas a la costa y a vías fluviales sujetas a mareas. Se pronostican entre 9.8 y 10.2 pies sobre el nivel medio de bajamar más baja (MLLW) en el mareógrafo de North Spit. Para la Vigilancia de Inundaciones Costeras, las mareas astronómicas altas continuarán el viernes.
+
+* **DÓNDE...** Costa norte del condado de Humboldt.
+
+* **CUÁNDO...** Para el Aviso de Inundaciones Costeras, el jueves de 9:00 a. m. a 1:00 p. m. PST. Para la Vigilancia de Inundaciones Costeras, desde la tarde del jueves hasta la tarde del viernes. La marea alta será a las 11:00 a. m. en el mareógrafo de North Spit de la bahía de Humboldt. Las inundaciones de agua salada serán posibles de 1 a 2 horas antes y después de la marea alta.
+
+* **IMPACTOS...** Varias carreteras costeras podrían cerrarse. Propiedades en zonas bajas y parte de la infraestructura crítica quedarán inundadas. Estos impactos incluirán, entre otros, vialidades en King Salmon y los tramos de las carreteras 101 y 225 en la zona de Arcata Bottoms. Se producirá erosión costera.
+
+* **DETALLES ADICIONALES...** Un oleaje que aumentará hasta los 16 pies intensificará los impactos.
+
+Un Aviso de Inundaciones Costeras significa que las inundaciones están ocurriendo o son inminentes. Los residentes de la costa en el área bajo aviso deben mantenerse alerta ante el aumento del nivel del agua y tomar las medidas adecuadas para proteger la vida y la propiedad.
+
+La medida en pies por encima del nivel del suelo se define localmente como pies por encima de la Marea Astronómica Más Alta (HAT, por sus siglas en inglés).
+
+**Área:** Costa norte de Humboldt
+>>>

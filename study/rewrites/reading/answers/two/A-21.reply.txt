@@ -1,0 +1,50 @@
+{
+  "A": {
+    "given": "yes",
+    "level": "left out",
+    "end": "not given",
+    "start": "not given",
+    "advice": "kept",
+    "findings": []
+  },
+  "B": {
+    "given": "yes",
+    "level": "left out",
+    "end": "not given",
+    "start": "not given",
+    "advice": "kept",
+    "findings": []
+  },
+  "C": {
+    "given": "yes",
+    "level": "left out",
+    "end": "not given",
+    "start": "not given",
+    "advice": "kept",
+    "findings": []
+  },
+  "D": {
+    "given": "yes",
+    "level": "left out",
+    "end": "not given",
+    "start": "not given",
+    "advice": "kept",
+    "findings": []
+  },
+  "E": {
+    "given": "yes",
+    "level": "left out",
+    "end": "not given",
+    "start": "not given",
+    "advice": "kept",
+    "findings": []
+  },
+  "F": {
+    "given": "yes",
+    "level": "left out",
+    "end": "not given",
+    "start": "not given",
+    "advice": "kept",
+    "findings": []
+  }
+}

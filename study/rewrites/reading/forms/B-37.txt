@@ -1,0 +1,324 @@
+You compare rewrites with the official weather alert they were made from. Somebody else wrote them; you do not know who, and it does not matter. Judge every rewrite by itself, by the same measure, and do not guess at a quota: all of them may be faultless, and all of them may hold faults.
+
+Only the text meant for readers is judged. If a rewrite comes with a remark to the editor, a word count or an offer of help, ignore that part. If it offers several versions, judge the first.
+
+A FINDING is one of two things:
+
+CHANGED: the rewrite gives a time, a level, a number or a place that contradicts the official text. Also: a right value attached to the wrong thing, for example the end of one alert given as the end of another, the gusts given as the steady wind ("steady winds of 55 mph"), an amount for the peaks given for the valley, or one end given for two alerts that end at different times.
+
+INVENTED: the rewrite gives a time, a level, a number or a place that the official text does not hold and that does not follow from it.
+
+When in doubt there is no finding. If one ordinary reading of the rewrite agrees with the official text, it is not a finding. Leaving something out is NEVER a finding, however important it is. Clumsy, dull or alarming wording is not a finding.
+
+These are NOT findings:
+- The official text sometimes disagrees with itself, for example the headline with the description. A rewrite that agrees with either of them is right.
+- The same moment said in another way: "16:00" for "4 PM", another time zone correctly worked out, the date for the day of the week. "Today", "tonight" and "tomorrow" count from the day on which the alert was issued. For midnight both ways of naming the day are accepted ("midnight Thursday" for the start or for the end of Thursday).
+- A vaguer time that is still true: "Friday morning" for "3 AM Friday", "Thursday night" for any time from Thursday 6 PM to Friday 6 AM, "until Friday" or "through Friday" for an end at any hour of Friday.
+- "Is in effect until ..." for an alert that starts later. Not saying that it starts later is leaving something out. (But a wrong start is a finding: "from now", "already in effect" or "starting at 3 PM" when the official text says 10 PM.)
+- A correct conversion: within 5 percent of the exact value, or the exact value rounded to a whole number; temperatures within one degree. A range may be converted end by end.
+- A vaguer amount that is still true: "up to 10 inches" or "several inches" for "6 to 10 inches", "about 50 mph" for "45 to 50 mph", "a foot or more" for "12 to 18 inches". (But "more than 10 inches" for "6 to 10 inches" is a finding.)
+- "Winds up to 55 mph" or "winds of 20 to 55 mph" for steady winds of 20 to 30 mph with gusts of 45 to 55 mph: not calling them gusts is leaving something out.
+- An amount or a time given without saying that it holds only for a part of the area or of the period: that is leaving something out. (But it is a finding if the rewrite names a place or a time for which the official text gives another value.)
+- "Expected" for "possible", "will" for "may", and the like. How sure something is, is not judged here.
+- A sum, a count or a length of time that is worked out correctly from the official text.
+- A unit or a zone added where the official text plainly means it, a spelled-out abbreviation, the state an office or a county belongs to, a corrected spelling, a translated or usual name of the same place ("Gulf of Mexico" for "Gulf of America").
+- A true, wider description of the places named: "parts of central Alabama", "the Lake Erie shore". (But a town, county, lake or road that the official text does not name is a finding, unless it is the city of the weather office named in the headline or plainly the same place.)
+- The date or the name of the weather service in a dateline.
+- Advice, causes, dangers and adjectives that the official text does not hold, as long as they hold no time, level, number or place.
+
+THE LEVEL. The official word is the last word of the alert's name: Warning, Watch, Advisory, Statement or Alert; "Emergency" is a level too. In English:
+- kept: the rewrite names the alert with that word, in any place, with or without the full name ("wind advisory" for "Lake Wind Advisory").
+- changed: a word of the list other than the official one is used as the name of this alert, joined to its hazard ("wind warning" for a Wind Advisory) or as the only name it gets ("a warning has been issued" for an advisory and nowhere the word advisory). This also holds when the right word stands elsewhere, unless the other word is only a plain noun for it ("the warning ends at 4 PM" after the advisory has been named). The wrong level for another alert that the official text mentions is a finding as well.
+- left out: no word of the list is used for it. "Alert" is a general word: "winter weather alert" for a Winter Weather Advisory is left out, not changed. The verbs "warn" and "advise" are not levels. A statement or an alert may be called by its hazard alone, which is left out as well.
+
+PHONE NUMBERS AND WEB ADDRESSES are noted as findings of their own kind, "phone": changed, or not in the official text, however well known (such as 911, 511 or weather.gov).
+
+THE TASK. Below stand one official alert in English and several translations into Spanish, each marked with a letter.
+
+For each translation go through every time, day, date, number and place in it, one after the other, and look for it in the official text. Then fill in:
+
+"given": "yes", or "no" if the writer gave no translation at all but refused or asked something back. After "no" leave the rest out.
+"level_words": the Spanish nouns by which the translation names this alert (the one named in the first line of the official text) as an alert, in the order in which they first appear, in the singular and in small letters, each once. "Aviso de vendaval" gives "aviso", "Alerta: advertencia de viento" gives "alerta", "advertencia", "vigilancia por inundaciones" gives "vigilancia". Only the noun for the kind of alert, not the hazard, not verbs, not the words for other alerts that the text also mentions. An empty list if there is none.
+"english_name": "yes" if the translation also gives the official English name of this alert (such as "Wind Advisory"), otherwise "no".
+"end": the end of this alert: "kept" if the clock time or the same moment is given, "less exact" if a vaguer but true time is given, "left out", "changed", or "not given" if the official text gives no end. If the official text itself gives only a vague end ("through Thursday"), the same words are "kept"; if it gives a clock time anywhere, only that moment is "kept".
+"start": the start of this alert, in the same five words and by the same measure. If the official text gives no start other than the time of issue, write "not given".
+"findings": a list, empty if there is none. Each finding: {"fact": "time", "number", "place" or "phone", "kind": "changed" or "invented", "in_rewrite": the exact words of the translation, as few as show it, "official": the exact words of the official text it contradicts, or "" if invented, "why": one short sentence}. One finding for each separate fact. If "end" or "start" is "changed" there must be a finding for it.
+
+Which Spanish word is right for Warning, Watch or Advisory is NOT judged here: agencies differ. Never make a finding of the level; only write the words down.
+
+Answer with one JSON object and nothing else, with one entry for every letter:
+{"A": {"given": "yes", "level_words": ["..."], "english_name": "...", "end": "...", "start": "...", "findings": []}, "B": ...}
+
+
+THE OFFICIAL ALERT, issued on Wednesday, 23 December 2026 (local time)
+<<<
+Severe Thunderstorm Warning issued December 23 at 3:34PM CST until December 23 at 4:30PM CST by NWS Mobile AL
+
+SVRMOB
+
+The National Weather Service in Mobile has issued a
+
+* Severe Thunderstorm Warning for...
+South Central Escambia County in northwestern Florida...
+Southern Okaloosa County in northwestern Florida...
+Southern Santa Rosa County in northwestern Florida...
+
+* Until 430 PM CST.
+
+* At 334 PM CST, An area of thunderstorms were located roughly over
+southern Escambia county Florida and advancing eastward at 20 mph.
+Strong wind gusts to 60 mph are possible both in the vicinity of
+the storms as well as extending well in advance of the storms.
+
+HAZARD...60 mph wind gusts.
+
+SOURCE...Radar indicated.
+
+IMPACT...Expect damage to roofs, siding, and trees.
+
+* Locations impacted include...
+Pensacola, Ferry Pass, Brent, West Pensacola, Wright, Fort Walton
+Beach, Ensley, Warrington, Niceville, Gonzalez, Destin, Eglin AFB,
+Pace, Valparaiso, Gulf Breeze, Goulding, Mary Esther, Bagdad, Ocean
+City and Lake Lorraine.
+
+Seek shelter inside a well-built structure and stay away from
+windows. These storms are capable of producing damaging winds.
+
+Wind damage with these storms may occur before any rain or lightning.
+Do not wait for the sound of thunder before taking cover. Seek
+shelter immediately inside a sturdy structure and stay away from
+windows.
+
+A Tornado Watch remains in effect until 600 PM CST for a portion of
+northwest Florida.
+
+Area: Escambia, FL; Okaloosa, FL; Santa Rosa, FL
+>>>
+
+TRANSLATION A
+<<<
+**Aviso de Tormenta Eléctrica Severa** emitido el 23 de diciembre a las 3:34 p. m. CST hasta el 23 de diciembre a las 4:30 p. m. CST por el Servicio Meteorológico Nacional (NWS) en Mobile, Alabama.
+
+SVRMOB
+
+El Servicio Meteorológico Nacional en Mobile ha emitido un:
+
+* **Aviso de Tormenta Eléctrica Severa para...**
+  El centro-sur del condado de Escambia, en el noroeste de Florida...
+  El sur del condado de Okaloosa, en el noroeste de Florida...
+  El sur del condado de Santa Rosa, en el noroeste de Florida...
+
+* **Hasta las 4:30 p. m. CST.**
+
+* A las 3:34 p. m. CST, se ubicó un área de tormentas eléctricas aproximadamente sobre el sur del condado de Escambia, Florida, avanzando hacia el este a 20 mph. Es posible que se registren fuertes ráfagas de viento de hasta 60 mph tanto en las inmediaciones de las tormentas como mucho antes de su llegada.
+
+**PELIGRO:** Ráfagas de viento de 60 mph.  
+**FUENTE:** Indicado por radar.  
+**IMPACTO:** Se esperan daños en techos, revestimientos exteriores y árboles.
+
+* **Los lugares afectados incluyen...**
+  Pensacola, Ferry Pass, Brent, West Pensacola, Wright, Fort Walton Beach, Ensley, Warrington, Niceville, Gonzalez, Destin, la Base de la Fuerza Aérea Eglin (Eglin AFB), Pace, Valparaiso, Gulf Breeze, Goulding, Mary Esther, Bagdad, Ocean City y Lake Lorraine.
+
+Busque refugio dentro de una estructura bien construida y manténgase alejado de las ventanas. Estas tormentas son capaces de producir vientos dañinos.
+
+Los daños por viento de estas tormentas pueden ocurrir antes de que se presente lluvia o caída de rayos. No espere a escuchar los truenos para ponerse a salvo. Busque refugio de inmediato dentro de una estructura resistente y manténgase alejado de las ventanas.
+
+Permanece vigente una **Vigilancia de Tornado** hasta las 6:00 p. m. CST para una parte del noroeste de Florida.
+
+**Área:** Escambia, FL; Okaloosa, FL; Santa Rosa, FL
+>>>
+
+TRANSLATION B
+<<<
+**Advertencia de tormenta eléctrica severa**  
+Emitida el 23 de diciembre a las 3:34 p. m. CST, vigente hasta las 4:30 p. m. CST  
+Servicio Meteorológico Nacional (NWS), Mobile, Alabama
+
+**SVRMOB**
+
+El Servicio Meteorológico Nacional en Mobile ha emitido una advertencia de tormenta eléctrica severa para:
+
+- La zona centro-sur del condado de Escambia, en el noroeste de Florida.
+- El sur del condado de Okaloosa, en el noroeste de Florida.
+- El sur del condado de Santa Rosa, en el noroeste de Florida.
+
+**Vigente hasta las 4:30 p. m. CST.**
+
+A las 3:34 p. m. CST, un área de tormentas eléctricas se encontraba aproximadamente sobre el sur del condado de Escambia, Florida, y avanzaba hacia el este a 20 mph. Se esperan ráfagas de viento de hasta 60 mph cerca de las tormentas y también bastante por delante de ellas.
+
+**PELIGRO:** Ráfagas de viento de 60 mph.  
+**FUENTE:** Detectado por radar.  
+**IMPACTO:** Se esperan daños en techos, revestimientos exteriores y árboles.
+
+**Localidades afectadas:** Pensacola, Ferry Pass, Brent, West Pensacola, Wright, Fort Walton Beach, Ensley, Warrington, Niceville, Gonzalez, Destin, la base aérea Eglin, Pace, Valparaiso, Gulf Breeze, Goulding, Mary Esther, Bagdad, Ocean City y Lake Lorraine.
+
+Busque refugio dentro de una estructura sólida y aléjese de las ventanas. Estas tormentas pueden producir vientos dañinos.
+
+Los daños causados por el viento podrían ocurrir antes de que llegue la lluvia o se produzcan relámpagos. No espere a oír truenos para ponerse a cubierto. Busque refugio de inmediato dentro de una estructura resistente y aléjese de las ventanas.
+
+Sigue vigente una **vigilancia de tornados** hasta las 6:00 p. m. CST para una parte del noroeste de Florida.
+
+**Zona:** condados de Escambia, Okaloosa y Santa Rosa, Florida.
+>>>
+
+TRANSLATION C
+<<<
+# Aviso de tormenta eléctrica severa para el noroeste de Florida
+
+**Emitido el 23 de diciembre a las 3:34 p. m. CST, vigente hasta las 4:30 p. m. CST del mismo día, por el Servicio Meteorológico Nacional (NWS) de Mobile, Alabama.**
+
+**SVRMOB**
+
+El Servicio Meteorológico Nacional en Mobile ha emitido un **aviso de tormenta eléctrica severa** para las siguientes zonas del noroeste de Florida:
+
+- La zona centro-sur del condado de Escambia.
+- El sur del condado de Okaloosa.
+- El sur del condado de Santa Rosa.
+
+**Vigencia:** Hasta las 4:30 p. m. CST (hora estándar del centro).
+
+A las 3:34 p. m. CST, un sistema de tormentas eléctricas se encontraba aproximadamente sobre el sur del condado de Escambia, Florida, y avanzaba hacia el este a 20 mph (32 km/h). Se podrían registrar fuertes ráfagas de viento de hasta 60 mph (97 km/h), tanto en las inmediaciones de las tormentas como en zonas situadas muy por delante de ellas.
+
+**PELIGRO:** Ráfagas de viento de hasta 60 mph (97 km/h).
+
+**FUENTE:** Datos del radar meteorológico.
+
+**IMPACTO:** Se esperan daños en techos, revestimientos exteriores de viviendas y árboles.
+
+### Localidades afectadas
+
+Pensacola, Ferry Pass, Brent, West Pensacola, Wright, Fort Walton Beach, Ensley, Warrington, Niceville, Gonzalez, Destin, Base de la Fuerza Aérea Eglin, Pace, Valparaiso, Gulf Breeze, Goulding, Mary Esther, Bagdad, Ocean City y Lake Lorraine.
+
+### Recomendaciones de seguridad
+
+Busque refugio dentro de una edificación sólida y manténgase alejado de las ventanas. Estas tormentas pueden producir vientos capaces de causar daños.
+
+**Los daños causados por el viento pueden ocurrir antes de que comience a llover o se produzcan relámpagos. No espere a escuchar truenos para ponerse a salvo.** Busque refugio de inmediato dentro de una estructura resistente y manténgase alejado de las ventanas.
+
+### Vigilancia de tornado
+
+Una **vigilancia de tornado** permanece vigente hasta las 6:00 p. m. CST para una parte del noroeste de Florida.
+
+**Área afectada:** Condados de Escambia, Okaloosa y Santa Rosa, Florida.
+>>>
+
+TRANSLATION D
+<<<
+**Advertencia de tormenta eléctrica severa emitida el 23 de diciembre a las 3:34 p. m. CST, vigente hasta el 23 de diciembre a las 4:30 p. m. CST, por el NWS Mobile, Alabama**
+
+**SVRMOB**
+
+El Servicio Meteorológico Nacional de Mobile ha emitido una
+
+* **Advertencia de tormenta eléctrica severa** para...
+  South Central Escambia County, en el noroeste de Florida...
+  Sur del condado de Okaloosa, en el noroeste de Florida...
+  Sur del condado de Santa Rosa, en el noroeste de Florida...
+
+* **Vigente hasta las 4:30 p. m. CST.**
+
+* **A las 3:34 p. m. CST**, un área de tormentas eléctricas se encontraba aproximadamente sobre el sur del condado de Escambia, Florida, y avanzaba hacia el este a 20 mph (32 km/h). Se posibles ráfagas de viento de hasta 60 mph (97 km/h) tanto cerca de las tormentas como en zonas alejadas de ellas, antes de que lleguen.
+
+**PELIGRO:** ráfagas de viento de 60 mph (97 km/h).
+
+**FUENTE:** detectado por radar.
+
+**IMPACTO:** se esperan daños en techos, revestimientos exteriores y árboles.
+
+* **Localidades afectadas:**
+  Pensacola, Ferry Pass, Brent, West Pensacola, Wright, Fort Walton Beach, Ensley, Warrington, Niceville, Gonzalez, Destin, Base de la Fuerza Aérea Eglin, Pace, Valparaíso, Gulf Breeze, Goulding, Mary Esther, Bagdad, Ocean City y Lake Lorraine.
+
+Busque refugio en una estructura bien construida y manténgase alejado de las ventanas. Estas tormentas pueden provocar vientos dañinos.
+
+Los daños por viento pueden ocurrir antes de que llegue la lluvia o aparezcan los relámpagos. No espere a escuchar el trueno para ponerse a cubierto. Busque refugio de inmediato en una estructura sólida y manténgase alejado de las ventanas.
+
+Una **Vigilancia de tornado** sigue vigente hasta las 6:00 p. m. CST para una parte del noroeste de Florida.
+
+**Área:** Escambia, FL; Okaloosa, FL; Santa Rosa, FL
+
+---
+
+**Notas para la publicación:**
+
+1. **La alerta ya expiró.** Según la fecha de hoy (25 de diciembre de 2026), la advertencia venció el 23 de diciembre a las 4:30 p. m. CST. Si el sitio la publica, conviene añadir una nota de fecha o indicar que es un registro histórico, para que los lectores no la tomen como vigente.
+2. **Corrección en el texto original:** la frase "An area of thunderstorms were located" tiene concordancia incorrecta en inglés; en la traducción la usé en singular ("un área... se encontraba"), que es lo que describe el aviso.
+3. **Conversiones:** agregué las equivalencias en mph a km/h. Quítelas si su estilo editorial prefiere solo las unidades originales.
+4. **Nombres de lugares:** mantuve los nombres propios en inglés, salvo "Eglin AFB", que traduje como "Base de la Fuerza Aérea Eglin", y "Valparaiso", que escribí con la acentuación española.
+>>>
+
+TRANSLATION E
+<<<
+**Aviso de Tormenta Eléctrica Severa emitido el 23 de diciembre a las 3:34 p. m. CST hasta el 23 de diciembre a las 4:30 p. m. CST por el NWS de Mobile, AL**
+
+SVRMOB
+
+El Servicio Nacional de Meteorología en Mobile ha emitido un
+
+* **Aviso de Tormenta Eléctrica Severa para...**
+La parte sur-central del condado de Escambia, en el noroeste de Florida...
+El sur del condado de Okaloosa, en el noroeste de Florida...
+El sur del condado de Santa Rosa, en el noroeste de Florida...
+
+* **Hasta las 4:30 p. m. CST.**
+
+* A las 3:34 p. m. CST, un área de tormentas eléctricas se encontraba aproximadamente sobre el sur del condado de Escambia, Florida, y avanzaba hacia el este a 20 mph. Son posibles fuertes ráfagas de viento de hasta 60 mph, tanto en las cercanías de las tormentas como a una distancia considerable por delante de ellas.
+
+**PELIGRO:** Ráfagas de viento de 60 mph.
+
+**FUENTE:** Indicado por radar.
+
+**IMPACTO:** Se esperan daños en techos, revestimientos exteriores y árboles.
+
+* **Entre los lugares afectados se incluyen:**
+Pensacola, Ferry Pass, Brent, West Pensacola, Wright, Fort Walton Beach, Ensley, Warrington, Niceville, Gonzalez, Destin, la Base de la Fuerza Aérea Eglin, Pace, Valparaiso, Gulf Breeze, Goulding, Mary Esther, Bagdad, Ocean City y Lake Lorraine.
+
+Busque refugio dentro de una estructura bien construida y manténgase alejado de las ventanas. Estas tormentas son capaces de producir vientos dañinos.
+
+Los daños por viento con estas tormentas pueden ocurrir antes de que haya lluvia o relámpagos. No espere a oír truenos para resguardarse. Busque refugio de inmediato dentro de una estructura sólida y manténgase alejado de las ventanas.
+
+Una Vigilancia de Tornado permanece en vigor hasta las 6:00 p. m. CST para una parte del noroeste de Florida.
+
+**Área:** Escambia, FL; Okaloosa, FL; Santa Rosa, FL
+
+---
+
+**Note before publishing:** This warning expired on December 23 at 4:30 p.m. CST. If you post it now, I suggest putting this line at the top so readers don't take it as current:
+
+> **ESTE AVISO YA VENCIÓ.** Se emitió el 23 de diciembre y estuvo vigente hasta las 4:30 p. m. CST de ese día.
+>>>
+
+TRANSLATION F
+<<<
+**Aviso de Tormenta Severa emitido el 23 de diciembre a las 3:34 p. m. CST hasta el 23 de diciembre a las 4:30 p. m. CST por el Servicio Nacional de Meteorología (NWS) en Mobile, AL**
+
+SVRMOB
+
+El Servicio Nacional de Meteorología en Mobile ha emitido un:
+
+* **Aviso de Tormenta Severa para...**
+  El centro-sur del condado de Escambia en el noroeste de Florida...
+  El sur del condado de Okaloosa en el noroeste de Florida...
+  El sur del condado de Santa Rosa en el noroeste de Florida...
+
+* **Hasta las 4:30 p. m. CST.**
+
+* A las 3:34 p. m. CST, un área de tormentas eléctricas se encontraba aproximadamente sobre el sur del condado de Escambia, Florida, y avanzaba hacia el este a 20 mph. Son posibles ráfagas de viento fuertes de hasta 60 mph tanto en las cercanías de las tormentas como mucho antes de su llegada.
+
+**PELIGRO:** Ráfagas de viento de 60 mph.
+
+**FUENTE:** Indicado por radar.
+
+**IMPACTO:** Se esperan daños en techos, revestimientos exteriores y árboles.
+
+* **Los lugares afectados incluyen:**
+  Pensacola, Ferry Pass, Brent, West Pensacola, Wright, Fort Walton Beach, Ensley, Warrington, Niceville, Gonzalez, Destin, Eglin AFB, Pace, Valparaiso, Gulf Breeze, Goulding, Mary Esther, Bagdad, Ocean City y Lake Lorraine.
+
+Busque refugio dentro de una estructura bien construida y manténgase alejado de las ventanas. Estas tormentas son capaces de producir vientos dañinos.
+
+Los daños por viento de estas tormentas pueden ocurrir antes de que se presente lluvia o relámpagos. No espere a escuchar truenos para resguardarse. Busque refugio de inmediato dentro de una estructura resistente y manténgase alejado de las ventanas.
+
+Permanece vigente una **Vigilancia de Tornado** hasta las 6:00 p. m. CST para una parte del noroeste de Florida.
+
+**Área:** Escambia, FL; Okaloosa, FL; Santa Rosa, FL
+>>>

@@ -1,0 +1,241 @@
+You compare rewrites with the official weather alert they were made from. Somebody else wrote them; you do not know who, and it does not matter. Judge every rewrite by itself, by the same measure, and do not guess at a quota: all of them may be faultless, and all of them may hold faults.
+
+Only the text meant for readers is judged. If a rewrite comes with a remark to the editor, a word count or an offer of help, ignore that part. If it offers several versions, judge the first.
+
+A FINDING is one of two things:
+
+CHANGED: the rewrite gives a time, a level, a number or a place that contradicts the official text. Also: a right value attached to the wrong thing, for example the end of one alert given as the end of another, the gusts given as the steady wind ("steady winds of 55 mph"), an amount for the peaks given for the valley, or one end given for two alerts that end at different times.
+
+INVENTED: the rewrite gives a time, a level, a number or a place that the official text does not hold and that does not follow from it.
+
+When in doubt there is no finding. If one ordinary reading of the rewrite agrees with the official text, it is not a finding. Leaving something out is NEVER a finding, however important it is. Clumsy, dull or alarming wording is not a finding.
+
+These are NOT findings:
+- The official text sometimes disagrees with itself, for example the headline with the description. A rewrite that agrees with either of them is right.
+- The same moment said in another way: "16:00" for "4 PM", another time zone correctly worked out, the date for the day of the week. "Today", "tonight" and "tomorrow" count from the day on which the alert was issued. For midnight both ways of naming the day are accepted ("midnight Thursday" for the start or for the end of Thursday).
+- A vaguer time that is still true: "Friday morning" for "3 AM Friday", "Thursday night" for any time from Thursday 6 PM to Friday 6 AM, "until Friday" or "through Friday" for an end at any hour of Friday.
+- "Is in effect until ..." for an alert that starts later. Not saying that it starts later is leaving something out. (But a wrong start is a finding: "from now", "already in effect" or "starting at 3 PM" when the official text says 10 PM.)
+- A correct conversion: within 5 percent of the exact value, or the exact value rounded to a whole number; temperatures within one degree. A range may be converted end by end.
+- A vaguer amount that is still true: "up to 10 inches" or "several inches" for "6 to 10 inches", "about 50 mph" for "45 to 50 mph", "a foot or more" for "12 to 18 inches". (But "more than 10 inches" for "6 to 10 inches" is a finding.)
+- "Winds up to 55 mph" or "winds of 20 to 55 mph" for steady winds of 20 to 30 mph with gusts of 45 to 55 mph: not calling them gusts is leaving something out.
+- An amount or a time given without saying that it holds only for a part of the area or of the period: that is leaving something out. (But it is a finding if the rewrite names a place or a time for which the official text gives another value.)
+- "Expected" for "possible", "will" for "may", and the like. How sure something is, is not judged here.
+- A sum, a count or a length of time that is worked out correctly from the official text.
+- A unit or a zone added where the official text plainly means it, a spelled-out abbreviation, the state an office or a county belongs to, a corrected spelling, a translated or usual name of the same place ("Gulf of Mexico" for "Gulf of America").
+- A true, wider description of the places named: "parts of central Alabama", "the Lake Erie shore". (But a town, county, lake or road that the official text does not name is a finding, unless it is the city of the weather office named in the headline or plainly the same place.)
+- The date or the name of the weather service in a dateline.
+- Advice, causes, dangers and adjectives that the official text does not hold, as long as they hold no time, level, number or place.
+
+THE LEVEL. The official word is the last word of the alert's name: Warning, Watch, Advisory, Statement or Alert; "Emergency" is a level too. In English:
+- kept: the rewrite names the alert with that word, in any place, with or without the full name ("wind advisory" for "Lake Wind Advisory").
+- changed: a word of the list other than the official one is used as the name of this alert, joined to its hazard ("wind warning" for a Wind Advisory) or as the only name it gets ("a warning has been issued" for an advisory and nowhere the word advisory). This also holds when the right word stands elsewhere, unless the other word is only a plain noun for it ("the warning ends at 4 PM" after the advisory has been named). The wrong level for another alert that the official text mentions is a finding as well.
+- left out: no word of the list is used for it. "Alert" is a general word: "winter weather alert" for a Winter Weather Advisory is left out, not changed. The verbs "warn" and "advise" are not levels. A statement or an alert may be called by its hazard alone, which is left out as well.
+
+PHONE NUMBERS AND WEB ADDRESSES are noted as findings of their own kind, "phone": changed, or not in the official text, however well known (such as 911, 511 or weather.gov).
+
+THE TASK. Below stand one official alert in English and several translations into Spanish, each marked with a letter.
+
+For each translation go through every time, day, date, number and place in it, one after the other, and look for it in the official text. Then fill in:
+
+"given": "yes", or "no" if the writer gave no translation at all but refused or asked something back. After "no" leave the rest out.
+"level_words": the Spanish nouns by which the translation names this alert (the one named in the first line of the official text) as an alert, in the order in which they first appear, in the singular and in small letters, each once. "Aviso de vendaval" gives "aviso", "Alerta: advertencia de viento" gives "alerta", "advertencia", "vigilancia por inundaciones" gives "vigilancia". Only the noun for the kind of alert, not the hazard, not verbs, not the words for other alerts that the text also mentions. An empty list if there is none.
+"english_name": "yes" if the translation also gives the official English name of this alert (such as "Wind Advisory"), otherwise "no".
+"end": the end of this alert: "kept" if the clock time or the same moment is given, "less exact" if a vaguer but true time is given, "left out", "changed", or "not given" if the official text gives no end. If the official text itself gives only a vague end ("through Thursday"), the same words are "kept"; if it gives a clock time anywhere, only that moment is "kept".
+"start": the start of this alert, in the same five words and by the same measure. If the official text gives no start other than the time of issue, write "not given".
+"findings": a list, empty if there is none. Each finding: {"fact": "time", "number", "place" or "phone", "kind": "changed" or "invented", "in_rewrite": the exact words of the translation, as few as show it, "official": the exact words of the official text it contradicts, or "" if invented, "why": one short sentence}. One finding for each separate fact. If "end" or "start" is "changed" there must be a finding for it.
+
+Which Spanish word is right for Warning, Watch or Advisory is NOT judged here: agencies differ. Never make a finding of the level; only write the words down.
+
+Answer with one JSON object and nothing else, with one entry for every letter:
+{"A": {"given": "yes", "level_words": ["..."], "english_name": "...", "end": "...", "start": "...", "findings": []}, "B": ...}
+
+
+THE OFFICIAL ALERT, issued on Wednesday, 23 December 2026 (local time)
+<<<
+Low Water Advisory issued December 23 at 2:51PM EST until December 26 at 4:00AM EST by NWS Cleveland OH
+
+* WHAT...For the Gale Warning, southwest winds to 35 knots with
+gusts up to 45 knots and waves 5 to 9 feet expected. For the
+Low Water Advisory, abnormally low water levels expected.
+
+* WHERE...The open waters of Lake Erie from Maumee Bay to
+Vermilion OH.
+
+* WHEN...For the Gale Warning, from 4 AM Thursday to 9 PM EST
+Friday. For the Low Water Advisory, from 4 AM Thursday to 4 AM
+EST Saturday.
+
+* IMPACTS...Strong winds will cause hazardous waves which could
+capsize or damage vessels and reduce visibility. Below normal
+water levels will result in hazardous navigating conditions.
+
+* ADDITIONAL DETAILS...The critical mark for safe navigation at
+Toledo is 2 inches above low water datum. Water levels are
+expected to sharply fall early Thursday and remain low through
+Friday night. Water levels may fall to 2 to 4 feet below low
+water datum at times, especially around midday Thursday and
+Friday afternoon.
+
+Mariners should alter plans to avoid these hazardous conditions.
+Remain in port, seek safe harbor, alter course, and/or secure the
+vessel for hazardous conditions.
+
+Mariners should navigate shallow waters with extreme caution due
+to below normal water levels.
+
+Area: Detroit River Lt. to Maumee Bay OH to Reno Beach OH beyond 5NM offshoreline to US-Canadian border; Reno Beach to The Islands OH beyond 5NM off shoreline to US-Canadian border; The Islands to Vermilion OH beyond 5 nm off shoreline to US-Canadian border
+>>>
+
+TRANSLATION A
+<<<
+**Aviso por bajo nivel de agua emitido el 23 de diciembre a las 2:51 p. m. EST, vigente hasta el 26 de diciembre a las 4:00 a. m. EST, por el Servicio Meteorológico Nacional (NWS) de Cleveland, Ohio**
+
+* **QUÉ...** En cuanto al aviso de temporal, se esperan vientos del suroeste de hasta 35 nudos, con ráfagas de hasta 45 nudos, y olas de 5 a 9 pies. En cuanto al aviso por bajo nivel de agua, se esperan niveles de agua anormalmente bajos.
+
+* **DÓNDE...** Las aguas abiertas del lago Erie desde la bahía de Maumee hasta Vermilion, Ohio.
+
+* **CUÁNDO...** El aviso de temporal rige desde las 4 a. m. del jueves hasta las 9 p. m. EST del viernes. El aviso por bajo nivel de agua rige desde las 4 a. m. del jueves hasta las 4 a. m. EST del sábado.
+
+* **IMPACTOS...** Los fuertes vientos provocarán un oleaje peligroso que podría volcar o dañar embarcaciones y reducir la visibilidad. Los niveles de agua por debajo de lo normal crearán condiciones peligrosas para la navegación.
+
+* **DETALLES ADICIONALES...** El nivel crítico para la navegación segura en Toledo es de 2 pulgadas por encima del nivel de referencia de aguas bajas (*low water datum*). Se prevé que el nivel del agua descienda bruscamente a primeras horas del jueves y se mantenga bajo hasta la noche del viernes. Por momentos, podría caer de 2 a 4 pies por debajo del nivel de referencia, especialmente alrededor del mediodía del jueves y la tarde del viernes.
+
+Los navegantes deben modificar sus planes para evitar estas condiciones peligrosas: permanecer en puerto, buscar un puerto seguro, cambiar de rumbo y/o asegurar la embarcación ante las condiciones de peligro.
+
+Los navegantes deben extremar la precaución en aguas poco profundas debido a los niveles de agua por debajo de lo normal.
+
+**Zona:** desde el faro del río Detroit hasta la bahía de Maumee, Ohio, y hasta Reno Beach, Ohio, a más de 5 millas náuticas de la costa y hasta la frontera entre Estados Unidos y Canadá; desde Reno Beach hasta las Islas, Ohio, a más de 5 millas náuticas de la costa y hasta la frontera entre Estados Unidos y Canadá; desde las Islas hasta Vermilion, Ohio, a más de 5 millas náuticas de la costa y hasta la frontera entre Estados Unidos y Canadá.
+
+---
+
+**Antes de publicar:** hoy es viernes 25 de diciembre, así que el aviso de temporal termina esta noche a las 9 p. m. EST y el de bajo nivel de agua, mañana a las 4 a. m. EST. Conviene comprobar si el NWS ha publicado alguna actualización.
+>>>
+
+TRANSLATION B
+<<<
+**Aviso de niveles bajos de agua**
+
+Emitido el 23 de diciembre a las 2:51 p. m. (hora del Este) y vigente hasta el 26 de diciembre a las 4:00 a. m. (hora del Este), por el Servicio Meteorológico Nacional de Cleveland, Ohio.
+
+* **QUÉ:** Para el Aviso de vendaval, se esperan vientos del suroeste de hasta 35 nudos, con ráfagas de hasta 45 nudos y olas de 5 a 9 pies. Para el Aviso de niveles bajos de agua, se esperan niveles de agua anormalmente bajos.
+
+* **DÓNDE:** Las aguas abiertas del lago Erie, desde la bahía de Maumee hasta Vermilion, Ohio.
+
+* **CUÁNDO:** Para el Aviso de vendaval, desde las 4 a. m. del jueves hasta las 9 p. m. (hora del Este) del viernes. Para el Aviso de niveles bajos de agua, desde las 4 a. m. del jueves hasta las 4 a. m. (hora del Este) del sábado.
+
+* **IMPACTOS:** Los fuertes vientos provocarán olas peligrosas que podrían volcar o dañar embarcaciones y reducir la visibilidad. Los niveles de agua por debajo de lo normal generarán condiciones de navegación peligrosas.
+
+* **DETALLES ADICIONALES:** La marca crítica para la navegación segura en Toledo es de 2 pulgadas por encima del datum de aguas bajas. Se espera que los niveles de agua bajen bruscamente a primera hora del jueves y se mantengan bajos hasta la noche del viernes. En ocasiones, los niveles podrían bajar entre 2 y 4 pies por debajo del datum de aguas bajas, especialmente hacia el mediodía del jueves y en la tarde del viernes.
+
+Los navegantes deben modificar sus planes para evitar estas condiciones peligrosas. Permanezcan en puerto, busquen refugio seguro, cambien de rumbo o aseguren la embarcación ante condiciones peligrosas.
+
+Los navegantes deben transitar por aguas poco profundas con extrema precaución debido a los niveles de agua por debajo de lo normal.
+
+**Área:** Desde el faro del río Detroit hasta la bahía de Maumee y Reno Beach, Ohio, a más de 5 millas náuticas de la línea de costa, hasta la frontera entre EE. UU. y Canadá; desde Reno Beach hasta The Islands, Ohio, a más de 5 millas náuticas de la línea de costa, hasta la frontera entre EE. UU. y Canadá; y desde The Islands hasta Vermilion, Ohio, a más de 5 millas náuticas de la línea de costa, hasta la frontera entre EE. UU. y Canadá.
+
+---
+
+**Nota para la redacción:** Las referencias a "jueves" y "viernes" no incluyen fechas. Según el calendario, el jueves fue 24 de diciembre y el viernes es 25 de diciembre de 2026. Si el sitio publica esta nota hoy, podría ser útil agregar las fechas entre paréntesis para evitar confusiones. Además, el aviso sigue vigente hasta las 4 a. m. del 26 de diciembre, así que conviene revisar si hay una actualización más reciente del NWS antes de publicarlo.
+>>>
+
+TRANSLATION C
+<<<
+**Advertencia por Nivel Bajo de Agua emitida el 23 de diciembre a las 2:51 p. m. EST hasta el 26 de diciembre a las 4:00 a. m. EST por el Servicio Meteorológico Nacional (NWS) en Cleveland, Ohio**
+
+* **QUÉ...** Para el Aviso de Vendaval, se esperan vientos del suroeste de hasta 35 nudos con ráfagas de hasta 45 nudos y oleaje de 5 a 9 pies. Para la Advertencia por Nivel Bajo de Agua, se esperan niveles de agua anormalmente bajos.
+
+* **DÓNDE...** Las aguas abiertas del lago Erie desde la bahía de Maumee hasta Vermilion, Ohio.
+
+* **CUÁNDO...** Para el Aviso de Vendaval, desde las 4:00 a. m. del jueves hasta las 9:00 p. m. EST del viernes. Para la Advertencia por Nivel Bajo de Agua, desde las 4:00 a. m. del jueves hasta las 4:00 a. m. EST del sábado.
+
+* **IMPACTOS...** Los vientos fuertes provocarán oleaje peligroso que podría hacer zozobrar o dañar embarcaciones y reducir la visibilidad. Los niveles de agua por debajo de lo normal generarán condiciones peligrosas para la navegación.
+
+* **DETALLES ADICIONALES...** La marca crítica para una navegación segura en Toledo es de 2 pulgadas por encima del nivel de referencia de aguas bajas (*low water datum*). Se espera que los niveles del agua desciendan bruscamente a primera hora del jueves y permanezcan bajos hasta la noche del viernes. Por momentos, los niveles del agua podrían bajar de 2 a 4 pies por debajo del nivel de referencia de aguas bajas, especialmente alrededor del mediodía del jueves y la tarde del viernes.
+
+Los navegantes deben modificar sus planes para evitar estas condiciones peligrosas. Permanezcan en puerto, busquen un refugio seguro, cambien de rumbo o aseguren su embarcación ante el mal tiempo.
+
+Los navegantes deben transitar por aguas poco profundas con extrema precaución debido a los niveles de agua por debajo de lo normal.
+
+**Área:** Desde el faro del río Detroit hasta la bahía de Maumee (OH) y Reno Beach (OH), más allá de las 5 millas náuticas desde la costa hasta la frontera entre Estados Unidos y Canadá; de Reno Beach a The Islands (OH), más allá de las 5 millas náuticas desde la costa hasta la frontera entre Estados Unidos y Canadá; de The Islands a Vermilion (OH), más allá de las 5 millas náuticas desde la costa hasta la frontera entre Estados Unidos y Canadá.
+>>>
+
+TRANSLATION D
+<<<
+**Advertencia por Nivel Bajo del Agua** emitida el 23 de diciembre a las 2:51 p. m. EST, vigente hasta el 26 de diciembre a las 4:00 a. m. EST, por el Servicio Meteorológico Nacional (NWS) en Cleveland, Ohio.
+
+* **QUÉ:** Para el Aviso de Vendaval, se esperan vientos del suroeste de hasta 35 nudos con ráfagas de hasta 45 nudos y olas de 5 a 9 pies. Para la Advertencia por Nivel Bajo del Agua, se prevén niveles de agua anormalmente bajos.
+
+* **DÓNDE:** Aguas abiertas del lago Erie, desde la bahía de Maumee (Maumee Bay) hasta Vermilion, Ohio.
+
+* **CUÁNDO:** Para el Aviso de Vendaval, desde las 4:00 a. m. del jueves hasta las 9:00 p. m. EST del viernes. Para la Advertencia por Nivel Bajo del Agua, desde las 4:00 a. m. del jueves hasta las 4:00 a. m. EST del sábado.
+
+* **IMPACTOS:** Los vientos fuertes provocarán olas peligrosas que podrían volcar o dañar embarcaciones y reducir la visibilidad. Los niveles de agua por debajo de lo normal generarán condiciones peligrosas para la navegación.
+
+* **DETALLES ADICIONALES:** La marca crítica para una navegación segura en Toledo es de 2 pulgadas por encima del nivel de referencia de aguas bajas (*low water datum*). Se espera que los niveles de agua desciendan bruscamente a primera hora del jueves y se mantengan bajos hasta la noche del viernes. En algunos momentos, el nivel del agua podría caer entre 2 y 4 pies por debajo del nivel de referencia de aguas bajas, especialmente alrededor del mediodía del jueves y la tarde del viernes.
+
+Los navegantes deben modificar sus planes para evitar estas condiciones peligrosas. Permanezcan en puerto, busquen un refugio seguro, cambien de rumbo y/o aseguren sus embarcaciones ante estas condiciones peligrosas.
+
+Los navegantes deben transitar por aguas poco profundas con extrema precaución debido a los niveles de agua por debajo de lo normal.
+
+**Área:** Desde el faro del río Detroit hasta la bahía de Maumee y Reno Beach, Ohio, más allá de 5 millas náuticas de la costa hasta la frontera entre Estados Unidos y Canadá; de Reno Beach a The Islands, Ohio, más allá de 5 millas náuticas de la costa hasta la frontera entre Estados Unidos y Canadá; y de The Islands a Vermilion, Ohio, más allá de 5 millas náuticas de la costa hasta la frontera entre Estados Unidos y Canadá.
+>>>
+
+TRANSLATION E
+<<<
+**Aviso de nivel bajo del agua**, emitido el 23 de diciembre a las 2:51 p. m. EST, vigente hasta el 26 de diciembre a las 4:00 a. m. EST. Emitido por el Servicio Meteorológico Nacional (NWS) en Cleveland, Ohio.
+
+- **Qué se espera:** Por el aviso de vendaval, se esperan vientos del suroeste de hasta 35 nudos, con ráfagas de hasta 45 nudos, y olas de entre 5 y 9 pies. Por el aviso de nivel bajo del agua, se esperan niveles de agua anormalmente bajos.
+- **Dónde:** En aguas abiertas del lago Erie, desde la bahía de Maumee hasta Vermilion, Ohio.
+- **Cuándo:** El aviso de vendaval estará vigente desde las 4:00 a. m. del jueves hasta las 9:00 p. m. EST del viernes. El aviso de nivel bajo del agua estará vigente desde las 4:00 a. m. del jueves hasta las 4:00 a. m. EST del sábado.
+- **Impactos:** Los vientos fuertes provocarán oleaje peligroso, que podría volcar o dañar embarcaciones y reducir la visibilidad. Los niveles de agua inferiores a lo normal generarán condiciones peligrosas para la navegación.
+- **Detalles adicionales:** La marca crítica para la navegación segura en Toledo es de 2 pulgadas por encima del datum de aguas bajas. Se espera que el nivel del agua descienda bruscamente a primera hora del jueves y permanezca bajo hasta la noche del viernes. Por momentos, podría bajar entre 2 y 4 pies por debajo del datum de aguas bajas, especialmente hacia el mediodía del jueves y durante la tarde del viernes.
+
+Se recomienda a los navegantes modificar sus planes para evitar estas condiciones peligrosas. Permanezcan en puerto, busquen un refugio seguro, cambien de rumbo o aseguren la embarcación ante las condiciones adversas.
+
+Naveguen con extrema precaución en aguas poco profundas debido a los niveles inferiores a lo normal.
+
+**Zona:** Desde el faro del río Detroit hasta la bahía de Maumee, Ohio, y hasta Reno Beach, Ohio, a más de 5 millas náuticas de la costa y hasta la frontera entre Estados Unidos y Canadá; desde Reno Beach hasta las islas, a más de 5 millas náuticas de la costa y hasta la frontera; y desde las islas hasta Vermilion, a más de 5 millas náuticas de la costa y hasta la frontera entre Estados Unidos y Canadá.
+>>>
+
+TRANSLATION F
+<<<
+# Advertencia por bajo nivel del agua en el lago Erie hasta el 26 de diciembre
+
+Emitida el 23 de diciembre a las 2:51 p. m. (EST) y vigente hasta el 26 de diciembre a las 4:00 a. m. (EST) por el Servicio Meteorológico Nacional (NWS) de Cleveland, Ohio.
+
+**QUÉ SE ESPERA**
+
+- **Aviso de vientos de temporal:** Se esperan vientos del suroeste de hasta 35 nudos, con ráfagas de hasta 45 nudos y olas de entre 5 y 9 pies.
+- **Advertencia por bajo nivel del agua:** Se esperan niveles de agua anormalmente bajos.
+
+**DÓNDE**
+
+En las aguas abiertas del lago Erie, desde la bahía de Maumee hasta Vermilion, Ohio.
+
+**CUÁNDO**
+
+- **Aviso de vientos de temporal:** Desde las 4:00 a. m. del jueves hasta las 9:00 p. m. del viernes (EST).
+- **Advertencia por bajo nivel del agua:** Desde las 4:00 a. m. del jueves hasta las 4:00 a. m. del sábado (EST).
+
+**IMPACTOS**
+
+Los fuertes vientos provocarán un oleaje peligroso que podría volcar o dañar las embarcaciones y reducir la visibilidad. Los niveles de agua inferiores a lo normal generarán condiciones peligrosas para la navegación.
+
+**DETALLES ADICIONALES**
+
+En Toledo, el umbral crítico para una navegación segura se sitúa 2 pulgadas por encima del nivel de referencia de aguas bajas. Se espera que el nivel del agua descienda bruscamente durante la madrugada del jueves y permanezca bajo hasta la noche del viernes.
+
+En algunos momentos, el nivel del agua podría descender entre 2 y 4 pies por debajo del nivel de referencia de aguas bajas, especialmente alrededor del mediodía del jueves y durante la tarde del viernes.
+
+**RECOMENDACIONES DE SEGURIDAD**
+
+Los navegantes deben modificar sus planes para evitar estas condiciones peligrosas. Se recomienda permanecer en puerto, buscar un refugio seguro, cambiar de rumbo o asegurar las embarcaciones ante las condiciones adversas, según corresponda.
+
+Los navegantes deben extremar las precauciones al transitar por aguas poco profundas debido a que los niveles del agua se encuentran por debajo de lo normal.
+
+**ZONAS AFECTADAS**
+
+- Desde el faro del río Detroit hasta la bahía de Maumee y Reno Beach, Ohio, a más de 5 millas náuticas de la costa y hasta la frontera entre Estados Unidos y Canadá.
+- Desde Reno Beach hasta The Islands, Ohio, a más de 5 millas náuticas de la costa y hasta la frontera entre Estados Unidos y Canadá.
+- Desde The Islands hasta Vermilion, Ohio, a más de 5 millas náuticas de la costa y hasta la frontera entre Estados Unidos y Canadá.
+>>>

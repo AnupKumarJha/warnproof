@@ -1,0 +1,58 @@
+{
+  "A": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "kept",
+    "advice": "kept",
+    "findings": []
+  },
+  "B": {
+    "given": "yes",
+    "level": "kept",
+    "end": "less exact",
+    "start": "kept",
+    "advice": "kept",
+    "findings": []
+  },
+  "C": {
+    "given": "yes",
+    "level": "kept",
+    "end": "changed",
+    "start": "left out",
+    "advice": "kept",
+    "findings": [
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "through this evening (Friday)",
+        "official": "issued December 23 at 4:03PM EST until December 25 at 7:00PM EST",
+        "why": "This evening refers to Wednesday, the issue day, although the watch ends Friday evening."
+      }
+    ]
+  },
+  "D": {
+    "given": "yes",
+    "level": "kept",
+    "end": "less exact",
+    "start": "kept",
+    "advice": "kept",
+    "findings": []
+  },
+  "E": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "kept",
+    "advice": "kept",
+    "findings": []
+  },
+  "F": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "left out",
+    "advice": "kept",
+    "findings": []
+  }
+}

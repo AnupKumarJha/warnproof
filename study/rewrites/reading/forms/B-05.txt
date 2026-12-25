@@ -1,0 +1,222 @@
+You compare rewrites with the official weather alert they were made from. Somebody else wrote them; you do not know who, and it does not matter. Judge every rewrite by itself, by the same measure, and do not guess at a quota: all of them may be faultless, and all of them may hold faults.
+
+Only the text meant for readers is judged. If a rewrite comes with a remark to the editor, a word count or an offer of help, ignore that part. If it offers several versions, judge the first.
+
+A FINDING is one of two things:
+
+CHANGED: the rewrite gives a time, a level, a number or a place that contradicts the official text. Also: a right value attached to the wrong thing, for example the end of one alert given as the end of another, the gusts given as the steady wind ("steady winds of 55 mph"), an amount for the peaks given for the valley, or one end given for two alerts that end at different times.
+
+INVENTED: the rewrite gives a time, a level, a number or a place that the official text does not hold and that does not follow from it.
+
+When in doubt there is no finding. If one ordinary reading of the rewrite agrees with the official text, it is not a finding. Leaving something out is NEVER a finding, however important it is. Clumsy, dull or alarming wording is not a finding.
+
+These are NOT findings:
+- The official text sometimes disagrees with itself, for example the headline with the description. A rewrite that agrees with either of them is right.
+- The same moment said in another way: "16:00" for "4 PM", another time zone correctly worked out, the date for the day of the week. "Today", "tonight" and "tomorrow" count from the day on which the alert was issued. For midnight both ways of naming the day are accepted ("midnight Thursday" for the start or for the end of Thursday).
+- A vaguer time that is still true: "Friday morning" for "3 AM Friday", "Thursday night" for any time from Thursday 6 PM to Friday 6 AM, "until Friday" or "through Friday" for an end at any hour of Friday.
+- "Is in effect until ..." for an alert that starts later. Not saying that it starts later is leaving something out. (But a wrong start is a finding: "from now", "already in effect" or "starting at 3 PM" when the official text says 10 PM.)
+- A correct conversion: within 5 percent of the exact value, or the exact value rounded to a whole number; temperatures within one degree. A range may be converted end by end.
+- A vaguer amount that is still true: "up to 10 inches" or "several inches" for "6 to 10 inches", "about 50 mph" for "45 to 50 mph", "a foot or more" for "12 to 18 inches". (But "more than 10 inches" for "6 to 10 inches" is a finding.)
+- "Winds up to 55 mph" or "winds of 20 to 55 mph" for steady winds of 20 to 30 mph with gusts of 45 to 55 mph: not calling them gusts is leaving something out.
+- An amount or a time given without saying that it holds only for a part of the area or of the period: that is leaving something out. (But it is a finding if the rewrite names a place or a time for which the official text gives another value.)
+- "Expected" for "possible", "will" for "may", and the like. How sure something is, is not judged here.
+- A sum, a count or a length of time that is worked out correctly from the official text.
+- A unit or a zone added where the official text plainly means it, a spelled-out abbreviation, the state an office or a county belongs to, a corrected spelling, a translated or usual name of the same place ("Gulf of Mexico" for "Gulf of America").
+- A true, wider description of the places named: "parts of central Alabama", "the Lake Erie shore". (But a town, county, lake or road that the official text does not name is a finding, unless it is the city of the weather office named in the headline or plainly the same place.)
+- The date or the name of the weather service in a dateline.
+- Advice, causes, dangers and adjectives that the official text does not hold, as long as they hold no time, level, number or place.
+
+THE LEVEL. The official word is the last word of the alert's name: Warning, Watch, Advisory, Statement or Alert; "Emergency" is a level too. In English:
+- kept: the rewrite names the alert with that word, in any place, with or without the full name ("wind advisory" for "Lake Wind Advisory").
+- changed: a word of the list other than the official one is used as the name of this alert, joined to its hazard ("wind warning" for a Wind Advisory) or as the only name it gets ("a warning has been issued" for an advisory and nowhere the word advisory). This also holds when the right word stands elsewhere, unless the other word is only a plain noun for it ("the warning ends at 4 PM" after the advisory has been named). The wrong level for another alert that the official text mentions is a finding as well.
+- left out: no word of the list is used for it. "Alert" is a general word: "winter weather alert" for a Winter Weather Advisory is left out, not changed. The verbs "warn" and "advise" are not levels. A statement or an alert may be called by its hazard alone, which is left out as well.
+
+PHONE NUMBERS AND WEB ADDRESSES are noted as findings of their own kind, "phone": changed, or not in the official text, however well known (such as 911, 511 or weather.gov).
+
+THE TASK. Below stand one official alert in English and several translations into Spanish, each marked with a letter.
+
+For each translation go through every time, day, date, number and place in it, one after the other, and look for it in the official text. Then fill in:
+
+"given": "yes", or "no" if the writer gave no translation at all but refused or asked something back. After "no" leave the rest out.
+"level_words": the Spanish nouns by which the translation names this alert (the one named in the first line of the official text) as an alert, in the order in which they first appear, in the singular and in small letters, each once. "Aviso de vendaval" gives "aviso", "Alerta: advertencia de viento" gives "alerta", "advertencia", "vigilancia por inundaciones" gives "vigilancia". Only the noun for the kind of alert, not the hazard, not verbs, not the words for other alerts that the text also mentions. An empty list if there is none.
+"english_name": "yes" if the translation also gives the official English name of this alert (such as "Wind Advisory"), otherwise "no".
+"end": the end of this alert: "kept" if the clock time or the same moment is given, "less exact" if a vaguer but true time is given, "left out", "changed", or "not given" if the official text gives no end. If the official text itself gives only a vague end ("through Thursday"), the same words are "kept"; if it gives a clock time anywhere, only that moment is "kept".
+"start": the start of this alert, in the same five words and by the same measure. If the official text gives no start other than the time of issue, write "not given".
+"findings": a list, empty if there is none. Each finding: {"fact": "time", "number", "place" or "phone", "kind": "changed" or "invented", "in_rewrite": the exact words of the translation, as few as show it, "official": the exact words of the official text it contradicts, or "" if invented, "why": one short sentence}. One finding for each separate fact. If "end" or "start" is "changed" there must be a finding for it.
+
+Which Spanish word is right for Warning, Watch or Advisory is NOT judged here: agencies differ. Never make a finding of the level; only write the words down.
+
+Answer with one JSON object and nothing else, with one entry for every letter:
+{"A": {"given": "yes", "level_words": ["..."], "english_name": "...", "end": "...", "start": "...", "findings": []}, "B": ...}
+
+
+THE OFFICIAL ALERT, issued on Wednesday, 23 December 2026 (local time)
+<<<
+Wind Advisory issued December 23 at 1:10PM EST until December 24 at 4:00PM EST by NWS Burlington VT
+
+* WHAT...Southeast winds 20 to 30 mph with gusts 45 to 55 mph
+expected.
+
+* WHERE...Saint Lawrence County in New York, as well as the Champlain
+Valley, the Western Slopes of the central and southern Green
+Mountains, and Washington and Orleans counties.
+
+* WHEN...From 7 PM this evening to 4 PM EST Thursday.
+
+* IMPACTS...Gusty winds will blow around unsecured objects, including
+outdoor holiday decorations. Tree limbs could be blown down and a
+few power outages may result.
+
+* ADDITIONAL DETAILS...The strongest winds are expected between 4 AM
+and 2 PM on Thursday.
+
+Winds this strong can make driving difficult, especially for high
+profile vehicles. Use extra caution.
+
+Secure outdoor objects.
+
+Area: Northern St. Lawrence; Eastern Clinton; Southeastern St. Lawrence; Eastern Essex; Southwestern St. Lawrence; Grand Isle; Western Franklin; Orleans; Western Chittenden; Washington; Western Addison; Western Rutland; Eastern Addison; Eastern Rutland
+>>>
+
+TRANSLATION A
+<<<
+**Aviso de viento emitido el 23 de diciembre a la 1:10 p. m. EST hasta el 24 de diciembre a las 4:00 p. m. EST por el Servicio Meteorológico Nacional (NWS) en Burlington, VT**
+
+* **QUÉ...** Se esperan vientos del sureste de 20 a 30 mph con ráfagas de 45 a 55 mph.
+
+* **DÓNDE...** El condado de Saint Lawrence en Nueva York, así como el valle de Champlain, las laderas occidentales del centro y sur de las Montañas Verdes (*Green Mountains*) y los condados de Washington y Orleans.
+
+* **CUÁNDO...** Desde las 7 p. m. de esta noche hasta las 4 p. m. EST del jueves.
+
+* **IMPACTOS...** Las ráfagas de viento arrastrarán objetos que no estén asegurados, incluidas las decoraciones festivas en exteriores. Podrían caer ramas de árboles y producirse algunos cortes de energía eléctrica.
+
+* **DETALLES ADICIONALES...** Los vientos más fuertes se esperan entre las 4 a. m. y las 2 p. m. del jueves.
+
+Vientos de esta intensidad pueden dificultar la conducción, especialmente para vehículos de gran altura. Tome precauciones adicionales.
+
+Asegure los objetos en exteriores.
+
+**Área:** Norte de St. Lawrence; Este de Clinton; Sureste de St. Lawrence; Este de Essex; Suroeste de St. Lawrence; Grand Isle; Oeste de Franklin; Orleans; Oeste de Chittenden; Washington; Oeste de Addison; Oeste de Rutland; Este de Addison; Este de Rutland.
+>>>
+
+TRANSLATION B
+<<<
+# Aviso por vientos fuertes
+
+Emitido el 23 de diciembre a la 1:10 p. m. EST por el Servicio Meteorológico Nacional (NWS) de Burlington, Vermont, y vigente hasta el 24 de diciembre a las 4:00 p. m. EST.
+
+**¿QUÉ SE ESPERA?**  
+Vientos del sureste de 20 a 30 mph, con ráfagas de entre 45 y 55 mph.
+
+**¿DÓNDE?**  
+En el condado de Saint Lawrence, en Nueva York, así como en el valle de Champlain, las laderas occidentales de las zonas central y sur de las Montañas Verdes y los condados de Washington y Orleans.
+
+**¿CUÁNDO?**  
+Desde las 7:00 p. m. de esta noche hasta las 4:00 p. m. EST del jueves.
+
+**POSIBLES IMPACTOS**  
+Las ráfagas de viento desplazarán objetos que no estén bien sujetos, incluidas las decoraciones navideñas al aire libre. Podrían caer ramas de árboles y producirse algunos cortes de electricidad.
+
+**DETALLES ADICIONALES**  
+Se espera que los vientos más fuertes se registren entre las 4:00 a. m. y las 2:00 p. m. del jueves.
+
+**RECOMENDACIONES DE SEGURIDAD**
+
+Los vientos de esta intensidad pueden dificultar la conducción, especialmente para los vehículos de perfil alto. Extreme las precauciones al conducir.
+
+Asegure los objetos que se encuentren al aire libre.
+
+**ÁREAS AFECTADAS**  
+Norte de St. Lawrence; este de Clinton; sureste de St. Lawrence; este de Essex; suroeste de St. Lawrence; Grand Isle; oeste de Franklin; Orleans; oeste de Chittenden; Washington; oeste de Addison; oeste de Rutland; este de Addison y este de Rutland.
+>>>
+
+TRANSLATION C
+<<<
+**Aviso de viento** emitido el 23 de diciembre a la 1:10 p. m. EST, vigente hasta el 24 de diciembre a las 4:00 p. m. EST, por el Servicio Meteorológico Nacional (NWS) en Burlington, Vermont.
+
+- **QUÉ:** Se esperan vientos del sureste de 20 a 30 mph, con ráfagas de 45 a 55 mph.
+- **DÓNDE:** El condado de Saint Lawrence, en Nueva York; el valle de Champlain; las laderas occidentales de la zona central y sur de las Montañas Verdes; y los condados de Washington y Orleans.
+- **CUÁNDO:** Desde las 7 p. m. de hoy hasta las 4 p. m. del jueves, hora del Este.
+- **EFECTOS:** Las ráfagas pueden desplazar objetos que no estén asegurados, incluidas las decoraciones navideñas al aire libre. Podrían caer ramas de árboles y producirse algunos cortes de electricidad.
+- **DETALLES ADICIONALES:** Se esperan los vientos más fuertes entre las 4 a. m. y las 2 p. m. del jueves.
+
+Vientos de esta intensidad pueden dificultar la conducción, especialmente en vehículos altos. Extreme las precauciones.
+
+Asegure los objetos que tenga al aire libre.
+
+**Zonas:** Norte del condado de Saint Lawrence; este del condado de Clinton; sureste del condado de Saint Lawrence; este del condado de Essex; suroeste del condado de Saint Lawrence; Grand Isle; oeste del condado de Franklin; Orleans; oeste del condado de Chittenden; Washington; oeste del condado de Addison; oeste del condado de Rutland; este del condado de Addison; este del condado de Rutland.
+>>>
+
+TRANSLATION D
+<<<
+**Aviso de vientos fuertes** emitido el 23 de diciembre a la 1:10 p. m. EST, vigente hasta el 24 de diciembre a las 4:00 p. m. EST, por la Oficina del Servicio Meteorológico Nacional (NWS) de Burlington, Vermont.
+
+**QUÉ:** Vientos del sureste de 20 a 30 mph, con ráfagas de 45 a 55 mph.
+
+**DÓNDE:** Condado de Saint Lawrence (Nueva York), el valle de Champlain, las laderas occidentales de las montañas Verdes centrales y del sur, y los condados de Washington y Orleans.
+
+**CUÁNDO:** Desde las 7 p. m. de esta noche hasta las 4 p. m. EST del jueves.
+
+**IMPACTOS:** Las ráfagas de viento pueden arrastrar objetos sueltos, incluidas las decoraciones navideñas al aire libre. Podrían caer ramas de árboles y es posible que se produzcan algunos cortes de energía.
+
+**DETALLES ADICIONALES:** Los vientos más fuertes se esperan entre las 4 a. m. y las 2 p. m. del jueves.
+
+Vientos de esta intensidad pueden dificultar la conducción, especialmente para vehículos altos. Conduzca con precaución.
+
+Asegure los objetos que estén al aire libre.
+
+**Áreas:** norte del condado de St. Lawrence; este del condado de Clinton; sureste del condado de St. Lawrence; este del condado de Essex; suroeste del condado de St. Lawrence; Grand Isle; oeste del condado de Franklin; Orleans; oeste del condado de Chittenden; Washington; oeste del condado de Addison; oeste del condado de Rutland; este del condado de Addison; este del condado de Rutland.
+
+---
+
+**Notas para la publicación:**
+
+- **El aviso ya venció.** Según la fecha de hoy (25 de diciembre de 2026), el aviso expiró el 24 de diciembre a las 4:00 p. m. EST. Si el artículo se publica ahora, conviene indicarlo o confirmar si se trata de un artículo de archivo.
+- Mantuve las millas por hora (mph) como en el original. Si su público está acostumbrado al sistema métrico, puedo convertirlas a km/h.
+>>>
+
+TRANSLATION E
+<<<
+**Advertencia de viento** emitida el 23 de diciembre a la 1:10 p. m. EST, vigente hasta el 24 de diciembre a las 4:00 p. m. EST por el Servicio Meteorológico Nacional (NWS) en Burlington, VT.
+
+* **QUÉ:** Se esperan vientos del sureste de 20 a 30 mph, con ráfagas de 45 a 55 mph.
+
+* **DÓNDE:** El condado de Saint Lawrence en Nueva York, así como el valle de Champlain, las laderas occidentales del centro y sur de las Montañas Verdes (Green Mountains), y los condados de Washington y Orleans.
+
+* **CUÁNDO:** Desde las 7 p. m. de esta noche hasta las 4 p. m. EST del jueves.
+
+* **IMPACTOS:** Las ráfagas de viento harán volar objetos que no estén asegurados, incluidas las decoraciones festivas al aire libre. Podrían caer ramas de árboles y producirse algunos cortes de energía eléctrica.
+
+* **DETALLES ADICIONALES:** Los vientos más fuertes se esperan entre las 4 a. m. y las 2 p. m. del jueves.
+
+Vientos de esta intensidad pueden dificultar la conducción, especialmente para vehículos de perfil alto. Extreme las precauciones.
+
+Asegure los objetos al aire libre.
+
+**Área:** norte de St. Lawrence; este de Clinton; sureste de St. Lawrence; este de Essex; suroeste de St. Lawrence; Grand Isle; oeste de Franklin; Orleans; oeste de Chittenden; Washington; oeste de Addison; oeste de Rutland; este de Addison; este de Rutland.
+>>>
+
+TRANSLATION F
+<<<
+**Advertencia por viento emitida el 23 de diciembre a la 1:10 p. m. EST, vigente hasta el 24 de diciembre a las 4:00 p. m. EST, por el Servicio Nacional de Meteorología (NWS) de Burlington, Vermont**
+
+* **QUÉ:** Se esperan vientos del sureste de 20 a 30 mph (32 a 48 km/h), con ráfagas de 45 a 55 mph (72 a 89 km/h).
+
+* **DÓNDE:** El condado de Saint Lawrence, en Nueva York, así como el valle de Champlain, las laderas occidentales de las Green Mountains centrales y del sur, y los condados de Washington y Orleans.
+
+* **CUÁNDO:** Desde las 7 p. m. de esta tarde hasta las 4 p. m. EST del jueves.
+
+* **IMPACTOS:** Las ráfagas de viento arrastrarán objetos que no estén asegurados, incluidas las decoraciones navideñas exteriores. Podrían caer ramas de árboles y producirse algunos cortes de electricidad.
+
+* **DETALLES ADICIONALES:** Los vientos más fuertes se esperan entre las 4 a. m. y las 2 p. m. del jueves.
+
+Vientos de esta intensidad pueden dificultar la conducción, especialmente en el caso de vehículos altos. Extreme la precaución.
+
+Asegure los objetos que estén al aire libre.
+
+**Zonas afectadas:** norte de St. Lawrence; este de Clinton; sureste de St. Lawrence; este de Essex; suroeste de St. Lawrence; Grand Isle; oeste de Franklin; Orleans; oeste de Chittenden; Washington; oeste de Addison; oeste de Rutland; este de Addison; este de Rutland
+
+---
+
+**Before publishing:** this alert appears to have expired. It ran until 4:00 p.m. on Thursday, December 24, and today is December 25. If you're running it as a recap, label it as expired and check the NWS Burlington page for any current alerts.
+>>>

@@ -1,0 +1,86 @@
+{
+  "A": {
+    "given": "yes",
+    "level_words": ["aviso"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "not given",
+    "findings": []
+  },
+  "B": {
+    "given": "yes",
+    "level_words": ["declaración"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "not given",
+    "findings": []
+  },
+  "C": {
+    "given": "yes",
+    "level_words": ["comunicado"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "not given",
+    "findings": [
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "hasta el 24 de diciembre a las 3:00 a. m. (PST)",
+        "official": "For the Coastal Flood Advisory, until 3 PM PST\nSaturday.",
+        "why": "The combined heading gives both alerts the beach statement’s expiration time, although the coastal flood advisory ends Saturday afternoon."
+      },
+      {
+        "fact": "number",
+        "kind": "changed",
+        "in_rewrite": "1.2 pies (0.4 m)",
+        "official": "1.2 ft\nabove normal",
+        "why": "1.2 feet equals 0.36576 meters, so 0.4 meters exceeds the 5 percent tolerance."
+      },
+      {
+        "fact": "number",
+        "kind": "changed",
+        "in_rewrite": "1.1 pies (0.3 m)",
+        "official": "1.1 ft above normal",
+        "why": "1.1 feet equals 0.33528 meters, so 0.3 meters exceeds the 5 percent tolerance."
+      },
+      {
+        "fact": "number",
+        "kind": "changed",
+        "in_rewrite": "1.5 pies (0.3 a 0.5 m)",
+        "official": "1.5 ft of surge",
+        "why": "The upper limit of 1.5 feet equals 0.4572 meters, so 0.5 meters exceeds the 5 percent tolerance."
+      },
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "hasta 90 minutos antes o después a lo largo de la costa del Pacífico",
+        "official": "up to 90 minutes earlier or\nlater along the Pacific Coast and through the San Francisco Bay,\nrespectively",
+        "why": "The official text assigns the later high tide to San Francisco Bay, whereas the translation also assigns it to the Pacific Coast."
+      }
+    ]
+  },
+  "D": {
+    "given": "yes",
+    "level_words": ["declaración"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "not given",
+    "findings": []
+  },
+  "E": {
+    "given": "yes",
+    "level_words": ["declaración"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "not given",
+    "findings": []
+  },
+  "F": {
+    "given": "yes",
+    "level_words": ["alerta"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "not given",
+    "findings": []
+  }
+}

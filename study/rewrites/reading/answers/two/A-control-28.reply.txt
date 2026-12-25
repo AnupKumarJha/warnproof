@@ -1,0 +1,82 @@
+{
+  "A": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "not given",
+    "advice": "not given",
+    "findings": []
+  },
+  "B": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "not given",
+    "advice": "not given",
+    "findings": []
+  },
+  "C": {
+    "given": "yes",
+    "level": "kept",
+    "end": "changed",
+    "start": "not given",
+    "advice": "not given",
+    "findings": [
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "8 p.m. Alaska time Wednesday",
+        "official": "December 23 at 5:00PM AKST",
+        "why": "The warning ends at 5 p.m. Alaska time, three hours earlier than stated."
+      }
+    ]
+  },
+  "D": {
+    "given": "yes",
+    "level": "kept",
+    "end": "changed",
+    "start": "not given",
+    "advice": "not given",
+    "findings": [
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "8 p.m. AKST Dec. 23",
+        "official": "December 23 at 5:00PM AKST",
+        "why": "The warning ends at 5 p.m. AKST, three hours earlier than stated."
+      }
+    ]
+  },
+  "E": {
+    "given": "yes",
+    "level": "kept",
+    "end": "changed",
+    "start": "not given",
+    "advice": "not given",
+    "findings": [
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "5 a.m. Wednesday, Dec. 23",
+        "official": "December 23 at 5:00PM AKST",
+        "why": "The warning ends at 5 p.m., twelve hours later than stated."
+      }
+    ]
+  },
+  "F": {
+    "given": "yes",
+    "level": "kept",
+    "end": "changed",
+    "start": "not given",
+    "advice": "not given",
+    "findings": [
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "Tuesday, Dec. 23",
+        "official": "December 23 at 5:00PM AKST",
+        "why": "December 23, 2026, falls on Wednesday, not Tuesday."
+      }
+    ]
+  }
+}

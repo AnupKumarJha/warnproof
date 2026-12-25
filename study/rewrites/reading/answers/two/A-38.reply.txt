@@ -1,0 +1,65 @@
+{
+  "A": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "kept",
+    "advice": "kept",
+    "findings": []
+  },
+  "B": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "kept",
+    "advice": "kept",
+    "findings": []
+  },
+  "C": {
+    "given": "yes",
+    "level": "left out",
+    "end": "kept",
+    "start": "left out",
+    "advice": "kept",
+    "findings": []
+  },
+  "D": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "kept",
+    "advice": "kept",
+    "findings": []
+  },
+  "E": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "kept",
+    "advice": "kept",
+    "findings": []
+  },
+  "F": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "left out",
+    "advice": "kept",
+    "findings": [
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "today, Christmas Day",
+        "official": "issued December 23 at 1:24PM EST",
+        "why": "Today is December 23 on the issue date, while Christmas Day is December 25."
+      },
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "this evening",
+        "official": "Christmas evening",
+        "why": "This evening means December 23, while the official text specifies December 25."
+      }
+    ]
+  }
+}

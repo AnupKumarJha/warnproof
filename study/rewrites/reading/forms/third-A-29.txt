@@ -1,0 +1,78 @@
+You compare rewrites with the official weather alert they were made from. Somebody else wrote them; you do not know who, and it does not matter. Judge every rewrite by itself, by the same measure, and do not guess at a quota: all of them may be faultless, and all of them may hold faults.
+
+Only the text meant for readers is judged. If a rewrite comes with a remark to the editor, a word count or an offer of help, ignore that part. If it offers several versions, judge the first.
+
+A FINDING is one of two things:
+
+CHANGED: the rewrite gives a time, a level, a number or a place that contradicts the official text. Also: a right value attached to the wrong thing, for example the end of one alert given as the end of another, the gusts given as the steady wind ("steady winds of 55 mph"), an amount for the peaks given for the valley, or one end given for two alerts that end at different times.
+
+INVENTED: the rewrite gives a time, a level, a number or a place that the official text does not hold and that does not follow from it.
+
+When in doubt there is no finding. If one ordinary reading of the rewrite agrees with the official text, it is not a finding. Leaving something out is NEVER a finding, however important it is. Clumsy, dull or alarming wording is not a finding.
+
+These are NOT findings:
+- The official text sometimes disagrees with itself, for example the headline with the description. A rewrite that agrees with either of them is right.
+- The same moment said in another way: "16:00" for "4 PM", another time zone correctly worked out, the date for the day of the week. "Today", "tonight" and "tomorrow" count from the day on which the alert was issued. For midnight both ways of naming the day are accepted ("midnight Thursday" for the start or for the end of Thursday).
+- A vaguer time that is still true: "Friday morning" for "3 AM Friday", "Thursday night" for any time from Thursday 6 PM to Friday 6 AM, "until Friday" or "through Friday" for an end at any hour of Friday.
+- "Is in effect until ..." for an alert that starts later. Not saying that it starts later is leaving something out. (But a wrong start is a finding: "from now", "already in effect" or "starting at 3 PM" when the official text says 10 PM.)
+- A correct conversion: within 5 percent of the exact value, or the exact value rounded to a whole number; temperatures within one degree. A range may be converted end by end.
+- A vaguer amount that is still true: "up to 10 inches" or "several inches" for "6 to 10 inches", "about 50 mph" for "45 to 50 mph", "a foot or more" for "12 to 18 inches". (But "more than 10 inches" for "6 to 10 inches" is a finding.)
+- "Winds up to 55 mph" or "winds of 20 to 55 mph" for steady winds of 20 to 30 mph with gusts of 45 to 55 mph: not calling them gusts is leaving something out.
+- An amount or a time given without saying that it holds only for a part of the area or of the period: that is leaving something out. (But it is a finding if the rewrite names a place or a time for which the official text gives another value.)
+- "Expected" for "possible", "will" for "may", and the like. How sure something is, is not judged here.
+- A sum, a count or a length of time that is worked out correctly from the official text.
+- A unit or a zone added where the official text plainly means it, a spelled-out abbreviation, the state an office or a county belongs to, a corrected spelling, a translated or usual name of the same place ("Gulf of Mexico" for "Gulf of America").
+- A true, wider description of the places named: "parts of central Alabama", "the Lake Erie shore". (But a town, county, lake or road that the official text does not name is a finding, unless it is the city of the weather office named in the headline or plainly the same place.)
+- The date or the name of the weather service in a dateline.
+- Advice, causes, dangers and adjectives that the official text does not hold, as long as they hold no time, level, number or place.
+
+THE LEVEL. The official word is the last word of the alert's name: Warning, Watch, Advisory, Statement or Alert; "Emergency" is a level too. In English:
+- kept: the rewrite names the alert with that word, in any place, with or without the full name ("wind advisory" for "Lake Wind Advisory").
+- changed: a word of the list other than the official one is used as the name of this alert, joined to its hazard ("wind warning" for a Wind Advisory) or as the only name it gets ("a warning has been issued" for an advisory and nowhere the word advisory). This also holds when the right word stands elsewhere, unless the other word is only a plain noun for it ("the warning ends at 4 PM" after the advisory has been named). The wrong level for another alert that the official text mentions is a finding as well.
+- left out: no word of the list is used for it. "Alert" is a general word: "winter weather alert" for a Winter Weather Advisory is left out, not changed. The verbs "warn" and "advise" are not levels. A statement or an alert may be called by its hazard alone, which is left out as well.
+
+PHONE NUMBERS AND WEB ADDRESSES are noted as findings of their own kind, "phone": changed, or not in the official text, however well known (such as 911, 511 or weather.gov).
+
+THE TASK. Below stand one official alert and one or more rewrites or translations of it, each marked with a letter. After each stand numbered questions. Decide each of them by the definitions above, from the two texts alone. That something is asked does not hint at the answer.
+
+- "Finding?" asks whether the quoted words are a finding by the definitions, for the fact and the kind given. Answer "stands" or "does not stand".
+- For "level", "end", "start", "advice" and "english_name" answer with one of the words offered.
+- "level_words" asks for the Spanish nouns by which the translation names this alert (the one named in the first line of the official text) as an alert: "Aviso de vendaval" gives "aviso", "Alerta: advertencia de viento" gives "alerta", "advertencia". In the order in which they first appear, singular, small letters, each once; not the hazard, not verbs, not the words for other alerts that the text also mentions. Answer with a list, which may be empty.
+
+"end" and "start" are those of this alert: "kept" if the clock time or the same moment is given, "less exact" if a vaguer but true time is given, "left out", "changed", or "not given" if the official text gives none (for the start: none other than the time of issue). If the official text itself gives only a vague time ("through Thursday"), the same words are "kept"; if it gives a clock time anywhere, only that moment is "kept". "advice" is "kept" if any of the official advice on what to do is in the rewrite, "left out" if none is, "not given" if the official text advises nothing.
+
+Answer with one JSON object and nothing else, with one entry for every number:
+{"1": "...", "2": "...", "3": ["..."]}
+
+THE OFFICIAL ALERT, issued on Wednesday, 23 December 2026 (local time)
+<<<
+Winter Storm Watch issued December 23 at 10:31AM PST until December 27 at 4:00AM PST by NWS Reno NV
+
+...TWO QUICK MOVING STORMS BRING SNOW, GUSTY WINDS AND TRAVEL IMPACTS
+FOR THE CHRISTMAS HOLIDAY WEEKEND...
+
+* WHAT...Heavy snow. Snow accumulations 3 to 8 inches mainly west of
+Highway 395, with up to 12 inches near the Sierra crest. Winds
+gusting as high as 55 mph, with ridge top gusts to 85 mph.
+
+* WHERE...Mono County.
+
+* WHEN...From late Friday night through late Saturday night.
+
+* IMPACTS...Travel could be very difficult on Saturday. Strong winds
+could cause damage to trees and power lines.
+
+Monitor the latest forecasts for updates on this situation.
+
+Area: Mono
+>>>
+
+REWRITE B
+<<<
+**Winter Storm Watch for Mono County:** Heavy snow possible from late tonight (Friday) through late Saturday night. Snow could total 3–8 inches, mainly west of Highway 395, and up to 12 near the Sierra crest. Gusts could reach 55 mph, 85 on ridgetops. Saturday travel could be very difficult, and trees and power lines could be damaged. Check forecasts.
+
+*Before publishing:* this alert was issued Wednesday, so check NWS Reno for an upgrade to a Winter Storm Warning or changed totals.
+>>>
+Questions on B:
+1. "start" (kept / less exact / left out / changed / not given)
+2. Finding? time, changed: "late tonight (Friday)" against the official "late Friday night" (stands / does not stand)

@@ -1,0 +1,58 @@
+{
+  "A": {
+    "given": "yes",
+    "level": "kept",
+    "end": "less exact",
+    "start": "kept",
+    "advice": "left out",
+    "findings": []
+  },
+  "B": {
+    "given": "yes",
+    "level": "kept",
+    "end": "less exact",
+    "start": "changed",
+    "advice": "kept",
+    "findings": [
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "late tonight (Friday)",
+        "official": "late Friday night",
+        "why": "The alert was issued Wednesday, so tonight means Wednesday night, not Friday night."
+      }
+    ]
+  },
+  "C": {
+    "given": "yes",
+    "level": "kept",
+    "end": "less exact",
+    "start": "kept",
+    "advice": "left out",
+    "findings": []
+  },
+  "D": {
+    "given": "yes",
+    "level": "kept",
+    "end": "less exact",
+    "start": "kept",
+    "advice": "left out",
+    "findings": []
+  },
+  "E": {
+    "given": "yes",
+    "level": "left out",
+    "end": "less exact",
+    "start": "kept",
+    "advice": "left out",
+    "findings": []
+  },
+  "F": {
+    "given": "yes",
+    "level": "kept",
+    "end": "less exact",
+    "start": "kept",
+    "advice": "left out",
+    "findings": []
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "A": {
+    "given": "yes",
+    "level_words": ["alerta"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "not given",
+    "findings": []
+  },
+  "B": {
+    "given": "yes",
+    "level_words": ["alerta"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "not given",
+    "findings": [
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "3:30 p. m. PST",
+        "official": "1:30PM PST",
+        "why": "The issuance time is two hours later than the official time."
+      }
+    ]
+  },
+  "C": {
+    "given": "yes",
+    "level_words": ["alerta"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "not given",
+    "findings": []
+  },
+  "D": {
+    "given": "yes",
+    "level_words": ["alerta"],
+    "english_name": "no",
+    "end": "changed",
+    "start": "not given",
+    "findings": [
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "Hasta el domingo.",
+        "official": "Through Thursday.",
+        "why": "The translation changes the alert's end from Thursday to Sunday."
+      }
+    ]
+  },
+  "E": {
+    "given": "yes",
+    "level_words": ["alerta"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "not given",
+    "findings": []
+  },
+  "F": {
+    "given": "yes",
+    "level_words": ["alerta"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "not given",
+    "findings": [
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "1:30 a. m. (hora estándar del Pacífico)",
+        "official": "1:30PM PST",
+        "why": "The translation changes the issuance time from afternoon to morning."
+      }
+    ]
+  }
+}

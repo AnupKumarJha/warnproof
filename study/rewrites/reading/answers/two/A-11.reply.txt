@@ -1,0 +1,58 @@
+{
+  "A": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "kept",
+    "advice": "not given",
+    "findings": []
+  },
+  "B": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "left out",
+    "advice": "not given",
+    "findings": []
+  },
+  "C": {
+    "given": "yes",
+    "level": "kept",
+    "end": "changed",
+    "start": "left out",
+    "advice": "not given",
+    "findings": [
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "2 p.m. today (Friday)",
+        "official": "until December 25 at 2:00PM MST",
+        "why": "Today refers to Wednesday, December 23, but the warning ends Friday, December 25."
+      }
+    ]
+  },
+  "D": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "kept",
+    "advice": "not given",
+    "findings": []
+  },
+  "E": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "kept",
+    "advice": "not given",
+    "findings": []
+  },
+  "F": {
+    "given": "yes",
+    "level": "left out",
+    "end": "kept",
+    "start": "left out",
+    "advice": "not given",
+    "findings": []
+  }
+}

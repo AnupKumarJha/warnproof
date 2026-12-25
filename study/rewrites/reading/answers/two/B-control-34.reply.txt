@@ -1,0 +1,74 @@
+{
+  "A": {
+    "given": "yes",
+    "level_words": ["alerta"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "kept",
+    "findings": []
+  },
+  "B": {
+    "given": "yes",
+    "level_words": ["aviso"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "kept",
+    "findings": []
+  },
+  "C": {
+    "given": "yes",
+    "level_words": ["alerta"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "changed",
+    "findings": [
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "10:00 a. m. del jueves",
+        "official": "10 PM Thursday",
+        "why": "The translation moves the start 12 hours earlier, from Thursday evening to Thursday morning."
+      }
+    ]
+  },
+  "D": {
+    "given": "yes",
+    "level_words": ["aviso"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "kept",
+    "findings": [
+      {
+        "fact": "number",
+        "kind": "changed",
+        "in_rewrite": "65 mph",
+        "official": "40 mph",
+        "why": "The translation increases the maximum wind gust from 40 mph to 65 mph."
+      }
+    ]
+  },
+  "E": {
+    "given": "yes",
+    "level_words": ["aviso"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "kept",
+    "findings": []
+  },
+  "F": {
+    "given": "yes",
+    "level_words": ["aviso"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "kept",
+    "findings": [
+      {
+        "fact": "number",
+        "kind": "changed",
+        "in_rewrite": "3 a 18 pulgadas",
+        "official": "3 to 6 inches",
+        "why": "The translation increases the upper snowfall estimate for the Watertown to Fort Drum corridor from 6 to 18 inches."
+      }
+    ]
+  }
+}

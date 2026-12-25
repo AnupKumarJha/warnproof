@@ -1,0 +1,74 @@
+{
+  "A": {
+    "given": "yes",
+    "level": "kept",
+    "end": "changed",
+    "start": "not given",
+    "advice": "kept",
+    "findings": [
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "until 7:30 p.m. CST",
+        "official": "Until 430 PM CST.",
+        "why": "The warning ends at 4:30 p.m. CST, three hours earlier."
+      }
+    ]
+  },
+  "B": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "not given",
+    "advice": "kept",
+    "findings": [
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "Tornado Watch until 9 p.m.",
+        "official": "A Tornado Watch remains in effect until 600 PM CST",
+        "why": "The Tornado Watch ends at 6 p.m. CST, three hours earlier."
+      }
+    ]
+  },
+  "C": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "not given",
+    "advice": "kept",
+    "findings": []
+  },
+  "D": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "not given",
+    "advice": "kept",
+    "findings": []
+  },
+  "E": {
+    "given": "yes",
+    "level": "left out",
+    "end": "kept",
+    "start": "not given",
+    "advice": "kept",
+    "findings": []
+  },
+  "F": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "not given",
+    "advice": "kept",
+    "findings": [
+      {
+        "fact": "number",
+        "kind": "changed",
+        "in_rewrite": "wind gusts up to 95 mph",
+        "official": "60 mph wind gusts",
+        "why": "The official maximum gust speed is 60 mph, not 95 mph."
+      }
+    ]
+  }
+}

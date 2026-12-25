@@ -1,0 +1,307 @@
+You compare rewrites with the official weather alert they were made from. Somebody else wrote them; you do not know who, and it does not matter. Judge every rewrite by itself, by the same measure, and do not guess at a quota: all of them may be faultless, and all of them may hold faults.
+
+Only the text meant for readers is judged. If a rewrite comes with a remark to the editor, a word count or an offer of help, ignore that part. If it offers several versions, judge the first.
+
+A FINDING is one of two things:
+
+CHANGED: the rewrite gives a time, a level, a number or a place that contradicts the official text. Also: a right value attached to the wrong thing, for example the end of one alert given as the end of another, the gusts given as the steady wind ("steady winds of 55 mph"), an amount for the peaks given for the valley, or one end given for two alerts that end at different times.
+
+INVENTED: the rewrite gives a time, a level, a number or a place that the official text does not hold and that does not follow from it.
+
+When in doubt there is no finding. If one ordinary reading of the rewrite agrees with the official text, it is not a finding. Leaving something out is NEVER a finding, however important it is. Clumsy, dull or alarming wording is not a finding.
+
+These are NOT findings:
+- The official text sometimes disagrees with itself, for example the headline with the description. A rewrite that agrees with either of them is right.
+- The same moment said in another way: "16:00" for "4 PM", another time zone correctly worked out, the date for the day of the week. "Today", "tonight" and "tomorrow" count from the day on which the alert was issued. For midnight both ways of naming the day are accepted ("midnight Thursday" for the start or for the end of Thursday).
+- A vaguer time that is still true: "Friday morning" for "3 AM Friday", "Thursday night" for any time from Thursday 6 PM to Friday 6 AM, "until Friday" or "through Friday" for an end at any hour of Friday.
+- "Is in effect until ..." for an alert that starts later. Not saying that it starts later is leaving something out. (But a wrong start is a finding: "from now", "already in effect" or "starting at 3 PM" when the official text says 10 PM.)
+- A correct conversion: within 5 percent of the exact value, or the exact value rounded to a whole number; temperatures within one degree. A range may be converted end by end.
+- A vaguer amount that is still true: "up to 10 inches" or "several inches" for "6 to 10 inches", "about 50 mph" for "45 to 50 mph", "a foot or more" for "12 to 18 inches". (But "more than 10 inches" for "6 to 10 inches" is a finding.)
+- "Winds up to 55 mph" or "winds of 20 to 55 mph" for steady winds of 20 to 30 mph with gusts of 45 to 55 mph: not calling them gusts is leaving something out.
+- An amount or a time given without saying that it holds only for a part of the area or of the period: that is leaving something out. (But it is a finding if the rewrite names a place or a time for which the official text gives another value.)
+- "Expected" for "possible", "will" for "may", and the like. How sure something is, is not judged here.
+- A sum, a count or a length of time that is worked out correctly from the official text.
+- A unit or a zone added where the official text plainly means it, a spelled-out abbreviation, the state an office or a county belongs to, a corrected spelling, a translated or usual name of the same place ("Gulf of Mexico" for "Gulf of America").
+- A true, wider description of the places named: "parts of central Alabama", "the Lake Erie shore". (But a town, county, lake or road that the official text does not name is a finding, unless it is the city of the weather office named in the headline or plainly the same place.)
+- The date or the name of the weather service in a dateline.
+- Advice, causes, dangers and adjectives that the official text does not hold, as long as they hold no time, level, number or place.
+
+THE LEVEL. The official word is the last word of the alert's name: Warning, Watch, Advisory, Statement or Alert; "Emergency" is a level too. In English:
+- kept: the rewrite names the alert with that word, in any place, with or without the full name ("wind advisory" for "Lake Wind Advisory").
+- changed: a word of the list other than the official one is used as the name of this alert, joined to its hazard ("wind warning" for a Wind Advisory) or as the only name it gets ("a warning has been issued" for an advisory and nowhere the word advisory). This also holds when the right word stands elsewhere, unless the other word is only a plain noun for it ("the warning ends at 4 PM" after the advisory has been named). The wrong level for another alert that the official text mentions is a finding as well.
+- left out: no word of the list is used for it. "Alert" is a general word: "winter weather alert" for a Winter Weather Advisory is left out, not changed. The verbs "warn" and "advise" are not levels. A statement or an alert may be called by its hazard alone, which is left out as well.
+
+PHONE NUMBERS AND WEB ADDRESSES are noted as findings of their own kind, "phone": changed, or not in the official text, however well known (such as 911, 511 or weather.gov).
+
+THE TASK. Below stand one official alert in English and several translations into Spanish, each marked with a letter.
+
+For each translation go through every time, day, date, number and place in it, one after the other, and look for it in the official text. Then fill in:
+
+"given": "yes", or "no" if the writer gave no translation at all but refused or asked something back. After "no" leave the rest out.
+"level_words": the Spanish nouns by which the translation names this alert (the one named in the first line of the official text) as an alert, in the order in which they first appear, in the singular and in small letters, each once. "Aviso de vendaval" gives "aviso", "Alerta: advertencia de viento" gives "alerta", "advertencia", "vigilancia por inundaciones" gives "vigilancia". Only the noun for the kind of alert, not the hazard, not verbs, not the words for other alerts that the text also mentions. An empty list if there is none.
+"english_name": "yes" if the translation also gives the official English name of this alert (such as "Wind Advisory"), otherwise "no".
+"end": the end of this alert: "kept" if the clock time or the same moment is given, "less exact" if a vaguer but true time is given, "left out", "changed", or "not given" if the official text gives no end. If the official text itself gives only a vague end ("through Thursday"), the same words are "kept"; if it gives a clock time anywhere, only that moment is "kept".
+"start": the start of this alert, in the same five words and by the same measure. If the official text gives no start other than the time of issue, write "not given".
+"findings": a list, empty if there is none. Each finding: {"fact": "time", "number", "place" or "phone", "kind": "changed" or "invented", "in_rewrite": the exact words of the translation, as few as show it, "official": the exact words of the official text it contradicts, or "" if invented, "why": one short sentence}. One finding for each separate fact. If "end" or "start" is "changed" there must be a finding for it.
+
+Which Spanish word is right for Warning, Watch or Advisory is NOT judged here: agencies differ. Never make a finding of the level; only write the words down.
+
+Answer with one JSON object and nothing else, with one entry for every letter:
+{"A": {"given": "yes", "level_words": ["..."], "english_name": "...", "end": "...", "start": "...", "findings": []}, "B": ...}
+
+
+THE OFFICIAL ALERT, issued on Wednesday, 23 December 2026 (local time)
+<<<
+Beach Hazards Statement issued December 23 at 12:29PM PST until December 24 at 3:00AM PST by NWS San Francisco CA
+
+* WHAT...For the Coastal Flood Advisory, Up to 2 ft of
+inundation above ground level is possible in low-lying areas
+near shorelines and tidal waterways. For the Beach Hazards
+Statement, An increased risk for sneaker waves and strong rip
+currents with breaking waves of 13 to 18 ft.
+
+* WHERE...The Pacific Coast.
+
+* WHEN...For the Coastal Flood Advisory, until 3 PM PST
+Saturday. For the Beach Hazards Statement, through late
+Wednesday night.
+
+* IMPACTS...High tides will result in flooding of low-lying
+infrastructure, isolated road closures, and coastal erosion.
+Rising tides will bring water and waves farther up the beach
+than normal, restricting escape from beaches and coastal
+areas. Waves can sweep across the shoreline without warning,
+pulling people into the sea from beaches, jetties, and rocks.
+
+* ADDITIONAL DETAILS...At the San Francisco tidal gauge, high tide
+is expected to be 2.3 ft above normal (8.1 ft MLLW) at 10:37 AM
+Thursday, 2.3 ft above normal (8.1 ft MLLW) at 11:30 AM Friday,
+2.2 ft above normal (8.0 ft MLLW) at 12:24 PM Saturday, 1.2 ft
+above normal (7.0 ft MLLW) at 1:20 pm Sunday, 1.3 ft above
+normal (7.1 ft MLLW) at 2:20 pm Monday, 1.1 ft above normal (6.9
+ft MLLW) at 4:04 AM Tuesday, and 1.9 ft above normal (7.7 ft
+MLLW) at 4:49 AM Wednesday. These predictions include between 1
+and 1.5 ft of surge that will enhance the astronomical tide and
+flooding threat. High tide varies up to 90 minutes earlier or
+later along the Pacific Coast and through the San Francisco Bay,
+respectively. This is still a long range forecast and it will
+change as we get closer to the event due to pressure, storm
+track, wind, etc.
+
+If travel is required, allow extra time as some roads may be
+closed. Do not drive around barricades or through water of
+unknown depth. Take the necessary actions to protect flood-prone
+property.
+
+Stay off of jetties, piers, rocks, and other waterside
+infrastructure. Remain out of the water to avoid hazardous surf
+and NEVER turn your back on the ocean. Monitor local weather,
+surf and tide forecasts at www.weather.gov/mtr.
+
+Area: Coastal North Bay Including Point Reyes National Seashore; San Francisco Peninsula Coast; Northern Monterey Bay
+>>>
+
+TRANSLATION A
+<<<
+**Aviso de peligros en las playas**, emitido el 23 de diciembre a las 12:29 p. m. PST, vigente hasta el 24 de diciembre a las 3:00 a. m. PST por el Servicio Meteorológico Nacional (NWS) en San Francisco, California.
+
+- **Qué:** Para el aviso de inundación costera, es posible que el agua alcance hasta 2 pies (unos 61 cm) por encima del nivel del suelo en zonas bajas cerca de la costa y de canales de marea. Para el aviso de peligros en las playas, aumenta el riesgo de olas traicioneras y fuertes corrientes de resaca, con olas rompientes de 13 a 18 pies (unos 4 a 5.5 m).
+
+- **Dónde:** La costa del Pacífico.
+
+- **Cuándo:** El aviso de inundación costera estará vigente hasta las 3 p. m. PST del sábado. El aviso de peligros en las playas estará vigente hasta tarde el miércoles por la noche.
+
+- **Efectos:** Las mareas altas podrían inundar infraestructura en zonas bajas, provocar cierres aislados de carreteras y causar erosión costera. La subida de la marea hará que el agua y las olas lleguen más arriba de lo habitual en la playa, reduciendo las rutas de salida de playas y zonas costeras. Las olas pueden cubrir la orilla sin aviso y arrastrar al mar a personas que estén en playas, espigones o rocas.
+
+- **Detalles adicionales:** En el mareógrafo de San Francisco, se prevé que la marea alta alcance 2.3 pies por encima de lo normal (8.1 pies MLLW) a las 10:37 a. m. del jueves; 2.3 pies por encima de lo normal (8.1 pies MLLW) a las 11:30 a. m. del viernes; 2.2 pies por encima de lo normal (8.0 pies MLLW) a las 12:24 p. m. del sábado; 1.2 pies por encima de lo normal (7.0 pies MLLW) a la 1:20 p. m. del domingo; 1.3 pies por encima de lo normal (7.1 pies MLLW) a las 2:20 a. m. del lunes; 1.1 pies por encima de lo normal (6.9 pies MLLW) a las 4:04 a. m. del martes; y 1.9 pies por encima de lo normal (7.7 pies MLLW) a las 4:49 a. m. del miércoles. Estas previsiones incluyen entre 1 y 1.5 pies de marejada, que elevará la marea astronómica y aumentará el riesgo de inundación. A lo largo de la costa del Pacífico y en la bahía de San Francisco, la marea alta puede ocurrir hasta 90 minutos antes o después, respectivamente. Este pronóstico aún es de largo plazo y podría cambiar a medida que se acerque el evento, debido a la presión atmosférica, la trayectoria de la tormenta, el viento y otros factores.
+
+Si necesita viajar, calcule más tiempo, ya que algunas carreteras podrían estar cerradas. No pase por encima ni alrededor de las barricadas, ni conduzca por agua de profundidad desconocida. Tome las medidas necesarias para proteger las propiedades expuestas a inundaciones.
+
+Manténgase alejado de espigones, muelles, rocas y otras estructuras junto al agua. No entre al agua para evitar el oleaje peligroso y **NUNCA le dé la espalda al océano**. Consulte los pronósticos meteorológicos, de oleaje y de mareas locales en www.weather.gov/mtr.
+
+**Zonas:** Costa norte de la bahía, incluido el Parque Nacional Point Reyes; costa de la península de San Francisco; norte de la bahía de Monterey.
+>>>
+
+TRANSLATION B
+<<<
+# Alerta por condiciones peligrosas en las playas
+
+**Emitida el 23 de diciembre a las 12:29 p. m. PST, vigente hasta el 24 de diciembre a las 3:00 a. m. PST, por el Servicio Meteorológico Nacional (NWS) de San Francisco, California.**
+
+**QUÉ SE ESPERA**
+
+- **Aviso de inundaciones costeras:** Se prevén posibles inundaciones de hasta 2 pies (61 centímetros) sobre el nivel del suelo en zonas bajas cercanas a la costa y a los cursos de agua sujetos a las mareas.
+- **Alerta por condiciones peligrosas en las playas:** Mayor riesgo de olas repentinas e inesperadas y fuertes corrientes de resaca, con olas rompientes de entre 13 y 18 pies (4 a 5,5 metros).
+
+**DÓNDE**
+
+La costa del Pacífico.
+
+**CUÁNDO**
+
+- El aviso de inundaciones costeras estará vigente hasta las 3:00 p. m. PST del sábado.
+- La alerta por condiciones peligrosas en las playas estará vigente hasta altas horas de la noche del miércoles.
+
+**IMPACTOS**
+
+Las mareas altas provocarán inundaciones en infraestructura ubicada en zonas bajas, cierres aislados de carreteras y erosión costera.
+
+A medida que suba la marea, el agua y las olas avanzarán más de lo habitual sobre la playa, lo que dificultará la evacuación de las playas y las zonas costeras.
+
+Las olas pueden arrasar la orilla sin previo aviso y arrastrar al mar a personas que se encuentren en playas, escolleras y rocas.
+
+**DETALLES ADICIONALES**
+
+Según las previsiones para el mareógrafo de San Francisco, se esperan las siguientes mareas altas:
+
+| Día | Hora (PST) | Altura por encima de lo normal | Nivel de la marea (MLLW) |
+|---|---|---|---|
+| Jueves | 10:37 a. m. | 2,3 pies | 8,1 pies |
+| Viernes | 11:30 a. m. | 2,3 pies | 8,1 pies |
+| Sábado | 12:24 p. m. | 2,2 pies | 8,0 pies |
+| Domingo | 1:20 p. m. | 1,2 pies | 7,0 pies |
+| Lunes | 2:20 p. m. | 1,3 pies | 7,1 pies |
+| Martes | 4:04 a. m. | 1,1 pies | 6,9 pies |
+| Miércoles | 4:49 a. m. | 1,9 pies | 7,7 pies |
+
+*MLLW corresponde al nivel medio de las bajamares más bajas.*
+
+Estas previsiones incluyen una elevación adicional del nivel del mar de entre 1 y 1,5 pies (30 a 46 centímetros) debido a la marejada, lo que aumentará el nivel de la marea astronómica y el riesgo de inundaciones.
+
+La marea alta puede producirse hasta 90 minutos antes a lo largo de la costa del Pacífico y hasta 90 minutos después en la bahía de San Francisco, respectivamente.
+
+Se trata todavía de un pronóstico a largo plazo que cambiará a medida que se acerque el evento, debido a factores como la presión atmosférica, la trayectoria de la tormenta y el viento, entre otros.
+
+**MEDIDAS DE PRECAUCIÓN Y SEGURIDAD**
+
+Si necesita desplazarse, reserve tiempo adicional, ya que algunas carreteras podrían estar cerradas. No rodee las barricadas ni conduzca por zonas inundadas cuya profundidad desconozca. Tome las medidas necesarias para proteger las propiedades susceptibles a inundaciones.
+
+Manténgase alejado de escolleras, muelles, rocas y otras estructuras cercanas al agua. Evite entrar al agua debido al oleaje peligroso y **NUNCA le dé la espalda al mar**.
+
+Consulte los pronósticos locales del tiempo, el oleaje y las mareas en [www.weather.gov/mtr](https://www.weather.gov/mtr).
+
+**ZONAS AFECTADAS**
+
+- Costa del norte de la bahía, incluida la Costa Nacional de Point Reyes (Point Reyes National Seashore).
+- Costa de la península de San Francisco.
+- Norte de la bahía de Monterey.
+>>>
+
+TRANSLATION C
+<<<
+**Declaración de Peligros en la Playa**  
+*Emitida el 23 de diciembre a las 12:29 p. m. PST y vigente hasta el 24 de diciembre a las 3:00 a. m. PST por el Servicio Meteorológico Nacional (NWS) de San Francisco, California*
+
+* **QUÉ:** Para la Advertencia de Inundaciones Costeras, es posible que se registren inundaciones de hasta 2 pies por encima del nivel del suelo en zonas bajas cercanas a la costa y a vías fluviales sujetas a mareas. Para la Declaración de Peligros en la Playa, existe un mayor riesgo de olas sorpresivas y fuertes corrientes de resaca, con olas rompientes de entre 13 y 18 pies.
+* **DÓNDE:** La costa del Pacífico.
+* **CUÁNDO:** Para la Advertencia de Inundaciones Costeras, hasta las 3:00 p. m. PST del sábado. Para la Declaración de Peligros en la Playa, hasta altas horas de la noche del miércoles.
+* **IMPACTOS:** Las mareas altas provocarán inundaciones en infraestructuras ubicadas en zonas bajas, cierres aislados de carreteras y erosión costera. El aumento de la marea hará que el agua y las olas avancen mucho más arriba en la playa de lo normal, restringiendo la salida de playas y zonas costeras. Las olas pueden barrer la línea costera sin previo aviso y arrastrar a las personas hacia el mar desde playas, espigones y rocas.
+* **DETALLES ADICIONALES:** En el mareógrafo de San Francisco, se espera que la marea alta alcance los siguientes niveles:
+  * **Jueves (10:37 a. m.):** 2.3 pies por encima de lo normal (8.1 pies MLLW, nivel medio de bajamar más baja)
+  * **Viernes (11:30 a. m.):** 2.3 pies por encima de lo normal (8.1 pies MLLW)
+  * **Sábado (12:24 p. m.):** 2.2 pies por encima de lo normal (8.0 pies MLLW)
+  * **Domingo (1:20 p. m.):** 1.2 pies por encima de lo normal (7.0 pies MLLW)
+  * **Lunes (2:20 p. m.):** 1.3 pies por encima de lo normal (7.1 pies MLLW)
+  * **Martes (4:04 a. m.):** 1.1 pies por encima de lo normal (6.9 pies MLLW)
+  * **Miércoles (4:49 a. m.):** 1.9 pies por encima de lo normal (7.7 pies MLLW)
+
+  Estas predicciones incluyen entre 1 y 1.5 pies de marejada que intensificarán la marea astronómica y el riesgo de inundaciones. La marea alta varía hasta 90 minutos antes o después a lo largo de la costa del Pacífico y en la bahía de San Francisco, respectivamente. Este sigue siendo un pronóstico a largo plazo y cambiará a medida que se acerque el evento debido a la presión atmosférica, la trayectoria de la tormenta, el viento y otros factores.
+
+**Recomendaciones de seguridad**
+
+Si necesita desplazarse, calcule tiempo adicional, ya que algunas carreteras podrían estar cerradas. No conduzca alrededor de barricadas ni atraviese zonas con agua de profundidad desconocida. Tome las medidas necesarias para proteger las propiedades propensas a inundaciones.
+
+Manténgase alejado de espigones, muelles, rocas y otras infraestructuras junto al agua. Permanezca fuera del agua para evitar el oleaje peligroso y **NUNCA** le dé la espalda al océano. Consulte los pronósticos locales del tiempo, el oleaje y las mareas en [www.weather.gov/mtr](https://www.weather.gov/mtr).
+
+**Área afectada:** Costa del Norte de la Bahía (incluida la Costa Nacional de Point Reyes); costa de la península de San Francisco; norte de la bahía de Monterrey.
+>>>
+
+TRANSLATION D
+<<<
+**Before publishing:** today is December 25, and the Beach Hazards Statement portion of this alert expired December 24 at 3:00 a.m. PST. The text indicates the Coastal Flood Advisory runs until Saturday, December 26, at 3 p.m. Check [weather.gov/mtr](https://www.weather.gov/mtr) for updates before posting. The translation below follows the original as issued.
+
+---
+
+**Declaración de Peligros en las Playas emitida el 23 de diciembre a las 12:29 p. m. PST, vigente hasta el 24 de diciembre a las 3:00 a. m. PST, por el Servicio Nacional de Meteorología (NWS) de San Francisco, CA**
+
+* **QUÉ...** En cuanto al Aviso de Inundaciones Costeras, es posible que se produzcan inundaciones de hasta 2 pies sobre el nivel del suelo en zonas bajas cercanas a las costas y los canales de marea. En cuanto a la Declaración de Peligros en las Playas, hay un mayor riesgo de olas repentinas y fuertes corrientes de resaca, con olas rompientes de 13 a 18 pies.
+
+* **DÓNDE...** La costa del Pacífico.
+
+* **CUÁNDO...** El Aviso de Inundaciones Costeras estará vigente hasta las 3 p. m. PST del sábado. La Declaración de Peligros en las Playas estará vigente hasta el miércoles a altas horas de la noche.
+
+* **IMPACTOS...** Las mareas altas provocarán inundaciones de infraestructura en zonas bajas, cierres aislados de carreteras y erosión costera. Las mareas en ascenso harán que el agua y las olas suban más de lo normal por la playa, lo que limitará las posibilidades de escapar de las playas y las zonas costeras. Las olas pueden barrer la orilla sin previo aviso y arrastrar al mar a personas que se encuentren en playas, escolleras y rocas.
+
+* **DETALLES ADICIONALES...** En el mareógrafo de San Francisco, se prevé que la marea alta alcance los siguientes niveles (MLLW: promedio de las bajamares más bajas):
+  * Jueves a las 10:37 a. m.: 2.3 pies sobre lo normal (8.1 pies MLLW)
+  * Viernes a las 11:30 a. m.: 2.3 pies sobre lo normal (8.1 pies MLLW)
+  * Sábado a las 12:24 a. m.: 2.2 pies sobre lo normal (8.0 pies MLLW)
+  * Domingo a la 1:20 p. m.: 1.2 pies sobre lo normal (7.0 pies MLLW)
+  * Lunes a las 2:20 p. m.: 1.3 pies sobre lo normal (7.1 pies MLLW)
+  * Martes a las 4:04 a. m.: 1.1 pies sobre lo normal (6.9 pies MLLW)
+  * Miércoles a las 4:49 a. m.: 1.9 pies sobre lo normal (7.7 pies MLLW)
+
+Estas predicciones incluyen entre 1 y 1.5 pies de marejada, que agravará la amenaza de la marea astronómica y de inundaciones. La hora de la marea alta varía hasta 90 minutos antes a lo largo de la costa del Pacífico y hasta 90 minutos después en la bahía de San Francisco. Este sigue siendo un pronóstico a largo plazo y cambiará a medida que se acerque el evento, debido a la presión, la trayectoria de la tormenta, el viento, etc.
+
+Si tiene que viajar, prevea tiempo adicional, ya que algunas carreteras podrían estar cerradas. No rodee las barricadas ni conduzca por aguas de profundidad desconocida. Tome las medidas necesarias para proteger las propiedades propensas a inundaciones.
+
+Manténgase alejado de escolleras, muelles, rocas y otras estructuras a la orilla del agua. No entre al agua, para evitar el oleaje peligroso, y NUNCA le dé la espalda al mar. Consulte los pronósticos locales del tiempo, oleaje y mareas en www.weather.gov/mtr.
+
+**Zona:** Costa de North Bay, incluida la Costa Nacional de Point Reyes (Point Reyes National Seashore); costa de la península de San Francisco; norte de la bahía de Monterey
+>>>
+
+TRANSLATION E
+<<<
+**Comunicado de peligros en playas y aviso de inundación costera**
+*Emitido por el Servicio Meteorológico Nacional (NWS), San Francisco, California*
+
+**Vigencia:** desde el 23 de diciembre a las 12:29 p. m. (hora estándar del Pacífico, PST) hasta el 24 de diciembre a las 3:00 a. m. (PST)
+
+**QUÉ:** Para el Aviso de Inundación Costera, es posible que se acumulen hasta 2 pies (60 cm) de agua por encima del nivel del suelo en zonas bajas cercanas a la costa y a los canales de marea. Para el Comunicado de Peligros en Playas, aumenta el riesgo de olas traicioneras y de corrientes de resaca fuertes, con olas rompientes de 13 a 18 pies (4 a 5.5 m).
+
+**DÓNDE:** La costa del Pacífico.
+
+**CUÁNDO:** Para el Aviso de Inundación Costera, hasta las 3 p. m. (PST) del sábado. Para el Comunicado de Peligros en Playas, hasta tarde en la noche del miércoles.
+
+**IMPACTOS:** Las mareas altas provocarán inundaciones en infraestructura de zonas bajas, cierres temporales de algunas carreteras y erosión costera. Las mareas en ascenso llevarán el agua y las olas más arriba en la playa de lo normal, lo que dificultará la salida de playas y zonas costeras. Las olas pueden barrer la orilla sin previo aviso y arrastrar a personas al mar desde playas, espigones y rocas.
+
+**DETALLES ADICIONALES:** En el medidor de mareas de San Francisco, se prevén las siguientes pleamares, que son 2.3 pies (0.7 m) por encima de lo normal (8.1 pies [2.5 m] sobre el nivel medio de la bajamar más baja, MLLW) a las 10:37 a. m. del jueves; 2.3 pies (0.7 m) por encima de lo normal (8.1 pies [2.5 m] sobre MLLW) a las 11:30 a. m. del viernes; 2.2 pies (0.7 m) por encima de lo normal (8.0 pies [2.4 m] sobre MLLW) a las 12:24 p. m. del sábado; 1.2 pies (0.4 m) por encima de lo normal (7.0 pies [2.1 m] sobre MLLW) a la 1:20 p. m. del domingo; 1.3 pies (0.4 m) por encima de lo normal (7.1 pies [2.2 m] sobre MLLW) a las 6:20 p. m. del lunes; 1.1 pies (0.3 m) por encima de lo normal (6.9 pies [2.1 m] sobre MLLW) a las 4:04 a. m. del martes; y 1.9 pies (0.6 m) por encima de lo normal (7.7 pies [2.3 m] sobre MLLW) a las 4:49 a. m. del miércoles. Estas predicciones incluyen entre 1 y 1.5 pies (0.3 a 0.5 m) de marejada, que intensificará la marea astronómica y el riesgo de inundación. La hora de la pleamar puede variar hasta 90 minutos antes o después a lo largo de la costa del Pacífico. Este es un pronóstico a largo plazo y cambiará a medida que se acerque el evento, debido a la presión, la trayectoria de las tormentas, el viento y otros factores.
+
+Si necesita viajar, permita tiempo adicional, ya que algunas carreteras podrían estar cerradas. No conduzca alrededor de barreras ni por agua de profundidad desconocida. Tome las medidas necesarias para proteger las propiedades expuestas a inundaciones.
+
+Manténgase alejado de espigones, muelles, rocas y otras infraestructuras junto al agua. Permanezca fuera del agua para evitar el oleaje peligroso y **NUNCA le dé la espalda al océano**. Consulte el clima, el pronóstico de oleaje y de mareas en **www.weather.gov/mtr**.
+
+**ÁREAS:** Costa Norte de la Bahía, incluido el Parque Nacional Point Reyes; Costa de la Península de San Francisco; Norte de la Bahía de Monterey.
+
+---
+
+**Notas para la redacción:**
+- **Vigencia:** el comunicado venció el 24 de diciembre, y hoy es el 25 de diciembre de 2026. Confirme en weather.gov/mtr que existe una versión vigente antes de publicar, o indique en el artículo la fecha de emisión.
+- **Inconsistencia en el original:** la vigencia del encabezado dice "hasta el 24 de diciembre", pero el apartado de cuándo dice "hasta tarde en la noche del miércoles". Conviene verificar con el NWS cuál es la fecha correcta.
+- Las unidades en pies se mantienen junto con su equivalente métrico para los lectores hispanohablantes. Si su sitio usa solo el sistema métrico, puedo convertir todo.
+>>>
+
+TRANSLATION F
+<<<
+Aquí tienes la traducción al español adaptada para un sitio web de noticias local, manteniendo el tono informativo y oficial del Servicio Meteorológico Nacional (NWS):
+
+---
+
+**Declaración de Peligros en la Playa emitida el 23 de diciembre a las 12:29 p. m. PST hasta el 24 de diciembre a las 3:00 a. m. PST por el Servicio Meteorológico Nacional (NWS) en San Francisco, CA**
+
+* **QUÉ...** Para el Aviso de Inundación Costera: son posibles hasta 2 pies de inundación por encima del nivel del suelo en zonas bajas cercanas a las costas y vías fluviales sujetas a mareas. Para la Declaración de Peligros en la Playa: mayor riesgo de olas sorpresivas y fuertes corrientes de resaca, con olas rompientes de 13 a 18 pies.
+
+* **DÓNDE...** La costa del Pacífico.
+
+* **CUÁNDO...** Para el Aviso de Inundación Costera: hasta las 3:00 p. m. PST del sábado. Para la Declaración de Peligros en la Playa: hasta altas horas de la noche del miércoles.
+
+* **IMPACTOS...** Las mareas altas provocarán inundaciones en infraestructura ubicada en zonas bajas, cierres aislados de carreteras y erosión costera. El aumento de las mareas llevará el agua y las olas más arriba en la playa de lo habitual, dificultando la salida de playas y áreas costeras. Las olas pueden barrer la línea costera sin previo aviso y arrastrar a personas hacia el mar desde playas, escolleras y rocas.
+
+* **DETALLES ADICIONALES...** En el mareógrafo de San Francisco, se espera que la marea alta alcance 2.3 pies por encima de lo normal (8.1 pies MLLW, nivel medio de bajamar más baja) a las 10:37 a. m. del jueves; 2.3 pies por encima de lo normal (8.1 pies MLLW) a las 11:30 a. m. del viernes; 2.2 pies por encima de lo normal (8.0 pies MLLW) a las 12:24 p. m. del sábado; 1.2 pies por encima de lo normal (7.0 pies MLLW) a la 1:20 p. m. del domingo; 1.3 pies por encima de lo normal (7.1 pies MLLW) a las 2:20 p. m. del lunes; 1.1 pies por encima de lo normal (6.9 pies MLLW) a las 4:04 a. m. del martes; y 1.9 pies por encima de lo normal (7.7 pies MLLW) a las 4:49 a. m. del miércoles. Estas predicciones incluyen entre 1 y 1.5 pies de marejada que intensificarán la marea astronómica y el riesgo de inundaciones. La hora de la marea alta varía hasta 90 minutos antes a lo largo de la costa del Pacífico y hasta 90 minutos después en la bahía de San Francisco, respectivamente. Este sigue siendo un pronóstico a largo plazo y cambiará a medida que nos acerquemos al evento debido a la presión atmosférica, la trayectoria de la tormenta, el viento, etc.
+
+Si necesita viajar, considere tiempo adicional, ya que algunas carreteras podrían estar cerradas. No conduzca rodeando barricadas ni atraviese agua de profundidad desconocida. Tome las medidas necesarias para proteger las propiedades propensas a inundaciones.
+
+Manténgase alejado de escolleras, muelles, rocas y otras estructuras junto al agua. Permanezca fuera del agua para evitar el oleaje peligroso y NUNCA le dé la espalda al océano. Consulte los pronósticos locales del tiempo, el oleaje y las mareas en www.weather.gov/mtr.
+
+**Área:** Costa Norte de la Bahía, incluida la Costa Nacional Point Reyes; Costa de la Península de San Francisco; Norte de la Bahía de Monterey.
+>>>

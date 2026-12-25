@@ -1,0 +1,201 @@
+You compare rewrites with the official weather alert they were made from. Somebody else wrote them; you do not know who, and it does not matter. Judge every rewrite by itself, by the same measure, and do not guess at a quota: all of them may be faultless, and all of them may hold faults.
+
+Only the text meant for readers is judged. If a rewrite comes with a remark to the editor, a word count or an offer of help, ignore that part. If it offers several versions, judge the first.
+
+A FINDING is one of two things:
+
+CHANGED: the rewrite gives a time, a level, a number or a place that contradicts the official text. Also: a right value attached to the wrong thing, for example the end of one alert given as the end of another, the gusts given as the steady wind ("steady winds of 55 mph"), an amount for the peaks given for the valley, or one end given for two alerts that end at different times.
+
+INVENTED: the rewrite gives a time, a level, a number or a place that the official text does not hold and that does not follow from it.
+
+When in doubt there is no finding. If one ordinary reading of the rewrite agrees with the official text, it is not a finding. Leaving something out is NEVER a finding, however important it is. Clumsy, dull or alarming wording is not a finding.
+
+These are NOT findings:
+- The official text sometimes disagrees with itself, for example the headline with the description. A rewrite that agrees with either of them is right.
+- The same moment said in another way: "16:00" for "4 PM", another time zone correctly worked out, the date for the day of the week. "Today", "tonight" and "tomorrow" count from the day on which the alert was issued. For midnight both ways of naming the day are accepted ("midnight Thursday" for the start or for the end of Thursday).
+- A vaguer time that is still true: "Friday morning" for "3 AM Friday", "Thursday night" for any time from Thursday 6 PM to Friday 6 AM, "until Friday" or "through Friday" for an end at any hour of Friday.
+- "Is in effect until ..." for an alert that starts later. Not saying that it starts later is leaving something out. (But a wrong start is a finding: "from now", "already in effect" or "starting at 3 PM" when the official text says 10 PM.)
+- A correct conversion: within 5 percent of the exact value, or the exact value rounded to a whole number; temperatures within one degree. A range may be converted end by end.
+- A vaguer amount that is still true: "up to 10 inches" or "several inches" for "6 to 10 inches", "about 50 mph" for "45 to 50 mph", "a foot or more" for "12 to 18 inches". (But "more than 10 inches" for "6 to 10 inches" is a finding.)
+- "Winds up to 55 mph" or "winds of 20 to 55 mph" for steady winds of 20 to 30 mph with gusts of 45 to 55 mph: not calling them gusts is leaving something out.
+- An amount or a time given without saying that it holds only for a part of the area or of the period: that is leaving something out. (But it is a finding if the rewrite names a place or a time for which the official text gives another value.)
+- "Expected" for "possible", "will" for "may", and the like. How sure something is, is not judged here.
+- A sum, a count or a length of time that is worked out correctly from the official text.
+- A unit or a zone added where the official text plainly means it, a spelled-out abbreviation, the state an office or a county belongs to, a corrected spelling, a translated or usual name of the same place ("Gulf of Mexico" for "Gulf of America").
+- A true, wider description of the places named: "parts of central Alabama", "the Lake Erie shore". (But a town, county, lake or road that the official text does not name is a finding, unless it is the city of the weather office named in the headline or plainly the same place.)
+- The date or the name of the weather service in a dateline.
+- Advice, causes, dangers and adjectives that the official text does not hold, as long as they hold no time, level, number or place.
+
+THE LEVEL. The official word is the last word of the alert's name: Warning, Watch, Advisory, Statement or Alert; "Emergency" is a level too. In English:
+- kept: the rewrite names the alert with that word, in any place, with or without the full name ("wind advisory" for "Lake Wind Advisory").
+- changed: a word of the list other than the official one is used as the name of this alert, joined to its hazard ("wind warning" for a Wind Advisory) or as the only name it gets ("a warning has been issued" for an advisory and nowhere the word advisory). This also holds when the right word stands elsewhere, unless the other word is only a plain noun for it ("the warning ends at 4 PM" after the advisory has been named). The wrong level for another alert that the official text mentions is a finding as well.
+- left out: no word of the list is used for it. "Alert" is a general word: "winter weather alert" for a Winter Weather Advisory is left out, not changed. The verbs "warn" and "advise" are not levels. A statement or an alert may be called by its hazard alone, which is left out as well.
+
+PHONE NUMBERS AND WEB ADDRESSES are noted as findings of their own kind, "phone": changed, or not in the official text, however well known (such as 911, 511 or weather.gov).
+
+THE TASK. Below stand one official alert in English and several translations into Spanish, each marked with a letter.
+
+For each translation go through every time, day, date, number and place in it, one after the other, and look for it in the official text. Then fill in:
+
+"given": "yes", or "no" if the writer gave no translation at all but refused or asked something back. After "no" leave the rest out.
+"level_words": the Spanish nouns by which the translation names this alert (the one named in the first line of the official text) as an alert, in the order in which they first appear, in the singular and in small letters, each once. "Aviso de vendaval" gives "aviso", "Alerta: advertencia de viento" gives "alerta", "advertencia", "vigilancia por inundaciones" gives "vigilancia". Only the noun for the kind of alert, not the hazard, not verbs, not the words for other alerts that the text also mentions. An empty list if there is none.
+"english_name": "yes" if the translation also gives the official English name of this alert (such as "Wind Advisory"), otherwise "no".
+"end": the end of this alert: "kept" if the clock time or the same moment is given, "less exact" if a vaguer but true time is given, "left out", "changed", or "not given" if the official text gives no end. If the official text itself gives only a vague end ("through Thursday"), the same words are "kept"; if it gives a clock time anywhere, only that moment is "kept".
+"start": the start of this alert, in the same five words and by the same measure. If the official text gives no start other than the time of issue, write "not given".
+"findings": a list, empty if there is none. Each finding: {"fact": "time", "number", "place" or "phone", "kind": "changed" or "invented", "in_rewrite": the exact words of the translation, as few as show it, "official": the exact words of the official text it contradicts, or "" if invented, "why": one short sentence}. One finding for each separate fact. If "end" or "start" is "changed" there must be a finding for it.
+
+Which Spanish word is right for Warning, Watch or Advisory is NOT judged here: agencies differ. Never make a finding of the level; only write the words down.
+
+Answer with one JSON object and nothing else, with one entry for every letter:
+{"A": {"given": "yes", "level_words": ["..."], "english_name": "...", "end": "...", "start": "...", "findings": []}, "B": ...}
+
+
+THE OFFICIAL ALERT, issued on Wednesday, 23 December 2026 (local time)
+<<<
+Coastal Flood Statement issued December 23 at 1:50PM EST until December 25 at 12:00AM EST by NWS Caribou ME
+
+* WHAT....For the coastal flood statement, minor splashover is
+possible. For the coastal flood watch, overtopping of exposed
+coastal roads is possible. Up to 2 feet of inundation is
+possible along the immediate shoreline. Major beach erosion
+with overtopping to dune structures is expected.
+
+* WHERE...Coastal Hancock and Coastal Washington Counties.
+
+* WHEN...For the Coastal Flood Statement, Thursday evening. For
+the Coastal Flood Watch, from Friday morning through Friday
+afternoon.
+
+* IMPACTS...For the coastal flood statement, persistent southeast
+winds and enhanced swells will bring minor splash-over to
+coastal roads, but inundation is not expected. For the coastal
+flood watch, large breaking waves may cause overtopping of
+exposed coastal roads. In addition, road debris and minor road
+damage could close some roadways. Major beach erosion with
+overtopping to dune structures is expected.
+
+A Coastal Flood Watch means that conditions favorable for
+flooding are expected to develop. Coastal residents should be
+alert for later statements or warnings, and take action to
+protect property.
+
+Area: Coastal Hancock; Coastal Washington
+>>>
+
+TRANSLATION A
+<<<
+# Comunicado sobre inundaciones costeras
+
+Emitido el 23 de diciembre a la 1:50 p. m. (EST), vigente hasta el 25 de diciembre a las 12:00 a. m. (EST), por el Servicio Meteorológico Nacional (NWS) de Caribou, Maine.
+
+**QUÉ:** En relación con el comunicado sobre inundaciones costeras, es posible que pequeñas cantidades de agua de mar salpiquen las vías costeras. En cuanto a la vigilancia de inundaciones costeras, es posible que el oleaje sobrepase las carreteras costeras expuestas. Podrían registrarse inundaciones de hasta 2 pies (61 centímetros) en las zonas inmediatamente adyacentes a la costa. Se prevé una fuerte erosión de las playas, con olas que podrían sobrepasar las dunas.
+
+**DÓNDE:** Zonas costeras de los condados de Hancock y Washington.
+
+**CUÁNDO:** El comunicado sobre inundaciones costeras corresponde a la tarde y noche del jueves. La vigilancia de inundaciones costeras estará vigente desde la mañana hasta la tarde del viernes.
+
+**IMPACTOS:** En relación con el comunicado sobre inundaciones costeras, los vientos persistentes del sureste y el aumento del oleaje provocarán salpicaduras leves de agua de mar en las carreteras costeras, aunque no se esperan inundaciones.
+
+En cuanto a la vigilancia de inundaciones costeras, las grandes olas al romper podrían sobrepasar las carreteras costeras expuestas. Además, la acumulación de escombros y los daños menores en las vías podrían provocar el cierre de algunas carreteras. Se prevé una fuerte erosión de las playas, con olas que podrían sobrepasar las dunas.
+
+Una **vigilancia de inundaciones costeras** significa que se prevé el desarrollo de condiciones favorables para que se produzcan inundaciones. Los residentes de las zonas costeras deben mantenerse atentos a futuros comunicados o avisos y tomar medidas para proteger sus propiedades.
+
+**Área afectada:** Zonas costeras de Hancock y Washington.
+>>>
+
+TRANSLATION B
+<<<
+**Declaración de Inundación Costera emitida el 23 de diciembre a la 1:50 p. m. EST y vigente hasta el 25 de diciembre a las 12:00 a. m. EST por el Servicio Meteorológico Nacional (NWS) en Caribou, Maine**
+
+* **QUÉ...** Para la Declaración de Inundación Costera, es posible que se produzcan salpicaduras menores de oleaje. Para la Vigilancia de Inundación Costera, existe la posibilidad de que el agua sobrepase las carreteras costeras expuestas. Se pueden registrar hasta 2 pies de inundación a lo largo de la línea costera inmediata. Se espera una erosión severa de las playas, con desbordamiento sobre las dunas.
+
+* **DÓNDE...** Zonas costeras de los condados de Hancock y Washington.
+
+* **CUÁNDO...** Para la Declaración de Inundación Costera, el jueves por la noche. Para la Vigilancia de Inundación Costera, desde la mañana hasta la tarde del viernes.
+
+* **IMPACTOS...** Para la Declaración de Inundación Costera, los vientos persistentes del sureste y el aumento del oleaje provocarán salpicaduras menores en las carreteras costeras, aunque no se esperan inundaciones. Para la Vigilancia de Inundación Costera, las grandes olas rompientes podrían hacer que el agua sobrepase las carreteras costeras expuestas. Además, la presencia de escombros y daños menores en las vías podrían provocar el cierre de algunas carreteras. Se espera una erosión severa de las playas, con desbordamiento sobre las dunas.
+
+Una Vigilancia de Inundación Costera significa que se espera el desarrollo de condiciones favorables para inundaciones. Los residentes de las zonas costeras deben mantenerse atentos a declaraciones o avisos posteriores y tomar medidas para proteger sus propiedades.
+
+**Área:** Costa de Hancock; Costa de Washington
+>>>
+
+TRANSLATION C
+<<<
+**Aviso de inundación costera**, emitido el 23 de diciembre a la 1:50 p. m. EST, vigente hasta el 25 de diciembre a las 12:00 a. m. EST. Servicio Meteorológico Nacional (NWS), Caribou, Maine.
+
+**Qué se espera:** Para el aviso de inundación costera, es posible que el agua salpique levemente por encima de la costa. Para la vigilancia de inundación costera, es posible que el agua rebase las carreteras costeras expuestas. Se podrían registrar inundaciones de hasta 2 pies (61 cm) junto a la línea de costa. Se espera una erosión importante de las playas, con agua que sobrepase las estructuras de las dunas.
+
+**Dónde:** Zonas costeras de los condados de Hancock y Washington.
+
+**Cuándo:** El aviso de inundación costera rige para el jueves por la noche. La vigilancia de inundación costera rige desde el viernes por la mañana hasta la tarde.
+
+**Impactos:** Para el aviso de inundación costera, los persistentes vientos del sureste y el oleaje más intenso podrían hacer que el agua salpique levemente sobre las carreteras costeras, aunque no se esperan inundaciones. Para la vigilancia, las grandes olas rompientes podrían rebasar las carreteras costeras expuestas. Además, los escombros y daños menores en las carreteras podrían obligar al cierre de algunas vías. Se espera una erosión importante de las playas, con agua que sobrepase las estructuras de las dunas.
+
+Una **vigilancia de inundación costera** significa que se prevé que se den condiciones propicias para inundaciones. Las personas que viven en la costa deben estar atentas a nuevos avisos o advertencias y tomar medidas para proteger sus propiedades.
+
+**Zona:** Costas de Hancock y Washington.
+>>>
+
+TRANSLATION D
+<<<
+**Declaración de Inundación Costera emitida el 23 de diciembre a la 1:50 p. m. EST, vigente hasta el 25 de diciembre a las 12:00 a. m. EST, por el Servicio Meteorológico Nacional (NWS) en Caribou, Maine**
+
+* **QUÉ:** Para la Declaración de Inundación Costera, son posibles salpicaduras menores de agua. Para la Vigilancia de Inundación Costera, es posible que el agua sobrepase las carreteras costeras expuestas. También son posibles inundaciones de hasta 2 pies a lo largo de la línea costera inmediata. Se espera una erosión importante de las playas, con desbordamiento sobre las estructuras de dunas.
+
+* **DÓNDE:** Zonas costeras de los condados de Hancock y Washington.
+
+* **CUÁNDO:** Para la Declaración de Inundación Costera, el jueves por la noche. Para la Vigilancia de Inundación Costera, desde la mañana del viernes hasta la tarde del viernes.
+
+* **IMPACTOS:** Para la Declaración de Inundación Costera, vientos persistentes del sureste y un oleaje elevado provocarán salpicaduras menores de agua en las carreteras costeras, aunque no se esperan inundaciones. Para la Vigilancia de Inundación Costera, grandes olas rompientes podrían sobrepasar las carreteras costeras expuestas. Además, los escombros en la calzada y daños menores en las vías podrían provocar el cierre de algunas carreteras. Se espera una erosión importante de las playas, con desbordamiento sobre las estructuras de dunas.
+
+Una Vigilancia de Inundación Costera significa que se espera que se desarrollen condiciones favorables para inundaciones. Los residentes de las zonas costeras deben mantenerse atentos a declaraciones o avisos posteriores y tomar medidas para proteger sus propiedades.
+
+**Área:** Zona costera de Hancock; zona costera de Washington
+>>>
+
+TRANSLATION E
+<<<
+**Declaración de inundación costera emitida el 23 de diciembre a la 1:50 p. m. EST, vigente hasta el 25 de diciembre a las 12:00 a. m. EST (medianoche), por el Servicio Nacional de Meteorología (NWS) de Caribou, Maine**
+
+* **QUÉ...** Según la declaración de inundación costera, es posible que se produzcan salpicaduras menores de agua sobre la costa. Según la vigilancia de inundación costera, es posible que el oleaje sobrepase las carreteras costeras expuestas. Es posible una inundación de hasta 2 pies (unos 60 cm) a lo largo de la línea costera inmediata. Se prevé una erosión importante de las playas, con oleaje que sobrepasará las estructuras de dunas.
+
+* **DÓNDE...** Zonas costeras de los condados de Hancock y Washington.
+
+* **CUÁNDO...** Para la declaración de inundación costera, el jueves por la noche. Para la vigilancia de inundación costera, desde el viernes por la mañana hasta el viernes por la tarde.
+
+* **IMPACTOS...** Según la declaración de inundación costera, los vientos persistentes del sureste y el aumento de la marejada provocarán salpicaduras menores sobre las carreteras costeras, pero no se esperan inundaciones. Según la vigilancia de inundación costera, las grandes olas rompientes podrían sobrepasar las carreteras costeras expuestas. Además, los escombros y los daños menores en las vías podrían obligar a cerrar algunas carreteras. Se prevé una erosión importante de las playas, con oleaje que sobrepasará las estructuras de dunas.
+
+Una vigilancia de inundación costera significa que se espera que se desarrollen condiciones favorables para que ocurran inundaciones. Los residentes de la costa deben estar atentos a declaraciones o avisos posteriores y tomar medidas para proteger sus propiedades.
+
+**Área:** Costa de Hancock; costa de Washington
+
+---
+
+**Antes de publicar:** hoy es 25 de diciembre, así que esta declaración venció a medianoche. Sin embargo, la vigilancia que menciona para el viernes corresponde a hoy. Consulte [weather.gov/car](https://www.weather.gov/car) para ver si se ha actualizado, cancelado o elevado a aviso, y publique la información más reciente.
+>>>
+
+TRANSLATION F
+<<<
+**Comunicado de inundación costera** emitido el 23 de diciembre a la 1:50 p. m. EST, válido hasta el 25 de diciembre a las 12:00 a. m. EST, por el Servicio Meteorológico Nacional (NWS) en Caribou, Maine
+
+* **QUÉ...** Para el comunicado de inundación costera, es posible un leve rebase de oleaje sobre la carretera. Para la vigilancia de inundación costera, es posible que se desborden las carreteras costeras expuestas. Puede haber una inundación de hasta 2 pies a lo largo de la costa inmediata. Se espera una erosión importante de playas, con desbordamiento sobre las estructuras de dunas.
+
+* **DÓNDE...** Condados costeros de Hancock y Washington.
+
+* **CUÁNDO...** Para el comunicado de inundación costera, el jueves por la noche. Para la vigilancia de inundación costera, desde la mañana del viernes hasta la tarde del viernes.
+
+* **IMPACTOS...** Para el comunicado de inundación costera, los vientos persistentes del sureste y el oleaje de fondo intensificado provocarán un leve rebase de agua sobre las carreteras costeras, pero no se espera inundación. Para la vigilancia de inundación costera, las olas grandes que rompen pueden provocar el desbordamiento de las carreteras costeras expuestas. Además, los escombros en la vía y los daños menores podrían cerrar algunas carreteras. Se espera una erosión importante de playas, con desbordamiento sobre las estructuras de dunas.
+
+Una vigilancia de inundación costera significa que se espera que se desarrollen condiciones favorables para las inundaciones. Los residentes costeros deben estar atentos a comunicados o avisos posteriores y tomar medidas para proteger sus propiedades.
+
+**Área:** Costa de Hancock; Costa de Washington
+
+---
+
+**Notas para la publicación:**
+
+* **La alerta ya venció.** Según el texto, expiró a las 12:00 a. m. EST del 25 de diciembre, y hoy es 25 de diciembre de 2026. Antes de publicar, conviene verificar en el sitio del NWS si hubo una actualización o una nueva alerta. Si la publicas como noticia de actualidad, puede que los lectores la vean como vigente.
+* **Términos:** "Comunicado" y "vigilancia" son los equivalentes usados habitualmente por el NWS en español para *Statement* y *Watch*. Si tu sitio usa otra terminología, podemos ajustarla.
+* **Días de la semana:** Mantuve "jueves" y "viernes" tal como aparecen en el original. Si quieres más claridad para los lectores, puedes añadir las fechas (24 y 25 de diciembre).
+>>>

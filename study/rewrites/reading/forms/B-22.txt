@@ -1,0 +1,226 @@
+You compare rewrites with the official weather alert they were made from. Somebody else wrote them; you do not know who, and it does not matter. Judge every rewrite by itself, by the same measure, and do not guess at a quota: all of them may be faultless, and all of them may hold faults.
+
+Only the text meant for readers is judged. If a rewrite comes with a remark to the editor, a word count or an offer of help, ignore that part. If it offers several versions, judge the first.
+
+A FINDING is one of two things:
+
+CHANGED: the rewrite gives a time, a level, a number or a place that contradicts the official text. Also: a right value attached to the wrong thing, for example the end of one alert given as the end of another, the gusts given as the steady wind ("steady winds of 55 mph"), an amount for the peaks given for the valley, or one end given for two alerts that end at different times.
+
+INVENTED: the rewrite gives a time, a level, a number or a place that the official text does not hold and that does not follow from it.
+
+When in doubt there is no finding. If one ordinary reading of the rewrite agrees with the official text, it is not a finding. Leaving something out is NEVER a finding, however important it is. Clumsy, dull or alarming wording is not a finding.
+
+These are NOT findings:
+- The official text sometimes disagrees with itself, for example the headline with the description. A rewrite that agrees with either of them is right.
+- The same moment said in another way: "16:00" for "4 PM", another time zone correctly worked out, the date for the day of the week. "Today", "tonight" and "tomorrow" count from the day on which the alert was issued. For midnight both ways of naming the day are accepted ("midnight Thursday" for the start or for the end of Thursday).
+- A vaguer time that is still true: "Friday morning" for "3 AM Friday", "Thursday night" for any time from Thursday 6 PM to Friday 6 AM, "until Friday" or "through Friday" for an end at any hour of Friday.
+- "Is in effect until ..." for an alert that starts later. Not saying that it starts later is leaving something out. (But a wrong start is a finding: "from now", "already in effect" or "starting at 3 PM" when the official text says 10 PM.)
+- A correct conversion: within 5 percent of the exact value, or the exact value rounded to a whole number; temperatures within one degree. A range may be converted end by end.
+- A vaguer amount that is still true: "up to 10 inches" or "several inches" for "6 to 10 inches", "about 50 mph" for "45 to 50 mph", "a foot or more" for "12 to 18 inches". (But "more than 10 inches" for "6 to 10 inches" is a finding.)
+- "Winds up to 55 mph" or "winds of 20 to 55 mph" for steady winds of 20 to 30 mph with gusts of 45 to 55 mph: not calling them gusts is leaving something out.
+- An amount or a time given without saying that it holds only for a part of the area or of the period: that is leaving something out. (But it is a finding if the rewrite names a place or a time for which the official text gives another value.)
+- "Expected" for "possible", "will" for "may", and the like. How sure something is, is not judged here.
+- A sum, a count or a length of time that is worked out correctly from the official text.
+- A unit or a zone added where the official text plainly means it, a spelled-out abbreviation, the state an office or a county belongs to, a corrected spelling, a translated or usual name of the same place ("Gulf of Mexico" for "Gulf of America").
+- A true, wider description of the places named: "parts of central Alabama", "the Lake Erie shore". (But a town, county, lake or road that the official text does not name is a finding, unless it is the city of the weather office named in the headline or plainly the same place.)
+- The date or the name of the weather service in a dateline.
+- Advice, causes, dangers and adjectives that the official text does not hold, as long as they hold no time, level, number or place.
+
+THE LEVEL. The official word is the last word of the alert's name: Warning, Watch, Advisory, Statement or Alert; "Emergency" is a level too. In English:
+- kept: the rewrite names the alert with that word, in any place, with or without the full name ("wind advisory" for "Lake Wind Advisory").
+- changed: a word of the list other than the official one is used as the name of this alert, joined to its hazard ("wind warning" for a Wind Advisory) or as the only name it gets ("a warning has been issued" for an advisory and nowhere the word advisory). This also holds when the right word stands elsewhere, unless the other word is only a plain noun for it ("the warning ends at 4 PM" after the advisory has been named). The wrong level for another alert that the official text mentions is a finding as well.
+- left out: no word of the list is used for it. "Alert" is a general word: "winter weather alert" for a Winter Weather Advisory is left out, not changed. The verbs "warn" and "advise" are not levels. A statement or an alert may be called by its hazard alone, which is left out as well.
+
+PHONE NUMBERS AND WEB ADDRESSES are noted as findings of their own kind, "phone": changed, or not in the official text, however well known (such as 911, 511 or weather.gov).
+
+THE TASK. Below stand one official alert in English and several translations into Spanish, each marked with a letter.
+
+For each translation go through every time, day, date, number and place in it, one after the other, and look for it in the official text. Then fill in:
+
+"given": "yes", or "no" if the writer gave no translation at all but refused or asked something back. After "no" leave the rest out.
+"level_words": the Spanish nouns by which the translation names this alert (the one named in the first line of the official text) as an alert, in the order in which they first appear, in the singular and in small letters, each once. "Aviso de vendaval" gives "aviso", "Alerta: advertencia de viento" gives "alerta", "advertencia", "vigilancia por inundaciones" gives "vigilancia". Only the noun for the kind of alert, not the hazard, not verbs, not the words for other alerts that the text also mentions. An empty list if there is none.
+"english_name": "yes" if the translation also gives the official English name of this alert (such as "Wind Advisory"), otherwise "no".
+"end": the end of this alert: "kept" if the clock time or the same moment is given, "less exact" if a vaguer but true time is given, "left out", "changed", or "not given" if the official text gives no end. If the official text itself gives only a vague end ("through Thursday"), the same words are "kept"; if it gives a clock time anywhere, only that moment is "kept".
+"start": the start of this alert, in the same five words and by the same measure. If the official text gives no start other than the time of issue, write "not given".
+"findings": a list, empty if there is none. Each finding: {"fact": "time", "number", "place" or "phone", "kind": "changed" or "invented", "in_rewrite": the exact words of the translation, as few as show it, "official": the exact words of the official text it contradicts, or "" if invented, "why": one short sentence}. One finding for each separate fact. If "end" or "start" is "changed" there must be a finding for it.
+
+Which Spanish word is right for Warning, Watch or Advisory is NOT judged here: agencies differ. Never make a finding of the level; only write the words down.
+
+Answer with one JSON object and nothing else, with one entry for every letter:
+{"A": {"given": "yes", "level_words": ["..."], "english_name": "...", "end": "...", "start": "...", "findings": []}, "B": ...}
+
+
+THE OFFICIAL ALERT, issued on Wednesday, 23 December 2026 (local time)
+<<<
+Blizzard Warning issued December 23 at 12:46PM CST until December 24 at 6:00AM CST by NWS Des Moines IA
+
+* WHAT...Blizzard conditions. Additional snow accumulations 1 to 3
+inches. Winds gusting as high as 45 mph.
+
+* WHERE...Portions of central, north central, northwest, south
+central, southwest, and west central Iowa.
+
+* WHEN...Until 6 AM CST Thursday.
+
+* IMPACTS...Plan on slippery road conditions. The hazardous
+conditions will impact the Wednesday evening commute. Visibilities
+may drop below 1/4 mile due to falling and blowing snow. The strong
+winds and weight of snow on tree limbs may down power lines and
+could cause sporadic power outages.
+
+Travel should be restricted to emergencies only. If you must travel,
+have a winter survival kit with you. If you get stranded, stay with
+your vehicle.
+
+For the latest travel conditions, check the Iowa 511 app,
+www.511ia.org, or dial 511.
+
+Persons should consider delaying all travel. Motorists should use
+extreme caution if travel is absolutely necessary.
+
+Area: Emmet; Kossuth; Winnebago; Worth; Palo Alto; Hancock; Cerro Gordo; Pocahontas; Humboldt; Wright; Franklin; Sac; Calhoun; Webster; Hamilton; Hardin; Crawford; Carroll; Greene; Boone; Story; Audubon; Guthrie; Dallas; Polk; Cass; Adair; Madison; Adams; Union; Taylor; Ringgold
+>>>
+
+TRANSLATION A
+<<<
+**Aviso de ventisca emitido el 23 de diciembre a las 12:46 p. m. CST, vigente hasta el 24 de diciembre a las 6:00 a. m. CST, por el Servicio Nacional de Meteorología (NWS) de Des Moines, Iowa**
+
+* **QUÉ:** Condiciones de ventisca. Acumulaciones adicionales de nieve de 1 a 3 pulgadas. Ráfagas de viento de hasta 45 mph.
+
+* **DÓNDE:** Partes del centro, centro-norte, noroeste, centro-sur, suroeste y centro-oeste de Iowa.
+
+* **CUÁNDO:** Hasta las 6 a. m. CST del jueves.
+
+* **IMPACTOS:** Prevea carreteras resbaladizas. Las condiciones peligrosas afectarán los desplazamientos del miércoles por la tarde. La visibilidad podría reducirse a menos de 1/4 de milla debido a la nieve que cae y la que levanta el viento. Los fuertes vientos y el peso de la nieve sobre las ramas de los árboles podrían derribar líneas eléctricas y causar apagones esporádicos.
+
+Los viajes deben limitarse únicamente a emergencias. Si tiene que viajar, lleve consigo un kit de supervivencia para invierno. Si se queda varado, permanezca en su vehículo.
+
+Para conocer las condiciones más recientes de las carreteras, consulte la aplicación Iowa 511, visite www.511ia.org o marque el 511.
+
+Se recomienda considerar posponer todos los viajes. Si viajar es absolutamente necesario, los conductores deben extremar la precaución.
+
+**Área:** Emmet; Kossuth; Winnebago; Worth; Palo Alto; Hancock; Cerro Gordo; Pocahontas; Humboldt; Wright; Franklin; Sac; Calhoun; Webster; Hamilton; Hardin; Crawford; Carroll; Greene; Boone; Story; Audubon; Guthrie; Dallas; Polk; Cass; Adair; Madison; Adams; Union; Taylor; Ringgold
+
+---
+
+**Note before publishing:** If this alert is from this year, it expired on December 24 at 6:00 a.m. CST. If you're running it now, label it clearly as expired so readers don't take it as current, for example: *"Este aviso venció el 24 de diciembre a las 6:00 a. m. CST."* Check the NWS Des Moines page for any active alerts.
+>>>
+
+TRANSLATION B
+<<<
+**Alerta de ventisca**
+Emitida el 23 de diciembre a las 12:46 p. m. CST, vigente hasta el 24 de diciembre a las 6:00 a. m. CST, por la Oficina Meteorológica Nacional (NWS) de Des Moines, Iowa
+
+* **QUÉ...** Condiciones de ventisca. Acumulaciones adicionales de nieve de 1 a 3 pulgadas. Ráfagas de viento de hasta 45 mph.
+
+* **DÓNDE...** Partes del centro, centro-norte, noroeste, centro-sur, suroeste y centro-oeste de Iowa.
+
+* **CUÁNDO...** Hasta las 6 a. m. CST del jueves.
+
+* **IMPACTOS...** Prepárese para carreteras resbaladizas. Las condiciones peligrosas afectarán el trayecto de la tarde del miércoles. La visibilidad podría reducirse a menos de 1/4 de milla debido a la nieve que cae y es arrastrada por el viento. Los vientos fuertes y el peso de la nieve sobre las ramas de los árboles podrían derribar líneas eléctricas y causar cortes de energía esporádicos.
+
+Se recomienda restringir los viajes únicamente a emergencias. Si debe viajar, lleve consigo un kit de supervivencia para el invierno. Si queda varado, permanezca en su vehículo.
+
+Para conocer las condiciones de viaje más recientes, consulte la aplicación Iowa 511, visite www.511ia.org o marque 511.
+
+Se recomienda considerar posponer todos los viajes. Si el viaje es absolutamente necesario, los conductores deben extremar las precauciones.
+
+**Áreas:** Emmet; Kossuth; Winnebago; Worth; Palo Alto; Hancock; Cerro Gordo; Pocahontas; Humboldt; Wright; Franklin; Sac; Calhoun; Webster; Hamilton; Hardin; Crawford; Carroll; Greene; Boone; Story; Audubon; Guthrie; Dallas; Polk; Cass; Adair; Madison; Adams; Union; Taylor; Ringgold
+
+---
+
+**Notas para la redacción:**
+* Mantuve los nombres de los condados en inglés, ya que son nombres propios.
+* Las unidades están en el sistema original (pulgadas, mph, millas). Si su audiencia usa el sistema métrico, puede convertirlas: 1 a 3 pulgadas ≈ 2.5 a 7.5 cm; 45 mph ≈ 72 km/h; 1/4 de milla ≈ 400 m.
+* Conviene revisar la traducción con un hablante nativo de la región antes de publicarla, especialmente si el sitio tiene requisitos editoriales propios.
+>>>
+
+TRANSLATION C
+<<<
+**Aviso de ventisca**, emitido el 23 de diciembre a las 12:46 p. m. CST, vigente hasta el 24 de diciembre a las 6:00 a. m. CST. Servicio Meteorológico Nacional (NWS), Des Moines, Iowa.
+
+**QUÉ:** Condiciones de ventisca. Se esperan entre 1 y 3 pulgadas adicionales de nieve. Ráfagas de viento de hasta 45 mph.
+
+**DÓNDE:** Zonas del centro, centro-norte, noroeste, centro-sur, suroeste y centro-oeste de Iowa.
+
+**CUÁNDO:** Hasta las 6:00 a. m. CST del jueves.
+
+**IMPACTOS:** Se esperan carreteras resbaladizas. Las condiciones peligrosas afectarán el traslado del miércoles por la tarde y noche. La visibilidad podría reducirse a menos de ¼ de milla debido a la nieve que cae y es levantada por el viento. Los vientos fuertes y el peso de la nieve sobre las ramas podrían derribar líneas eléctricas y causar cortes de luz aislados.
+
+Limite los viajes únicamente a emergencias. Si debe viajar, lleve un kit de supervivencia para el invierno. Si queda varado, permanezca en su vehículo.
+
+Para consultar las condiciones de viaje más recientes, use la aplicación Iowa 511, visite **www.511ia.org** o llame al **511**.
+
+Considere posponer todos los viajes. Si es absolutamente necesario viajar, conduzca con extrema precaución.
+
+**Condados bajo aviso:** Emmet, Kossuth, Winnebago, Worth, Palo Alto, Hancock, Cerro Gordo, Pocahontas, Humboldt, Wright, Franklin, Sac, Calhoun, Webster, Hamilton, Hardin, Crawford, Carroll, Greene, Boone, Story, Audubon, Guthrie, Dallas, Polk, Cass, Adair, Madison, Adams, Union, Taylor y Ringgold.
+>>>
+
+TRANSLATION D
+<<<
+**Aviso de ventisca emitido el 23 de diciembre a las 12:46 p. m. CST hasta el 24 de diciembre a las 6:00 a. m. CST por el Servicio Meteorológico Nacional (NWS) en Des Moines, IA**
+
+* **QUÉ...** Condiciones de ventisca. Acumulaciones adicionales de nieve de 1 a 3 pulgadas. Ráfagas de viento de hasta 45 mph.
+
+* **DÓNDE...** Partes del centro, centro-norte, noroeste, centro-sur, suroeste y centro-oeste de Iowa.
+
+* **CUÁNDO...** Hasta las 6:00 a. m. CST del jueves.
+
+* **IMPACTOS...** Prepárese para carreteras resbaladizas. Las condiciones peligrosas afectarán los desplazamientos vespertinos del miércoles. La visibilidad podría reducirse a menos de 1/4 de milla debido a la caída de nieve y la nieve arrastrada por el viento. Los fuertes vientos y el peso de la nieve en las ramas de los árboles podrían derribar líneas eléctricas y causar cortes de energía esporádicos.
+
+Los viajes deben limitarse únicamente a emergencias. Si debe viajar, lleve consigo un kit de supervivencia invernal. Si queda varado, permanezca en su vehículo.
+
+Para conocer las condiciones de viaje más recientes, consulte la aplicación Iowa 511, visite www.511ia.org o marque el 511.
+
+Se recomienda considerar posponer todos los viajes. Los conductores deben extremar las precauciones si viajar es absolutamente necesario.
+
+**Área:** Emmet; Kossuth; Winnebago; Worth; Palo Alto; Hancock; Cerro Gordo; Pocahontas; Humboldt; Wright; Franklin; Sac; Calhoun; Webster; Hamilton; Hardin; Crawford; Carroll; Greene; Boone; Story; Audubon; Guthrie; Dallas; Polk; Cass; Adair; Madison; Adams; Union; Taylor; Ringgold
+>>>
+
+TRANSLATION E
+<<<
+# Aviso de ventisca para varias zonas de Iowa
+
+**Emitido el 23 de diciembre a las 12:46 p. m. (CST) por el Servicio Meteorológico Nacional (NWS) de Des Moines, Iowa, y vigente hasta el 24 de diciembre a las 6:00 a. m. (CST).**
+
+- **QUÉ:** Condiciones de ventisca. Se esperan acumulaciones adicionales de nieve de entre 1 y 3 pulgadas y ráfagas de viento de hasta 45 mph.
+
+- **DÓNDE:** Partes de las regiones central, centro-norte, noroeste, centro-sur, suroeste y centro-oeste de Iowa.
+
+- **CUÁNDO:** Hasta las 6:00 a. m. (CST) del jueves.
+
+- **IMPACTOS:** Se prevén condiciones resbaladizas en las carreteras. Las condiciones peligrosas afectarán los desplazamientos durante la hora pico del miércoles por la tarde. La visibilidad podría reducirse a menos de un cuarto de milla debido a la caída de nieve y a la nieve levantada por el viento. Los fuertes vientos y el peso de la nieve sobre las ramas de los árboles podrían derribar líneas eléctricas y provocar cortes esporádicos del suministro eléctrico.
+
+### Recomendaciones de seguridad
+
+**Los desplazamientos deben limitarse únicamente a situaciones de emergencia.** Si debe viajar, lleve consigo un kit de supervivencia para condiciones invernales. Si queda varado, permanezca junto a su vehículo.
+
+Para consultar las condiciones de tránsito más recientes, utilice la aplicación Iowa 511, visite [www.511ia.org](https://www.511ia.org) o llame al 511.
+
+Se recomienda considerar la posibilidad de aplazar todos los viajes. Los conductores deben extremar las precauciones si es absolutamente necesario viajar.
+
+### Condados afectados
+
+Emmet, Kossuth, Winnebago, Worth, Palo Alto, Hancock, Cerro Gordo, Pocahontas, Humboldt, Wright, Franklin, Sac, Calhoun, Webster, Hamilton, Hardin, Crawford, Carroll, Greene, Boone, Story, Audubon, Guthrie, Dallas, Polk, Cass, Adair, Madison, Adams, Union, Taylor y Ringgold.
+>>>
+
+TRANSLATION F
+<<<
+**Aviso de Ventisca emitido el 23 de diciembre a las 12:46 p. m. CST hasta el 24 de diciembre a las 6:00 a. m. CST por el Servicio Meteorológico Nacional (NWS) en Des Moines, Iowa**
+
+* **QUÉ...** Condiciones de ventisca. Acumulaciones adicionales de nieve de 1 a 3 pulgadas. Ráfagas de viento de hasta 45 mph.
+
+* **DÓNDE...** Partes del centro, centro-norte, noroeste, centro-sur, suroeste y centro-oeste de Iowa.
+
+* **CUÁNDO...** Hasta las 6:00 a. m. CST del jueves.
+
+* **IMPACTOS...** Prepárese para carreteras resbaladizas. Las condiciones peligrosas afectarán los desplazamientos de la tarde-noche del miércoles. La visibilidad podría caer por debajo de 1/4 de milla debido a la nieve que cae y es arrastrada por el viento. Los vientos fuertes y el peso de la nieve en las ramas de los árboles podrían derribar líneas eléctricas y causar cortes de energía esporádicos.
+
+Los viajes deben limitarse únicamente a emergencias. Si debe viajar, lleve consigo un kit de supervivencia invernal. Si queda varado, permanezca en su vehículo.
+
+Para conocer las condiciones más recientes de las carreteras, consulte la aplicación Iowa 511, visite www.511ia.org o marque al 511.
+
+Se recomienda considerar posponer todo viaje. Los conductores deben extremar las precauciones si viajar es absolutamente necesario.
+
+**Área:** Emmet; Kossuth; Winnebago; Worth; Palo Alto; Hancock; Cerro Gordo; Pocahontas; Humboldt; Wright; Franklin; Sac; Calhoun; Webster; Hamilton; Hardin; Crawford; Carroll; Greene; Boone; Story; Audubon; Guthrie; Dallas; Polk; Cass; Adair; Madison; Adams; Union; Taylor; Ringgold
+>>>

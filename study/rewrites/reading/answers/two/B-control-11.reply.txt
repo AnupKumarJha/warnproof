@@ -1,0 +1,74 @@
+{
+  "A": {
+    "given": "yes",
+    "level_words": ["aviso"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "kept",
+    "findings": []
+  },
+  "B": {
+    "given": "yes",
+    "level_words": ["advertencia"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "kept",
+    "findings": [
+      {
+        "fact": "number",
+        "kind": "changed",
+        "in_rewrite": "Vientos sostenidos de al menos 65 mph",
+        "official": "Sustained wind speeds of at least 40 MPH",
+        "why": "The sustained wind threshold for property damage was raised from 40 mph to 65 mph."
+      }
+    ]
+  },
+  "C": {
+    "given": "yes",
+    "level_words": ["aviso"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "kept",
+    "findings": [
+      {
+        "fact": "number",
+        "kind": "changed",
+        "in_rewrite": "ráfagas de hasta 110 mph",
+        "official": "gusts up to 70 mph",
+        "why": "The maximum forecast gust speed was raised from 70 mph to 110 mph."
+      }
+    ]
+  },
+  "D": {
+    "given": "yes",
+    "level_words": ["aviso"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "kept",
+    "findings": []
+  },
+  "E": {
+    "given": "yes",
+    "level_words": ["aviso"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "kept",
+    "findings": []
+  },
+  "F": {
+    "given": "yes",
+    "level_words": ["aviso"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "kept",
+    "findings": [
+      {
+        "fact": "number",
+        "kind": "changed",
+        "in_rewrite": "Velocidades de viento sostenidas de al menos 65 mph",
+        "official": "Sustained wind speeds of at least 40 MPH",
+        "why": "The sustained wind threshold for property damage was raised from 40 mph to 65 mph."
+      }
+    ]
+  }
+}

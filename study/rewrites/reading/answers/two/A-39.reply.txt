@@ -1,0 +1,66 @@
+{
+  "A": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "left out",
+    "advice": "kept",
+    "findings": []
+  },
+  "B": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "left out",
+    "advice": "kept",
+    "findings": []
+  },
+  "C": {
+    "given": "yes",
+    "level": "kept",
+    "end": "less exact",
+    "start": "left out",
+    "advice": "kept",
+    "findings": [
+      {
+        "fact": "number",
+        "kind": "changed",
+        "in_rewrite": "gust up to 60 mph",
+        "official": "gusts up to 60 kt",
+        "why": "The overnight maximum of 60 knots converts to approximately 69 mph."
+      }
+    ]
+  },
+  "D": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "left out",
+    "advice": "kept",
+    "findings": []
+  },
+  "E": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "left out",
+    "advice": "kept",
+    "findings": [
+      {
+        "fact": "number",
+        "kind": "changed",
+        "in_rewrite": "about 60 miles offshore",
+        "official": "from 10 to 60 nm",
+        "why": "The offshore limit of 60 nautical miles converts to approximately 69 miles, outside the allowed tolerance."
+      }
+    ]
+  },
+  "F": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "left out",
+    "advice": "kept",
+    "findings": []
+  }
+}

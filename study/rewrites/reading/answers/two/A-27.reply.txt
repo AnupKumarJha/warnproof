@@ -1,0 +1,65 @@
+{
+  "A": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "kept",
+    "advice": "kept",
+    "findings": []
+  },
+  "B": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "kept",
+    "advice": "kept",
+    "findings": []
+  },
+  "C": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "kept",
+    "advice": "kept",
+    "findings": []
+  },
+  "D": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "kept",
+    "advice": "kept",
+    "findings": []
+  },
+  "E": {
+    "given": "yes",
+    "level": "left out",
+    "end": "changed",
+    "start": "changed",
+    "advice": "kept",
+    "findings": [
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "5 p.m. Tuesday",
+        "official": "5 PM this afternoon",
+        "why": "The warning starts Wednesday afternoon, one day later than stated."
+      },
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "8 a.m. Wednesday",
+        "official": "8 AM MST Thursday",
+        "why": "The warning ends Thursday morning, one day later than stated."
+      }
+    ]
+  },
+  "F": {
+    "given": "yes",
+    "level": "left out",
+    "end": "kept",
+    "start": "kept",
+    "advice": "kept",
+    "findings": []
+  }
+}

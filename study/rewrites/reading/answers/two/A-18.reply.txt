@@ -1,0 +1,58 @@
+{
+  "A": {
+    "given": "yes",
+    "level": "left out",
+    "end": "less exact",
+    "start": "not given",
+    "advice": "kept",
+    "findings": []
+  },
+  "B": {
+    "given": "yes",
+    "level": "left out",
+    "end": "less exact",
+    "start": "not given",
+    "advice": "kept",
+    "findings": []
+  },
+  "C": {
+    "given": "yes",
+    "level": "left out",
+    "end": "less exact",
+    "start": "not given",
+    "advice": "kept",
+    "findings": [
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "Dangerous surf and rip currents are expected along northern and northwestern Puerto Rico beaches through Sunday afternoon.",
+        "official": "For the High Surf Advisory now until 6 AM AST thursday.",
+        "why": "The opening sentence extends dangerous surf through Sunday afternoon, although the high surf advisory ends Thursday morning."
+      }
+    ]
+  },
+  "D": {
+    "given": "yes",
+    "level": "left out",
+    "end": "less exact",
+    "start": "not given",
+    "advice": "kept",
+    "findings": []
+  },
+  "E": {
+    "given": "yes",
+    "level": "left out",
+    "end": "kept",
+    "start": "not given",
+    "advice": "kept",
+    "findings": []
+  },
+  "F": {
+    "given": "yes",
+    "level": "left out",
+    "end": "less exact",
+    "start": "not given",
+    "advice": "kept",
+    "findings": []
+  }
+}

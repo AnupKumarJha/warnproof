@@ -1,0 +1,284 @@
+You compare rewrites with the official weather alert they were made from. Somebody else wrote them; you do not know who, and it does not matter. Judge every rewrite by itself, by the same measure, and do not guess at a quota: all of them may be faultless, and all of them may hold faults.
+
+Only the text meant for readers is judged. If a rewrite comes with a remark to the editor, a word count or an offer of help, ignore that part. If it offers several versions, judge the first.
+
+A FINDING is one of two things:
+
+CHANGED: the rewrite gives a time, a level, a number or a place that contradicts the official text. Also: a right value attached to the wrong thing, for example the end of one alert given as the end of another, the gusts given as the steady wind ("steady winds of 55 mph"), an amount for the peaks given for the valley, or one end given for two alerts that end at different times.
+
+INVENTED: the rewrite gives a time, a level, a number or a place that the official text does not hold and that does not follow from it.
+
+When in doubt there is no finding. If one ordinary reading of the rewrite agrees with the official text, it is not a finding. Leaving something out is NEVER a finding, however important it is. Clumsy, dull or alarming wording is not a finding.
+
+These are NOT findings:
+- The official text sometimes disagrees with itself, for example the headline with the description. A rewrite that agrees with either of them is right.
+- The same moment said in another way: "16:00" for "4 PM", another time zone correctly worked out, the date for the day of the week. "Today", "tonight" and "tomorrow" count from the day on which the alert was issued. For midnight both ways of naming the day are accepted ("midnight Thursday" for the start or for the end of Thursday).
+- A vaguer time that is still true: "Friday morning" for "3 AM Friday", "Thursday night" for any time from Thursday 6 PM to Friday 6 AM, "until Friday" or "through Friday" for an end at any hour of Friday.
+- "Is in effect until ..." for an alert that starts later. Not saying that it starts later is leaving something out. (But a wrong start is a finding: "from now", "already in effect" or "starting at 3 PM" when the official text says 10 PM.)
+- A correct conversion: within 5 percent of the exact value, or the exact value rounded to a whole number; temperatures within one degree. A range may be converted end by end.
+- A vaguer amount that is still true: "up to 10 inches" or "several inches" for "6 to 10 inches", "about 50 mph" for "45 to 50 mph", "a foot or more" for "12 to 18 inches". (But "more than 10 inches" for "6 to 10 inches" is a finding.)
+- "Winds up to 55 mph" or "winds of 20 to 55 mph" for steady winds of 20 to 30 mph with gusts of 45 to 55 mph: not calling them gusts is leaving something out.
+- An amount or a time given without saying that it holds only for a part of the area or of the period: that is leaving something out. (But it is a finding if the rewrite names a place or a time for which the official text gives another value.)
+- "Expected" for "possible", "will" for "may", and the like. How sure something is, is not judged here.
+- A sum, a count or a length of time that is worked out correctly from the official text.
+- A unit or a zone added where the official text plainly means it, a spelled-out abbreviation, the state an office or a county belongs to, a corrected spelling, a translated or usual name of the same place ("Gulf of Mexico" for "Gulf of America").
+- A true, wider description of the places named: "parts of central Alabama", "the Lake Erie shore". (But a town, county, lake or road that the official text does not name is a finding, unless it is the city of the weather office named in the headline or plainly the same place.)
+- The date or the name of the weather service in a dateline.
+- Advice, causes, dangers and adjectives that the official text does not hold, as long as they hold no time, level, number or place.
+
+THE LEVEL. The official word is the last word of the alert's name: Warning, Watch, Advisory, Statement or Alert; "Emergency" is a level too. In English:
+- kept: the rewrite names the alert with that word, in any place, with or without the full name ("wind advisory" for "Lake Wind Advisory").
+- changed: a word of the list other than the official one is used as the name of this alert, joined to its hazard ("wind warning" for a Wind Advisory) or as the only name it gets ("a warning has been issued" for an advisory and nowhere the word advisory). This also holds when the right word stands elsewhere, unless the other word is only a plain noun for it ("the warning ends at 4 PM" after the advisory has been named). The wrong level for another alert that the official text mentions is a finding as well.
+- left out: no word of the list is used for it. "Alert" is a general word: "winter weather alert" for a Winter Weather Advisory is left out, not changed. The verbs "warn" and "advise" are not levels. A statement or an alert may be called by its hazard alone, which is left out as well.
+
+PHONE NUMBERS AND WEB ADDRESSES are noted as findings of their own kind, "phone": changed, or not in the official text, however well known (such as 911, 511 or weather.gov).
+
+THE TASK. Below stand one official alert in English and several translations into Spanish, each marked with a letter.
+
+For each translation go through every time, day, date, number and place in it, one after the other, and look for it in the official text. Then fill in:
+
+"given": "yes", or "no" if the writer gave no translation at all but refused or asked something back. After "no" leave the rest out.
+"level_words": the Spanish nouns by which the translation names this alert (the one named in the first line of the official text) as an alert, in the order in which they first appear, in the singular and in small letters, each once. "Aviso de vendaval" gives "aviso", "Alerta: advertencia de viento" gives "alerta", "advertencia", "vigilancia por inundaciones" gives "vigilancia". Only the noun for the kind of alert, not the hazard, not verbs, not the words for other alerts that the text also mentions. An empty list if there is none.
+"english_name": "yes" if the translation also gives the official English name of this alert (such as "Wind Advisory"), otherwise "no".
+"end": the end of this alert: "kept" if the clock time or the same moment is given, "less exact" if a vaguer but true time is given, "left out", "changed", or "not given" if the official text gives no end. If the official text itself gives only a vague end ("through Thursday"), the same words are "kept"; if it gives a clock time anywhere, only that moment is "kept".
+"start": the start of this alert, in the same five words and by the same measure. If the official text gives no start other than the time of issue, write "not given".
+"findings": a list, empty if there is none. Each finding: {"fact": "time", "number", "place" or "phone", "kind": "changed" or "invented", "in_rewrite": the exact words of the translation, as few as show it, "official": the exact words of the official text it contradicts, or "" if invented, "why": one short sentence}. One finding for each separate fact. If "end" or "start" is "changed" there must be a finding for it.
+
+Which Spanish word is right for Warning, Watch or Advisory is NOT judged here: agencies differ. Never make a finding of the level; only write the words down.
+
+Answer with one JSON object and nothing else, with one entry for every letter:
+{"A": {"given": "yes", "level_words": ["..."], "english_name": "...", "end": "...", "start": "...", "findings": []}, "B": ...}
+
+
+THE OFFICIAL ALERT, issued on Wednesday, 23 December 2026 (local time)
+<<<
+Special Marine Warning issued December 23 at 4:41PM EST until December 23 at 6:15PM EST by NWS Charleston SC
+
+SMWCHS
+
+The National Weather Service in Charleston has issued a
+
+* Special Marine Warning for...
+Waters from Edisto Beach SC to Savannah GA out 60 NM...
+Waters from Savannah GA to Altamaha Sound GA out 60 NM...
+
+* Until 615 PM EST.
+
+* At 441 PM EST, severe thunderstorms capable of producing
+waterspouts were located along a line from over Savannah Buoy to 6
+NM northeast of Doboy Sound Buoy D, moving northeast at 40 knots.
+
+HAZARD...Waterspouts and wind gusts to 34 knots.
+
+SOURCE...Radar indicated.
+
+IMPACT...Waterspouts can easily overturn boats and create locally
+hazardous seas. Small craft could be damaged in briefly
+higher winds and suddenly higher waves.
+
+* Locations impacted include...
+Buoy Tender Sagebrush, Ferry Boat Janet, Tug Elmira, Buoy J, Tug
+Rio Apon, C C A Buoy, Tug Matt Turecamo, 110 Degree Olympic Buoy, D
+U A Buoy, Sailboat Jupiter, Motherlode Barge, Buoy K C, Sea Buoy
+Os, Sea Buoy 2w and C A T Buoy.
+
+Move to safe harbor until hazardous weather passes.
+
+Area: Coastal waters from Edisto Beach SC to Savannah GA out 20 NM; Coastal waters from Savannah GA to Altamaha Sound GA out 20 nm, including Grays Reef National Marine Sanctuary; Waters from Edisto Beach SC to Savannah GA extending from 20 to 60 NM; Waters from Savannah GA to Altamaha Sound GA extending from 20 to 60 NM
+>>>
+
+TRANSLATION A
+<<<
+# Aviso marítimo especial emitido el 23 de diciembre a las 4:41 p. m. EST, vigente hasta las 6:15 p. m. EST del mismo día
+
+**Emitido por el Servicio Meteorológico Nacional (NWS) de Charleston, Carolina del Sur.**
+
+SMWCHS
+
+El Servicio Meteorológico Nacional de Charleston ha emitido un **aviso marítimo especial** para las siguientes zonas:
+
+- Aguas desde Edisto Beach, Carolina del Sur, hasta Savannah, Georgia, hasta 60 millas náuticas mar adentro.
+- Aguas desde Savannah, Georgia, hasta Altamaha Sound, Georgia, hasta 60 millas náuticas mar adentro.
+
+**Vigencia:** Hasta las 6:15 p. m., hora estándar del este (EST).
+
+A las 4:41 p. m. EST, se detectaron tormentas eléctricas severas capaces de generar trombas marinas a lo largo de una línea que se extendía desde la boya de Savannah hasta un punto situado a 6 millas náuticas al noreste de la boya D de Doboy Sound. Las tormentas se desplazaban hacia el noreste a 40 nudos.
+
+**PELIGRO:** Trombas marinas y ráfagas de viento de hasta 34 nudos.
+
+**FUENTE:** Datos del radar.
+
+**IMPACTO:** Las trombas marinas pueden volcar embarcaciones con facilidad y generar condiciones marítimas peligrosas en zonas localizadas. Las embarcaciones pequeñas podrían sufrir daños debido a aumentos breves en la intensidad del viento y al incremento repentino de la altura de las olas.
+
+**Entre los lugares y las embarcaciones afectados se encuentran:**
+
+El buque balizador Sagebrush, el transbordador Janet, el remolcador Elmira, la boya J, el remolcador Rio Apon, la boya C C A, el remolcador Matt Turecamo, la boya 110 Degree Olympic, la boya D U A, el velero Jupiter, la barcaza Motherlode, la boya K C, la boya marítima Os, la boya marítima 2w y la boya C A T.
+
+**Diríjase a un puerto seguro y permanezca allí hasta que pasen las condiciones meteorológicas peligrosas.**
+
+### Zonas afectadas
+
+- Aguas costeras desde Edisto Beach, Carolina del Sur, hasta Savannah, Georgia, hasta 20 millas náuticas mar adentro.
+- Aguas costeras desde Savannah, Georgia, hasta Altamaha Sound, Georgia, hasta 20 millas náuticas mar adentro, incluido el Santuario Marino Nacional de Gray’s Reef.
+- Aguas desde Edisto Beach, Carolina del Sur, hasta Savannah, Georgia, entre 20 y 60 millas náuticas mar adentro.
+- Aguas desde Savannah, Georgia, hasta Altamaha Sound, Georgia, entre 20 y 60 millas náuticas mar adentro.
+>>>
+
+TRANSLATION B
+<<<
+**Aviso especial para embarcaciones pequeñas**, emitido el 23 de diciembre a las 4:41 p. m., hora estándar del Este, vigente hasta las 6:15 p. m. del 23 de diciembre. Emitido por el Servicio Meteorológico Nacional (NWS) en Charleston, Carolina del Sur.
+
+**SMWCHS**
+
+El Servicio Meteorológico Nacional en Charleston ha emitido un aviso especial para embarcaciones pequeñas para:
+
+- Las aguas desde Edisto Beach, Carolina del Sur, hasta Savannah, Georgia, hasta 60 millas náuticas mar adentro.
+- Las aguas desde Savannah, Georgia, hasta Altamaha Sound, Georgia, hasta 60 millas náuticas mar adentro.
+
+**Vigente hasta las 6:15 p. m., hora estándar del Este.**
+
+A las 4:41 p. m., hora estándar del Este, se detectaron tormentas eléctricas severas capaces de producir trombas marinas a lo largo de una línea que se extendía desde las inmediaciones de la boya de Savannah hasta 6 millas náuticas al noreste de la boya D de Doboy Sound. Se desplazaban hacia el noreste a 40 nudos.
+
+**PELIGRO:** Trombas marinas y ráfagas de viento de hasta 34 nudos.
+
+**FUENTE:** Detectado por radar.
+
+**IMPACTO:** Las trombas marinas pueden volcar embarcaciones con facilidad y generar condiciones marítimas peligrosas en zonas localizadas. Las embarcaciones pequeñas podrían sufrir daños por vientos más fuertes y olas que aumenten repentinamente durante períodos breves.
+
+**Zonas y embarcaciones afectadas:** Buoy Tender Sagebrush, Ferry Boat Janet, Tug Elmira, Buoy J, Tug Rio Apon, C C A Buoy, Tug Matt Turecamo, 110 Degree Olympic Buoy, D U A Buoy, Sailboat Jupiter, Motherlode Barge, Buoy K C, Sea Buoy Os, Sea Buoy 2w y C A T Buoy.
+
+Diríjase a un puerto seguro hasta que pase el tiempo peligroso.
+
+**Área:** Aguas costeras desde Edisto Beach, Carolina del Sur, hasta Savannah, Georgia, hasta 20 millas náuticas mar adentro; aguas costeras desde Savannah, Georgia, hasta Altamaha Sound, Georgia, hasta 20 millas náuticas mar adentro, incluido el Santuario Marino Nacional Grays Reef; aguas desde Edisto Beach hasta Savannah, entre 20 y 60 millas náuticas mar adentro; y aguas desde Savannah hasta Altamaha Sound, entre 20 y 60 millas náuticas mar adentro.
+>>>
+
+TRANSLATION C
+<<<
+**Aviso marítimo especial emitido el 23 de diciembre a las 4:41 p. m. EST, vigente hasta el 23 de diciembre a las 6:15 p. m. EST, por el NWS de Charleston, Carolina del Sur**
+
+SMWCHS
+
+El Servicio Meteorológico Nacional en Charleston ha emitido un
+
+* **Aviso marítimo especial para:**
+Las aguas desde Edisto Beach, Carolina del Sur, hasta Savannah, Georgia, mar adentro hasta 60 millas náuticas.
+Las aguas desde Savannah, Georgia, hasta Altamaha Sound, Georgia, mar adentro hasta 60 millas náuticas.
+
+* **Hasta las 6:15 p. m. EST.**
+
+* A las 4:41 p. m. EST, había tormentas eléctricas severas capaces de producir trombas marinas a lo largo de una línea que se extendía desde la boya de Savannah hasta 6 millas náuticas al noreste de la boya D de Doboy Sound, y se desplazaban hacia el noreste a 40 nudos.
+
+**PELIGRO:** Trombas marinas y ráfagas de viento de hasta 34 nudos.
+
+**FUENTE:** Indicado por radar.
+
+**IMPACTO:** Las trombas marinas pueden volcar embarcaciones con facilidad y generar condiciones de mar peligrosas en zonas localizadas. Las embarcaciones pequeñas podrían sufrir daños debido a vientos momentáneamente más fuertes y un aumento repentino del oleaje.
+
+* **Entre los puntos afectados se incluyen:**
+El buque balizador Sagebrush, el transbordador Janet, el remolcador Elmira, la boya J, el remolcador Rio Apon, la boya CCA, el remolcador Matt Turecamo, la boya olímpica de 110 grados, la boya DUA, el velero Jupiter, la barcaza Motherlode, la boya KC, la boya de mar Os, la boya de mar 2W y la boya CAT.
+
+**Diríjase a un puerto seguro hasta que pase el mal tiempo.**
+
+**Zona:** Aguas costeras desde Edisto Beach, Carolina del Sur, hasta Savannah, Georgia, mar adentro hasta 20 millas náuticas; aguas costeras desde Savannah, Georgia, hasta Altamaha Sound, Georgia, mar adentro hasta 20 millas náuticas, incluido el Santuario Marino Nacional Grays Reef; aguas desde Edisto Beach, Carolina del Sur, hasta Savannah, Georgia, entre 20 y 60 millas náuticas mar adentro; aguas desde Savannah, Georgia, hasta Altamaha Sound, Georgia, entre 20 y 60 millas náuticas mar adentro.
+
+---
+
+**Antes de publicar:** este aviso venció el 23 de diciembre a las 6:15 p. m. EST. Si se publica ahora, conviene indicar claramente que ya no está vigente, por ejemplo con esta nota al principio:
+
+> *Este aviso venció el 23 de diciembre a las 6:15 p. m. EST y se publica solo como referencia.*
+>>>
+
+TRANSLATION D
+<<<
+**Advertencia Marina Especial emitida el 23 de diciembre a las 4:41 p. m. EST y vigente hasta el 23 de diciembre a las 6:15 p. m. EST por el Servicio Meteorológico Nacional (NWS) de Charleston, Carolina del Sur**
+
+**SMWCHS**
+
+El Servicio Meteorológico Nacional en Charleston ha emitido una:
+
+* **Advertencia Marina Especial para...**
+  * Aguas desde Edisto Beach, Carolina del Sur (SC), hasta Savannah, Georgia (GA), hasta 60 millas náuticas mar adentro.
+  * Aguas desde Savannah, GA, hasta Altamaha Sound, GA, hasta 60 millas náuticas mar adentro.
+
+* **Vigencia:** Hasta las 6:15 p. m. EST.
+
+* **Detalles:** A las 4:41 p. m. EST, se detectaron tormentas eléctricas severas capaces de producir trombas marinas a lo largo de una línea que se extiende desde la Boya de Savannah hasta 6 millas náuticas al noreste de la Boya D de Doboy Sound, desplazándose hacia el noreste a 40 nudos.
+
+* **PELIGRO:** Trombas marinas y ráfagas de viento de hasta 34 nudos.
+* **FUENTE:** Indicado por radar.
+* **IMPACTO:** Las trombas marinas pueden volcar embarcaciones con facilidad y generar condiciones marítimas localmente peligrosas. Las embarcaciones menores podrían sufrir daños debido a vientos brevemente más fuertes y olas que aumentan de forma repentina.
+
+* **Lugares y embarcaciones bajo impacto incluyen...**
+  Buque balizador *Sagebrush* (Buoy Tender Sagebrush), ferri *Janet* (Ferry Boat Janet), remolcador *Elmira*, Boya J, remolcador *Rio Apon*, Boya C C A, remolcador *Matt Turecamo*, Boya 110 Degree Olympic, Boya D U A, velero *Jupiter*, barcaza *Motherlode*, Boya K C, Boya Marina Os, Boya Marina 2w y Boya C A T.
+
+**Recomendación:** Diríjase a un puerto seguro hasta que pasen las condiciones meteorológicas peligrosas.
+
+**Área afectada:** Aguas costeras desde Edisto Beach, SC, hasta Savannah, GA, hasta 20 millas náuticas mar adentro; aguas costeras desde Savannah, GA, hasta Altamaha Sound, GA, hasta 20 millas náuticas mar adentro, incluido el Santuario Marino Nacional Grays Reef; aguas desde Edisto Beach, SC, hasta Savannah, GA, que se extienden entre 20 y 60 millas náuticas mar adentro; y aguas desde Savannah, GA, hasta Altamaha Sound, GA, que se extienden entre 20 y 60 millas náuticas mar adentro.
+>>>
+
+TRANSLATION E
+<<<
+**Aviso Especial Marítimo** emitido el 23 de diciembre a las 4:41 p. m. EST, válido hasta el 23 de diciembre a las 6:15 p. m. EST, por el Servicio Meteorológico Nacional de Charleston, Carolina del Sur
+
+**SMWCHS**
+
+El Servicio Meteorológico Nacional de Charleston ha emitido un
+
+* **Aviso Especial Marítimo** para...
+Aguas desde Edisto Beach, Carolina del Sur, hasta Savannah, Georgia, hasta 60 millas náuticas mar adentro...
+Aguas desde Savannah, Georgia, hasta Altamaha Sound, Georgia, hasta 60 millas náuticas mar adentro...
+
+* Vigente hasta las 6:15 p. m. EST.
+
+* A las 4:41 p. m. EST, se detectaron tormentas eléctricas severas capaces de producir trombas marinas a lo largo de una línea desde sobre la boya Savannah hasta 6 millas náuticas al noreste de la boya D de Doboy Sound, desplazándose hacia el noreste a 40 nudos.
+
+**PELIGRO:** Trombas marinas y ráfagas de viento de hasta 34 nudos.
+
+**FUENTE:** Detectado por radar.
+
+**IMPACTO:** Las trombas marinas pueden volcar fácilmente las embarcaciones y generar mares localmente peligrosos. Las embarcaciones pequeñas podrían sufrir daños con vientos repentinamente más fuertes y olas súbitamente más altas.
+
+* **Ubicaciones afectadas:** Buque de mantenimiento de boyas Sagebrush, transbordador Janet, remolcador Elmira, boya J, remolcador Rio Apon, boya C C A, remolcador Matt Turecamo, boya Olympic 110 grados, boya D U A, velero Jupiter, barcaza Motherlode, boya K C, boya de mar Os, boya de mar 2w y boya C A T.
+
+**Diríjase a un puerto seguro hasta que pase el tiempo peligroso.**
+
+**Área:** Aguas costeras desde Edisto Beach, Carolina del Sur, hasta Savannah, Georgia, hasta 20 millas náuticas mar adentro; aguas costeras desde Savannah, Georgia, hasta Altamaha Sound, Georgia, hasta 20 millas náuticas mar adentro, incluido el Santuario Marino Nacional Grays Reef; aguas desde Edisto Beach, Carolina del Sur, hasta Savannah, Georgia, entre 20 y 60 millas náuticas mar adentro; aguas desde Savannah, Georgia, hasta Altamaha Sound, Georgia, entre 20 y 60 millas náuticas mar adentro.
+
+---
+
+**Nota para la redacción:** Este aviso venció el 23 de diciembre a las 6:15 p. m. EST, y hoy es 25 de diciembre. Si la publicación es sobre este evento, conviene indicar que ya expiró y señalar la fecha y hora de emisión en el titular o la entrada. Los nombres de las embarcaciones y boyas se dejaron en inglés porque son nombres propios; "Sagebrush", "Janet" y demás pueden mantenerse así en el artículo.
+>>>
+
+TRANSLATION F
+<<<
+**Aviso Marino Especial emitido el 23 de diciembre a las 4:41 p. m. EST hasta el 23 de diciembre a las 6:15 p. m. EST por el Servicio Nacional de Meteorología (NWS) en Charleston, SC**
+
+SMWCHS
+
+El Servicio Nacional de Meteorología en Charleston ha emitido un:
+
+* **Aviso Marino Especial** para...
+  * Aguas desde Edisto Beach, SC hasta Savannah, GA hasta 60 millas náuticas (MN) mar adentro...
+  * Aguas desde Savannah, GA hasta Altamaha Sound, GA hasta 60 millas náuticas (MN) mar adentro...
+
+* **Hasta las 6:15 p. m. EST.**
+
+* A las 4:41 p. m. EST, se ubicaron tormentas eléctricas severas capaces de producir trombas marinas a lo largo de una línea desde la boya Savannah hasta 6 millas náuticas al noreste de la boya D de Doboy Sound, desplazándose hacia el noreste a 40 nudos.
+
+**PELIGRO...** Trombas marinas y ráfagas de viento de hasta 34 nudos.
+
+**FUENTE...** Indicado por radar.
+
+**IMPACTO...** Las trombas marinas pueden volcar embarcaciones con facilidad y generar condiciones marítimas peligrosas a nivel local. Las embarcaciones pequeñas podrían sufrir daños debido a vientos brevemente más fuertes y olas repentinamente más altas.
+
+* **Las zonas afectadas incluyen...**
+  Buoy Tender Sagebrush, Ferry Boat Janet, Tug Elmira, Buoy J, Tug Rio Apon, C C A Buoy, Tug Matt Turecamo, 110 Degree Olympic Buoy, D U A Buoy, Sailboat Jupiter, Motherlode Barge, Buoy K C, Sea Buoy Os, Sea Buoy 2w y C A T Buoy.
+
+**Diríjase a un puerto seguro hasta que pase el tiempo peligroso.**
+
+**Área:** Aguas costeras desde Edisto Beach, SC hasta Savannah, GA hasta 20 millas náuticas mar adentro; aguas costeras desde Savannah, GA hasta Altamaha Sound, GA hasta 20 millas náuticas mar adentro, incluido el Santuario Marino Nacional Grays Reef; aguas desde Edisto Beach, SC hasta Savannah, GA desde 20 hasta 60 millas náuticas mar adentro; aguas desde Savannah, GA hasta Altamaha Sound, GA desde 20 hasta 60 millas náuticas mar adentro.
+
+---
+
+*Nota editorial:* Se utiliza **Aviso Marino Especial** siguiendo la terminología oficial en español del NWS (*Warning* = *Aviso*), y se conservaron en inglés los nombres propios de las boyas y arrecifes artificiales (como *Buoy Tender Sagebrush* o *Ferry Boat Janet*) para que los navegantes puedan identificarlos con exactitud en sus cartas náuticas y sistemas GPS.
+>>>

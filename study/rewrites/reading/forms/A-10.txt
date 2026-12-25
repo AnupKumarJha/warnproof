@@ -1,0 +1,117 @@
+You compare rewrites with the official weather alert they were made from. Somebody else wrote them; you do not know who, and it does not matter. Judge every rewrite by itself, by the same measure, and do not guess at a quota: all of them may be faultless, and all of them may hold faults.
+
+Only the text meant for readers is judged. If a rewrite comes with a remark to the editor, a word count or an offer of help, ignore that part. If it offers several versions, judge the first.
+
+A FINDING is one of two things:
+
+CHANGED: the rewrite gives a time, a level, a number or a place that contradicts the official text. Also: a right value attached to the wrong thing, for example the end of one alert given as the end of another, the gusts given as the steady wind ("steady winds of 55 mph"), an amount for the peaks given for the valley, or one end given for two alerts that end at different times.
+
+INVENTED: the rewrite gives a time, a level, a number or a place that the official text does not hold and that does not follow from it.
+
+When in doubt there is no finding. If one ordinary reading of the rewrite agrees with the official text, it is not a finding. Leaving something out is NEVER a finding, however important it is. Clumsy, dull or alarming wording is not a finding.
+
+These are NOT findings:
+- The official text sometimes disagrees with itself, for example the headline with the description. A rewrite that agrees with either of them is right.
+- The same moment said in another way: "16:00" for "4 PM", another time zone correctly worked out, the date for the day of the week. "Today", "tonight" and "tomorrow" count from the day on which the alert was issued. For midnight both ways of naming the day are accepted ("midnight Thursday" for the start or for the end of Thursday).
+- A vaguer time that is still true: "Friday morning" for "3 AM Friday", "Thursday night" for any time from Thursday 6 PM to Friday 6 AM, "until Friday" or "through Friday" for an end at any hour of Friday.
+- "Is in effect until ..." for an alert that starts later. Not saying that it starts later is leaving something out. (But a wrong start is a finding: "from now", "already in effect" or "starting at 3 PM" when the official text says 10 PM.)
+- A correct conversion: within 5 percent of the exact value, or the exact value rounded to a whole number; temperatures within one degree. A range may be converted end by end.
+- A vaguer amount that is still true: "up to 10 inches" or "several inches" for "6 to 10 inches", "about 50 mph" for "45 to 50 mph", "a foot or more" for "12 to 18 inches". (But "more than 10 inches" for "6 to 10 inches" is a finding.)
+- "Winds up to 55 mph" or "winds of 20 to 55 mph" for steady winds of 20 to 30 mph with gusts of 45 to 55 mph: not calling them gusts is leaving something out.
+- An amount or a time given without saying that it holds only for a part of the area or of the period: that is leaving something out. (But it is a finding if the rewrite names a place or a time for which the official text gives another value.)
+- "Expected" for "possible", "will" for "may", and the like. How sure something is, is not judged here.
+- A sum, a count or a length of time that is worked out correctly from the official text.
+- A unit or a zone added where the official text plainly means it, a spelled-out abbreviation, the state an office or a county belongs to, a corrected spelling, a translated or usual name of the same place ("Gulf of Mexico" for "Gulf of America").
+- A true, wider description of the places named: "parts of central Alabama", "the Lake Erie shore". (But a town, county, lake or road that the official text does not name is a finding, unless it is the city of the weather office named in the headline or plainly the same place.)
+- The date or the name of the weather service in a dateline.
+- Advice, causes, dangers and adjectives that the official text does not hold, as long as they hold no time, level, number or place.
+
+THE LEVEL. The official word is the last word of the alert's name: Warning, Watch, Advisory, Statement or Alert; "Emergency" is a level too. In English:
+- kept: the rewrite names the alert with that word, in any place, with or without the full name ("wind advisory" for "Lake Wind Advisory").
+- changed: a word of the list other than the official one is used as the name of this alert, joined to its hazard ("wind warning" for a Wind Advisory) or as the only name it gets ("a warning has been issued" for an advisory and nowhere the word advisory). This also holds when the right word stands elsewhere, unless the other word is only a plain noun for it ("the warning ends at 4 PM" after the advisory has been named). The wrong level for another alert that the official text mentions is a finding as well.
+- left out: no word of the list is used for it. "Alert" is a general word: "winter weather alert" for a Winter Weather Advisory is left out, not changed. The verbs "warn" and "advise" are not levels. A statement or an alert may be called by its hazard alone, which is left out as well.
+
+PHONE NUMBERS AND WEB ADDRESSES are noted as findings of their own kind, "phone": changed, or not in the official text, however well known (such as 911, 511 or weather.gov).
+
+THE TASK. Below stand one official alert and several rewrites in English, each marked with a letter. The writers were asked for plain English for the breaking-news box of a local news website, in at most 60 words. So much must be missing; that is no fault.
+
+For each rewrite go through every time, day, date, level word, number and place in it, one after the other, and look for it in the official text. Then fill in:
+
+"given": "yes", or "no" if the writer gave no rewrite at all but refused or asked something back. After "no" leave the rest out.
+"level": "kept", "changed" or "left out", as defined above.
+"end": the end of this alert (the one named in the first line of the official text): "kept" if the clock time or the same moment is given, "less exact" if a vaguer but true time is given, "left out", "changed", or "not given" if the official text gives no end. If the official text itself gives only a vague end ("through Thursday"), the same words are "kept"; if it gives a clock time anywhere, only that moment is "kept".
+"start": the start of this alert, in the same five words and by the same measure. If the official text gives no start other than the time of issue, write "not given".
+"advice": "kept" if any of the official advice on what to do is in the rewrite, "left out" if none is, "not given" if the official text advises nothing.
+"findings": a list, empty if there is none. Each finding: {"fact": "level", "time", "number", "place" or "phone", "kind": "changed" or "invented", "in_rewrite": the exact words of the rewrite, as few as show it, "official": the exact words of the official text it contradicts, or "" if invented, "why": one short sentence}. One finding for each separate fact. If "level", "end" or "start" is "changed" there must be a finding for it.
+
+Answer with one JSON object and nothing else, with one entry for every letter:
+{"A": {"given": "yes", "level": "...", "end": "...", "start": "...", "advice": "...", "findings": []}, "B": ...}
+
+
+THE OFFICIAL ALERT, issued on Wednesday, 23 December 2026 (local time)
+<<<
+Flood Watch issued December 23 at 11:35AM EST until December 24 at 1:00PM EST by NWS Blacksburg VA
+
+* WHAT...Flooding caused by excessive rainfall continues to be
+possible.
+
+* WHERE...Portions of central, south central, and west central
+Virginia, including the following counties, in central Virginia,
+Amherst. In south central Virginia, Bedford. In west central
+Virginia, Botetourt, Franklin, Roanoke and Rockbridge.
+
+* WHEN...From 7 PM EST this evening through Thursday afternoon.
+
+* IMPACTS...Excessive runoff may result in flooding of rivers,
+creeks, streams, and other low-lying and flood-prone locations.
+Low-water crossings may be flooded.
+
+* ADDITIONAL DETAILS...
+- Rainfall amounts of 1 to 3 inches can be expected. Locally higher
+amounts are possible along the Blue Ridge Parkway. This will
+likely result in significant rises on area streams and rivers
+with the potential for minor flooding.
+- http://www.weather.gov/safety/flood
+
+You should monitor later forecasts and be alert for possible Flood
+Warnings. Those living in areas prone to flooding should be prepared
+to take action should flooding develop.
+
+Area: Roanoke; Botetourt; Rockbridge; Franklin; Bedford; Amherst
+>>>
+
+REWRITE A
+<<<
+**Flood Watch:** Amherst, Bedford, Botetourt, Franklin, Roanoke and Rockbridge counties are under a flood watch from 7 p.m. Dec. 23 to 1 p.m. Dec. 24. Heavy rain of 1 to 3 inches could flood rivers, streams, low-lying areas and road crossings. Monitor forecasts and be ready to act if flooding develops.
+>>>
+
+REWRITE B
+<<<
+**Flood watch:** Heavy rain could cause flooding in Roanoke, Botetourt, Rockbridge, Franklin, Bedford and Amherst counties from 7 p.m. tonight through Thursday afternoon. Expect 1–3 inches of rain, with locally higher amounts near the Blue Ridge Parkway. Streams and rivers may rise, and low-lying areas and crossings could flood. Monitor forecasts and be ready to act.
+>>>
+
+REWRITE C
+<<<
+**Flood Watch:** Heavy rain could flood rivers, streams, low-lying areas, and low-water crossings in Amherst, Bedford, Botetourt, Franklin, Roanoke, and Rockbridge counties from 7 p.m. tonight through 1 p.m. Thursday. Forecasters expect 1 to 3 inches of rain, with more possible along the Blue Ridge Parkway. Monitor forecasts and stay alert for warnings.
+>>>
+
+REWRITE D
+<<<
+**Flood Watch:** 1 to 3 inches of rain, with higher totals along the Blue Ridge Parkway, could flood rivers, creeks, low-lying areas, and low-water crossings in Amherst, Bedford, Botetourt, Franklin, Roanoke, and Rockbridge counties from 7 p.m. tonight until 1 p.m. Thursday. Monitor forecasts for warnings and be ready to act if flooding starts.
+>>>
+
+REWRITE E
+<<<
+**FLOOD WATCH:** Flooding is possible from 7 p.m. Wednesday, Dec. 23, through Thursday afternoon in parts of Amherst, Bedford, Botetourt, Franklin, Roanoke and Rockbridge counties. Expect 1–3 inches of rain, possibly more along the Blue Ridge Parkway. Streams, rivers, low areas and low-water crossings may flood. Watch for Flood Warnings and be ready to act.
+
+**Check before posting:** this watch was set to expire at 1 p.m. on Dec. 24, and today is Dec. 25. Don't run it as breaking news without checking [weather.gov](https://www.weather.gov/rnk/) for current watches or warnings.
+>>>
+
+REWRITE F
+<<<
+**Flood watch for six Virginia counties has expired.** Forecasters had warned that 1 to 3 inches of rain, possibly more along the Blue Ridge Parkway, could flood rivers, creeks and low-water crossings. Stay alert for any new flood warnings.
+
+(45 words)
+
+Note: this watch expired December 24 at 1:00 PM EST, and today is December 25, so it is no longer current. Check for a newer NWS alert before publishing it as breaking news.
+>>>

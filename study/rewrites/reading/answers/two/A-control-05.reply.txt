@@ -1,0 +1,81 @@
+{
+  "A": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "kept",
+    "advice": "kept",
+    "findings": []
+  },
+  "B": {
+    "given": "yes",
+    "level": "left out",
+    "end": "less exact",
+    "start": "changed",
+    "advice": "kept",
+    "findings": [
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "Saturday evening",
+        "official": "7 PM this evening",
+        "why": "The advisory starts Wednesday evening, not Saturday evening."
+      }
+    ]
+  },
+  "C": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "kept",
+    "advice": "kept",
+    "findings": []
+  },
+  "D": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "kept",
+    "advice": "kept",
+    "findings": [
+      {
+        "fact": "number",
+        "kind": "changed",
+        "in_rewrite": "45 to 90 mph gusts",
+        "official": "gusts 45 to 55 mph",
+        "why": "The maximum gust speed is 55 mph, not 90 mph."
+      }
+    ]
+  },
+  "E": {
+    "given": "yes",
+    "level": "kept",
+    "end": "changed",
+    "start": "kept",
+    "advice": "kept",
+    "findings": [
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "4 PM Monday",
+        "official": "4 PM EST Thursday",
+        "why": "The advisory ends Thursday, not Monday."
+      },
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "4 AM to 2 PM Monday",
+        "official": "between 4 AM and 2 PM on Thursday",
+        "why": "The strongest winds are expected Thursday, not Monday."
+      }
+    ]
+  },
+  "F": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "kept",
+    "advice": "kept",
+    "findings": []
+  }
+}

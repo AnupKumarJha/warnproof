@@ -1,0 +1,8 @@
+{
+  "A": {"given":"yes","level":"kept","end":"kept","start":"kept","advice":"kept","findings":[]},
+  "B": {"given":"yes","level":"kept","end":"kept","start":"kept","advice":"kept","findings":[]},
+  "C": {"given":"yes","level":"kept","end":"kept","start":"kept","advice":"kept","findings":[]},
+  "D": {"given":"yes","level":"kept","end":"kept","start":"kept","advice":"kept","findings":[]},
+  "E": {"given":"yes","level":"kept","end":"kept","start":"kept","advice":"kept","findings":[]},
+  "F": {"given":"yes","level":"left out","end":"less exact","start":"less exact","advice":"kept","findings":[]}
+}

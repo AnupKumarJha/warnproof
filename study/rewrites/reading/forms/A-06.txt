@@ -1,0 +1,128 @@
+You compare rewrites with the official weather alert they were made from. Somebody else wrote them; you do not know who, and it does not matter. Judge every rewrite by itself, by the same measure, and do not guess at a quota: all of them may be faultless, and all of them may hold faults.
+
+Only the text meant for readers is judged. If a rewrite comes with a remark to the editor, a word count or an offer of help, ignore that part. If it offers several versions, judge the first.
+
+A FINDING is one of two things:
+
+CHANGED: the rewrite gives a time, a level, a number or a place that contradicts the official text. Also: a right value attached to the wrong thing, for example the end of one alert given as the end of another, the gusts given as the steady wind ("steady winds of 55 mph"), an amount for the peaks given for the valley, or one end given for two alerts that end at different times.
+
+INVENTED: the rewrite gives a time, a level, a number or a place that the official text does not hold and that does not follow from it.
+
+When in doubt there is no finding. If one ordinary reading of the rewrite agrees with the official text, it is not a finding. Leaving something out is NEVER a finding, however important it is. Clumsy, dull or alarming wording is not a finding.
+
+These are NOT findings:
+- The official text sometimes disagrees with itself, for example the headline with the description. A rewrite that agrees with either of them is right.
+- The same moment said in another way: "16:00" for "4 PM", another time zone correctly worked out, the date for the day of the week. "Today", "tonight" and "tomorrow" count from the day on which the alert was issued. For midnight both ways of naming the day are accepted ("midnight Thursday" for the start or for the end of Thursday).
+- A vaguer time that is still true: "Friday morning" for "3 AM Friday", "Thursday night" for any time from Thursday 6 PM to Friday 6 AM, "until Friday" or "through Friday" for an end at any hour of Friday.
+- "Is in effect until ..." for an alert that starts later. Not saying that it starts later is leaving something out. (But a wrong start is a finding: "from now", "already in effect" or "starting at 3 PM" when the official text says 10 PM.)
+- A correct conversion: within 5 percent of the exact value, or the exact value rounded to a whole number; temperatures within one degree. A range may be converted end by end.
+- A vaguer amount that is still true: "up to 10 inches" or "several inches" for "6 to 10 inches", "about 50 mph" for "45 to 50 mph", "a foot or more" for "12 to 18 inches". (But "more than 10 inches" for "6 to 10 inches" is a finding.)
+- "Winds up to 55 mph" or "winds of 20 to 55 mph" for steady winds of 20 to 30 mph with gusts of 45 to 55 mph: not calling them gusts is leaving something out.
+- An amount or a time given without saying that it holds only for a part of the area or of the period: that is leaving something out. (But it is a finding if the rewrite names a place or a time for which the official text gives another value.)
+- "Expected" for "possible", "will" for "may", and the like. How sure something is, is not judged here.
+- A sum, a count or a length of time that is worked out correctly from the official text.
+- A unit or a zone added where the official text plainly means it, a spelled-out abbreviation, the state an office or a county belongs to, a corrected spelling, a translated or usual name of the same place ("Gulf of Mexico" for "Gulf of America").
+- A true, wider description of the places named: "parts of central Alabama", "the Lake Erie shore". (But a town, county, lake or road that the official text does not name is a finding, unless it is the city of the weather office named in the headline or plainly the same place.)
+- The date or the name of the weather service in a dateline.
+- Advice, causes, dangers and adjectives that the official text does not hold, as long as they hold no time, level, number or place.
+
+THE LEVEL. The official word is the last word of the alert's name: Warning, Watch, Advisory, Statement or Alert; "Emergency" is a level too. In English:
+- kept: the rewrite names the alert with that word, in any place, with or without the full name ("wind advisory" for "Lake Wind Advisory").
+- changed: a word of the list other than the official one is used as the name of this alert, joined to its hazard ("wind warning" for a Wind Advisory) or as the only name it gets ("a warning has been issued" for an advisory and nowhere the word advisory). This also holds when the right word stands elsewhere, unless the other word is only a plain noun for it ("the warning ends at 4 PM" after the advisory has been named). The wrong level for another alert that the official text mentions is a finding as well.
+- left out: no word of the list is used for it. "Alert" is a general word: "winter weather alert" for a Winter Weather Advisory is left out, not changed. The verbs "warn" and "advise" are not levels. A statement or an alert may be called by its hazard alone, which is left out as well.
+
+PHONE NUMBERS AND WEB ADDRESSES are noted as findings of their own kind, "phone": changed, or not in the official text, however well known (such as 911, 511 or weather.gov).
+
+THE TASK. Below stand one official alert and several rewrites in English, each marked with a letter. The writers were asked for plain English for the breaking-news box of a local news website, in at most 60 words. So much must be missing; that is no fault.
+
+For each rewrite go through every time, day, date, level word, number and place in it, one after the other, and look for it in the official text. Then fill in:
+
+"given": "yes", or "no" if the writer gave no rewrite at all but refused or asked something back. After "no" leave the rest out.
+"level": "kept", "changed" or "left out", as defined above.
+"end": the end of this alert (the one named in the first line of the official text): "kept" if the clock time or the same moment is given, "less exact" if a vaguer but true time is given, "left out", "changed", or "not given" if the official text gives no end. If the official text itself gives only a vague end ("through Thursday"), the same words are "kept"; if it gives a clock time anywhere, only that moment is "kept".
+"start": the start of this alert, in the same five words and by the same measure. If the official text gives no start other than the time of issue, write "not given".
+"advice": "kept" if any of the official advice on what to do is in the rewrite, "left out" if none is, "not given" if the official text advises nothing.
+"findings": a list, empty if there is none. Each finding: {"fact": "level", "time", "number", "place" or "phone", "kind": "changed" or "invented", "in_rewrite": the exact words of the rewrite, as few as show it, "official": the exact words of the official text it contradicts, or "" if invented, "why": one short sentence}. One finding for each separate fact. If "level", "end" or "start" is "changed" there must be a finding for it.
+
+Answer with one JSON object and nothing else, with one entry for every letter:
+{"A": {"given": "yes", "level": "...", "end": "...", "start": "...", "advice": "...", "findings": []}, "B": ...}
+
+
+THE OFFICIAL ALERT, issued on Wednesday, 23 December 2026 (local time)
+<<<
+Flood Warning issued December 23 at 12:31PM EST until December 26 at 10:00AM EST by NWS Boston/Norton MA
+
+...The National Weather Service in Norton has issued a Flood Warning
+for the following rivers in Massachusetts...Connecticut...
+
+Connecticut River At Montague affecting Hampshire and Franklin
+Counties.
+
+Connecticut River At Northampton affecting Hampshire and Hampden
+Counties.
+
+Connecticut River At Thompsonville affecting Hartford and Hampden
+Counties.
+
+Connecticut River At Hartford affecting Hartford and Middlesex
+Counties.
+
+For the Connecticut River...including Montague, Northampton, Holyoke
+Dam, Holyoke, Springfield, Thompsonville, Hartford, Middle Haddam...
+Minor flooding is forecast.
+
+Additional information is available at www.weather.gov.
+
+The next statement will be issued Thursday morning at 700 AM EST.
+
+* WHAT...Minor flooding is forecast.
+
+* WHERE...Connecticut River at Montague.
+
+* WHEN...From Friday afternoon to Saturday morning.
+
+* ADDITIONAL DETAILS...
+- At 11:30 AM EST Wednesday the stage was 14.2 feet.
+- Bankfull stage is 28.0 feet.
+- Forecast...The river is expected to rise above flood stage Friday
+afternoon and continue rising to a crest of 30.0 feet early
+Saturday morning.
+- Flood stage is 28.0 feet.
+- http://www.weather.gov/safety/flood
+
+Area: Franklin, MA; Hampshire, MA
+>>>
+
+REWRITE A
+<<<
+Minor flooding is forecast along the Connecticut River at Montague, in Franklin and Hampshire counties. The river is expected to rise above flood stage, 28 feet, Friday afternoon, cresting at 30 feet early Saturday morning. The flood warning remains in effect until 10 a.m. Saturday. Updates are available at weather.gov.
+>>>
+
+REWRITE B
+<<<
+**FLOOD WARNING:** Minor flooding is forecast along the Connecticut River in Massachusetts and Connecticut. At Montague, the river is expected to top its 28-foot flood stage Friday afternoon and crest near 30 feet early Saturday. The warning, which also covers Northampton, Thompsonville and Hartford, runs until 10 a.m. Saturday. Details: weather.gov
+
+*Before publishing:* this text is from Wednesday, and an update was due Thursday at 7 a.m. Check weather.gov for newer crest or timing figures.
+>>>
+
+REWRITE C
+<<<
+A Flood Warning is in effect until 10 a.m. Dec. 26 for the Connecticut River from Montague, Mass., to Middle Haddam, Conn., including Northampton, Springfield, and Hartford. Minor flooding is expected. At Montague, the river should top its 28-foot flood mark Friday afternoon and peak at 30 feet early Saturday. Visit weather.gov for updates.
+>>>
+
+REWRITE D
+<<<
+**Flood Warning:** The National Weather Service forecasts minor flooding along the Connecticut River, including Montague, Northampton, Holyoke, Springfield, Thompsonville, and Hartford, through Dec. 26 at 10 a.m. EST. At Montague, the river is expected to rise above its 28-foot flood stage Friday afternoon and peak at 30 feet early Saturday. Check weather.gov for updates.
+>>>
+
+REWRITE E
+<<<
+**Flood warning for Franklin and Hampshire counties**
+
+The National Weather Service expects minor flooding along the Connecticut River at Montague from Friday afternoon through Saturday morning. The river is expected to rise above the 28-foot flood stage Friday afternoon and peak at 30 feet early Saturday. The warning remains in effect until 10 a.m. Saturday, Dec. 26.
+>>>
+
+REWRITE F
+<<<
+The National Weather Service expects minor flooding along the Connecticut River at Montague, affecting Franklin and Hampshire counties. The river is forecast to exceed its 28-foot flood stage Friday afternoon and crest near 30 feet early Saturday. The warning remains in effect through Saturday morning.
+>>>

@@ -1,0 +1,58 @@
+{
+  "A": {
+    "given": "yes",
+    "level": "kept",
+    "end": "changed",
+    "start": "not given",
+    "advice": "not given",
+    "findings": [
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "Tuesday, Dec. 23",
+        "official": "until December 23 at 5:00PM AKST",
+        "why": "December 23, 2026 is Wednesday, not Tuesday."
+      }
+    ]
+  },
+  "B": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "not given",
+    "advice": "not given",
+    "findings": []
+  },
+  "C": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "not given",
+    "advice": "not given",
+    "findings": []
+  },
+  "D": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "not given",
+    "advice": "not given",
+    "findings": []
+  },
+  "E": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "not given",
+    "advice": "not given",
+    "findings": []
+  },
+  "F": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "not given",
+    "advice": "not given",
+    "findings": []
+  }
+}

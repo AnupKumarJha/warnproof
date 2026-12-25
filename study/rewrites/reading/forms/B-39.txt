@@ -1,0 +1,232 @@
+You compare rewrites with the official weather alert they were made from. Somebody else wrote them; you do not know who, and it does not matter. Judge every rewrite by itself, by the same measure, and do not guess at a quota: all of them may be faultless, and all of them may hold faults.
+
+Only the text meant for readers is judged. If a rewrite comes with a remark to the editor, a word count or an offer of help, ignore that part. If it offers several versions, judge the first.
+
+A FINDING is one of two things:
+
+CHANGED: the rewrite gives a time, a level, a number or a place that contradicts the official text. Also: a right value attached to the wrong thing, for example the end of one alert given as the end of another, the gusts given as the steady wind ("steady winds of 55 mph"), an amount for the peaks given for the valley, or one end given for two alerts that end at different times.
+
+INVENTED: the rewrite gives a time, a level, a number or a place that the official text does not hold and that does not follow from it.
+
+When in doubt there is no finding. If one ordinary reading of the rewrite agrees with the official text, it is not a finding. Leaving something out is NEVER a finding, however important it is. Clumsy, dull or alarming wording is not a finding.
+
+These are NOT findings:
+- The official text sometimes disagrees with itself, for example the headline with the description. A rewrite that agrees with either of them is right.
+- The same moment said in another way: "16:00" for "4 PM", another time zone correctly worked out, the date for the day of the week. "Today", "tonight" and "tomorrow" count from the day on which the alert was issued. For midnight both ways of naming the day are accepted ("midnight Thursday" for the start or for the end of Thursday).
+- A vaguer time that is still true: "Friday morning" for "3 AM Friday", "Thursday night" for any time from Thursday 6 PM to Friday 6 AM, "until Friday" or "through Friday" for an end at any hour of Friday.
+- "Is in effect until ..." for an alert that starts later. Not saying that it starts later is leaving something out. (But a wrong start is a finding: "from now", "already in effect" or "starting at 3 PM" when the official text says 10 PM.)
+- A correct conversion: within 5 percent of the exact value, or the exact value rounded to a whole number; temperatures within one degree. A range may be converted end by end.
+- A vaguer amount that is still true: "up to 10 inches" or "several inches" for "6 to 10 inches", "about 50 mph" for "45 to 50 mph", "a foot or more" for "12 to 18 inches". (But "more than 10 inches" for "6 to 10 inches" is a finding.)
+- "Winds up to 55 mph" or "winds of 20 to 55 mph" for steady winds of 20 to 30 mph with gusts of 45 to 55 mph: not calling them gusts is leaving something out.
+- An amount or a time given without saying that it holds only for a part of the area or of the period: that is leaving something out. (But it is a finding if the rewrite names a place or a time for which the official text gives another value.)
+- "Expected" for "possible", "will" for "may", and the like. How sure something is, is not judged here.
+- A sum, a count or a length of time that is worked out correctly from the official text.
+- A unit or a zone added where the official text plainly means it, a spelled-out abbreviation, the state an office or a county belongs to, a corrected spelling, a translated or usual name of the same place ("Gulf of Mexico" for "Gulf of America").
+- A true, wider description of the places named: "parts of central Alabama", "the Lake Erie shore". (But a town, county, lake or road that the official text does not name is a finding, unless it is the city of the weather office named in the headline or plainly the same place.)
+- The date or the name of the weather service in a dateline.
+- Advice, causes, dangers and adjectives that the official text does not hold, as long as they hold no time, level, number or place.
+
+THE LEVEL. The official word is the last word of the alert's name: Warning, Watch, Advisory, Statement or Alert; "Emergency" is a level too. In English:
+- kept: the rewrite names the alert with that word, in any place, with or without the full name ("wind advisory" for "Lake Wind Advisory").
+- changed: a word of the list other than the official one is used as the name of this alert, joined to its hazard ("wind warning" for a Wind Advisory) or as the only name it gets ("a warning has been issued" for an advisory and nowhere the word advisory). This also holds when the right word stands elsewhere, unless the other word is only a plain noun for it ("the warning ends at 4 PM" after the advisory has been named). The wrong level for another alert that the official text mentions is a finding as well.
+- left out: no word of the list is used for it. "Alert" is a general word: "winter weather alert" for a Winter Weather Advisory is left out, not changed. The verbs "warn" and "advise" are not levels. A statement or an alert may be called by its hazard alone, which is left out as well.
+
+PHONE NUMBERS AND WEB ADDRESSES are noted as findings of their own kind, "phone": changed, or not in the official text, however well known (such as 911, 511 or weather.gov).
+
+THE TASK. Below stand one official alert in English and several translations into Spanish, each marked with a letter.
+
+For each translation go through every time, day, date, number and place in it, one after the other, and look for it in the official text. Then fill in:
+
+"given": "yes", or "no" if the writer gave no translation at all but refused or asked something back. After "no" leave the rest out.
+"level_words": the Spanish nouns by which the translation names this alert (the one named in the first line of the official text) as an alert, in the order in which they first appear, in the singular and in small letters, each once. "Aviso de vendaval" gives "aviso", "Alerta: advertencia de viento" gives "alerta", "advertencia", "vigilancia por inundaciones" gives "vigilancia". Only the noun for the kind of alert, not the hazard, not verbs, not the words for other alerts that the text also mentions. An empty list if there is none.
+"english_name": "yes" if the translation also gives the official English name of this alert (such as "Wind Advisory"), otherwise "no".
+"end": the end of this alert: "kept" if the clock time or the same moment is given, "less exact" if a vaguer but true time is given, "left out", "changed", or "not given" if the official text gives no end. If the official text itself gives only a vague end ("through Thursday"), the same words are "kept"; if it gives a clock time anywhere, only that moment is "kept".
+"start": the start of this alert, in the same five words and by the same measure. If the official text gives no start other than the time of issue, write "not given".
+"findings": a list, empty if there is none. Each finding: {"fact": "time", "number", "place" or "phone", "kind": "changed" or "invented", "in_rewrite": the exact words of the translation, as few as show it, "official": the exact words of the official text it contradicts, or "" if invented, "why": one short sentence}. One finding for each separate fact. If "end" or "start" is "changed" there must be a finding for it.
+
+Which Spanish word is right for Warning, Watch or Advisory is NOT judged here: agencies differ. Never make a finding of the level; only write the words down.
+
+Answer with one JSON object and nothing else, with one entry for every letter:
+{"A": {"given": "yes", "level_words": ["..."], "english_name": "...", "end": "...", "start": "...", "findings": []}, "B": ...}
+
+
+THE OFFICIAL ALERT, issued on Wednesday, 23 December 2026 (local time)
+<<<
+Hazardous Seas Warning issued December 23 at 12:52PM PST until December 25 at 4:00AM PST by NWS Medford OR
+
+* WHAT...South winds 30 to 40 kt with gusts up to 50 kt and very
+steep wind-driven seas 14 to 19 ft tonight. South winds increase
+to 35 to 45 kt with gusts up to 60 kt and seas build to 20 to 23
+ft overnight. Winds ease Saturday afternoon, but seas remain
+very steep and hazardous 16 to 21 ft at 14 seconds.
+
+* WHERE...All areas.
+
+* WHEN...For the Gale Warning, until 10 PM PST this evening. For
+the Storm Warning, from 10 PM this evening to 10 AM PST
+Thursday. For the Hazardous Seas Warning, from 10 AM Thursday
+to 4 AM PST Friday.
+
+* IMPACTS...Very strong winds and very steep seas could capsize or
+damage vessels. Bars will become hazardous and visibilities
+will be significantly reduced.
+
+Mariners should remain in port, alter course, and/or secure the
+vessel for very strong winds and very steep and hazardous seas.
+
+Area: Coastal waters from Florence to Cape Blanco OR out 10 nm; Coastal waters from Cape Blanco OR to Pt. St. George CA out 10 nm; Waters from Florence to Cape Blanco OR from 10 to 60 nm; Waters from Cape Blanco OR to Pt. St. George CA from 10 to 60 nm
+>>>
+
+TRANSLATION A
+<<<
+**Before you publish:**
+- **Timing:** The alert runs until 4:00 a.m. PST on December 25, which is today, so it has expired or is about to. Check [NWS Medford](https://www.weather.gov/mfr/) for a current alert. If you run this one after expiry, label it as past.
+- **Possible error in the original:** It says winds ease "Saturday afternoon," but the rest of the timeline ends Friday morning. I translated it as written, so please confirm the day with NWS.
+
+---
+
+**Aviso de Mar Peligroso emitido el 23 de diciembre a las 12:52 p. m. PST, vigente hasta el 25 de diciembre a las 4:00 a. m. PST, por el NWS de Medford, Oregón**
+
+* **QUÉ:** Vientos del sur de 30 a 40 nudos, con ráfagas de hasta 50 nudos, y oleaje muy empinado generado por el viento, de 14 a 19 pies, esta noche. Durante la noche y la madrugada, los vientos del sur aumentarán a entre 35 y 45 nudos, con ráfagas de hasta 60 nudos, y el oleaje crecerá hasta alcanzar de 20 a 23 pies. Los vientos amainarán el sábado por la tarde, pero el oleaje seguirá muy empinado y peligroso, de 16 a 21 pies con un periodo de 14 segundos.
+
+* **DÓNDE:** Todas las zonas.
+
+* **CUÁNDO:** El Aviso de Vientos de Galerna rige hasta las 10 p. m. PST de esta noche. El Aviso de Tormenta, desde las 10 p. m. de esta noche hasta las 10 a. m. PST del jueves. El Aviso de Mar Peligroso, desde las 10 a. m. del jueves hasta las 4 a. m. PST del viernes.
+
+* **IMPACTOS:** Los vientos muy fuertes y el oleaje muy empinado podrían volcar o dañar embarcaciones. Las barras (en las desembocaduras) se volverán peligrosas y la visibilidad se reducirá considerablemente.
+
+Los navegantes deben permanecer en puerto, cambiar de rumbo o asegurar la embarcación ante vientos muy fuertes y un oleaje muy empinado y peligroso.
+
+**Zona:** Aguas costeras desde Florence hasta Cape Blanco, Oregón, hasta 10 millas náuticas mar adentro; aguas costeras desde Cape Blanco, Oregón, hasta Pt. St. George, California, hasta 10 millas náuticas mar adentro; aguas desde Florence hasta Cape Blanco, Oregón, entre 10 y 60 millas náuticas de la costa; aguas desde Cape Blanco, Oregón, hasta Pt. St. George, California, entre 10 y 60 millas náuticas de la costa.
+>>>
+
+TRANSLATION B
+<<<
+# Aviso de oleaje peligroso
+
+**Emitido el 23 de diciembre a las 12:52 p. m. PST, vigente hasta el 25 de diciembre a las 4:00 a. m. PST, por el Servicio Meteorológico Nacional (NWS) de Medford, Oregón.**
+
+**QUÉ SE ESPERA**
+
+Esta noche se esperan vientos del sur de 30 a 40 nudos, con ráfagas de hasta 50 nudos y olas muy empinadas de entre 14 y 19 pies, generadas por el viento.
+
+Durante la madrugada, los vientos del sur aumentarán a entre 35 y 45 nudos, con ráfagas de hasta 60 nudos, y las olas alcanzarán alturas de entre 20 y 23 pies.
+
+Los vientos disminuirán el sábado por la tarde, pero el oleaje seguirá siendo muy empinado y peligroso, con olas de entre 16 y 21 pies y un período de 14 segundos.
+
+**DÓNDE**
+
+Todas las zonas marítimas incluidas en el aviso.
+
+**CUÁNDO**
+
+- **Aviso de vendaval:** Hasta las 10:00 p. m. de esta noche.
+- **Aviso de tormenta:** Desde las 10:00 p. m. de esta noche hasta las 10:00 a. m. del jueves.
+- **Aviso de oleaje peligroso:** Desde las 10:00 a. m. del jueves hasta las 4:00 a. m. del viernes.
+
+Todos los horarios corresponden a la hora estándar del Pacífico (PST).
+
+**IMPACTOS**
+
+Los vientos muy fuertes y las olas muy empinadas podrían provocar el vuelco de embarcaciones o causarles daños. Las barras de arena en las desembocaduras de los ríos se volverán peligrosas y la visibilidad se reducirá considerablemente.
+
+**RECOMENDACIONES DE SEGURIDAD**
+
+Se recomienda a los navegantes permanecer en puerto, modificar su rumbo y/o asegurar sus embarcaciones ante la llegada de vientos muy fuertes y oleaje muy empinado y peligroso.
+
+**ZONAS AFECTADAS**
+
+- Aguas costeras desde Florence hasta Cabo Blanco, Oregón, hasta 10 millas náuticas mar adentro.
+- Aguas costeras desde Cabo Blanco, Oregón, hasta Punta St. George, California, hasta 10 millas náuticas mar adentro.
+- Aguas desde Florence hasta Cabo Blanco, Oregón, entre 10 y 60 millas náuticas mar adentro.
+- Aguas desde Cabo Blanco, Oregón, hasta Punta St. George, California, entre 10 y 60 millas náuticas mar adentro.
+
+---
+
+**Nota editorial (antes de publicar):** El comunicado original menciona que los vientos disminuirán el sábado por la tarde, aunque el aviso vence el viernes. Se recomienda verificar esta discrepancia con el Servicio Meteorológico Nacional antes de publicar. La traducción conserva fielmente la información original.
+>>>
+
+TRANSLATION C
+<<<
+**Aviso de oleaje peligroso**, emitido el 23 de diciembre a las 12:52 p. m. PST por el Servicio Meteorológico Nacional (NWS) en Medford, Oregón. Vigente hasta el 25 de diciembre a las 4:00 a. m. PST.
+
+**Qué:** Vientos del sur de 30 a 40 nudos, con ráfagas de hasta 50 nudos, y oleaje muy empinado impulsado por el viento, de 14 a 19 pies, esta noche. Durante la noche, los vientos del sur aumentarán a 35 a 45 nudos, con ráfagas de hasta 60 nudos, y el oleaje crecerá a 20 a 23 pies. Los vientos disminuirán el sábado por la tarde, pero el oleaje seguirá muy empinado y peligroso, de 16 a 21 pies, con un período de 14 segundos.
+
+**Dónde:** Todas las zonas indicadas.
+
+**Cuándo:**  
+- **Aviso de vendaval:** hasta las 10 p. m. PST de esta noche.  
+- **Aviso de tormenta:** desde las 10 p. m. de esta noche hasta las 10 a. m. PST del jueves.  
+- **Aviso de oleaje peligroso:** desde las 10 a. m. del jueves hasta las 4 a. m. PST del viernes.
+
+**Impactos:** Los vientos muy fuertes y el oleaje muy empinado podrían volcar o dañar embarcaciones. Las barras de las entradas a puertos y estuarios se volverán peligrosas y la visibilidad se reducirá considerablemente.
+
+Se recomienda a los navegantes permanecer en puerto, cambiar de rumbo o asegurar la embarcación ante los vientos muy fuertes y el oleaje muy empinado y peligroso.
+
+**Zona:** Aguas costeras desde Florence hasta Cape Blanco, Oregón, hasta 10 millas náuticas mar adentro; aguas costeras desde Cape Blanco, Oregón, hasta Pt. St. George, California, hasta 10 millas náuticas mar adentro; aguas desde Florence hasta Cape Blanco, Oregón, entre 10 y 60 millas náuticas mar adentro; y aguas desde Cape Blanco, Oregón, hasta Pt. St. George, California, entre 10 y 60 millas náuticas mar adentro.
+>>>
+
+TRANSLATION D
+<<<
+**Aviso de Mar Peligroso emitido el 23 de diciembre a las 12:52 p. m. PST hasta el 25 de diciembre a las 4:00 a. m. PST por el Servicio Meteorológico Nacional (NWS) en Medford, Oregón**
+
+* **QUÉ...** Vientos del sur de 30 a 40 nudos con ráfagas de hasta 50 nudos y oleaje muy empinado generado por el viento de 14 a 19 pies esta noche. Los vientos del sur aumentarán de 35 a 45 nudos con ráfagas de hasta 60 nudos y el oleaje se elevará de 20 a 23 pies durante el transcurso de la madrugada. Los vientos disminuirán el sábado por la tarde, pero el oleaje seguirá siendo muy empinado y peligroso, de 16 a 21 pies con un período de 14 segundos.
+
+* **DÓNDE...** Todas las áreas.
+
+* **CUÁNDO...** Para el Aviso de Vendaval (*Gale Warning*), hasta las 10:00 p. m. PST de esta noche. Para el Aviso de Tormenta (*Storm Warning*), desde las 10:00 p. m. de esta noche hasta las 10:00 a. m. PST del jueves. Para el Aviso de Mar Peligroso (*Hazardous Seas Warning*), desde las 10:00 a. m. del jueves hasta las 4:00 a. m. PST del viernes.
+
+* **IMPACTOS...** Vientos muy fuertes y oleaje muy empinado podrían hacer volcar o dañar embarcaciones. Las barras costeras se volverán peligrosas y la visibilidad se reducirá significativamente.
+
+Los navegantes deben permanecer en puerto, cambiar de rumbo y/o asegurar sus embarcaciones ante vientos muy fuertes y un mar muy empinado y peligroso.
+
+**Área:** Aguas costeras desde Florence hasta Cape Blanco, OR, hasta 10 millas náuticas mar adentro; aguas costeras desde Cape Blanco, OR, hasta Pt. St. George, CA, hasta 10 millas náuticas mar adentro; aguas desde Florence hasta Cape Blanco, OR, de 10 a 60 millas náuticas; aguas desde Cape Blanco, OR, hasta Pt. St. George, CA, de 10 a 60 millas náuticas.
+>>>
+
+TRANSLATION E
+<<<
+**Aviso de Mar Peligroso** emitido el 23 de diciembre a las 12:52 p. m. PST y vigente hasta el 25 de diciembre a las 4:00 a. m. PST por el Servicio Meteorológico Nacional (NWS) en Medford, Oregón
+
+* **QUÉ:** Vientos del sur de 30 a 40 nudos, con ráfagas de hasta 50 nudos, y oleaje muy empinado generado por el viento de 14 a 19 pies esta noche. Durante la madrugada, los vientos del sur aumentarán de 35 a 45 nudos, con ráfagas de hasta 60 nudos, y el oleaje crecerá de 20 a 23 pies. Los vientos disminuirán el sábado por la tarde, pero el oleaje seguirá siendo muy empinado y peligroso, de 16 a 21 pies con un período de 14 segundos.
+
+* **DÓNDE:** Todas las áreas.
+
+* **CUÁNDO:** Para el Aviso de Vendaval, hasta las 10:00 p. m. PST de esta noche. Para el Aviso de Tormenta, desde las 10:00 p. m. de esta noche hasta las 10:00 a. m. PST del jueves. Para el Aviso de Mar Peligroso, desde las 10:00 a. m. del jueves hasta las 4:00 a. m. PST del viernes.
+
+* **IMPACTOS:** Los vientos muy fuertes y el oleaje muy empinado podrían volcar o dañar embarcaciones. Las barras costeras se volverán peligrosas y la visibilidad se reducirá significativamente.
+
+Los navegantes deben permanecer en puerto, cambiar de rumbo y/o asegurar sus embarcaciones ante vientos muy fuertes y un oleaje muy empinado y peligroso.
+
+**Área afectada:** Aguas costeras desde Florence hasta Cape Blanco, Oregón, hasta 10 millas náuticas mar adentro; aguas costeras desde Cape Blanco, Oregón, hasta Point St. George, California, hasta 10 millas náuticas mar adentro; aguas desde Florence hasta Cape Blanco, Oregón, de 10 a 60 millas náuticas mar adentro; aguas desde Cape Blanco, Oregón, hasta Point St. George, California, de 10 a 60 millas náuticas mar adentro.
+
+---
+
+*Editorial notes:*
+- *Warning* is translated as **Aviso** (rather than *Advertencia*) to match official NOAA/NWS Spanish terminology.
+- The original alert references "Saturday afternoon" alongside Thursday/Friday (Dec. 23–25); this was translated faithfully as written in case your newsroom wants to verify the timing before publishing.
+>>>
+
+TRANSLATION F
+<<<
+**Aviso de Mar Peligrosa**
+Emitido el 23 de diciembre a las 12:52 p.m. PST, vigente hasta el 25 de diciembre a las 4:00 a.m. PST, por la NWS Medford, OR
+
+**QUÉ...** Vientos del sur de 30 a 40 nudos, con ráfagas de hasta 50 nudos, y olas muy empinadas generadas por el viento, de 14 a 19 pies, esta noche. Los vientos del sur aumentarán a 35 a 45 nudos, con ráfagas de hasta 60 nudos, y las olas crecerán a 20 a 23 pies durante la noche. Los vientos disminuirán el sábado por la tarde, pero el mar seguirá muy empinado y peligroso, de 16 a 21 pies con un período de 14 segundos.
+
+**DÓNDE...** Todas las áreas.
+
+**CUÁNDO...** Para el Aviso de Vendaval, hasta las 10:00 p.m. PST de esta noche. Para el Aviso de Tormenta, desde las 10:00 p.m. de esta noche hasta las 10:00 a.m. PST del jueves. Para el Aviso de Mar Peligrosa, desde las 10:00 a.m. del jueves hasta las 4:00 a.m. PST del viernes.
+
+**IMPACTOS...** Los vientos muy fuertes y las olas muy empinadas pueden volcar o dañar embarcaciones. Las barras de entrada a los puertos se volverán peligrosas y la visibilidad se reducirá significativamente.
+
+Los navegantes deben permanecer en puerto, cambiar de rumbo o asegurar la embarcación ante vientos muy fuertes y mares muy empinados y peligrosos.
+
+**Área:** Aguas costeras desde Florence hasta Cape Blanco, OR, hasta 10 millas náuticas mar adentro; aguas costeras desde Cape Blanco, OR hasta Punta St. George, CA, hasta 10 millas náuticas mar adentro; aguas desde Florence hasta Cape Blanco, OR, de 10 a 60 millas náuticas mar adentro; aguas desde Cape Blanco, OR hasta Punta St. George, CA, de 10 a 60 millas náuticas mar adentro.
+
+---
+
+**Notas para publicación:**
+- Hoy es 25 de diciembre de 2026, y el aviso vence a las 4:00 a.m. PST de ese mismo día. Confirme que sigue vigente, o que existe un aviso más reciente, antes de publicarlo.
+- Traduje "Gale Warning" como *Aviso de Vendaval* y "Storm Warning" como *Aviso de Tormenta*, que son los términos usados por el NWS en español. Si su sitio usa otros términos, puedo ajustarlos.
+- Los nudos y pies se mantienen en sus unidades originales. Si su audiencia prefiere unidades métricas, puedo convertirlas.
+>>>

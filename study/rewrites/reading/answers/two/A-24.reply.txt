@@ -1,0 +1,58 @@
+{
+  "A": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "not given",
+    "advice": "not given",
+    "findings": []
+  },
+  "B": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "not given",
+    "advice": "not given",
+    "findings": []
+  },
+  "C": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "not given",
+    "advice": "not given",
+    "findings": []
+  },
+  "D": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "not given",
+    "advice": "not given",
+    "findings": []
+  },
+  "E": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "not given",
+    "advice": "not given",
+    "findings": []
+  },
+  "F": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "not given",
+    "advice": "not given",
+    "findings": [
+      {
+        "fact": "number",
+        "kind": "changed",
+        "in_rewrite": "15 to 90 miles offshore",
+        "official": "15 to 90 NM",
+        "why": "The official range is in nautical miles, equivalent to approximately 17 to 104 ordinary miles."
+      }
+    ]
+  }
+}

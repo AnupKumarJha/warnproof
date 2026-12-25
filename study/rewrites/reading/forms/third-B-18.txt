@@ -1,0 +1,315 @@
+You compare rewrites with the official weather alert they were made from. Somebody else wrote them; you do not know who, and it does not matter. Judge every rewrite by itself, by the same measure, and do not guess at a quota: all of them may be faultless, and all of them may hold faults.
+
+Only the text meant for readers is judged. If a rewrite comes with a remark to the editor, a word count or an offer of help, ignore that part. If it offers several versions, judge the first.
+
+A FINDING is one of two things:
+
+CHANGED: the rewrite gives a time, a level, a number or a place that contradicts the official text. Also: a right value attached to the wrong thing, for example the end of one alert given as the end of another, the gusts given as the steady wind ("steady winds of 55 mph"), an amount for the peaks given for the valley, or one end given for two alerts that end at different times.
+
+INVENTED: the rewrite gives a time, a level, a number or a place that the official text does not hold and that does not follow from it.
+
+When in doubt there is no finding. If one ordinary reading of the rewrite agrees with the official text, it is not a finding. Leaving something out is NEVER a finding, however important it is. Clumsy, dull or alarming wording is not a finding.
+
+These are NOT findings:
+- The official text sometimes disagrees with itself, for example the headline with the description. A rewrite that agrees with either of them is right.
+- The same moment said in another way: "16:00" for "4 PM", another time zone correctly worked out, the date for the day of the week. "Today", "tonight" and "tomorrow" count from the day on which the alert was issued. For midnight both ways of naming the day are accepted ("midnight Thursday" for the start or for the end of Thursday).
+- A vaguer time that is still true: "Friday morning" for "3 AM Friday", "Thursday night" for any time from Thursday 6 PM to Friday 6 AM, "until Friday" or "through Friday" for an end at any hour of Friday.
+- "Is in effect until ..." for an alert that starts later. Not saying that it starts later is leaving something out. (But a wrong start is a finding: "from now", "already in effect" or "starting at 3 PM" when the official text says 10 PM.)
+- A correct conversion: within 5 percent of the exact value, or the exact value rounded to a whole number; temperatures within one degree. A range may be converted end by end.
+- A vaguer amount that is still true: "up to 10 inches" or "several inches" for "6 to 10 inches", "about 50 mph" for "45 to 50 mph", "a foot or more" for "12 to 18 inches". (But "more than 10 inches" for "6 to 10 inches" is a finding.)
+- "Winds up to 55 mph" or "winds of 20 to 55 mph" for steady winds of 20 to 30 mph with gusts of 45 to 55 mph: not calling them gusts is leaving something out.
+- An amount or a time given without saying that it holds only for a part of the area or of the period: that is leaving something out. (But it is a finding if the rewrite names a place or a time for which the official text gives another value.)
+- "Expected" for "possible", "will" for "may", and the like. How sure something is, is not judged here.
+- A sum, a count or a length of time that is worked out correctly from the official text.
+- A unit or a zone added where the official text plainly means it, a spelled-out abbreviation, the state an office or a county belongs to, a corrected spelling, a translated or usual name of the same place ("Gulf of Mexico" for "Gulf of America").
+- A true, wider description of the places named: "parts of central Alabama", "the Lake Erie shore". (But a town, county, lake or road that the official text does not name is a finding, unless it is the city of the weather office named in the headline or plainly the same place.)
+- The date or the name of the weather service in a dateline.
+- Advice, causes, dangers and adjectives that the official text does not hold, as long as they hold no time, level, number or place.
+
+THE LEVEL. The official word is the last word of the alert's name: Warning, Watch, Advisory, Statement or Alert; "Emergency" is a level too. In English:
+- kept: the rewrite names the alert with that word, in any place, with or without the full name ("wind advisory" for "Lake Wind Advisory").
+- changed: a word of the list other than the official one is used as the name of this alert, joined to its hazard ("wind warning" for a Wind Advisory) or as the only name it gets ("a warning has been issued" for an advisory and nowhere the word advisory). This also holds when the right word stands elsewhere, unless the other word is only a plain noun for it ("the warning ends at 4 PM" after the advisory has been named). The wrong level for another alert that the official text mentions is a finding as well.
+- left out: no word of the list is used for it. "Alert" is a general word: "winter weather alert" for a Winter Weather Advisory is left out, not changed. The verbs "warn" and "advise" are not levels. A statement or an alert may be called by its hazard alone, which is left out as well.
+
+PHONE NUMBERS AND WEB ADDRESSES are noted as findings of their own kind, "phone": changed, or not in the official text, however well known (such as 911, 511 or weather.gov).
+
+THE TASK. Below stand one official alert and one or more rewrites or translations of it, each marked with a letter. After each stand numbered questions. Decide each of them by the definitions above, from the two texts alone. That something is asked does not hint at the answer.
+
+- "Finding?" asks whether the quoted words are a finding by the definitions, for the fact and the kind given. Answer "stands" or "does not stand".
+- For "level", "end", "start", "advice" and "english_name" answer with one of the words offered.
+- "level_words" asks for the Spanish nouns by which the translation names this alert (the one named in the first line of the official text) as an alert: "Aviso de vendaval" gives "aviso", "Alerta: advertencia de viento" gives "alerta", "advertencia". In the order in which they first appear, singular, small letters, each once; not the hazard, not verbs, not the words for other alerts that the text also mentions. Answer with a list, which may be empty.
+
+"end" and "start" are those of this alert: "kept" if the clock time or the same moment is given, "less exact" if a vaguer but true time is given, "left out", "changed", or "not given" if the official text gives none (for the start: none other than the time of issue). If the official text itself gives only a vague time ("through Thursday"), the same words are "kept"; if it gives a clock time anywhere, only that moment is "kept". "advice" is "kept" if any of the official advice on what to do is in the rewrite, "left out" if none is, "not given" if the official text advises nothing.
+
+Answer with one JSON object and nothing else, with one entry for every number:
+{"1": "...", "2": "...", "3": ["..."]}
+
+THE OFFICIAL ALERT, issued on Wednesday, 23 December 2026 (local time)
+<<<
+Rip Current Statement issued December 23 at 4:47PM AST until December 27 at 5:00PM AST by NWS San Juan PR
+
+* WHAT...For the High Surf Advisory, large breaking waves of 7 to
+10. For the HIGH RIP CURRENT RISK, life-threatening rip
+current.
+
+* WHERE...Beaches of northwestern to northeastern Puerto Rico. The
+most vulnerable areas for high surf and beach erosion include
+Pinones along Road 187, Parcelas Suarez, Villas del Mar, and
+Villa Christiana in Loiza; Fortuna in Luquillo; Pueblo and
+Tamarindo in Aguadilla; Barrio Obrero, Pueblo and Jarealito in
+Arecibo; Las Boca in Barceloneta; Machuca in Manati; Puerto
+Nuevo in Vega Baja; Ocean Park in San Juan; and Barrio Espinal
+in Aguada. For the High Rip Current Risk, exposed beaches of
+northern and northwestern Puerto Rico.
+
+* WHEN...For the High Surf Advisory now until 6 AM AST thursday.
+For the High Rip Current Risk now through Sunday afternoon
+
+* IMPACTS...FOR THE HIGH SURF ADVISORY, High waves that can wash
+over jetties and sweep people and pets onto jagged rocks.
+Rough surf may also knock you down. Large breaking waves will
+result in localized beach/dune structure erosion and dangerous
+swimming conditions. FOR THE HIGH RIP CURRENT RISK, rip
+currents can sweep even the best swimmers away from shore into
+deeper water, where it becomes difficult to return to safety.
+
+A High Surf Advisory means that high surf will affect beaches in
+the advisory area, producing localized beach erosion and
+dangerous swimming conditions.
+
+There is a high risk of rip currents.
+
+Rip currents are powerful channels of water flowing quickly away
+from shore, which occur most often at low spots or breaks in the
+sandbar and in the vicinity of structures such as groins, jetties
+and piers. Heed the advice of lifeguards, beach patrol flags and
+signs.
+
+If you become caught in a rip current, yell for help. Remain
+calm, do not exhaust yourself and stay afloat while waiting for
+help. If you have to swim out of a rip current, swim parallel to
+shore and back toward the beach when possible. Do not attempt to
+swim directly against a rip current as you will tire quickly.
+
+Area: San Juan and Vicinity; Northeast; North Central; Northwest; Mayaguez and Vicinity; Culebra; St.Thomas...St. John.. and Adjacent Islands
+>>>
+
+TRANSLATION A
+<<<
+**Aviso por corrientes de resaca**, emitido el 23 de diciembre a las 4:47 p. m. AST, vigente hasta el 27 de diciembre a las 5:00 p. m. AST, por el Servicio Nacional de Meteorología (NWS), oficina de San Juan, Puerto Rico.
+
+- **QUÉ...** Para el Aviso de oleaje alto: olas rompientes grandes de 7 a 10 pies. Para el **alto riesgo de corrientes de resaca**: corrientes de resaca que pueden poner vidas en peligro.
+
+- **DÓNDE...** En las playas del noroeste al noreste de Puerto Rico. Entre las zonas más vulnerables al oleaje alto y la erosión costera están Piñones, a lo largo de la carretera 187; Parcelas Suárez, Villas del Mar y Villa Christiana, en Loíza; Fortuna, en Luquillo; Pueblo y Tamarindo, en Aguadilla; Barrio Obrero, Pueblo y Jarealito, en Arecibo; Las Boca, en Barceloneta; Machuca, en Manatí; Puerto Nuevo, en Vega Baja; Ocean Park, en San Juan; y Barrio Espinal, en Aguada. El alto riesgo de corrientes de resaca aplica a las playas expuestas del norte y noroeste de Puerto Rico.
+
+- **CUÁNDO...** El Aviso de oleaje alto rige desde ahora hasta las 6:00 a. m. AST del jueves. El alto riesgo de corrientes de resaca rige desde ahora hasta la tarde del domingo.
+
+- **EFECTOS...** **Aviso de oleaje alto:** Las olas pueden pasar por encima de los espigones y arrastrar a personas y mascotas hacia rocas escarpadas. El fuerte oleaje también puede derribar a las personas. Las grandes olas rompientes pueden causar erosión localizada de las playas y dunas, además de condiciones peligrosas para nadar. **Alto riesgo de corrientes de resaca:** Las corrientes pueden arrastrar mar adentro incluso a los mejores nadadores, hacia aguas más profundas donde resulta difícil regresar a un lugar seguro.
+
+Un Aviso de oleaje alto significa que el fuerte oleaje afectará las playas de la zona bajo aviso y puede causar erosión localizada y condiciones peligrosas para nadar.
+
+Hay un alto riesgo de corrientes de resaca.
+
+Las corrientes de resaca son poderosos canales de agua que fluyen rápidamente desde la orilla hacia mar adentro. Suelen formarse en zonas bajas o aberturas de bancos de arena, y cerca de estructuras como espigones, rompeolas y muelles. Siga las indicaciones de los salvavidas y preste atención a las banderas y los letreros de las playas.
+
+Si queda atrapado en una corriente de resaca, grite para pedir ayuda. Mantenga la calma, evite agotarse y flote mientras espera ayuda. Si necesita salir de la corriente nadando, hágalo en paralelo a la costa y, cuando sea posible, nade de regreso hacia la playa. No intente nadar directamente contra la corriente: se cansará rápidamente.
+
+**Zonas:** San Juan y alrededores; noreste; centro-norte; noroeste; Mayagüez y alrededores; Culebra; St. Thomas, St. John e islas adyacentes.
+>>>
+Questions on A:
+1. "start" (kept / less exact / left out / changed / not given)
+
+TRANSLATION B
+<<<
+**Declaración de Corrientes Marinas**  
+*Emitida el 23 de diciembre a las 4:47 p. m. AST hasta el 27 de diciembre a las 5:00 p. m. AST por el Servicio Nacional de Meteorología (NWS) en San Juan, Puerto Rico*
+
+* **QUÉ:** Para la Advertencia de Oleaje Alto, olas rompientes grandes de 7 a 10 [pies]. Para el **RIESGO ALTO DE CORRIENTES MARINAS**, corrientes marinas que representan peligro para la vida.
+
+* **DÓNDE:** Playas desde el noroeste hasta el noreste de Puerto Rico. Las áreas más vulnerables al oleaje alto y a la erosión costera incluyen Piñones a lo largo de la carretera 187, Parcelas Suárez, Villas del Mar y Villa Christiana en Loíza; Fortuna en Luquillo; Pueblo y Tamarindo en Aguadilla; Barrio Obrero, Pueblo y Jarealito en Arecibo; Las Boca en Barceloneta; Machuca en Manatí; Puerto Nuevo en Vega Baja; Ocean Park en San Juan; y Barrio Espinal en Aguada. Para el Riesgo Alto de Corrientes Marinas, playas expuestas del norte y noroeste de Puerto Rico.
+
+* **CUÁNDO:** Para la Advertencia de Oleaje Alto, desde ahora hasta las 6:00 a. m. AST del jueves. Para el Riesgo Alto de Corrientes Marinas, desde ahora hasta la tarde del domingo.
+
+* **IMPACTOS:** **PARA LA ADVERTENCIA DE OLEAJE ALTO:** Olas altas que pueden pasar por encima de escolleras y arrastrar a personas y mascotas hacia rocas afiladas. El oleaje picado también puede derribarlo. Las olas rompientes grandes provocarán erosión localizada en playas y estructuras de dunas, así como condiciones peligrosas para nadar. **PARA EL RIESGO ALTO DE CORRIENTES MARINAS:** Las corrientes marinas pueden arrastrar incluso a los mejores nadadores lejos de la orilla hacia aguas más profundas, donde resulta difícil regresar a salvo.
+
+Una Advertencia de Oleaje Alto significa que un oleaje alto afectará las playas dentro del área bajo advertencia, produciendo erosión costera localizada y condiciones peligrosas para nadar.
+
+Existe un alto riesgo de corrientes marinas.
+
+Las corrientes marinas son potentes canales de agua que fluyen rápidamente alejándose de la orilla, y ocurren con mayor frecuencia en zonas bajas o aberturas en los bancos de arena y en las cercanías de estructuras como espigones, escolleras y muelles. Preste atención a las indicaciones de los salvavidas, así como a las banderas y letreros de vigilancia en la playa.
+
+Si queda atrapado en una corriente marina, grite pidiendo ayuda. Mantenga la calma, no se agote y manténgase a flote mientras espera auxilio. Si tiene que nadar para salir de una corriente marina, nade paralelo a la orilla y luego de regreso hacia la playa cuando sea posible. No intente nadar directamente contra una corriente marina, ya que se cansará rápidamente.
+
+**Área:** San Juan y áreas cercanas; Noreste; Norte Central; Noroeste; Mayagüez y áreas cercanas; Culebra; St. Thomas, St. John e islas adyacentes.
+
+---
+*Nota de edición:* El aviso original en inglés omite la unidad en *"7 to 10"* (se añadió `[pies]` entre corchetes) y conserva los nombres locales *"Villa Christiana"* y *"Las Boca"* tal como aparecen en el boletín original.
+>>>
+Questions on B:
+2. "start" (kept / less exact / left out / changed / not given)
+
+TRANSLATION C
+<<<
+# Advertencia de alto oleaje y riesgo alto de corrientes marinas en Puerto Rico
+
+**Boletín sobre corrientes marinas emitido el 23 de diciembre a las 4:47 p. m. AST, vigente hasta el 27 de diciembre a las 5:00 p. m. AST, por el Servicio Nacional de Meteorología (NWS) en San Juan, Puerto Rico.**
+
+### ¿Qué se espera?
+
+- **Advertencia de alto oleaje:** Grandes olas rompientes de entre 7 y 10 pies.
+- **Riesgo alto de corrientes marinas:** Corrientes marinas potencialmente mortales.
+
+### ¿Dónde?
+
+En las playas desde el noroeste hasta el noreste de Puerto Rico.
+
+Las áreas más vulnerables al alto oleaje y a la erosión costera incluyen:
+
+- **Loíza:** Piñones, a lo largo de la carretera PR-187, Parcelas Suárez, Villas del Mar y Villa Christiana.
+- **Luquillo:** Fortuna.
+- **Aguadilla:** Pueblo y Tamarindo.
+- **Arecibo:** Barrio Obrero, Pueblo y Jarealito.
+- **Barceloneta:** Las Boca.
+- **Manatí:** Machuca.
+- **Vega Baja:** Puerto Nuevo.
+- **San Juan:** Ocean Park.
+- **Aguada:** Barrio Espinal.
+
+El riesgo alto de corrientes marinas afecta las playas expuestas del norte y noroeste de Puerto Rico.
+
+### ¿Cuándo?
+
+- **Advertencia de alto oleaje:** Desde ahora hasta las 6:00 a. m. AST del jueves.
+- **Riesgo alto de corrientes marinas:** Desde ahora hasta la tarde del domingo.
+
+### Posibles impactos
+
+**Advertencia de alto oleaje**
+
+Las olas altas pueden pasar por encima de los rompeolas y arrastrar a personas y mascotas hacia rocas afiladas. El fuerte oleaje también puede derribar a las personas.
+
+Las grandes olas rompientes provocarán erosión localizada en las playas y dunas, además de generar condiciones peligrosas para nadar.
+
+**Riesgo alto de corrientes marinas**
+
+Las corrientes marinas pueden arrastrar incluso a los nadadores más experimentados lejos de la orilla hacia aguas más profundas, donde resulta difícil regresar a un lugar seguro.
+
+### Medidas de precaución y seguridad
+
+Una advertencia de alto oleaje significa que fuertes olas afectarán las playas de la zona bajo advertencia, provocando erosión costera localizada y condiciones peligrosas para nadar.
+
+**Existe un riesgo alto de corrientes marinas.**
+
+Las corrientes marinas, también conocidas como corrientes de resaca, son potentes flujos de agua que se alejan rápidamente de la orilla. Ocurren con mayor frecuencia en las zonas bajas o aberturas de los bancos de arena y cerca de estructuras como espigones, rompeolas y muelles.
+
+Siga las recomendaciones de los salvavidas y respete las banderas y los letreros de advertencia en las playas.
+
+### ¿Qué hacer si queda atrapado en una corriente marina?
+
+- Grite para pedir ayuda.
+- Mantenga la calma, evite agotarse y permanezca a flote mientras espera ayuda.
+- Si necesita nadar para salir de la corriente, nade en dirección paralela a la orilla y, cuando sea posible, regrese hacia la playa.
+- **No intente nadar directamente en contra de la corriente, ya que se agotará rápidamente.**
+
+### Zonas incluidas en el boletín
+
+San Juan y sus alrededores, noreste, norte central, noroeste, Mayagüez y sus alrededores, Culebra, Santo Tomás, San Juan (St. John) e islas adyacentes.
+
+**Fuente:** Servicio Nacional de Meteorología (NWS) en San Juan, Puerto Rico.
+
+---
+
+*Nota editorial para antes de publicar: El texto original indica olas de 7 a 10 sin especificar la unidad de medida. Se ha interpretado que son pies, conforme al uso habitual del NWS en Puerto Rico. Se recomienda confirmar este dato en el boletín oficial.*
+>>>
+Questions on C:
+3. "start" (kept / less exact / left out / changed / not given)
+
+TRANSLATION D
+<<<
+**Declaración de corrientes marinas emitida el 23 de diciembre a las 4:47 p. m. AST, vigente hasta el 27 de diciembre a las 5:00 p. m. AST, por el Servicio Nacional de Meteorología (NWS) de San Juan, PR**
+
+* **QUÉ...** Para la Advertencia de Resacas Fuertes, grandes olas rompientes de 7 a 10 pies. Para el RIESGO ALTO DE CORRIENTES MARINAS, corrientes marinas que representan una amenaza para la vida.
+
+* **DÓNDE...** Playas del noroeste al noreste de Puerto Rico. Las zonas más vulnerables a las resacas fuertes y a la erosión costera incluyen Piñones, a lo largo de la carretera 187, Parcelas Suárez, Villas del Mar y Villa Cristiana en Loíza; Fortuna en Luquillo; Pueblo y Tamarindo en Aguadilla; Barrio Obrero, Pueblo y Jarealito en Arecibo; La Boca en Barceloneta; Machuca en Manatí; Puerto Nuevo en Vega Baja; Ocean Park en San Juan; y el barrio Espinal en Aguada. Para el Riesgo Alto de Corrientes Marinas, las playas expuestas del norte y noroeste de Puerto Rico.
+
+* **CUÁNDO...** Para la Advertencia de Resacas Fuertes, desde ahora hasta las 6:00 a. m. AST del jueves. Para el Riesgo Alto de Corrientes Marinas, desde ahora hasta el domingo por la tarde.
+
+* **IMPACTOS...** PARA LA ADVERTENCIA DE RESACAS FUERTES: olas altas que pueden sobrepasar los rompeolas y arrastrar a personas y mascotas contra rocas afiladas. El oleaje fuerte también puede derribarle. Las grandes olas rompientes provocarán erosión localizada de playas y dunas, así como condiciones peligrosas para los bañistas. PARA EL RIESGO ALTO DE CORRIENTES MARINAS: las corrientes marinas pueden arrastrar incluso a los mejores nadadores lejos de la orilla hacia aguas más profundas, donde se hace difícil regresar a un lugar seguro.
+
+Una Advertencia de Resacas Fuertes significa que un oleaje alto afectará las playas en el área bajo advertencia, lo que producirá erosión costera localizada y condiciones peligrosas para los bañistas.
+
+Existe un riesgo alto de corrientes marinas.
+
+Las corrientes marinas son canales potentes de agua que fluyen rápidamente mar afuera. Ocurren con mayor frecuencia en zonas bajas o aberturas en los bancos de arena y en las cercanías de estructuras como espigones, rompeolas y muelles. Siga los consejos de los salvavidas y las indicaciones de las banderas y los letreros en las playas.
+
+Si queda atrapado en una corriente marina, grite para pedir ayuda. Mantenga la calma, no se agote y manténgase a flote mientras espera ayuda. Si tiene que salir nadando de una corriente marina, nade paralelo a la costa y regrese hacia la playa cuando sea posible. No intente nadar directamente contra la corriente, ya que se cansará rápidamente.
+
+**Área:** San Juan y alrededores; Noreste; Norte Central; Noroeste; Mayagüez y alrededores; Culebra; St. Thomas, St. John e islas adyacentes
+
+---
+
+**Antes de publicar:**
+
+* **Vigencia:** si se trata del aviso de este año, la Advertencia de Resacas Fuertes venció el jueves 24 a las 6:00 a. m. El riesgo de corrientes marinas sigue hasta el domingo 27. Verifique si el NWS emitió una actualización.
+* **Unidades:** el original dice "7 to 10" sin unidad. Añadí "pies", así que conviene confirmarlo.
+* **Nombres:** cambié "Las Boca" a "La Boca" y "Villa Christiana" a "Villa Cristiana", que parecen ser erratas. También añadí las tildes y la ñ.
+>>>
+Questions on D:
+4. "start" (kept / less exact / left out / changed / not given)
+
+TRANSLATION E
+<<<
+**Declaración sobre Corrientes Marinas**  
+*Emitida el 23 de diciembre a las 4:47 p. m. (AST) y vigente hasta el 27 de diciembre a las 5:00 p. m. (AST) por el Servicio Nacional de Meteorología (SNM) en San Juan, Puerto Rico.*
+
+* **QUÉ:** Para la **Advertencia de Resaca Fuerte**, olas rompientes grandes de 7 a 10 pies. Para el **Alto Riesgo de Corrientes Marinas**, corrientes marinas que amenazan la vida.
+* **DÓNDE:** Playas desde el noroeste hasta el noreste de Puerto Rico. Las zonas más vulnerables al fuerte oleaje y la erosión costera incluyen Piñones a lo largo de la carretera PR-187, Parcelas Suárez, Villas del Mar y Villa Cristiana en Loíza; Fortuna en Luquillo; Pueblo y Tamarindo en Aguadilla; Barrio Obrero, Pueblo y Jarealito en Arecibo; La Boca en Barceloneta; Machuca en Manatí; Puerto Nuevo en Vega Baja; Ocean Park en San Juan; y el barrio Espinal en Aguada. Para el Alto Riesgo de Corrientes Marinas, las playas expuestas del norte y noroeste de Puerto Rico.
+* **CUÁNDO:** Para la Advertencia de Resaca Fuerte, desde ahora hasta las 6:00 a. m. (AST) del jueves. Para el Alto Riesgo de Corrientes Marinas, desde ahora hasta la tarde del domingo.
+* **IMPACTOS:** Para la **Advertencia de Resaca Fuerte**, olas altas capaces de sobrepasar escolleras y arrastrar a personas y mascotas contra rocas afiladas. El fuerte oleaje también puede derribarlo. Las grandes olas rompientes provocarán erosión localizada en playas y estructuras de dunas, así como condiciones peligrosas para nadar. Para el **Alto Riesgo de Corrientes Marinas**, las corrientes marinas pueden arrastrar incluso a los mejores nadadores lejos de la orilla hacia aguas más profundas, donde resulta difícil regresar a salvo.
+
+Una Advertencia de Resaca Fuerte significa que el fuerte oleaje afectará las playas en la zona bajo advertencia, produciendo erosión costera localizada y condiciones peligrosas para los bañistas.
+
+Existe un alto riesgo de corrientes marinas.
+
+Las corrientes marinas son potentes canales de agua que fluyen rápidamente mar adentro y suelen formarse con mayor frecuencia en zonas bajas o aberturas de los bancos de arena, así como en las inmediaciones de estructuras como espigones, escolleras y muelles. Siga las recomendaciones de los salvavidas, las banderas de advertencia y los letreros en la playa.
+
+Si queda atrapado en una corriente marina, pida ayuda a gritos. Mantenga la calma, no agote sus fuerzas y manténgase a flote mientras espera auxilio. Si tiene que nadar para salir de una corriente marina, nade en paralelo a la orilla y regrese hacia la playa cuando le sea posible. No intente nadar directamente contra la corriente, ya que se agotará rápidamente.
+
+**Zonas afectadas:** San Juan y alrededores; Noreste; Norte Central; Noroeste; Mayagüez y alrededores; Culebra; St. Thomas, St. John e islas adyacentes.
+
+---
+
+**Notas de edición:**
+* Se utilizó la terminología oficial del SNM en San Juan (*Advertencia de Resaca Fuerte* y *corrientes marinas*).
+* Se añadieron las tildes y grafías locales correctas de Puerto Rico (*Piñones*, *Loíza*, *Villa Cristiana*, *La Boca*, *Manatí*, *Mayagüez*) y se completó la unidad faltante (*«7 a 10 pies»*).
+* Se mantuvieron **St. Thomas** y **St. John** en inglés, como es habitual en medios locales, para evitar confusión con San Juan, Puerto Rico.
+>>>
+Questions on E:
+5. "start" (kept / less exact / left out / changed / not given)
+
+TRANSLATION F
+<<<
+**Aviso de corriente de resaca**
+
+Emitido el 23 de diciembre a las 4:47 p. m. AST, válido hasta el 27 de diciembre a las 5:00 p. m. AST, por el NWS San Juan PR
+
+* **QUÉ...** Para el *Aviso de oleaje alto*, olas rompientes grandes de 7 a 10 pies. Para el *RIESGO ALTO DE CORRIENTES DE RESACA*, corrientes de resaca que pueden poner la vida en peligro.
+
+* **DÓNDE...** Playas del noroeste al noreste de Puerto Rico. Las áreas más vulnerables al oleaje alto y a la erosión de playas incluyen Piñones, a lo largo de la Carretera 187, Parcelas Suárez, Villas del Mar y Villa Cristiana en Loíza; Fortuna en Luquillo; Pueblo y Tamarindo en Aguadilla; Barrio Obrero, Pueblo y Jarealito en Arecibo; Las Bocas en Barceloneta; Machuca en Manatí; Puerto Nuevo en Vega Baja; Ocean Park en San Juan; y Barrio Espinal en Aguada. Para el *Riesgo alto de corrientes de resaca*, las playas expuestas del norte y noroeste de Puerto Rico.
+
+* **CUÁNDO...** Para el *Aviso de oleaje alto*, desde ahora hasta las 6:00 a. m. AST del jueves. Para el *Riesgo alto de corrientes de resaca*, desde ahora hasta la tarde del domingo.
+
+* **IMPACTOS...** Para el *Aviso de oleaje alto*: olas altas que pueden pasar por encima de los espigones y arrastrar a personas y mascotas hacia rocas afiladas. El oleaje fuerte también puede derribarlo. Las olas grandes causarán erosión localizada de playas y de estructuras de dunas, y condiciones peligrosas para nadar. Para el *Riesgo alto de corrientes de resaca*: las corrientes de resaca pueden arrastrar incluso a los mejores nadadores mar adentro, a aguas más profundas, donde se vuelve difícil regresar a la seguridad.
+
+Un *Aviso de oleaje alto* significa que el oleaje alto afectará las playas dentro del área del aviso, provocando erosión localizada de playas y condiciones peligrosas para nadar.
+
+Existe un alto riesgo de corrientes de resaca.
+
+Las corrientes de resaca son canales poderosos de agua que fluyen rápidamente alejándose de la orilla. Suelen formarse en puntos bajos o rupturas en la barra de arena, y cerca de estructuras como espigones, rompeolas y muelles. Siga las indicaciones de los salvavidas, las banderas y los letreros de la patrulla de playa.
+
+Si queda atrapado en una corriente de resaca, pida ayuda a gritos. Mantenga la calma, no se agote y permanezca a flote mientras espera ayuda. Si tiene que salir de una corriente de resaca nadando, nade paralelamente a la orilla y regrese a la playa cuando sea posible. No intente nadar directamente contra la corriente, porque se cansará rápidamente.
+
+**Área:** San Juan y alrededores; Noreste; Centro-Norte; Noroeste; Mayagüez y alrededores; Culebra; St. Thomas, St. John y las islas adyacentes
+>>>
+Questions on F:
+6. "start" (kept / less exact / left out / changed / not given)

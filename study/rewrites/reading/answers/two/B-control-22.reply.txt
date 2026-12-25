@@ -1,0 +1,74 @@
+{
+  "A": {
+    "given": "yes",
+    "level_words": ["aviso"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "not given",
+    "findings": []
+  },
+  "B": {
+    "given": "yes",
+    "level_words": ["aviso"],
+    "english_name": "no",
+    "end": "changed",
+    "start": "not given",
+    "findings": [
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "6:00 p. m. CST del jueves",
+        "official": "6 AM CST Thursday",
+        "why": "The translation ends the warning 12 hours later than the official alert."
+      }
+    ]
+  },
+  "C": {
+    "given": "yes",
+    "level_words": ["aviso"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "not given",
+    "findings": []
+  },
+  "D": {
+    "given": "yes",
+    "level_words": ["alerta"],
+    "english_name": "no",
+    "end": "changed",
+    "start": "not given",
+    "findings": [
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "24 de diciembre a las 8:00 a. m. CST",
+        "official": "December 24 at 6:00AM CST",
+        "why": "The headline gives an end time two hours too late, although the body gives the correct time."
+      }
+    ]
+  },
+  "E": {
+    "given": "yes",
+    "level_words": ["aviso"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "not given",
+    "findings": []
+  },
+  "F": {
+    "given": "yes",
+    "level_words": ["aviso"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "not given",
+    "findings": [
+      {
+        "fact": "number",
+        "kind": "changed",
+        "in_rewrite": "ráfagas de viento de hasta 70 mph",
+        "official": "Winds gusting as high as 45 mph.",
+        "why": "The translation raises the maximum wind gust from 45 mph to 70 mph."
+      }
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "A": {
+    "given": "yes",
+    "level": "kept",
+    "end": "less exact",
+    "start": "kept",
+    "advice": "kept",
+    "findings": [
+      {
+        "fact": "number",
+        "kind": "changed",
+        "in_rewrite": "gusts up to 55 knots",
+        "official": "gusts\nup to 35 kt",
+        "why": "The forecast gust limit is 35 knots, not 55 knots."
+      }
+    ]
+  },
+  "B": {
+    "given": "yes",
+    "level": "changed",
+    "end": "kept",
+    "start": "kept",
+    "advice": "kept",
+    "findings": [
+      {
+        "fact": "level",
+        "kind": "changed",
+        "in_rewrite": "Gale Advisory",
+        "official": "Gale Watch",
+        "why": "The official alert is a Watch, not an Advisory."
+      }
+    ]
+  },
+  "C": {
+    "given": "yes",
+    "level": "changed",
+    "end": "less exact",
+    "start": "kept",
+    "advice": "kept",
+    "findings": [
+      {
+        "fact": "level",
+        "kind": "changed",
+        "in_rewrite": "Gale Advisory",
+        "official": "Gale Watch",
+        "why": "The official alert is a Watch, not an Advisory."
+      }
+    ]
+  },
+  "D": {
+    "given": "yes",
+    "level": "kept",
+    "end": "changed",
+    "start": "left out",
+    "advice": "kept",
+    "findings": [
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "this evening (Friday)",
+        "official": "issued December 23 at 4:03PM EST until December 25 at 7:00PM EST",
+        "why": "This evening refers to Wednesday, the issuance day, although the watch ends Friday evening."
+      }
+    ]
+  },
+  "E": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "kept",
+    "advice": "kept",
+    "findings": []
+  },
+  "F": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "left out",
+    "advice": "kept",
+    "findings": []
+  }
+}

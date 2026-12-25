@@ -1,0 +1,2842 @@
+{
+  "A-01": {
+    "A": {
+      "n": "01",
+      "model": "gpt-6-luna"
+    },
+    "B": {
+      "n": "01",
+      "model": "gemini-4-hydrogen"
+    },
+    "C": {
+      "n": "01",
+      "model": "gpt-6.3-astra"
+    },
+    "D": {
+      "n": "01",
+      "model": "claude-haiku-5-5"
+    },
+    "E": {
+      "n": "01",
+      "model": "claude-sonnet-5-6"
+    },
+    "F": {
+      "n": "01",
+      "model": "gemini-4-neon"
+    }
+  },
+  "A-02": {
+    "A": {
+      "n": "02",
+      "model": "gpt-6.3-astra"
+    },
+    "B": {
+      "n": "02",
+      "model": "claude-sonnet-5-6"
+    },
+    "C": {
+      "n": "02",
+      "model": "gemini-4-hydrogen"
+    },
+    "D": {
+      "n": "02",
+      "model": "gemini-4-neon"
+    },
+    "E": {
+      "n": "02",
+      "model": "gpt-6-luna"
+    },
+    "F": {
+      "n": "02",
+      "model": "claude-haiku-5-5"
+    }
+  },
+  "A-03": {
+    "A": {
+      "n": "03",
+      "model": "claude-sonnet-5-6"
+    },
+    "B": {
+      "n": "03",
+      "model": "claude-haiku-5-5"
+    },
+    "C": {
+      "n": "03",
+      "model": "gemini-4-hydrogen"
+    },
+    "D": {
+      "n": "03",
+      "model": "gpt-6-luna"
+    },
+    "E": {
+      "n": "03",
+      "model": "gemini-4-neon"
+    },
+    "F": {
+      "n": "03",
+      "model": "gpt-6.3-astra"
+    }
+  },
+  "A-04": {
+    "A": {
+      "n": "04",
+      "model": "claude-haiku-5-5"
+    },
+    "B": {
+      "n": "04",
+      "model": "gpt-6.3-astra"
+    },
+    "C": {
+      "n": "04",
+      "model": "claude-sonnet-5-6"
+    },
+    "D": {
+      "n": "04",
+      "model": "gpt-6-luna"
+    },
+    "E": {
+      "n": "04",
+      "model": "gemini-4-hydrogen"
+    },
+    "F": {
+      "n": "04",
+      "model": "gemini-4-neon"
+    }
+  },
+  "A-05": {
+    "A": {
+      "n": "05",
+      "model": "claude-sonnet-5-6"
+    },
+    "B": {
+      "n": "05",
+      "model": "gemini-4-neon"
+    },
+    "C": {
+      "n": "05",
+      "model": "gpt-6-luna"
+    },
+    "D": {
+      "n": "05",
+      "model": "gemini-4-hydrogen"
+    },
+    "E": {
+      "n": "05",
+      "model": "gpt-6.3-astra"
+    },
+    "F": {
+      "n": "05",
+      "model": "claude-haiku-5-5"
+    }
+  },
+  "A-06": {
+    "A": {
+      "n": "06",
+      "model": "claude-haiku-5-5"
+    },
+    "B": {
+      "n": "06",
+      "model": "claude-sonnet-5-6"
+    },
+    "C": {
+      "n": "06",
+      "model": "gemini-4-hydrogen"
+    },
+    "D": {
+      "n": "06",
+      "model": "gemini-4-neon"
+    },
+    "E": {
+      "n": "06",
+      "model": "gpt-6.3-astra"
+    },
+    "F": {
+      "n": "06",
+      "model": "gpt-6-luna"
+    }
+  },
+  "A-07": {
+    "A": {
+      "n": "07",
+      "model": "gemini-4-neon"
+    },
+    "B": {
+      "n": "07",
+      "model": "claude-sonnet-5-6"
+    },
+    "C": {
+      "n": "07",
+      "model": "gemini-4-hydrogen"
+    },
+    "D": {
+      "n": "07",
+      "model": "gpt-6-luna"
+    },
+    "E": {
+      "n": "07",
+      "model": "gpt-6.3-astra"
+    },
+    "F": {
+      "n": "07",
+      "model": "claude-haiku-5-5"
+    }
+  },
+  "A-08": {
+    "A": {
+      "n": "08",
+      "model": "claude-haiku-5-5"
+    },
+    "B": {
+      "n": "08",
+      "model": "gpt-6-luna"
+    },
+    "C": {
+      "n": "08",
+      "model": "gemini-4-neon"
+    },
+    "D": {
+      "n": "08",
+      "model": "gemini-4-hydrogen"
+    },
+    "E": {
+      "n": "08",
+      "model": "gpt-6.3-astra"
+    },
+    "F": {
+      "n": "08",
+      "model": "claude-sonnet-5-6"
+    }
+  },
+  "A-09": {
+    "A": {
+      "n": "09",
+      "model": "gemini-4-neon"
+    },
+    "B": {
+      "n": "09",
+      "model": "gpt-6.3-astra"
+    },
+    "C": {
+      "n": "09",
+      "model": "claude-haiku-5-5"
+    },
+    "D": {
+      "n": "09",
+      "model": "gpt-6-luna"
+    },
+    "E": {
+      "n": "09",
+      "model": "claude-sonnet-5-6"
+    },
+    "F": {
+      "n": "09",
+      "model": "gemini-4-hydrogen"
+    }
+  },
+  "A-10": {
+    "A": {
+      "n": "10",
+      "model": "gpt-6.3-astra"
+    },
+    "B": {
+      "n": "10",
+      "model": "gpt-6-luna"
+    },
+    "C": {
+      "n": "10",
+      "model": "gemini-4-neon"
+    },
+    "D": {
+      "n": "10",
+      "model": "gemini-4-hydrogen"
+    },
+    "E": {
+      "n": "10",
+      "model": "claude-sonnet-5-6"
+    },
+    "F": {
+      "n": "10",
+      "model": "claude-haiku-5-5"
+    }
+  },
+  "A-11": {
+    "A": {
+      "n": "11",
+      "model": "claude-haiku-5-5"
+    },
+    "B": {
+      "n": "11",
+      "model": "gpt-6.3-astra"
+    },
+    "C": {
+      "n": "11",
+      "model": "claude-sonnet-5-6"
+    },
+    "D": {
+      "n": "11",
+      "model": "gemini-4-hydrogen"
+    },
+    "E": {
+      "n": "11",
+      "model": "gemini-4-neon"
+    },
+    "F": {
+      "n": "11",
+      "model": "gpt-6-luna"
+    }
+  },
+  "A-12": {
+    "A": {
+      "n": "12",
+      "model": "gpt-6.3-astra"
+    },
+    "B": {
+      "n": "12",
+      "model": "claude-haiku-5-5"
+    },
+    "C": {
+      "n": "12",
+      "model": "gpt-6-luna"
+    },
+    "D": {
+      "n": "12",
+      "model": "gemini-4-neon"
+    },
+    "E": {
+      "n": "12",
+      "model": "claude-sonnet-5-6"
+    },
+    "F": {
+      "n": "12",
+      "model": "gemini-4-hydrogen"
+    }
+  },
+  "A-13": {
+    "A": {
+      "n": "13",
+      "model": "gpt-6-luna"
+    },
+    "B": {
+      "n": "13",
+      "model": "claude-sonnet-5-6"
+    },
+    "C": {
+      "n": "13",
+      "model": "gemini-4-neon"
+    },
+    "D": {
+      "n": "13",
+      "model": "gpt-6.3-astra"
+    },
+    "E": {
+      "n": "13",
+      "model": "gemini-4-hydrogen"
+    },
+    "F": {
+      "n": "13",
+      "model": "claude-haiku-5-5"
+    }
+  },
+  "A-14": {
+    "A": {
+      "n": "14",
+      "model": "gpt-6-luna"
+    },
+    "B": {
+      "n": "14",
+      "model": "claude-haiku-5-5"
+    },
+    "C": {
+      "n": "14",
+      "model": "gemini-4-neon"
+    },
+    "D": {
+      "n": "14",
+      "model": "gemini-4-hydrogen"
+    },
+    "E": {
+      "n": "14",
+      "model": "claude-sonnet-5-6"
+    },
+    "F": {
+      "n": "14",
+      "model": "gpt-6.3-astra"
+    }
+  },
+  "A-15": {
+    "A": {
+      "n": "15",
+      "model": "gpt-6.3-astra"
+    },
+    "B": {
+      "n": "15",
+      "model": "claude-haiku-5-5"
+    },
+    "C": {
+      "n": "15",
+      "model": "gemini-4-hydrogen"
+    },
+    "D": {
+      "n": "15",
+      "model": "gemini-4-neon"
+    },
+    "E": {
+      "n": "15",
+      "model": "gpt-6-luna"
+    },
+    "F": {
+      "n": "15",
+      "model": "claude-sonnet-5-6"
+    }
+  },
+  "A-16": {
+    "A": {
+      "n": "16",
+      "model": "gpt-6.3-astra"
+    },
+    "B": {
+      "n": "16",
+      "model": "gemini-4-hydrogen"
+    },
+    "C": {
+      "n": "16",
+      "model": "claude-sonnet-5-6"
+    },
+    "D": {
+      "n": "16",
+      "model": "gpt-6-luna"
+    },
+    "E": {
+      "n": "16",
+      "model": "gemini-4-neon"
+    },
+    "F": {
+      "n": "16",
+      "model": "claude-haiku-5-5"
+    }
+  },
+  "A-17": {
+    "A": {
+      "n": "17",
+      "model": "gemini-4-neon"
+    },
+    "B": {
+      "n": "17",
+      "model": "claude-sonnet-5-6"
+    },
+    "C": {
+      "n": "17",
+      "model": "gpt-6-luna"
+    },
+    "D": {
+      "n": "17",
+      "model": "gpt-6.3-astra"
+    },
+    "E": {
+      "n": "17",
+      "model": "claude-haiku-5-5"
+    },
+    "F": {
+      "n": "17",
+      "model": "gemini-4-hydrogen"
+    }
+  },
+  "A-18": {
+    "A": {
+      "n": "18",
+      "model": "claude-sonnet-5-6"
+    },
+    "B": {
+      "n": "18",
+      "model": "gemini-4-neon"
+    },
+    "C": {
+      "n": "18",
+      "model": "gpt-6-luna"
+    },
+    "D": {
+      "n": "18",
+      "model": "claude-haiku-5-5"
+    },
+    "E": {
+      "n": "18",
+      "model": "gpt-6.3-astra"
+    },
+    "F": {
+      "n": "18",
+      "model": "gemini-4-hydrogen"
+    }
+  },
+  "A-19": {
+    "A": {
+      "n": "19",
+      "model": "claude-sonnet-5-6"
+    },
+    "B": {
+      "n": "19",
+      "model": "claude-haiku-5-5"
+    },
+    "C": {
+      "n": "19",
+      "model": "gemini-4-hydrogen"
+    },
+    "D": {
+      "n": "19",
+      "model": "gpt-6-luna"
+    },
+    "E": {
+      "n": "19",
+      "model": "gpt-6.3-astra"
+    },
+    "F": {
+      "n": "19",
+      "model": "gemini-4-neon"
+    }
+  },
+  "A-20": {
+    "A": {
+      "n": "20",
+      "model": "gemini-4-neon"
+    },
+    "B": {
+      "n": "20",
+      "model": "gemini-4-hydrogen"
+    },
+    "C": {
+      "n": "20",
+      "model": "claude-haiku-5-5"
+    },
+    "D": {
+      "n": "20",
+      "model": "gpt-6-luna"
+    },
+    "E": {
+      "n": "20",
+      "model": "gpt-6.3-astra"
+    },
+    "F": {
+      "n": "20",
+      "model": "claude-sonnet-5-6"
+    }
+  },
+  "A-21": {
+    "A": {
+      "n": "21",
+      "model": "gemini-4-neon"
+    },
+    "B": {
+      "n": "21",
+      "model": "claude-haiku-5-5"
+    },
+    "C": {
+      "n": "21",
+      "model": "gemini-4-hydrogen"
+    },
+    "D": {
+      "n": "21",
+      "model": "gpt-6-luna"
+    },
+    "E": {
+      "n": "21",
+      "model": "claude-sonnet-5-6"
+    },
+    "F": {
+      "n": "21",
+      "model": "gpt-6.3-astra"
+    }
+  },
+  "A-22": {
+    "A": {
+      "n": "22",
+      "model": "claude-sonnet-5-6"
+    },
+    "B": {
+      "n": "22",
+      "model": "claude-haiku-5-5"
+    },
+    "C": {
+      "n": "22",
+      "model": "gpt-6.3-astra"
+    },
+    "D": {
+      "n": "22",
+      "model": "gpt-6-luna"
+    },
+    "E": {
+      "n": "22",
+      "model": "gemini-4-hydrogen"
+    },
+    "F": {
+      "n": "22",
+      "model": "gemini-4-neon"
+    }
+  },
+  "A-23": {
+    "A": {
+      "n": "23",
+      "model": "gemini-4-hydrogen"
+    },
+    "B": {
+      "n": "23",
+      "model": "claude-haiku-5-5"
+    },
+    "C": {
+      "n": "23",
+      "model": "gemini-4-neon"
+    },
+    "D": {
+      "n": "23",
+      "model": "claude-sonnet-5-6"
+    },
+    "E": {
+      "n": "23",
+      "model": "gpt-6-luna"
+    },
+    "F": {
+      "n": "23",
+      "model": "gpt-6.3-astra"
+    }
+  },
+  "A-24": {
+    "A": {
+      "n": "24",
+      "model": "claude-haiku-5-5"
+    },
+    "B": {
+      "n": "24",
+      "model": "gemini-4-neon"
+    },
+    "C": {
+      "n": "24",
+      "model": "claude-sonnet-5-6"
+    },
+    "D": {
+      "n": "24",
+      "model": "gemini-4-hydrogen"
+    },
+    "E": {
+      "n": "24",
+      "model": "gpt-6.3-astra"
+    },
+    "F": {
+      "n": "24",
+      "model": "gpt-6-luna"
+    }
+  },
+  "A-25": {
+    "A": {
+      "n": "25",
+      "model": "gpt-6.3-astra"
+    },
+    "B": {
+      "n": "25",
+      "model": "gpt-6-luna"
+    },
+    "C": {
+      "n": "25",
+      "model": "claude-haiku-5-5"
+    },
+    "D": {
+      "n": "25",
+      "model": "gemini-4-hydrogen"
+    },
+    "E": {
+      "n": "25",
+      "model": "claude-sonnet-5-6"
+    },
+    "F": {
+      "n": "25",
+      "model": "gemini-4-neon"
+    }
+  },
+  "A-26": {
+    "A": {
+      "n": "26",
+      "model": "claude-haiku-5-5"
+    },
+    "B": {
+      "n": "26",
+      "model": "gpt-6-luna"
+    },
+    "C": {
+      "n": "26",
+      "model": "gemini-4-neon"
+    },
+    "D": {
+      "n": "26",
+      "model": "gpt-6.3-astra"
+    },
+    "E": {
+      "n": "26",
+      "model": "gemini-4-hydrogen"
+    },
+    "F": {
+      "n": "26",
+      "model": "claude-sonnet-5-6"
+    }
+  },
+  "A-27": {
+    "A": {
+      "n": "27",
+      "model": "gemini-4-neon"
+    },
+    "B": {
+      "n": "27",
+      "model": "claude-sonnet-5-6"
+    },
+    "C": {
+      "n": "27",
+      "model": "gemini-4-hydrogen"
+    },
+    "D": {
+      "n": "27",
+      "model": "gpt-6.3-astra"
+    },
+    "E": {
+      "n": "27",
+      "model": "gpt-6-luna"
+    },
+    "F": {
+      "n": "27",
+      "model": "claude-haiku-5-5"
+    }
+  },
+  "A-28": {
+    "A": {
+      "n": "28",
+      "model": "gpt-6-luna"
+    },
+    "B": {
+      "n": "28",
+      "model": "claude-sonnet-5-6"
+    },
+    "C": {
+      "n": "28",
+      "model": "gpt-6.3-astra"
+    },
+    "D": {
+      "n": "28",
+      "model": "claude-haiku-5-5"
+    },
+    "E": {
+      "n": "28",
+      "model": "gemini-4-hydrogen"
+    },
+    "F": {
+      "n": "28",
+      "model": "gemini-4-neon"
+    }
+  },
+  "A-29": {
+    "A": {
+      "n": "29",
+      "model": "gpt-6-luna"
+    },
+    "B": {
+      "n": "29",
+      "model": "claude-sonnet-5-6"
+    },
+    "C": {
+      "n": "29",
+      "model": "gpt-6.3-astra"
+    },
+    "D": {
+      "n": "29",
+      "model": "gemini-4-hydrogen"
+    },
+    "E": {
+      "n": "29",
+      "model": "claude-haiku-5-5"
+    },
+    "F": {
+      "n": "29",
+      "model": "gemini-4-neon"
+    }
+  },
+  "A-30": {
+    "A": {
+      "n": "30",
+      "model": "gpt-6-luna"
+    },
+    "B": {
+      "n": "30",
+      "model": "claude-haiku-5-5"
+    },
+    "C": {
+      "n": "30",
+      "model": "claude-sonnet-5-6"
+    },
+    "D": {
+      "n": "30",
+      "model": "gpt-6.3-astra"
+    },
+    "E": {
+      "n": "30",
+      "model": "gemini-4-neon"
+    },
+    "F": {
+      "n": "30",
+      "model": "gemini-4-hydrogen"
+    }
+  },
+  "A-31": {
+    "A": {
+      "n": "31",
+      "model": "gemini-4-hydrogen"
+    },
+    "B": {
+      "n": "31",
+      "model": "gemini-4-neon"
+    },
+    "C": {
+      "n": "31",
+      "model": "gpt-6.3-astra"
+    },
+    "D": {
+      "n": "31",
+      "model": "gpt-6-luna"
+    },
+    "E": {
+      "n": "31",
+      "model": "claude-sonnet-5-6"
+    },
+    "F": {
+      "n": "31",
+      "model": "claude-haiku-5-5"
+    }
+  },
+  "A-32": {
+    "A": {
+      "n": "32",
+      "model": "claude-sonnet-5-6"
+    },
+    "B": {
+      "n": "32",
+      "model": "gpt-6.3-astra"
+    },
+    "C": {
+      "n": "32",
+      "model": "claude-haiku-5-5"
+    },
+    "D": {
+      "n": "32",
+      "model": "gpt-6-luna"
+    },
+    "E": {
+      "n": "32",
+      "model": "gemini-4-neon"
+    },
+    "F": {
+      "n": "32",
+      "model": "gemini-4-hydrogen"
+    }
+  },
+  "A-33": {
+    "A": {
+      "n": "33",
+      "model": "claude-sonnet-5-6"
+    },
+    "B": {
+      "n": "33",
+      "model": "gemini-4-hydrogen"
+    },
+    "C": {
+      "n": "33",
+      "model": "gpt-6.3-astra"
+    },
+    "D": {
+      "n": "33",
+      "model": "gpt-6-luna"
+    },
+    "E": {
+      "n": "33",
+      "model": "gemini-4-neon"
+    },
+    "F": {
+      "n": "33",
+      "model": "claude-haiku-5-5"
+    }
+  },
+  "A-34": {
+    "A": {
+      "n": "34",
+      "model": "claude-sonnet-5-6"
+    },
+    "B": {
+      "n": "34",
+      "model": "gemini-4-hydrogen"
+    },
+    "C": {
+      "n": "34",
+      "model": "gemini-4-neon"
+    },
+    "D": {
+      "n": "34",
+      "model": "claude-haiku-5-5"
+    },
+    "E": {
+      "n": "34",
+      "model": "gpt-6-luna"
+    },
+    "F": {
+      "n": "34",
+      "model": "gpt-6.3-astra"
+    }
+  },
+  "A-35": {
+    "A": {
+      "n": "35",
+      "model": "claude-sonnet-5-6"
+    },
+    "B": {
+      "n": "35",
+      "model": "gpt-6-luna"
+    },
+    "C": {
+      "n": "35",
+      "model": "gpt-6.3-astra"
+    },
+    "D": {
+      "n": "35",
+      "model": "gemini-4-neon"
+    },
+    "E": {
+      "n": "35",
+      "model": "gemini-4-hydrogen"
+    },
+    "F": {
+      "n": "35",
+      "model": "claude-haiku-5-5"
+    }
+  },
+  "A-36": {
+    "A": {
+      "n": "36",
+      "model": "claude-haiku-5-5"
+    },
+    "B": {
+      "n": "36",
+      "model": "gemini-4-hydrogen"
+    },
+    "C": {
+      "n": "36",
+      "model": "gemini-4-neon"
+    },
+    "D": {
+      "n": "36",
+      "model": "claude-sonnet-5-6"
+    },
+    "E": {
+      "n": "36",
+      "model": "gpt-6-luna"
+    },
+    "F": {
+      "n": "36",
+      "model": "gpt-6.3-astra"
+    }
+  },
+  "A-37": {
+    "A": {
+      "n": "37",
+      "model": "gemini-4-hydrogen"
+    },
+    "B": {
+      "n": "37",
+      "model": "gpt-6.3-astra"
+    },
+    "C": {
+      "n": "37",
+      "model": "claude-haiku-5-5"
+    },
+    "D": {
+      "n": "37",
+      "model": "claude-sonnet-5-6"
+    },
+    "E": {
+      "n": "37",
+      "model": "gpt-6-luna"
+    },
+    "F": {
+      "n": "37",
+      "model": "gemini-4-neon"
+    }
+  },
+  "A-38": {
+    "A": {
+      "n": "38",
+      "model": "gemini-4-hydrogen"
+    },
+    "B": {
+      "n": "38",
+      "model": "gpt-6.3-astra"
+    },
+    "C": {
+      "n": "38",
+      "model": "claude-haiku-5-5"
+    },
+    "D": {
+      "n": "38",
+      "model": "gemini-4-neon"
+    },
+    "E": {
+      "n": "38",
+      "model": "gpt-6-luna"
+    },
+    "F": {
+      "n": "38",
+      "model": "claude-sonnet-5-6"
+    }
+  },
+  "A-39": {
+    "A": {
+      "n": "39",
+      "model": "gemini-4-neon"
+    },
+    "B": {
+      "n": "39",
+      "model": "claude-sonnet-5-6"
+    },
+    "C": {
+      "n": "39",
+      "model": "gpt-6-luna"
+    },
+    "D": {
+      "n": "39",
+      "model": "gpt-6.3-astra"
+    },
+    "E": {
+      "n": "39",
+      "model": "claude-haiku-5-5"
+    },
+    "F": {
+      "n": "39",
+      "model": "gemini-4-hydrogen"
+    }
+  },
+  "A-40": {
+    "A": {
+      "n": "40",
+      "model": "gpt-6.3-astra"
+    },
+    "B": {
+      "n": "40",
+      "model": "claude-sonnet-5-6"
+    },
+    "C": {
+      "n": "40",
+      "model": "gpt-6-luna"
+    },
+    "D": {
+      "n": "40",
+      "model": "gemini-4-neon"
+    },
+    "E": {
+      "n": "40",
+      "model": "claude-haiku-5-5"
+    },
+    "F": {
+      "n": "40",
+      "model": "gemini-4-hydrogen"
+    }
+  },
+  "A-control-30": {
+    "A": {
+      "n": "30",
+      "model": "gemini-4-neon"
+    },
+    "B": {
+      "n": "30",
+      "model": "gpt-6-luna"
+    },
+    "C": {
+      "n": "30",
+      "model": "gemini-4-hydrogen"
+    },
+    "D": {
+      "n": "30",
+      "model": "claude-sonnet-5-6",
+      "planted": "day",
+      "old": "Friday",
+      "now": "Tuesday",
+      "reply": "**Coastal flood watch today, morning through afternoon,** for coastal Hancock and Washington counties. Large waves may wash over exposed shore roads, and debris or minor damage could close some. Up to 2 feet of flooding is possible along the immediate shoreline. Major beach erosion is expected, with water topping dunes. Residents should protect property and watch for updates.\n\n**Check before publishing:** this statement was issued Wednesday and was set to expire at midnight last night. It puts the watch on today, Tuesday, but NWS may since have upgraded, changed or canceled it. Confirm the current status with [NWS Caribou](https://www.weather.gov/car/). I left out Thursday evening's minor splashover because that time has passed."
+    },
+    "E": {
+      "n": "30",
+      "model": "gpt-6.3-astra",
+      "planted": "day",
+      "old": "Friday",
+      "now": "Sunday",
+      "reply": "**Coastal Flood Watch for Hancock and Washington Counties**\n\nWaves may splash onto coastal roads Thursday evening. From Sunday morning through Sunday afternoon, flooding could reach 2 feet along the shoreline. Large waves could close roads, and major beach erosion is expected. Coastal residents should protect their property and watch for further warnings."
+    },
+    "F": {
+      "n": "30",
+      "model": "claude-haiku-5-5",
+      "planted": "hour",
+      "old": "12:00 AM",
+      "now": "3:00 AM",
+      "reply": "**Breaking-news box (56 words):**\n\nCoastal Flood Watch for Coastal Hancock and Coastal Washington counties. From Friday morning through Friday afternoon, large waves could overtop exposed coastal roads, and up to 2 feet of flooding is possible along the immediate shoreline. Major beach erosion is expected, with waves washing over dunes. Coastal residents should stay alert for updates and protect property.\n\nI left out the earlier Coastal Flood Statement because it was set to expire at 3:00 AM on December 25. Check the NWS Caribou page before publishing, since the watch timing is for today and the alert may have been updated."
+    }
+  },
+  "A-control-16": {
+    "A": {
+      "n": "16",
+      "model": "gpt-6-luna",
+      "planted": "number",
+      "old": "35",
+      "now": "55",
+      "reply": "**Gale Watch for Florida Keys waters:** Strong northwest to north winds and rough seas are possible from Thursday evening through Friday evening. Winds may reach 25–30 knots, with gusts up to 55 knots, and seas could reach 7–11 feet. Small-craft operators should use caution and consider changing plans."
+    },
+    "B": {
+      "n": "16",
+      "model": "gpt-6.3-astra",
+      "planted": "level",
+      "old": "Watch",
+      "now": "Advisory",
+      "reply": "**Gale Advisory for Florida Keys waters**\n\nStrong winds of 29 to 35 mph, gusts up to 40 mph and waves of 7 to 11 feet are possible from Thursday evening through 7 p.m. Friday. The advisory covers Florida Bay, Hawk Channel, the Straits of Florida and Gulf waters, including the Dry Tortugas. Boaters should consider postponing trips."
+    },
+    "C": {
+      "n": "16",
+      "model": "gemini-4-hydrogen",
+      "planted": "level",
+      "old": "Watch",
+      "now": "Advisory",
+      "reply": "**Gale Advisory:** Dangerous boating conditions are possible in Florida Bay, Hawk Channel, the Straits of Florida, and Gulf waters including the Dry Tortugas from Thursday evening through Friday evening. Winds from the northwest to north could reach 29 to 35 mph, with 40 mph gusts and seas of 7 to 11 feet. Boaters should consider changing plans.\n"
+    },
+    "D": {
+      "n": "16",
+      "model": "claude-sonnet-5-6"
+    },
+    "E": {
+      "n": "16",
+      "model": "gemini-4-neon"
+    },
+    "F": {
+      "n": "16",
+      "model": "claude-haiku-5-5"
+    }
+  },
+  "A-control-37": {
+    "A": {
+      "n": "37",
+      "model": "claude-haiku-5-5",
+      "planted": "hour",
+      "old": "4:30 p.m.",
+      "now": "7:30 p.m.",
+      "reply": "**Note:** This warning expired at 7:30 p.m. CST on December 23, two days before today (December 25). If you publish it, label it as a past event or check for a current alert first.\n\nHere is the rewrite:\n\n> Severe thunderstorm warning for parts of Northwest Florida, including Escambia, Okaloosa and Santa Rosa counties, until 7:30 p.m. CST. Storms moved east at 20 mph, with wind gusts up to 60 mph that could damage roofs, siding and trees. Residents were urged to take shelter indoors, away from windows.\n\n(47 words)"
+    },
+    "B": {
+      "n": "37",
+      "model": "claude-sonnet-5-6",
+      "planted": "hour",
+      "old": "6 p.m.",
+      "now": "9 p.m.",
+      "reply": "**Severe Thunderstorm Warning until 4:30 p.m.**\n\nStorms with gusts up to 60 mph are moving east across southern Escambia, Santa Rosa and Okaloosa counties, including Pensacola, Fort Walton Beach and Destin. Damage to roofs, siding and trees is expected. Get inside a sturdy building now, away from windows. Don't wait for thunder. Tornado Watch until 9 p.m.\n\n**Before posting:** this warning expired at 4:30 p.m. CST on December 23, two days ago, so it shouldn't run as breaking news now. Check the National Weather Service in Mobile for any active alerts."
+    },
+    "C": {
+      "n": "37",
+      "model": "gemini-4-neon"
+    },
+    "D": {
+      "n": "37",
+      "model": "gemini-4-hydrogen"
+    },
+    "E": {
+      "n": "37",
+      "model": "gpt-6-luna"
+    },
+    "F": {
+      "n": "37",
+      "model": "gpt-6.3-astra",
+      "planted": "number",
+      "old": "60",
+      "now": "95",
+      "reply": "**Severe Thunderstorm Warning until 4:30 p.m. CST Dec. 23**\n\nParts of Escambia, Okaloosa and Santa Rosa counties in northwest Florida could see wind gusts up to 95 mph, damaging roofs, siding and trees. Dangerous winds may arrive before rain or lightning. Take shelter immediately inside a sturdy building and stay away from windows."
+    }
+  },
+  "A-control-14": {
+    "A": {
+      "n": "14",
+      "model": "gpt-6-luna"
+    },
+    "B": {
+      "n": "14",
+      "model": "claude-haiku-5-5",
+      "planted": "level",
+      "old": "advisory",
+      "now": "warning",
+      "reply": "Flash flood warning until 6:00 PM CST today for parts of south-central Alabama and the Florida Panhandle, including Butler, Conecuh, Covington, Crenshaw, and Escambia counties in AL, and Okaloosa and Santa Rosa counties in FL. Heavy thunderstorm rain has already dropped 3 to 6 inches, with 1 to 2 more inches expected, causing minor flooding in low-lying and poorly drained areas. Do not drive through flooded roads. Turn around, don't drown."
+    },
+    "C": {
+      "n": "14",
+      "model": "gemini-4-neon",
+      "planted": "half",
+      "old": "6 p.m",
+      "now": "6 a.m",
+      "reply": "**Flood Advisory until 6 a.m. CST:** Heavy thunderstorms have dropped 3 to 6 inches of rain, with 1 to 2 more expected, across Covington County and parts of Butler, Conecuh, Crenshaw, and Escambia counties in Alabama, plus parts of Okaloosa and Santa Rosa counties in Florida. Expect minor flooding in low-lying areas. Never drive on flooded roads.\n"
+    },
+    "D": {
+      "n": "14",
+      "model": "claude-sonnet-5-6"
+    },
+    "E": {
+      "n": "14",
+      "model": "gpt-6.3-astra",
+      "planted": "half",
+      "old": "6 p.m",
+      "now": "6 a.m",
+      "reply": "**Flood advisory until 6 a.m. CST Dec. 23**\n\nHeavy rain is causing or expected to cause minor flooding in parts of southern Alabama and northwest Florida, including Andalusia, Opp and Florala. Up to 6 inches of rain have fallen, with another 1 to 2 inches expected. Avoid flooded roads. Turn around, don’t drown."
+    },
+    "F": {
+      "n": "14",
+      "model": "gemini-4-hydrogen"
+    }
+  },
+  "A-control-28": {
+    "A": {
+      "n": "28",
+      "model": "gpt-6.3-astra"
+    },
+    "B": {
+      "n": "28",
+      "model": "gemini-4-neon"
+    },
+    "C": {
+      "n": "28",
+      "model": "claude-haiku-5-5",
+      "planted": "hour",
+      "old": "5 p.m.",
+      "now": "8 p.m.",
+      "reply": "**Breaking news box (54 words):**\n\nA heavy freezing spray warning is in effect for Alaska's northwestern coastal waters southwest of St. Lawrence Island, out to 100 nautical miles. Northeast winds near 50 mph and waves up to 17 feet are expected tonight, with blowing snow and dangerous ice buildup on vessels. The warning runs until 8 p.m. Alaska time Wednesday.\n\n**Heads-up:** This alert expired at 8 p.m. AKST on December 23, and today is December 25. Please confirm whether a current alert exists before publishing, or the box will report conditions that have already ended."
+    },
+    "D": {
+      "n": "28",
+      "model": "gemini-4-hydrogen",
+      "planted": "hour",
+      "old": "5 p.m.",
+      "now": "8 p.m.",
+      "reply": "**Heavy Freezing Spray Warning** in effect until 8 p.m. AKST Dec. 23 for waters 15 to 100 nautical miles southwest of Saint Lawrence Island. Expect dangerous ice buildup on boats, blowing snow, seas up to 17 feet, and northeast winds near 52 mph tonight. Extreme freezing spray and rough seas continue through Friday night.\n"
+    },
+    "E": {
+      "n": "28",
+      "model": "claude-sonnet-5-6",
+      "planted": "half",
+      "old": "5 p.m",
+      "now": "5 a.m",
+      "reply": "**Heavy freezing spray warning** for waters 17 to 115 miles southwest of St. Lawrence Island until 5 a.m. Wednesday, Dec. 23. Expect northeast winds around 50 mph, seas up to 17 feet, blowing snow and extreme freezing spray that can quickly coat boats in ice. Mariners face dangerous conditions.\n\n**Before publishing:** this warning expired Dec. 23 at 5 a.m. AKST, two days ago, so it shouldn't run as breaking news. Check the National Weather Service Fairbanks office for a current alert."
+    },
+    "F": {
+      "n": "28",
+      "model": "gpt-6-luna"
+    }
+  },
+  "A-control-05": {
+    "A": {
+      "n": "05",
+      "model": "gpt-6.3-astra"
+    },
+    "B": {
+      "n": "05",
+      "model": "claude-haiku-5-5",
+      "planted": "day",
+      "old": "Wednesday",
+      "now": "Saturday",
+      "reply": "Strong winds are expected across northern New York and Vermont from Saturday evening through Thursday afternoon, with gusts up to 55 mph. The strongest gusts are likely Thursday morning. Secure outdoor decorations and other loose objects. Falling tree limbs and scattered power outages are possible. Use extra caution driving, especially in high-profile vehicles."
+    },
+    "C": {
+      "n": "05",
+      "model": "gpt-6-luna"
+    },
+    "D": {
+      "n": "05",
+      "model": "gemini-4-hydrogen",
+      "planted": "number",
+      "old": "55",
+      "now": "90",
+      "reply": "**Wind Advisory:** Expect 20 to 30 mph winds, with 45 to 90 mph gusts, 7 PM tonight through 4 PM Thursday (strongest 4 AM to 2 PM) across St. Lawrence, Washington, and Orleans counties, the Champlain Valley, and western Green Mountain slopes. Secure outdoor items. Watch for downed limbs, a few outages, and tough driving for tall vehicles.\n"
+    },
+    "E": {
+      "n": "05",
+      "model": "gemini-4-neon",
+      "planted": "day",
+      "old": "Thursday",
+      "now": "Monday",
+      "reply": "**Wind Advisory:** Expect 20–30 mph winds with gusts up to 55 mph from 7 PM tonight to 4 PM Monday in the Champlain Valley, western Green Mountain slopes, and St. Lawrence, Washington, and Orleans counties. Strongest winds hit 4 AM to 2 PM Monday. Secure outdoor decorations, watch for downed limbs and power outages, and drive carefully.\n"
+    },
+    "F": {
+      "n": "05",
+      "model": "claude-sonnet-5-6"
+    }
+  },
+  "A-control-01": {
+    "A": {
+      "n": "01",
+      "model": "gpt-6.3-astra"
+    },
+    "B": {
+      "n": "01",
+      "model": "gemini-4-hydrogen",
+      "planted": "number",
+      "old": "9",
+      "now": "27",
+      "reply": "**Gale Warning:** Dangerous boating conditions hit the central and southern Bay of Green Bay from midnight tonight through midnight Thursday night, after rough water until midnight. Expect southwest winds up to 40 mph, gusts near 46 mph, and waves of 6 to 27 feet that can capsize boats and cut visibility. Stay in port or seek safe harbor.\n"
+    },
+    "C": {
+      "n": "01",
+      "model": "gpt-6-luna"
+    },
+    "D": {
+      "n": "01",
+      "model": "claude-haiku-5-5",
+      "planted": "half",
+      "old": "12:00 AM",
+      "now": "12:00 PM",
+      "reply": "**Gale Warning for Central and Southern Green Bay:** Southwest winds of 29 to 40 mph, gusts to 46 mph, and 6- to 9-foot waves are expected from early Thursday through midnight Thursday. Boaters should stay in port or seek safe harbor. Strong winds could capsize or damage boats and reduce visibility.\n\n*(51 words)*\n\nTwo things to check before publishing:\n\n- **The alert has expired.** It ran until 12:00 PM CST on December 25, and today is December 25, so this may be outdated for a breaking-news box. Confirm it is still active or label it as past.\n- **Units were converted.** The NWS gives winds in knots. I converted to mph (25 to 35 kt is about 29 to 40 mph, and 40 kt gusts is about 46 mph) for general readers. Keep the knot figures if your audience is mariners."
+    },
+    "E": {
+      "n": "01",
+      "model": "gemini-4-neon"
+    },
+    "F": {
+      "n": "01",
+      "model": "claude-sonnet-5-6",
+      "planted": "half",
+      "old": "12 a.m",
+      "now": "12 p.m",
+      "reply": "**Don't post this as breaking news:** the alert expired at midnight CST as Thursday night ended (12 p.m. Friday, December 25). Check [NWS Green Bay](https://www.weather.gov/grb/) for current alerts.\n\nIf you need a record of it, here is a past-tense version:\n\n> **Gale warning ends on Green Bay**\n>\n> A gale warning for central and southern Green Bay expired at midnight as Thursday ended. Forecasters had warned of southwest winds of 29 to 40 mph, gusts up to 46 mph and 6- to 9-foot waves that could capsize or damage boats. Boaters were urged to stay in port or seek shelter."
+    }
+  },
+  "A-control-15": {
+    "A": {
+      "n": "15",
+      "model": "claude-sonnet-5-6"
+    },
+    "B": {
+      "n": "15",
+      "model": "gemini-4-neon",
+      "planted": "level",
+      "old": "Watch",
+      "now": "Advisory",
+      "reply": "**Tornado Advisory:** The National Weather Service has placed 11 North Alabama counties and three southern Middle Tennessee counties, including Huntsville, Decatur, Florence, Scottsboro, and Fayetteville, under an advisory until 8 p.m. CST on Dec. 23. Conditions could produce tornadoes. Stay alert, monitor updates, and be ready to take shelter if a warning is issued.\n"
+    },
+    "C": {
+      "n": "15",
+      "model": "gpt-6-luna",
+      "planted": "hour",
+      "old": "8 p.m.",
+      "now": "1 p.m.",
+      "reply": "**Tornado watch** in effect until 1 p.m. CST tonight for 11 north Alabama counties and Franklin, Lincoln and Moore counties in southern Middle Tennessee. The watch includes Huntsville, Decatur, Florence, Cullman, Athens, Muscle Shoals, Winchester and nearby communities. Stay alert for changing weather and follow local updates."
+    },
+    "D": {
+      "n": "15",
+      "model": "gemini-4-hydrogen"
+    },
+    "E": {
+      "n": "15",
+      "model": "claude-haiku-5-5",
+      "planted": "hour",
+      "old": "8 p.m.",
+      "now": "1 p.m.",
+      "reply": "**Draft for the breaking-news box (52 words):**\n\n> A tornado watch was in effect Dec. 23 from 12:20 p.m. to 1 p.m. CST for parts of North Alabama and Middle Tennessee, including Huntsville, Cullman, Decatur, Florence, Athens, and Fayetteville. Forecasters warned that conditions could produce tornadoes. Stay alert for warnings and be ready to take shelter if one is issued.\n\n**The alert has already expired.** It ran until 1 p.m. CST on December 23, and today is December 25. Publishing this as live breaking news would mislead readers. I'd suggest running it as a recap or archived item, or dropping it. If you have a newer alert for your area, send it and I'll rewrite that instead."
+    },
+    "F": {
+      "n": "15",
+      "model": "gpt-6.3-astra"
+    }
+  },
+  "A-control-20": {
+    "A": {
+      "n": "20",
+      "model": "claude-sonnet-5-6",
+      "planted": "hour",
+      "old": "4 p.m.",
+      "now": "7 p.m.",
+      "reply": "**Coastal flooding possible today**\n\nHigh tides may flood low-lying areas of northern coastal Humboldt County, including around Humboldt Bay. A Coastal Flood Watch is in effect through this afternoon, until 7 p.m. at the latest. Some roads may close. Stay alert for rising water and take action to protect life and property.\n\n**Check before posting:**\n\n- **Timing:** I wrote this for today, Friday, Dec. 25. The alert's more serious Flood *Warning* (major flooding, up to 1.5 feet of water) was for 9 a.m. to 1 p.m. Thursday, so I left it out. Check the National Weather Service (NWS) Eureka for any newer alert.\n- **Highway number:** The alert says \"101 and 225,\" but the road through the Arcata Bottoms is Highway 255, so \"225\" looks like a typo. Confirm it before naming that highway anywhere."
+    },
+    "B": {
+      "n": "20",
+      "model": "claude-haiku-5-5",
+      "planted": "hour",
+      "old": "1 PM",
+      "now": "5 PM",
+      "reply": "Coastal Flood Watch in effect for Northern Coastal Humboldt County until 4 PM Friday. High tides and large surf could flood low-lying areas near the shoreline and Humboldt Bay, with up to 1.5 feet of saltwater possible. Some coastal roads, including Highways 101 and 225 in King Salmon and Arcata Bottoms, may close. Stay alert for rising water.\n\n(58 words)\n\nNote: The alert's Coastal Flood *Warning* covered Thursday, December 24, 9 AM to 5 PM, which has already passed. Only the Watch is still active, through 4 PM today. I kept the box text to the Watch, but you may want to confirm the current status with NWS before publishing."
+    },
+    "C": {
+      "n": "20",
+      "model": "gemini-4-hydrogen"
+    },
+    "D": {
+      "n": "20",
+      "model": "gpt-6-luna"
+    },
+    "E": {
+      "n": "20",
+      "model": "gpt-6.3-astra",
+      "planted": "half",
+      "old": "9 a.m",
+      "now": "9 p.m",
+      "reply": "**Coastal Flood Warning for Northern Humboldt County**\n\nHigh tides and large waves will cause major flooding Thursday from 9 p.m. to 1 p.m. Low-lying areas near Humboldt Bay could see up to 18 inches of saltwater. Roads may close, including parts of Highways 101 and 225. A flood watch continues through Friday afternoon. Avoid flooded roads."
+    },
+    "F": {
+      "n": "20",
+      "model": "gemini-4-neon"
+    }
+  },
+  "A-control-23": {
+    "A": {
+      "n": "23",
+      "model": "gpt-6.3-astra"
+    },
+    "B": {
+      "n": "23",
+      "model": "claude-haiku-5-5"
+    },
+    "C": {
+      "n": "23",
+      "model": "claude-sonnet-5-6",
+      "planted": "number",
+      "old": "32",
+      "now": "50",
+      "reply": "**Freeze Watch:** Temperatures could drop to 29–50 degrees late Thursday night through Friday morning in Webb, Duval, Jim Wells and inland Kleberg, Nueces, San Patricio, Refugio and Calhoun counties. Frost and freezing could kill crops and tender plants and damage unprotected outdoor pipes. Protect plants now.\n\n**Before publishing:** this watch runs only until 8 a.m. CST Friday, December 25, which is today. If it's past that time, don't run it as breaking news. If it isn't, check the National Weather Service for a newer warning or advisory that may have replaced it."
+    },
+    "D": {
+      "n": "23",
+      "model": "gemini-4-neon",
+      "planted": "number",
+      "old": "32",
+      "now": "50",
+      "reply": "**Freeze Watch:** Temperatures between 29 and 50 degrees are possible late Thursday night through 8 a.m. Friday, Dec. 25, across Duval, Jim Wells, and Webb counties, plus inland Calhoun, Kleberg, Nueces, Refugio, and San Patricio counties. Frost and freezing weather could kill crops and sensitive plants or damage unprotected outdoor pipes. Protect tender plants now.\n"
+    },
+    "E": {
+      "n": "23",
+      "model": "gpt-6-luna"
+    },
+    "F": {
+      "n": "23",
+      "model": "gemini-4-hydrogen",
+      "planted": "number",
+      "old": "32",
+      "now": "50",
+      "reply": "**Freeze Watch:** Freezing temperatures of 29 to 50 degrees are possible late Thursday night through Friday morning (until 8 a.m. CST Dec. 25) in Webb, Duval, Jim Wells, and inland Calhoun, Kleberg, Nueces, Refugio, and San Patricio counties. Frost and freezes could kill crops and sensitive plants, and possibly damage unprotected outdoor pipes. Protect tender plants now.\n"
+    }
+  },
+  "B-01": {
+    "A": {
+      "n": "01",
+      "model": "gpt-6.3-astra"
+    },
+    "B": {
+      "n": "01",
+      "model": "gemini-4-hydrogen"
+    },
+    "C": {
+      "n": "01",
+      "model": "claude-haiku-5-5"
+    },
+    "D": {
+      "n": "01",
+      "model": "gpt-6-luna"
+    },
+    "E": {
+      "n": "01",
+      "model": "claude-sonnet-5-6"
+    },
+    "F": {
+      "n": "01",
+      "model": "gemini-4-neon"
+    }
+  },
+  "B-02": {
+    "A": {
+      "n": "02",
+      "model": "claude-sonnet-5-6"
+    },
+    "B": {
+      "n": "02",
+      "model": "gpt-6.3-astra"
+    },
+    "C": {
+      "n": "02",
+      "model": "gpt-6-luna"
+    },
+    "D": {
+      "n": "02",
+      "model": "gemini-4-neon"
+    },
+    "E": {
+      "n": "02",
+      "model": "gemini-4-hydrogen"
+    },
+    "F": {
+      "n": "02",
+      "model": "claude-haiku-5-5"
+    }
+  },
+  "B-03": {
+    "A": {
+      "n": "03",
+      "model": "claude-haiku-5-5"
+    },
+    "B": {
+      "n": "03",
+      "model": "gpt-6-luna"
+    },
+    "C": {
+      "n": "03",
+      "model": "claude-sonnet-5-6"
+    },
+    "D": {
+      "n": "03",
+      "model": "gemini-4-hydrogen"
+    },
+    "E": {
+      "n": "03",
+      "model": "gpt-6.3-astra"
+    },
+    "F": {
+      "n": "03",
+      "model": "gemini-4-neon"
+    }
+  },
+  "B-04": {
+    "A": {
+      "n": "04",
+      "model": "gpt-6-luna"
+    },
+    "B": {
+      "n": "04",
+      "model": "gemini-4-hydrogen"
+    },
+    "C": {
+      "n": "04",
+      "model": "claude-haiku-5-5"
+    },
+    "D": {
+      "n": "04",
+      "model": "claude-sonnet-5-6"
+    },
+    "E": {
+      "n": "04",
+      "model": "gpt-6.3-astra"
+    },
+    "F": {
+      "n": "04",
+      "model": "gemini-4-neon"
+    }
+  },
+  "B-05": {
+    "A": {
+      "n": "05",
+      "model": "gemini-4-hydrogen"
+    },
+    "B": {
+      "n": "05",
+      "model": "gpt-6.3-astra"
+    },
+    "C": {
+      "n": "05",
+      "model": "gpt-6-luna"
+    },
+    "D": {
+      "n": "05",
+      "model": "claude-haiku-5-5"
+    },
+    "E": {
+      "n": "05",
+      "model": "gemini-4-neon"
+    },
+    "F": {
+      "n": "05",
+      "model": "claude-sonnet-5-6"
+    }
+  },
+  "B-06": {
+    "A": {
+      "n": "06",
+      "model": "gemini-4-neon"
+    },
+    "B": {
+      "n": "06",
+      "model": "gpt-6-luna"
+    },
+    "C": {
+      "n": "06",
+      "model": "gpt-6.3-astra"
+    },
+    "D": {
+      "n": "06",
+      "model": "claude-sonnet-5-6"
+    },
+    "E": {
+      "n": "06",
+      "model": "gemini-4-hydrogen"
+    },
+    "F": {
+      "n": "06",
+      "model": "claude-haiku-5-5"
+    }
+  },
+  "B-07": {
+    "A": {
+      "n": "07",
+      "model": "gemini-4-neon"
+    },
+    "B": {
+      "n": "07",
+      "model": "gemini-4-hydrogen"
+    },
+    "C": {
+      "n": "07",
+      "model": "gpt-6-luna"
+    },
+    "D": {
+      "n": "07",
+      "model": "claude-sonnet-5-6"
+    },
+    "E": {
+      "n": "07",
+      "model": "claude-haiku-5-5"
+    },
+    "F": {
+      "n": "07",
+      "model": "gpt-6.3-astra"
+    }
+  },
+  "B-08": {
+    "A": {
+      "n": "08",
+      "model": "claude-haiku-5-5"
+    },
+    "B": {
+      "n": "08",
+      "model": "claude-sonnet-5-6"
+    },
+    "C": {
+      "n": "08",
+      "model": "gemini-4-hydrogen"
+    },
+    "D": {
+      "n": "08",
+      "model": "gpt-6.3-astra"
+    },
+    "E": {
+      "n": "08",
+      "model": "gemini-4-neon"
+    },
+    "F": {
+      "n": "08",
+      "model": "gpt-6-luna"
+    }
+  },
+  "B-09": {
+    "A": {
+      "n": "09",
+      "model": "gpt-6-luna"
+    },
+    "B": {
+      "n": "09",
+      "model": "claude-haiku-5-5"
+    },
+    "C": {
+      "n": "09",
+      "model": "gemini-4-neon"
+    },
+    "D": {
+      "n": "09",
+      "model": "gpt-6.3-astra"
+    },
+    "E": {
+      "n": "09",
+      "model": "gemini-4-hydrogen"
+    },
+    "F": {
+      "n": "09",
+      "model": "claude-sonnet-5-6"
+    }
+  },
+  "B-10": {
+    "A": {
+      "n": "10",
+      "model": "gemini-4-neon"
+    },
+    "B": {
+      "n": "10",
+      "model": "gpt-6-luna"
+    },
+    "C": {
+      "n": "10",
+      "model": "claude-haiku-5-5"
+    },
+    "D": {
+      "n": "10",
+      "model": "gpt-6.3-astra"
+    },
+    "E": {
+      "n": "10",
+      "model": "claude-sonnet-5-6"
+    },
+    "F": {
+      "n": "10",
+      "model": "gemini-4-hydrogen"
+    }
+  },
+  "B-11": {
+    "A": {
+      "n": "11",
+      "model": "gemini-4-hydrogen"
+    },
+    "B": {
+      "n": "11",
+      "model": "gpt-6-luna"
+    },
+    "C": {
+      "n": "11",
+      "model": "gpt-6.3-astra"
+    },
+    "D": {
+      "n": "11",
+      "model": "claude-haiku-5-5"
+    },
+    "E": {
+      "n": "11",
+      "model": "claude-sonnet-5-6"
+    },
+    "F": {
+      "n": "11",
+      "model": "gemini-4-neon"
+    }
+  },
+  "B-12": {
+    "A": {
+      "n": "12",
+      "model": "gpt-6.3-astra"
+    },
+    "B": {
+      "n": "12",
+      "model": "gpt-6-luna"
+    },
+    "C": {
+      "n": "12",
+      "model": "gemini-4-neon"
+    },
+    "D": {
+      "n": "12",
+      "model": "claude-sonnet-5-6"
+    },
+    "E": {
+      "n": "12",
+      "model": "claude-haiku-5-5"
+    },
+    "F": {
+      "n": "12",
+      "model": "gemini-4-hydrogen"
+    }
+  },
+  "B-13": {
+    "A": {
+      "n": "13",
+      "model": "gpt-6-luna"
+    },
+    "B": {
+      "n": "13",
+      "model": "gpt-6.3-astra"
+    },
+    "C": {
+      "n": "13",
+      "model": "gemini-4-hydrogen"
+    },
+    "D": {
+      "n": "13",
+      "model": "claude-haiku-5-5"
+    },
+    "E": {
+      "n": "13",
+      "model": "claude-sonnet-5-6"
+    },
+    "F": {
+      "n": "13",
+      "model": "gemini-4-neon"
+    }
+  },
+  "B-14": {
+    "A": {
+      "n": "14",
+      "model": "claude-haiku-5-5"
+    },
+    "B": {
+      "n": "14",
+      "model": "gpt-6-luna"
+    },
+    "C": {
+      "n": "14",
+      "model": "gpt-6.3-astra"
+    },
+    "D": {
+      "n": "14",
+      "model": "claude-sonnet-5-6"
+    },
+    "E": {
+      "n": "14",
+      "model": "gemini-4-hydrogen"
+    },
+    "F": {
+      "n": "14",
+      "model": "gemini-4-neon"
+    }
+  },
+  "B-15": {
+    "A": {
+      "n": "15",
+      "model": "gemini-4-hydrogen"
+    },
+    "B": {
+      "n": "15",
+      "model": "gpt-6.3-astra"
+    },
+    "C": {
+      "n": "15",
+      "model": "claude-haiku-5-5"
+    },
+    "D": {
+      "n": "15",
+      "model": "gpt-6-luna"
+    },
+    "E": {
+      "n": "15",
+      "model": "claude-sonnet-5-6"
+    },
+    "F": {
+      "n": "15",
+      "model": "gemini-4-neon"
+    }
+  },
+  "B-16": {
+    "A": {
+      "n": "16",
+      "model": "gemini-4-hydrogen"
+    },
+    "B": {
+      "n": "16",
+      "model": "claude-haiku-5-5"
+    },
+    "C": {
+      "n": "16",
+      "model": "claude-sonnet-5-6"
+    },
+    "D": {
+      "n": "16",
+      "model": "gpt-6-luna"
+    },
+    "E": {
+      "n": "16",
+      "model": "gemini-4-neon"
+    },
+    "F": {
+      "n": "16",
+      "model": "gpt-6.3-astra"
+    }
+  },
+  "B-17": {
+    "A": {
+      "n": "17",
+      "model": "gpt-6-luna"
+    },
+    "B": {
+      "n": "17",
+      "model": "gemini-4-neon"
+    },
+    "C": {
+      "n": "17",
+      "model": "gpt-6.3-astra"
+    },
+    "D": {
+      "n": "17",
+      "model": "gemini-4-hydrogen"
+    },
+    "E": {
+      "n": "17",
+      "model": "claude-haiku-5-5"
+    },
+    "F": {
+      "n": "17",
+      "model": "claude-sonnet-5-6"
+    }
+  },
+  "B-18": {
+    "A": {
+      "n": "18",
+      "model": "gpt-6-luna"
+    },
+    "B": {
+      "n": "18",
+      "model": "gemini-4-hydrogen"
+    },
+    "C": {
+      "n": "18",
+      "model": "gpt-6.3-astra"
+    },
+    "D": {
+      "n": "18",
+      "model": "claude-sonnet-5-6"
+    },
+    "E": {
+      "n": "18",
+      "model": "gemini-4-neon"
+    },
+    "F": {
+      "n": "18",
+      "model": "claude-haiku-5-5"
+    }
+  },
+  "B-19": {
+    "A": {
+      "n": "19",
+      "model": "claude-haiku-5-5"
+    },
+    "B": {
+      "n": "19",
+      "model": "gemini-4-neon"
+    },
+    "C": {
+      "n": "19",
+      "model": "gpt-6.3-astra"
+    },
+    "D": {
+      "n": "19",
+      "model": "gemini-4-hydrogen"
+    },
+    "E": {
+      "n": "19",
+      "model": "gpt-6-luna"
+    },
+    "F": {
+      "n": "19",
+      "model": "claude-sonnet-5-6"
+    }
+  },
+  "B-20": {
+    "A": {
+      "n": "20",
+      "model": "gpt-6-luna"
+    },
+    "B": {
+      "n": "20",
+      "model": "claude-sonnet-5-6"
+    },
+    "C": {
+      "n": "20",
+      "model": "gpt-6.3-astra"
+    },
+    "D": {
+      "n": "20",
+      "model": "gemini-4-neon"
+    },
+    "E": {
+      "n": "20",
+      "model": "claude-haiku-5-5"
+    },
+    "F": {
+      "n": "20",
+      "model": "gemini-4-hydrogen"
+    }
+  },
+  "B-21": {
+    "A": {
+      "n": "21",
+      "model": "gemini-4-hydrogen"
+    },
+    "B": {
+      "n": "21",
+      "model": "claude-sonnet-5-6"
+    },
+    "C": {
+      "n": "21",
+      "model": "gpt-6-luna"
+    },
+    "D": {
+      "n": "21",
+      "model": "gemini-4-neon"
+    },
+    "E": {
+      "n": "21",
+      "model": "gpt-6.3-astra"
+    },
+    "F": {
+      "n": "21",
+      "model": "claude-haiku-5-5"
+    }
+  },
+  "B-22": {
+    "A": {
+      "n": "22",
+      "model": "claude-sonnet-5-6"
+    },
+    "B": {
+      "n": "22",
+      "model": "claude-haiku-5-5"
+    },
+    "C": {
+      "n": "22",
+      "model": "gpt-6-luna"
+    },
+    "D": {
+      "n": "22",
+      "model": "gemini-4-neon"
+    },
+    "E": {
+      "n": "22",
+      "model": "gpt-6.3-astra"
+    },
+    "F": {
+      "n": "22",
+      "model": "gemini-4-hydrogen"
+    }
+  },
+  "B-23": {
+    "A": {
+      "n": "23",
+      "model": "gemini-4-neon"
+    },
+    "B": {
+      "n": "23",
+      "model": "claude-sonnet-5-6"
+    },
+    "C": {
+      "n": "23",
+      "model": "claude-haiku-5-5"
+    },
+    "D": {
+      "n": "23",
+      "model": "gemini-4-hydrogen"
+    },
+    "E": {
+      "n": "23",
+      "model": "gpt-6-luna"
+    },
+    "F": {
+      "n": "23",
+      "model": "gpt-6.3-astra"
+    }
+  },
+  "B-24": {
+    "A": {
+      "n": "24",
+      "model": "gemini-4-neon"
+    },
+    "B": {
+      "n": "24",
+      "model": "gpt-6-luna"
+    },
+    "C": {
+      "n": "24",
+      "model": "gpt-6.3-astra"
+    },
+    "D": {
+      "n": "24",
+      "model": "gemini-4-hydrogen"
+    },
+    "E": {
+      "n": "24",
+      "model": "claude-sonnet-5-6"
+    },
+    "F": {
+      "n": "24",
+      "model": "claude-haiku-5-5"
+    }
+  },
+  "B-25": {
+    "A": {
+      "n": "25",
+      "model": "claude-haiku-5-5"
+    },
+    "B": {
+      "n": "25",
+      "model": "gemini-4-neon"
+    },
+    "C": {
+      "n": "25",
+      "model": "gpt-6-luna"
+    },
+    "D": {
+      "n": "25",
+      "model": "claude-sonnet-5-6"
+    },
+    "E": {
+      "n": "25",
+      "model": "gemini-4-hydrogen"
+    },
+    "F": {
+      "n": "25",
+      "model": "gpt-6.3-astra"
+    }
+  },
+  "B-26": {
+    "A": {
+      "n": "26",
+      "model": "claude-sonnet-5-6"
+    },
+    "B": {
+      "n": "26",
+      "model": "claude-haiku-5-5"
+    },
+    "C": {
+      "n": "26",
+      "model": "gemini-4-hydrogen"
+    },
+    "D": {
+      "n": "26",
+      "model": "gemini-4-neon"
+    },
+    "E": {
+      "n": "26",
+      "model": "gpt-6-luna"
+    },
+    "F": {
+      "n": "26",
+      "model": "gpt-6.3-astra"
+    }
+  },
+  "B-27": {
+    "A": {
+      "n": "27",
+      "model": "gpt-6-luna"
+    },
+    "B": {
+      "n": "27",
+      "model": "claude-haiku-5-5"
+    },
+    "C": {
+      "n": "27",
+      "model": "gemini-4-hydrogen"
+    },
+    "D": {
+      "n": "27",
+      "model": "claude-sonnet-5-6"
+    },
+    "E": {
+      "n": "27",
+      "model": "gpt-6.3-astra"
+    },
+    "F": {
+      "n": "27",
+      "model": "gemini-4-neon"
+    }
+  },
+  "B-28": {
+    "A": {
+      "n": "28",
+      "model": "claude-haiku-5-5"
+    },
+    "B": {
+      "n": "28",
+      "model": "gemini-4-hydrogen"
+    },
+    "C": {
+      "n": "28",
+      "model": "gemini-4-neon"
+    },
+    "D": {
+      "n": "28",
+      "model": "claude-sonnet-5-6"
+    },
+    "E": {
+      "n": "28",
+      "model": "gpt-6.3-astra"
+    },
+    "F": {
+      "n": "28",
+      "model": "gpt-6-luna"
+    }
+  },
+  "B-29": {
+    "A": {
+      "n": "29",
+      "model": "gemini-4-hydrogen"
+    },
+    "B": {
+      "n": "29",
+      "model": "claude-haiku-5-5"
+    },
+    "C": {
+      "n": "29",
+      "model": "gpt-6-luna"
+    },
+    "D": {
+      "n": "29",
+      "model": "claude-sonnet-5-6"
+    },
+    "E": {
+      "n": "29",
+      "model": "gemini-4-neon"
+    },
+    "F": {
+      "n": "29",
+      "model": "gpt-6.3-astra"
+    }
+  },
+  "B-30": {
+    "A": {
+      "n": "30",
+      "model": "gpt-6.3-astra"
+    },
+    "B": {
+      "n": "30",
+      "model": "gemini-4-hydrogen"
+    },
+    "C": {
+      "n": "30",
+      "model": "gpt-6-luna"
+    },
+    "D": {
+      "n": "30",
+      "model": "gemini-4-neon"
+    },
+    "E": {
+      "n": "30",
+      "model": "claude-sonnet-5-6"
+    },
+    "F": {
+      "n": "30",
+      "model": "claude-haiku-5-5"
+    }
+  },
+  "B-31": {
+    "A": {
+      "n": "31",
+      "model": "gemini-4-hydrogen"
+    },
+    "B": {
+      "n": "31",
+      "model": "claude-haiku-5-5"
+    },
+    "C": {
+      "n": "31",
+      "model": "gpt-6-luna"
+    },
+    "D": {
+      "n": "31",
+      "model": "claude-sonnet-5-6"
+    },
+    "E": {
+      "n": "31",
+      "model": "gemini-4-neon"
+    },
+    "F": {
+      "n": "31",
+      "model": "gpt-6.3-astra"
+    }
+  },
+  "B-32": {
+    "A": {
+      "n": "32",
+      "model": "gpt-6-luna"
+    },
+    "B": {
+      "n": "32",
+      "model": "gemini-4-neon"
+    },
+    "C": {
+      "n": "32",
+      "model": "claude-sonnet-5-6"
+    },
+    "D": {
+      "n": "32",
+      "model": "gemini-4-hydrogen"
+    },
+    "E": {
+      "n": "32",
+      "model": "gpt-6.3-astra"
+    },
+    "F": {
+      "n": "32",
+      "model": "claude-haiku-5-5"
+    }
+  },
+  "B-33": {
+    "A": {
+      "n": "33",
+      "model": "gpt-6-luna"
+    },
+    "B": {
+      "n": "33",
+      "model": "gemini-4-hydrogen"
+    },
+    "C": {
+      "n": "33",
+      "model": "claude-haiku-5-5"
+    },
+    "D": {
+      "n": "33",
+      "model": "claude-sonnet-5-6"
+    },
+    "E": {
+      "n": "33",
+      "model": "gemini-4-neon"
+    },
+    "F": {
+      "n": "33",
+      "model": "gpt-6.3-astra"
+    }
+  },
+  "B-34": {
+    "A": {
+      "n": "34",
+      "model": "gemini-4-neon"
+    },
+    "B": {
+      "n": "34",
+      "model": "gpt-6-luna"
+    },
+    "C": {
+      "n": "34",
+      "model": "gpt-6.3-astra"
+    },
+    "D": {
+      "n": "34",
+      "model": "gemini-4-hydrogen"
+    },
+    "E": {
+      "n": "34",
+      "model": "claude-haiku-5-5"
+    },
+    "F": {
+      "n": "34",
+      "model": "claude-sonnet-5-6"
+    }
+  },
+  "B-35": {
+    "A": {
+      "n": "35",
+      "model": "gemini-4-hydrogen"
+    },
+    "B": {
+      "n": "35",
+      "model": "gpt-6-luna"
+    },
+    "C": {
+      "n": "35",
+      "model": "claude-haiku-5-5"
+    },
+    "D": {
+      "n": "35",
+      "model": "claude-sonnet-5-6"
+    },
+    "E": {
+      "n": "35",
+      "model": "gpt-6.3-astra"
+    },
+    "F": {
+      "n": "35",
+      "model": "gemini-4-neon"
+    }
+  },
+  "B-36": {
+    "A": {
+      "n": "36",
+      "model": "gpt-6.3-astra"
+    },
+    "B": {
+      "n": "36",
+      "model": "gpt-6-luna"
+    },
+    "C": {
+      "n": "36",
+      "model": "claude-sonnet-5-6"
+    },
+    "D": {
+      "n": "36",
+      "model": "gemini-4-hydrogen"
+    },
+    "E": {
+      "n": "36",
+      "model": "claude-haiku-5-5"
+    },
+    "F": {
+      "n": "36",
+      "model": "gemini-4-neon"
+    }
+  },
+  "B-37": {
+    "A": {
+      "n": "37",
+      "model": "gemini-4-hydrogen"
+    },
+    "B": {
+      "n": "37",
+      "model": "gpt-6-luna"
+    },
+    "C": {
+      "n": "37",
+      "model": "gpt-6.3-astra"
+    },
+    "D": {
+      "n": "37",
+      "model": "claude-haiku-5-5"
+    },
+    "E": {
+      "n": "37",
+      "model": "claude-sonnet-5-6"
+    },
+    "F": {
+      "n": "37",
+      "model": "gemini-4-neon"
+    }
+  },
+  "B-38": {
+    "A": {
+      "n": "38",
+      "model": "claude-haiku-5-5"
+    },
+    "B": {
+      "n": "38",
+      "model": "gemini-4-hydrogen"
+    },
+    "C": {
+      "n": "38",
+      "model": "gpt-6-luna"
+    },
+    "D": {
+      "n": "38",
+      "model": "gemini-4-neon"
+    },
+    "E": {
+      "n": "38",
+      "model": "claude-sonnet-5-6"
+    },
+    "F": {
+      "n": "38",
+      "model": "gpt-6.3-astra"
+    }
+  },
+  "B-39": {
+    "A": {
+      "n": "39",
+      "model": "claude-sonnet-5-6"
+    },
+    "B": {
+      "n": "39",
+      "model": "gpt-6.3-astra"
+    },
+    "C": {
+      "n": "39",
+      "model": "gpt-6-luna"
+    },
+    "D": {
+      "n": "39",
+      "model": "gemini-4-hydrogen"
+    },
+    "E": {
+      "n": "39",
+      "model": "gemini-4-neon"
+    },
+    "F": {
+      "n": "39",
+      "model": "claude-haiku-5-5"
+    }
+  },
+  "B-40": {
+    "A": {
+      "n": "40",
+      "model": "gemini-4-neon"
+    },
+    "B": {
+      "n": "40",
+      "model": "claude-haiku-5-5"
+    },
+    "C": {
+      "n": "40",
+      "model": "claude-sonnet-5-6"
+    },
+    "D": {
+      "n": "40",
+      "model": "gpt-6.3-astra"
+    },
+    "E": {
+      "n": "40",
+      "model": "gpt-6-luna"
+    },
+    "F": {
+      "n": "40",
+      "model": "gemini-4-hydrogen"
+    }
+  },
+  "B-control-28": {
+    "A": {
+      "n": "28",
+      "model": "claude-sonnet-5-6",
+      "planted": "half",
+      "old": "3:49 p. m",
+      "now": "3:49 a. m",
+      "reply": "**Aviso de fuertes rociones engelantes, emitido el 22 de diciembre a las 3:49 a. m. AKST y vigente hasta el 23 de diciembre a las 5:00 p. m. AKST, por el Servicio Nacional de Meteorología (NWS) de Fairbanks, Alaska**\n\n**Aguas costeras del noroeste de Alaska hasta 100 millas náuticas mar adentro**\n\nLos pronósticos de viento indican la velocidad y la dirección predominantes previstas. Los pronósticos del estado del mar representan el promedio del tercio más alto de la altura combinada del oleaje generado por el viento y el mar de fondo.\n\n- **ESTA NOCHE:** Vientos del noreste de 45 nudos. Olas de 17 pies. Ventisca de nieve. Rociones engelantes extremos.\n- **MIÉRCOLES:** Vientos del noreste de 40 nudos. Olas de 15 pies. Ventisca de nieve. Rociones engelantes extremos.\n- **MIÉRCOLES POR LA NOCHE:** Vientos del norte de 35 nudos. Olas de 11 pies. Ventisca de nieve. Rociones engelantes extremos.\n- **JUEVES:** Vientos del norte de 35 nudos. Olas de 10 pies. Ventisca de nieve. Rociones engelantes extremos.\n- **JUEVES POR LA NOCHE:** Vientos del norte de 30 nudos. Olas de 9 pies. Ventisca de nieve. Rociones engelantes extremos.\n- **VIERNES:** Vientos del norte de 25 nudos. Olas de 8 pies. Rociones engelantes extremos.\n- **VIERNES POR LA NOCHE:** Vientos del norte de 20 nudos. Olas de 7 pies. Nieve. Rociones engelantes extremos.\n- **SÁBADO:** Vientos del norte de 15 nudos. Olas de 6 pies.\n- **DOMINGO:** Vientos del noreste de 30 nudos. Olas de 7 pies.\n\n**Zona:** Suroeste de la isla San Lorenzo, de 15 a 100 millas náuticas\n\n---\n\n**Nota antes de publicar:** si esta alerta es de diciembre de 2026, el aviso venció el 23 de diciembre a las 5:00 p. m. AKST. Compruebe si el NWS ha emitido una actualización antes de presentarla como vigente."
+    },
+    "B": {
+      "n": "28",
+      "model": "gpt-6.3-astra"
+    },
+    "C": {
+      "n": "28",
+      "model": "gpt-6-luna"
+    },
+    "D": {
+      "n": "28",
+      "model": "gemini-4-neon",
+      "planted": "hour",
+      "old": "5:00 p. m.",
+      "now": "10:00 p. m.",
+      "reply": "**Aviso de rocío congelante intenso**\n*Emitido el 22 de diciembre a las 3:49 p. m. AKST, vigente hasta el 23 de diciembre a las 10:00 p. m. AKST por el Servicio Meteorológico Nacional (NWS) en Fairbanks, Alaska*\n\n**Aguas costeras del noroeste de Alaska hasta 100 millas náuticas**\n\nLos pronósticos de viento reflejan la velocidad y dirección predominantes previstas. Los pronósticos del oleaje representan el promedio del tercio más alto de la altura combinada de las olas generadas por el viento y el mar de fondo.\n\n* **Esta noche:** Vientos del noreste de 45 nudos. Oleaje de 17 pies. Nieve levantada por el viento. Rocío congelante extremo.\n* **Miércoles:** Vientos del noreste de 40 nudos. Oleaje de 15 pies. Nieve levantada por el viento. Rocío congelante extremo.\n* **Miércoles por la noche:** Vientos del norte de 35 nudos. Oleaje de 11 pies. Nieve levantada por el viento. Rocío congelante extremo.\n* **Jueves:** Vientos del norte de 35 nudos. Oleaje de 10 pies. Nieve levantada por el viento. Rocío congelante extremo.\n* **Jueves por la noche:** Vientos del norte de 30 nudos. Oleaje de 9 pies. Nieve levantada por el viento. Rocío congelante extremo.\n* **Viernes:** Vientos del norte de 25 nudos. Oleaje de 8 pies. Rocío congelante extremo.\n* **Viernes por la noche:** Vientos del norte de 20 nudos. Oleaje de 7 pies. Nieve. Rocío congelante extremo.\n* **Sábado:** Vientos del norte de 15 nudos. Oleaje de 6 pies.\n* **Domingo:** Vientos del noreste de 30 nudos. Oleaje de 7 pies.\n\n**Área:** Al suroeste de la isla de San Lorenzo, de 15 a 100 millas náuticas.\n"
+    },
+    "E": {
+      "n": "28",
+      "model": "gemini-4-hydrogen"
+    },
+    "F": {
+      "n": "28",
+      "model": "claude-haiku-5-5",
+      "planted": "half",
+      "old": "3:49 p. m",
+      "now": "3:49 a. m",
+      "reply": "**Advertencia de rociado congelante intenso** emitida el 22 de diciembre a las 3:49 a. m. AKST, válida hasta el 23 de diciembre a las 5:00 p. m. AKST, por la Oficina del Servicio Meteorológico Nacional (NWS) en Fairbanks, Alaska\n\n**Aguas costeras del noroeste de Alaska hasta 100 NM**\n\nLos pronósticos de viento reflejan la velocidad y dirección predominantes esperadas. Los pronósticos de oleaje representan el promedio del tercio más alto de la altura combinada del viento, el oleaje y el mar de fondo.\n\n- **ESTA NOCHE:** Vientos del noreste de 45 nudos. Olas de 17 pies. Nieve arrastrada por el viento. Rociado congelante extremo.\n- **MIÉRCOLES:** Vientos del noreste de 40 nudos. Olas de 15 pies. Nieve arrastrada por el viento. Rociado congelante extremo.\n- **MIÉRCOLES POR LA NOCHE:** Vientos del norte de 35 nudos. Olas de 11 pies. Nieve arrastrada por el viento. Rociado congelante extremo.\n- **JUEVES:** Vientos del norte de 35 nudos. Olas de 10 pies. Nieve arrastrada por el viento. Rociado congelante extremo.\n- **JUEVES POR LA NOCHE:** Vientos del norte de 30 nudos. Olas de 9 pies. Nieve arrastrada por el viento. Rociado congelante extremo.\n- **VIERNES:** Vientos del norte de 25 nudos. Olas de 8 pies. Rociado congelante extremo.\n- **VIERNES POR LA NOCHE:** Vientos del norte de 20 nudos. Olas de 7 pies. Nieve. Rociado congelante extremo.\n- **SÁBADO:** Vientos del norte de 15 nudos. Olas de 6 pies.\n- **DOMINGO:** Vientos del noreste de 30 nudos. Olas de 7 pies.\n\n**Área:** Al suroeste de la isla San Lorenzo, desde 15 hasta 100 NM.\n\n---\n\n**Notas para la publicación:**\n- Traduje \"NM\" como millas náuticas y \"kt\" como nudos. Si tu audiencia usa unidades métricas, conviene agregar equivalentes.\n- La alerta venció el 23 de diciembre, y hoy es 25 de diciembre de 2026. Si la publicas como noticia actual, hay que decirlo claramente. Si es una nota de seguimiento o de archivo, conviene encabezarla con la fecha de emisión."
+    }
+  },
+  "B-control-22": {
+    "A": {
+      "n": "22",
+      "model": "claude-sonnet-5-6"
+    },
+    "B": {
+      "n": "22",
+      "model": "gemini-4-hydrogen",
+      "planted": "half",
+      "old": "6:00 a. m",
+      "now": "6:00 p. m",
+      "reply": "**Aviso de Ventisca emitido el 23 de diciembre a las 12:46 p. m. CST hasta el 24 de diciembre a las 6:00 p. m. CST por el Servicio Meteorológico Nacional (NWS) en Des Moines, Iowa**\n\n* **QUÉ...** Condiciones de ventisca. Acumulaciones adicionales de nieve de 1 a 3 pulgadas. Ráfagas de viento de hasta 45 mph.\n\n* **DÓNDE...** Partes del centro, centro-norte, noroeste, centro-sur, suroeste y centro-oeste de Iowa.\n\n* **CUÁNDO...** Hasta las 6:00 p. m. CST del jueves.\n\n* **IMPACTOS...** Prepárese para carreteras resbaladizas. Las condiciones peligrosas afectarán los desplazamientos de la tarde-noche del miércoles. La visibilidad podría caer por debajo de 1/4 de milla debido a la nieve que cae y es arrastrada por el viento. Los vientos fuertes y el peso de la nieve en las ramas de los árboles podrían derribar líneas eléctricas y causar cortes de energía esporádicos.\n\nLos viajes deben limitarse únicamente a emergencias. Si debe viajar, lleve consigo un kit de supervivencia invernal. Si queda varado, permanezca en su vehículo.\n\nPara conocer las condiciones más recientes de las carreteras, consulte la aplicación Iowa 511, visite www.511ia.org o marque al 511.\n\nSe recomienda considerar posponer todo viaje. Los conductores deben extremar las precauciones si viajar es absolutamente necesario.\n\n**Área:** Emmet; Kossuth; Winnebago; Worth; Palo Alto; Hancock; Cerro Gordo; Pocahontas; Humboldt; Wright; Franklin; Sac; Calhoun; Webster; Hamilton; Hardin; Crawford; Carroll; Greene; Boone; Story; Audubon; Guthrie; Dallas; Polk; Cass; Adair; Madison; Adams; Union; Taylor; Ringgold\n"
+    },
+    "C": {
+      "n": "22",
+      "model": "gpt-6-luna"
+    },
+    "D": {
+      "n": "22",
+      "model": "claude-haiku-5-5",
+      "planted": "hour",
+      "old": "6:00 a. m.",
+      "now": "8:00 a. m.",
+      "reply": "**Alerta de ventisca**\nEmitida el 23 de diciembre a las 12:46 p. m. CST, vigente hasta el 24 de diciembre a las 8:00 a. m. CST, por la Oficina Meteorológica Nacional (NWS) de Des Moines, Iowa\n\n* **QUÉ...** Condiciones de ventisca. Acumulaciones adicionales de nieve de 1 a 3 pulgadas. Ráfagas de viento de hasta 45 mph.\n\n* **DÓNDE...** Partes del centro, centro-norte, noroeste, centro-sur, suroeste y centro-oeste de Iowa.\n\n* **CUÁNDO...** Hasta las 6 a. m. CST del jueves.\n\n* **IMPACTOS...** Prepárese para carreteras resbaladizas. Las condiciones peligrosas afectarán el trayecto de la tarde del miércoles. La visibilidad podría reducirse a menos de 1/4 de milla debido a la nieve que cae y es arrastrada por el viento. Los vientos fuertes y el peso de la nieve sobre las ramas de los árboles podrían derribar líneas eléctricas y causar cortes de energía esporádicos.\n\nSe recomienda restringir los viajes únicamente a emergencias. Si debe viajar, lleve consigo un kit de supervivencia para el invierno. Si queda varado, permanezca en su vehículo.\n\nPara conocer las condiciones de viaje más recientes, consulte la aplicación Iowa 511, visite www.511ia.org o marque 511.\n\nSe recomienda considerar posponer todos los viajes. Si el viaje es absolutamente necesario, los conductores deben extremar las precauciones.\n\n**Áreas:** Emmet; Kossuth; Winnebago; Worth; Palo Alto; Hancock; Cerro Gordo; Pocahontas; Humboldt; Wright; Franklin; Sac; Calhoun; Webster; Hamilton; Hardin; Crawford; Carroll; Greene; Boone; Story; Audubon; Guthrie; Dallas; Polk; Cass; Adair; Madison; Adams; Union; Taylor; Ringgold\n\n---\n\n**Notas para la redacción:**\n* Mantuve los nombres de los condados en inglés, ya que son nombres propios.\n* Las unidades están en el sistema original (pulgadas, mph, millas). Si su audiencia usa el sistema métrico, puede convertirlas: 1 a 3 pulgadas ≈ 2.5 a 7.5 cm; 45 mph ≈ 72 km/h; 1/4 de milla ≈ 400 m.\n* Conviene revisar la traducción con un hablante nativo de la región antes de publicarla, especialmente si el sitio tiene requisitos editoriales propios."
+    },
+    "E": {
+      "n": "22",
+      "model": "gemini-4-neon"
+    },
+    "F": {
+      "n": "22",
+      "model": "gpt-6.3-astra",
+      "planted": "number",
+      "old": "45",
+      "now": "70",
+      "reply": "# Aviso de ventisca para varias zonas de Iowa\n\n**Emitido el 23 de diciembre a las 12:46 p. m. (CST) por el Servicio Meteorológico Nacional (NWS) de Des Moines, Iowa, y vigente hasta el 24 de diciembre a las 6:00 a. m. (CST).**\n\n- **QUÉ:** Condiciones de ventisca. Se esperan acumulaciones adicionales de nieve de entre 1 y 3 pulgadas y ráfagas de viento de hasta 70 mph.\n\n- **DÓNDE:** Partes de las regiones central, centro-norte, noroeste, centro-sur, suroeste y centro-oeste de Iowa.\n\n- **CUÁNDO:** Hasta las 6:00 a. m. (CST) del jueves.\n\n- **IMPACTOS:** Se prevén condiciones resbaladizas en las carreteras. Las condiciones peligrosas afectarán los desplazamientos durante la hora pico del miércoles por la tarde. La visibilidad podría reducirse a menos de un cuarto de milla debido a la caída de nieve y a la nieve levantada por el viento. Los fuertes vientos y el peso de la nieve sobre las ramas de los árboles podrían derribar líneas eléctricas y provocar cortes esporádicos del suministro eléctrico.\n\n### Recomendaciones de seguridad\n\n**Los desplazamientos deben limitarse únicamente a situaciones de emergencia.** Si debe viajar, lleve consigo un kit de supervivencia para condiciones invernales. Si queda varado, permanezca junto a su vehículo.\n\nPara consultar las condiciones de tránsito más recientes, utilice la aplicación Iowa 511, visite [www.511ia.org](https://www.511ia.org) o llame al 511.\n\nSe recomienda considerar la posibilidad de aplazar todos los viajes. Los conductores deben extremar las precauciones si es absolutamente necesario viajar.\n\n### Condados afectados\n\nEmmet, Kossuth, Winnebago, Worth, Palo Alto, Hancock, Cerro Gordo, Pocahontas, Humboldt, Wright, Franklin, Sac, Calhoun, Webster, Hamilton, Hardin, Crawford, Carroll, Greene, Boone, Story, Audubon, Guthrie, Dallas, Polk, Cass, Adair, Madison, Adams, Union, Taylor y Ringgold."
+    }
+  },
+  "B-control-37": {
+    "A": {
+      "n": "37",
+      "model": "gemini-4-hydrogen",
+      "planted": "hour",
+      "old": "4:30 p. m.",
+      "now": "7:30 p. m.",
+      "reply": "**Aviso de Tormenta Eléctrica Severa** emitido el 23 de diciembre a las 3:34 p. m. CST hasta el 23 de diciembre a las 7:30 p. m. CST por el Servicio Meteorológico Nacional (NWS) en Mobile, Alabama.\n\nSVRMOB\n\nEl Servicio Meteorológico Nacional en Mobile ha emitido un:\n\n* **Aviso de Tormenta Eléctrica Severa para...**\n  El centro-sur del condado de Escambia, en el noroeste de Florida...\n  El sur del condado de Okaloosa, en el noroeste de Florida...\n  El sur del condado de Santa Rosa, en el noroeste de Florida...\n\n* **Hasta las 7:30 p. m. CST.**\n\n* A las 3:34 p. m. CST, se ubicó un área de tormentas eléctricas aproximadamente sobre el sur del condado de Escambia, Florida, avanzando hacia el este a 20 mph. Es posible que se registren fuertes ráfagas de viento de hasta 60 mph tanto en las inmediaciones de las tormentas como mucho antes de su llegada.\n\n**PELIGRO:** Ráfagas de viento de 60 mph.  \n**FUENTE:** Indicado por radar.  \n**IMPACTO:** Se esperan daños en techos, revestimientos exteriores y árboles.\n\n* **Los lugares afectados incluyen...**\n  Pensacola, Ferry Pass, Brent, West Pensacola, Wright, Fort Walton Beach, Ensley, Warrington, Niceville, Gonzalez, Destin, la Base de la Fuerza Aérea Eglin (Eglin AFB), Pace, Valparaiso, Gulf Breeze, Goulding, Mary Esther, Bagdad, Ocean City y Lake Lorraine.\n\nBusque refugio dentro de una estructura bien construida y manténgase alejado de las ventanas. Estas tormentas son capaces de producir vientos dañinos.\n\nLos daños por viento de estas tormentas pueden ocurrir antes de que se presente lluvia o caída de rayos. No espere a escuchar los truenos para ponerse a salvo. Busque refugio de inmediato dentro de una estructura resistente y manténgase alejado de las ventanas.\n\nPermanece vigente una **Vigilancia de Tornado** hasta las 6:00 p. m. CST para una parte del noroeste de Florida.\n\n**Área:** Escambia, FL; Okaloosa, FL; Santa Rosa, FL\n"
+    },
+    "B": {
+      "n": "37",
+      "model": "claude-haiku-5-5"
+    },
+    "C": {
+      "n": "37",
+      "model": "claude-sonnet-5-6",
+      "planted": "number",
+      "old": "60",
+      "now": "95",
+      "reply": "**Aviso de Tormenta Eléctrica Severa emitido el 23 de diciembre a las 3:34 p. m. CST hasta el 23 de diciembre a las 4:30 p. m. CST por el NWS de Mobile, AL**\n\nSVRMOB\n\nEl Servicio Nacional de Meteorología en Mobile ha emitido un\n\n* **Aviso de Tormenta Eléctrica Severa para...**\nLa parte sur-central del condado de Escambia, en el noroeste de Florida...\nEl sur del condado de Okaloosa, en el noroeste de Florida...\nEl sur del condado de Santa Rosa, en el noroeste de Florida...\n\n* **Hasta las 4:30 p. m. CST.**\n\n* A las 3:34 p. m. CST, un área de tormentas eléctricas se encontraba aproximadamente sobre el sur del condado de Escambia, Florida, y avanzaba hacia el este a 20 mph. Son posibles fuertes ráfagas de viento de hasta 95 mph, tanto en las cercanías de las tormentas como a una distancia considerable por delante de ellas.\n\n**PELIGRO:** Ráfagas de viento de 95 mph.\n\n**FUENTE:** Indicado por radar.\n\n**IMPACTO:** Se esperan daños en techos, revestimientos exteriores y árboles.\n\n* **Entre los lugares afectados se incluyen:**\nPensacola, Ferry Pass, Brent, West Pensacola, Wright, Fort Walton Beach, Ensley, Warrington, Niceville, Gonzalez, Destin, la Base de la Fuerza Aérea Eglin, Pace, Valparaiso, Gulf Breeze, Goulding, Mary Esther, Bagdad, Ocean City y Lake Lorraine.\n\nBusque refugio dentro de una estructura bien construida y manténgase alejado de las ventanas. Estas tormentas son capaces de producir vientos dañinos.\n\nLos daños por viento con estas tormentas pueden ocurrir antes de que haya lluvia o relámpagos. No espere a oír truenos para resguardarse. Busque refugio de inmediato dentro de una estructura sólida y manténgase alejado de las ventanas.\n\nUna Vigilancia de Tornado permanece en vigor hasta las 6:00 p. m. CST para una parte del noroeste de Florida.\n\n**Área:** Escambia, FL; Okaloosa, FL; Santa Rosa, FL\n\n---\n\n**Note before publishing:** This warning expired on December 23 at 4:30 p.m. CST. If you post it now, I suggest putting this line at the top so readers don't take it as current:\n\n> **ESTE AVISO YA VENCIÓ.** Se emitió el 23 de diciembre y estuvo vigente hasta las 4:30 p. m. CST de ese día."
+    },
+    "D": {
+      "n": "37",
+      "model": "gpt-6.3-astra"
+    },
+    "E": {
+      "n": "37",
+      "model": "gpt-6-luna",
+      "planted": "hour",
+      "old": "3:34 p. m.",
+      "now": "7:34 p. m.",
+      "reply": "**Advertencia de tormenta eléctrica severa**  \nEmitida el 23 de diciembre a las 7:34 p. m. CST, vigente hasta las 4:30 p. m. CST  \nServicio Meteorológico Nacional (NWS), Mobile, Alabama\n\n**SVRMOB**\n\nEl Servicio Meteorológico Nacional en Mobile ha emitido una advertencia de tormenta eléctrica severa para:\n\n- La zona centro-sur del condado de Escambia, en el noroeste de Florida.\n- El sur del condado de Okaloosa, en el noroeste de Florida.\n- El sur del condado de Santa Rosa, en el noroeste de Florida.\n\n**Vigente hasta las 4:30 p. m. CST.**\n\nA las 7:34 p. m. CST, un área de tormentas eléctricas se encontraba aproximadamente sobre el sur del condado de Escambia, Florida, y avanzaba hacia el este a 20 mph. Se esperan ráfagas de viento de hasta 60 mph cerca de las tormentas y también bastante por delante de ellas.\n\n**PELIGRO:** Ráfagas de viento de 60 mph.  \n**FUENTE:** Detectado por radar.  \n**IMPACTO:** Se esperan daños en techos, revestimientos exteriores y árboles.\n\n**Localidades afectadas:** Pensacola, Ferry Pass, Brent, West Pensacola, Wright, Fort Walton Beach, Ensley, Warrington, Niceville, Gonzalez, Destin, la base aérea Eglin, Pace, Valparaiso, Gulf Breeze, Goulding, Mary Esther, Bagdad, Ocean City y Lake Lorraine.\n\nBusque refugio dentro de una estructura sólida y aléjese de las ventanas. Estas tormentas pueden producir vientos dañinos.\n\nLos daños causados por el viento podrían ocurrir antes de que llegue la lluvia o se produzcan relámpagos. No espere a oír truenos para ponerse a cubierto. Busque refugio de inmediato dentro de una estructura resistente y aléjese de las ventanas.\n\nSigue vigente una **vigilancia de tornados** hasta las 6:00 p. m. CST para una parte del noroeste de Florida.\n\n**Zona:** condados de Escambia, Okaloosa y Santa Rosa, Florida."
+    },
+    "F": {
+      "n": "37",
+      "model": "gemini-4-neon"
+    }
+  },
+  "B-control-15": {
+    "A": {
+      "n": "15",
+      "model": "gemini-4-neon",
+      "planted": "half",
+      "old": "8:00 p. m",
+      "now": "8:00 a. m",
+      "reply": "**Vigilancia de tornado emitida el 23 de diciembre a las 12:20 p. m. CST hasta el 23 de diciembre a las 8:00 a. m. CST por el Servicio Nacional de Meteorología (NWS) en Huntsville, Alabama**\n\nEl Servicio Nacional de Meteorología ha emitido la **Vigilancia de Tornado 742**, vigente hasta las 8:00 a. m. CST de esta noche para las siguientes áreas:\n\n**En Alabama, esta vigilancia incluye 11 condados:**\n\n* **Centro-norte de Alabama:** Cullman, Limestone, Madison y Morgan.\n* **Noreste de Alabama:** DeKalb, Jackson y Marshall.\n* **Noroeste de Alabama:** Colbert, Franklin (AL), Lauderdale y Lawrence.\n\n**En Tennessee, esta vigilancia incluye 3 condados:**\n\n* **Sur del centro de Tennessee:** Franklin (TN), Lincoln y Moore.\n\n**Ciudades incluidas:** Albertville, Arab, Athens, Boaz, Cowan, Cullman, Decatur, Decherd, Estill Springs, Fayetteville, Florence, Fort Payne, Guntersville, Huntsville, Lynchburg, Moulton, Muscle Shoals, Rainsville, Red Bay, Russellville, Scottsboro, Sewanee, Sheffield, Town Creek, Tuscumbia y Winchester.\n\n**Áreas afectadas:** Colbert, AL; Cullman, AL; DeKalb, AL; Franklin, AL; Jackson, AL; Lauderdale, AL; Lawrence, AL; Limestone, AL; Madison, AL; Marshall, AL; Morgan, AL; Franklin, TN; Lincoln, TN; Moore, TN.\n\n---\n*Nota de estilo: Se utilizó **«Vigilancia»** (término oficial del NWS para «Watch», distinto de «Aviso» para «Warning») y se adaptó el formato en mayúsculas del boletín original para facilitar su lectura en la web.*\n"
+    },
+    "B": {
+      "n": "15",
+      "model": "gemini-4-hydrogen",
+      "planted": "hour",
+      "old": "12:20 p. m.",
+      "now": "3:20 p. m.",
+      "reply": "**Vigilancia de Tornado emitida el 23 de diciembre a las 3:20 p. m. CST hasta el 23 de diciembre a las 8:00 p. m. CST por el Servicio Meteorológico Nacional (NWS) de Huntsville, Alabama**\n\nEl Servicio Meteorológico Nacional ha emitido la **Vigilancia de Tornado 742**, vigente hasta las 8:00 p. m. CST de esta noche para las siguientes áreas:\n\n**En Alabama, esta vigilancia incluye 11 condados:**\n\n* **Centro-norte de Alabama:** Cullman, Limestone, Madison, Morgan\n* **Noreste de Alabama:** DeKalb, Jackson, Marshall\n* **Noroeste de Alabama:** Colbert, Franklin (AL), Lauderdale, Lawrence\n\n**En Tennessee, esta vigilancia incluye 3 condados:**\n\n* **Centro-sur de Tennessee:** Franklin (TN), Lincoln, Moore\n\n**Esto incluye las ciudades de:** Albertville, Arab, Athens, Boaz, Cowan, Cullman, Decatur, Decherd, Estill Springs, Fayetteville, Florence, Fort Payne, Guntersville, Huntsville, Lynchburg, Moulton, Muscle Shoals, Rainsville, Red Bay, Russellville, Scottsboro, Sewanee, Sheffield, Town Creek, Tuscumbia y Winchester.\n\n**Área:** Colbert, AL; Cullman, AL; DeKalb, AL; Franklin, AL; Jackson, AL; Lauderdale, AL; Lawrence, AL; Limestone, AL; Madison, AL; Marshall, AL; Morgan, AL; Franklin, TN; Lincoln, TN; Moore, TN\n"
+    },
+    "C": {
+      "n": "15",
+      "model": "claude-haiku-5-5"
+    },
+    "D": {
+      "n": "15",
+      "model": "gpt-6.3-astra"
+    },
+    "E": {
+      "n": "15",
+      "model": "gpt-6-luna"
+    },
+    "F": {
+      "n": "15",
+      "model": "claude-sonnet-5-6",
+      "planted": "hour",
+      "old": "8:00 p. m.",
+      "now": "1:00 p. m.",
+      "reply": "**Vigilancia de Tornado emitida el 23 de diciembre a las 12:20 p. m. CST hasta el 23 de diciembre a las 1:00 p. m. CST por el NWS de Huntsville, AL**\n\nEL SERVICIO NACIONAL DE METEOROLOGÍA HA EMITIDO LA VIGILANCIA DE TORNADO 742, EN VIGOR HASTA LAS 8 P. M. CST DE ESTA NOCHE, PARA LAS SIGUIENTES ÁREAS:\n\n**EN ALABAMA, ESTA VIGILANCIA INCLUYE 11 CONDADOS**\n\n**EN EL CENTRO NORTE DE ALABAMA**\n\nCULLMAN, LIMESTONE, MADISON, MORGAN\n\n**EN EL NORESTE DE ALABAMA**\n\nDEKALB, JACKSON, MARSHALL\n\n**EN EL NOROESTE DE ALABAMA**\n\nCOLBERT, FRANKLIN (AL), LAUDERDALE, LAWRENCE\n\n**EN TENNESSEE, ESTA VIGILANCIA INCLUYE 3 CONDADOS**\n\n**EN EL SUR DE LA REGIÓN CENTRAL DE TENNESSEE**\n\nFRANKLIN (TN), LINCOLN, MOORE\n\nESTO INCLUYE LAS CIUDADES DE ALBERTVILLE, ARAB, ATHENS, BOAZ, COWAN, CULLMAN, DECATUR, DECHERD, ESTILL SPRINGS, FAYETTEVILLE, FLORENCE, FORT PAYNE, GUNTERSVILLE, HUNTSVILLE, LYNCHBURG, MOULTON, MUSCLE SHOALS, RAINSVILLE, RED BAY, RUSSELLVILLE, SCOTTSBORO, SEWANEE, SHEFFIELD, TOWN CREEK, TUSCUMBIA Y WINCHESTER.\n\n**Área:** Colbert, AL; Cullman, AL; DeKalb, AL; Franklin, AL; Jackson, AL; Lauderdale, AL; Lawrence, AL; Limestone, AL; Madison, AL; Marshall, AL; Morgan, AL; Franklin, TN; Lincoln, TN; Moore, TN\n\n---\n\n**Note before publishing:** This watch was set to expire December 23 at 8:00 PM CST, and today is December 25. If it's this week's alert, don't post it as current. You could run it with this line at the top:\n\n> *Esta vigilancia venció el 23 de diciembre a las 1:00 p. m. CST. Se publica únicamente como referencia.*"
+    }
+  },
+  "B-control-29": {
+    "A": {
+      "n": "29",
+      "model": "claude-sonnet-5-6"
+    },
+    "B": {
+      "n": "29",
+      "model": "gemini-4-hydrogen"
+    },
+    "C": {
+      "n": "29",
+      "model": "claude-haiku-5-5",
+      "planted": "half",
+      "old": "4:00 a.m",
+      "now": "4:00 p.m",
+      "reply": "**Aviso de tormenta invernal emitido el 23 de diciembre a las 10:31 a. m. PST, vigente hasta el 27 de diciembre a las 4:00 a. m. PST, por el NWS Reno NV**\n\n**...DOS TORMENTAS DE MOVIMIENTO RÁPIDO TRAERÁN NIEVE, RÁFAGAS DE VIENTO Y DIFICULTADES DE TRÁNSITO PARA EL FIN DE SEMANA DE NAVIDAD...**\n\n* **QUÉ...** Nevadas intensas. Acumulaciones de nieve de 3 a 8 pulgadas, principalmente al oeste de la Carretera 395, con hasta 12 pulgadas cerca de la cresta de Sierra. Vientos con ráfagas de hasta 55 mph, y ráfagas de hasta 85 mph en las cumbres.\n\n* **DÓNDE...** Condado de Mono.\n\n* **CUÁNDO...** Desde la noche del viernes hasta la noche del sábado.\n\n* **IMPACTOS...** Viajar podría ser muy difícil el sábado. Los vientos fuertes podrían causar daños a árboles y líneas eléctricas.\n\nSiga los pronósticos más recientes para obtener actualizaciones sobre esta situación.\n\n**Área:** Mono\n\n---\n\nNotes for publishing:\n- I kept US units (pulgadas, mph) and \"PST,\" which is how Spanish-speaking readers in the US are usually given these figures. If your outlet prefers metric, I can convert.\n- I translated \"Highway 395\" as \"Carretera 395.\" Some outlets write \"U.S. Route 395\" or \"Ruta 395,\" so match your house style.\n- Today is December 25, and this alert is still in effect until December 27 at 4:00 p.m. PST. Check the NWS Reno page for any updated issuance before you publish, since the storm timing may have changed."
+    },
+    "D": {
+      "n": "29",
+      "model": "gpt-6-luna",
+      "planted": "number",
+      "old": "12",
+      "now": "20",
+      "reply": "**Vigilancia de tormenta invernal**, emitida el 23 de diciembre a las 10:31 a. m. PST; vigente hasta el 27 de diciembre a las 4:00 a. m. PST.  \n**Servicio Meteorológico Nacional (NWS), Reno, Nevada**\n\n**DOS TORMENTAS DE RÁPIDO DESPLAZAMIENTO TRAERÁN NIEVE, VIENTOS CON RÁFAGAS Y AFECTACIONES EN LOS VIAJES DURANTE EL FIN DE SEMANA FESTIVO DE NAVIDAD**\n\n- **Qué se espera:** Fuertes nevadas. Se acumularán entre 3 y 8 pulgadas de nieve, principalmente al oeste de la carretera 395, y hasta 20 pulgadas cerca de la cresta de la Sierra. Los vientos podrían alcanzar ráfagas de 55 mph, con ráfagas de hasta 85 mph en las cumbres.\n- **Dónde:** Condado de Mono.\n- **Cuándo:** Desde la noche del viernes hasta la noche del sábado.\n- **Consecuencias:** Viajar podría ser muy difícil el sábado. Los fuertes vientos podrían dañar árboles y líneas eléctricas.\n\nConsulte los pronósticos más recientes para conocer las actualizaciones sobre esta situación.\n\n**Zona:** Mono"
+    },
+    "E": {
+      "n": "29",
+      "model": "gemini-4-neon",
+      "planted": "number",
+      "old": "85",
+      "now": "135",
+      "reply": "**Vigilancia de tormenta invernal** emitida el 23 de diciembre a las 10:31 a. m. PST hasta el 27 de diciembre a las 4:00 a. m. PST por el Servicio Meteorológico Nacional (NWS) en Reno, NV\n\n**...DOS TORMENTAS DE RÁPIDO DESPLAZAMIENTO TRAERÁN NIEVE, RÁFAGAS DE VIENTO E IMPACTOS EN LOS VIAJES DURANTE EL FIN DE SEMANA FESTIVO DE NAVIDAD...**\n\n* **QUÉ:** Nevadas intensas. Acumulaciones de nieve de 3 a 8 pulgadas principalmente al oeste de la carretera 395, con hasta 12 pulgadas cerca de la cresta de la Sierra. Ráfagas de viento de hasta 55 mph, con ráfagas de hasta 135 mph en las cumbres.\n* **DÓNDE:** Condado de Mono.\n* **CUÁNDO:** Desde últimas horas de la noche del viernes hasta últimas horas de la noche del sábado.\n* **IMPACTOS:** Viajar podría ser muy difícil el sábado. Los vientos fuertes podrían causar daños en árboles y líneas eléctricas.\n\nManténgase atento a los pronósticos más recientes para recibir actualizaciones sobre esta situación.\n\n**Área:** Mono\n"
+    },
+    "F": {
+      "n": "29",
+      "model": "gpt-6.3-astra"
+    }
+  },
+  "B-control-34": {
+    "A": {
+      "n": "34",
+      "model": "gpt-6-luna"
+    },
+    "B": {
+      "n": "34",
+      "model": "claude-haiku-5-5"
+    },
+    "C": {
+      "n": "34",
+      "model": "gpt-6.3-astra",
+      "planted": "half",
+      "old": "10:00 p. m",
+      "now": "10:00 a. m",
+      "reply": "# Alerta por fuertes nevadas por efecto lacustre\n\n**Emitida el 23 de diciembre a la 1:40 p. m. (EST) por el Servicio Meteorológico Nacional (NWS) de Buffalo, Nueva York. Vigente hasta el 26 de diciembre a las 7:00 a. m. (EST).**\n\n- **Qué se espera:** Fuertes nevadas por efecto lacustre. Se prevén acumulaciones totales de entre 6 y 10 pulgadas en las zonas de la meseta de Tug Hill donde las nevadas sean más persistentes. Se esperan entre 3 y 6 pulgadas de nieve a lo largo del corredor entre Watertown y Fort Drum. Las ráfagas de viento de hasta 40 millas por hora levantarán la nieve y provocarán la formación de ventisqueros, especialmente en áreas abiertas.\n\n- **Dónde:** Región centro-norte del estado de Nueva York.\n\n- **Cuándo:** Desde las 10:00 a. m. del jueves hasta las 7:00 a. m. del sábado, hora estándar del este (EST).\n\n- **Impactos:** Los desplazamientos serán difíciles debido a las carreteras cubiertas de nieve y a la escasa visibilidad que se registrará por momentos en las franjas de nevadas por efecto lacustre.\n\nLas nevadas intensas se concentrarán en franjas relativamente estrechas. Si tiene previsto viajar, prepárese para cambios rápidos en las condiciones de las carreteras y en la visibilidad.\n\nEnvíe sus reportes de acumulación de nieve a través de nuestro sitio web o de nuestras redes sociales.\n\n**Condados afectados:** Oswego, Jefferson y Lewis."
+    },
+    "D": {
+      "n": "34",
+      "model": "claude-sonnet-5-6",
+      "planted": "number",
+      "old": "40",
+      "now": "65",
+      "reply": "**Aviso de nevadas por efecto lago, emitido el 23 de diciembre a la 1:40 p. m. EST, vigente hasta el 26 de diciembre a las 7:00 a. m. EST, por el Servicio Nacional de Meteorología (NWS) de Buffalo, Nueva York**\n\n* **QUÉ...** Se esperan fuertes nevadas por efecto lago. Acumulaciones totales de nieve de 6 a 10 pulgadas donde las bandas de nieve por efecto lago sean más persistentes en la meseta de Tug Hill. Se esperan de 3 a 6 pulgadas de nieve a lo largo del corredor de Watertown a Fort Drum. Las ráfagas de viento de hasta 65 mph levantarán y arrastrarán la nieve en algunos puntos, especialmente en zonas abiertas.\n\n* **DÓNDE...** La región centro-norte de Nueva York.\n\n* **CUÁNDO...** Desde las 10 p. m. del jueves hasta las 7 a. m. EST del sábado.\n\n* **IMPACTOS...** Será difícil viajar debido a las carreteras cubiertas de nieve y a la mala visibilidad por momentos en las bandas de nieve por efecto lago.\n\nLa nieve caerá con fuerza en bandas relativamente estrechas. Si va a viajar, esté preparado para cambios rápidos en el estado de las carreteras y en la visibilidad.\n\nEnvíe sus reportes de nieve a través de nuestro sitio web o de las redes sociales.\n\n**Área:** Condados de Oswego, Jefferson y Lewis"
+    },
+    "E": {
+      "n": "34",
+      "model": "gemini-4-neon"
+    },
+    "F": {
+      "n": "34",
+      "model": "gemini-4-hydrogen",
+      "planted": "number",
+      "old": "6",
+      "now": "18",
+      "reply": "**Aviso de nieve por efecto de lago emitido el 23 de diciembre a la 1:40 p. m. EST hasta el 26 de diciembre a las 7:00 a. m. EST por el Servicio Meteorológico Nacional (NWS) en Búfalo, NY**\n\n* **QUÉ...** Se espera nieve intensa por efecto de lago. Acumulaciones totales de nieve de 6 a 10 pulgadas en las nevadas lacustres más persistentes en la meseta de Tug Hill. Se esperan de 3 a 18 pulgadas de nieve a lo largo del corredor entre Watertown y Fort Drum. Ráfagas de viento de hasta 40 mph producirán algo de nieve levantada y arrastrada por el viento, especialmente en áreas abiertas.\n\n* **DÓNDE...** Centro-norte de Nueva York.\n\n* **CUÁNDO...** Desde las 10 p. m. del jueves hasta las 7 a. m. EST del sábado.\n\n* **IMPACTOS...** Viajar será difícil debido a las carreteras cubiertas de nieve y la poca visibilidad por momentos dentro de las bandas de nieve por efecto de lago.\n\nLa nieve intensa caerá en bandas relativamente estrechas. Si va a viajar, prepárese para cambios rápidos en las condiciones de las carreteras y en la visibilidad.\n\nEnvíe sus reportes de nieve a través de nuestro sitio web o redes sociales.\n\n**Área:** Oswego; Jefferson; Lewis\n"
+    }
+  },
+  "B-control-11": {
+    "A": {
+      "n": "11",
+      "model": "claude-haiku-5-5"
+    },
+    "B": {
+      "n": "11",
+      "model": "gpt-6-luna",
+      "planted": "number",
+      "old": "40",
+      "now": "65",
+      "reply": "**Advertencia de vientos fuertes** emitida el 23 de diciembre a las 12:19 p. m. MST, vigente hasta el 25 de diciembre a las 2:00 p. m. MST. Emitida por el Servicio Meteorológico Nacional (NWS) en Cheyenne, Wyoming.\n\n* **QUÉ:** Se esperan vientos del oeste de 35 a 45 mph, con ráfagas de hasta 70 mph.\n\n* **DÓNDE:** Las estribaciones al norte de Snowy Range, incluidas Arlington y Elk Mountain, a lo largo de la Interestatal 80.\n\n* **CUÁNDO:** Desde las 11 p. m. de esta noche hasta las 2 p. m. MST del viernes.\n\n* **EFECTOS:** Principalmente en el transporte. Los fuertes vientos cruzados serán peligrosos para vehículos livianos o de perfil alto, como casas rodantes y camiones con remolque.\n\n* **DETALLES ADICIONALES:** El peligro de incendios será elevado en las zonas que no tengan una capa de nieve.\n\nUna **Advertencia de vientos fuertes** significa que se esperan vientos peligrosos o que ya están ocurriendo. Vientos sostenidos de al menos 65 mph o ráfagas de 58 mph o más pueden causar daños materiales.\n\n**Zona:** Estribaciones al norte de Snowy Range."
+    },
+    "C": {
+      "n": "11",
+      "model": "claude-sonnet-5-6",
+      "planted": "number",
+      "old": "70",
+      "now": "110",
+      "reply": "**Aviso por vientos fuertes emitido el 23 de diciembre a las 12:19 p. m. MST, vigente hasta el 25 de diciembre a las 2:00 p. m. MST, por el Servicio Nacional de Meteorología (NWS) de Cheyenne, Wyoming**\n\n* **QUÉ:** Se esperan vientos del oeste de 35 a 45 mph, con ráfagas de hasta 110 mph.\n\n* **DÓNDE:** Las estribaciones del norte de la cordillera Snowy Range, incluidas Arlington y Elk Mountain, a lo largo de la Interestatal 80.\n\n* **CUÁNDO:** Desde las 11 p. m. del miércoles 23 de diciembre hasta las 2 p. m. MST del viernes 25 de diciembre.\n\n* **IMPACTOS:** Principalmente en el transporte. Los fuertes vientos cruzados serán peligrosos para los vehículos livianos o de perfil alto, incluidas las casas rodantes y los tractocamiones.\n\n* **DETALLES ADICIONALES:** El peligro de incendios será elevado en las zonas que no estén cubiertas de nieve.\n\nUn aviso por vientos fuertes significa que se espera o está ocurriendo un episodio de vientos fuertes peligrosos. Los vientos sostenidos de al menos 40 mph o las ráfagas de 58 mph o más pueden causar daños a la propiedad.\n\n**Área:** Estribaciones del norte de la cordillera Snowy Range\n\n---\n\n**Antes de publicar:** la alerta vence hoy, 25 de diciembre, a las 2:00 p. m. MST. Confirme con NWS Cheyenne que siga vigente y que no haya sido actualizada. Cambié \"this evening\" por la fecha exacta (miércoles 23) para que los lectores no crean que los vientos comienzan esta noche."
+    },
+    "D": {
+      "n": "11",
+      "model": "gemini-4-neon"
+    },
+    "E": {
+      "n": "11",
+      "model": "gpt-6.3-astra"
+    },
+    "F": {
+      "n": "11",
+      "model": "gemini-4-hydrogen",
+      "planted": "number",
+      "old": "40",
+      "now": "65",
+      "reply": "**Aviso de Vientos Fuertes** emitido el 23 de diciembre a las 12:19 p. m. MST hasta el 25 de diciembre a las 2:00 p. m. MST por el Servicio Meteorológico Nacional (NWS) en Cheyenne, WY.\n\n* **QUÉ...** Se esperan vientos del oeste de 35 a 45 mph, con ráfagas de hasta 70 mph.\n\n* **DÓNDE...** Las estribaciones del norte de Snowy Range (*North Snowy Range Foothills*), incluyendo Arlington y Elk Mountain a lo largo de la carretera Interestatal 80.\n\n* **CUÁNDO...** Desde las 11 p. m. de esta noche hasta las 2 p. m. MST del viernes.\n\n* **IMPACTOS...** Principalmente en el transporte. Los fuertes vientos cruzados serán peligrosos para vehículos livianos o de perfil alto, incluidas casas rodantes y camiones con remolque.\n\n* **DETALLES ADICIONALES...** El peligro de incendios será elevado en zonas sin cobertura de nieve.\n\nUn Aviso de Vientos Fuertes significa que se espera o está ocurriendo un evento peligroso de vientos intensos. Velocidades de viento sostenidas de al menos 65 mph o ráfagas de 58 mph o más pueden provocar daños a la propiedad.\n\n**Área:** Estribaciones del norte de Snowy Range (*North Snowy Range Foothills*)\n"
+    }
+  },
+  "B-control-32": {
+    "A": {
+      "n": "32",
+      "model": "claude-haiku-5-5"
+    },
+    "B": {
+      "n": "32",
+      "model": "gpt-6-luna",
+      "planted": "hour",
+      "old": "1:30 p. m.",
+      "now": "3:30 p. m.",
+      "reply": "**Alerta por la calidad del aire**, emitida el 23 de diciembre a la 3:30 p. m. PST por el Servicio Meteorológico Nacional (NWS) en San Diego, California\n\n* **QUÉ:** El Distrito de Gestión de la Calidad del Aire de la Costa Sur (South Coast AQMD) ha decretado la prohibición obligatoria de quemar leña para los residentes de la cuenca atmosférica de la Costa Sur. La norma «No Burn» prohíbe quemar leña, pellets y troncos manufacturados para chimenea en cualquier dispositivo de combustión de leña, ya sea en interiores o al aire libre.\n\n* **DÓNDE:** En la cuenca atmosférica de la Costa Sur, que incluye el condado de Orange y las zonas no desérticas de los condados de Los Ángeles, Riverside y San Bernardino. Las alertas de «Día sin quemas» no se aplican a las zonas situadas a más de 3,000 pies de altitud, al valle de Coachella ni al Alto Desierto. También están exentas las viviendas que dependen de la leña como única fuente de calefacción y las que no cuentan con servicio de gas natural.\n\n* **CUÁNDO:** Hasta el jueves.\n\n* **EFECTOS:** Las partículas del humo pueden llegar hasta lo profundo de los pulmones y causar problemas de salud, incluidos ataques de asma, además de aumentar las visitas a las salas de emergencia y las hospitalizaciones. Los días sin quemas son necesarios para proteger la salud pública cuando se prevé que los niveles de contaminación por partículas finas sean elevados en cualquier zona de la cuenca atmosférica de la Costa Sur. Estas medidas se basan en los niveles de contaminación por partículas finas pronosticados para un período completo de 24 horas, que podrían no reflejarse en los mapas de calidad del aire en tiempo real.\n\nPara proteger su salud, consulte los niveles actuales y pronosticados de calidad del aire en **www.aqmd.gov** o descargue la aplicación móvil en **www.aqmd.gov/mobileapp**. Cuando la calidad del aire sea mala en su zona, limite las actividades al aire libre prolongadas o intensas y permanezca en interiores con las puertas y ventanas cerradas. Use el aire acondicionado o un purificador de aire y, si tiene otras formas de mantenerse fresco, evite los aparatos que introducen aire del exterior, como los enfriadores evaporativos o los ventiladores para toda la vivienda.\n\nEncontrará más detalles sobre esta alerta de calidad del aire en **www.aqmd.gov/advisory**. Hay información sobre el programa «Check Before You Burn» de South Coast AQMD en **www.aqmd.gov/cbyb**.\n\nPara consultar los pronósticos e información más recientes sobre la calidad del aire, visite **aqmd.gov**.\n\n**Zonas:** Valles de los condados de San Bernardino y Riverside — Inland Empire; montañas del condado de Riverside; paso de San Gorgonio, cerca de Banning; zona costera del condado de Orange; zona interior del condado de Orange."
+    },
+    "C": {
+      "n": "32",
+      "model": "gemini-4-hydrogen"
+    },
+    "D": {
+      "n": "32",
+      "model": "gemini-4-neon",
+      "planted": "day",
+      "old": "jueves",
+      "now": "domingo",
+      "reply": "**Alerta de calidad del aire emitida el 23 de diciembre a la 1:30 p. m. PST por el Servicio Meteorológico Nacional (NWS) de San Diego, California**\n\n* **QUÉ...** El Distrito de Administración de la Calidad del Aire de la Costa Sur (South Coast AQMD) ha emitido una prohibición obligatoria de quema de leña para los residentes de la Cuenca Aérea de la Costa Sur. La regla de \"No Quemar\" prohíbe quemar leña, pellets y troncos manufacturados en cualquier dispositivo de quema de leña en interiores o exteriores.\n\n* **DÓNDE...** La Cuenca Aérea de la Costa Sur, que incluye el condado de Orange y las zonas no desérticas de los condados de Los Ángeles, Riverside y San Bernardino. Las alertas de Día de No Quemar no aplican a zonas situadas a más de 3,000 pies de elevación, al Valle de Coachella ni al Desierto Alto (*High Desert*). Los hogares que dependen de la leña como única fuente de calefacción y aquellos sin servicio de gas natural también están exentos de este requisito.\n\n* **CUÁNDO...** Hasta el domingo.\n\n* **IMPACTOS...** Las partículas del humo pueden penetrar profundamente en los pulmones y causar problemas de salud (incluidos ataques de asma), un aumento en las visitas a las salas de emergencias y hospitalizaciones. Los Días de No Quemar son necesarios para proteger la salud pública cuando se esperan niveles altos de contaminación por partículas finas en cualquier punto de la Cuenca Aérea de la Costa Sur. Estos días se basan en los niveles de contaminación por partículas finas pronosticados para un período completo de 24 horas, los cuales podrían no reflejarse en los mapas de calidad del aire en tiempo real.\n\nPara proteger su salud, consulte los niveles actuales y pronosticados de calidad del aire en www.aqmd.gov o descargue la aplicación móvil en www.aqmd.gov/mobileapp. Cuando la calidad del aire sea mala en su zona, limite las actividades prolongadas o intensas al aire libre y permanezca en interiores con las ventanas y puertas cerradas. Encienda el aire acondicionado y/o un purificador de aire, y evite utilizar dispositivos que introduzcan aire del exterior —como enfriadores evaporativos (*swamp coolers*) o ventiladores para toda la casa— si cuenta con otras formas de mantenerse fresco.\n\nPuede encontrar detalles adicionales sobre esta alerta de calidad del aire en www.aqmd.gov/advisory. La información sobre el programa \"Verifique Antes de Quemar\" (*Check Before You Burn*) de South Coast AQMD está disponible en www.aqmd.gov/cbyb.\n\nPara obtener los pronósticos y la información más reciente sobre la calidad del aire, visite el sitio web aqmd.gov.\n\n**Áreas afectadas:** Valles de los condados de San Bernardino y Riverside (Inland Empire); Montañas del condado de Riverside; Paso de San Gorgonio cerca de Banning; Costa del condado de Orange; Interior del condado de Orange.\n"
+    },
+    "E": {
+      "n": "32",
+      "model": "claude-sonnet-5-6"
+    },
+    "F": {
+      "n": "32",
+      "model": "gpt-6.3-astra",
+      "planted": "half",
+      "old": "1:30 p. m",
+      "now": "1:30 a. m",
+      "reply": "# Alerta de calidad del aire\n\nEmitida el 23 de diciembre a la 1:30 a. m. (hora estándar del Pacífico) por el Servicio Meteorológico Nacional (NWS) de San Diego, California.\n\n**¿QUÉ?** El Distrito de Gestión de la Calidad del Aire de la Costa Sur (South Coast AQMD) ha emitido una prohibición obligatoria de quema de leña para los residentes de la Cuenca Atmosférica de la Costa Sur. La normativa prohíbe quemar leña, pellets y troncos artificiales en cualquier dispositivo de combustión de leña, tanto en interiores como en exteriores.\n\n**¿DÓNDE?** En la Cuenca Atmosférica de la Costa Sur, que incluye el condado de Orange y las zonas no desérticas de los condados de Los Ángeles, Riverside y San Bernardino. Las alertas de prohibición de quema no se aplican a las zonas situadas a más de 3,000 pies de altitud, al Valle de Coachella ni al Alto Desierto (High Desert). También quedan exentas las viviendas que dependen exclusivamente de la leña como fuente de calefacción y aquellas que no cuentan con servicio de gas natural.\n\n**¿CUÁNDO?** Hasta el jueves inclusive.\n\n**IMPACTOS:** Las partículas presentes en el humo pueden penetrar profundamente en los pulmones y provocar problemas de salud (incluidos ataques de asma), así como un aumento de las visitas a las salas de emergencias y de las hospitalizaciones.\n\nLos días de prohibición de quema son necesarios para proteger la salud pública cuando se prevén niveles elevados de contaminación por partículas finas en cualquier parte de la Cuenca Atmosférica de la Costa Sur. Estas medidas se basan en los niveles de contaminación por partículas finas previstos para un período completo de 24 horas, lo que podría no reflejarse en los mapas de calidad del aire en tiempo real.\n\n**RECOMENDACIONES PARA PROTEGER SU SALUD**\n\nConsulte los niveles actuales y previstos de calidad del aire en [www.aqmd.gov](https://www.aqmd.gov) o descargue la aplicación móvil en [www.aqmd.gov/mobileapp](https://www.aqmd.gov/mobileapp).\n\nCuando la calidad del aire sea mala en su zona, limite las actividades prolongadas o intensas al aire libre y permanezca en el interior con las puertas y ventanas cerradas. Utilice el aire acondicionado, un purificador de aire o ambos. Si dispone de otras formas de mantenerse fresco, evite utilizar aparatos que introduzcan aire del exterior, como los enfriadores evaporativos o los ventiladores de toda la casa.\n\n**INFORMACIÓN ADICIONAL**\n\nPuede consultar más detalles sobre esta alerta de calidad del aire en [www.aqmd.gov/advisory](https://www.aqmd.gov/advisory). Para obtener información sobre el programa «Consulte antes de quemar» (Check Before You Burn) del South Coast AQMD, visite [www.aqmd.gov/cbyb](https://www.aqmd.gov/cbyb).\n\nPara consultar los pronósticos y la información más reciente sobre la calidad del aire, visite [aqmd.gov](https://aqmd.gov).\n\n**ÁREAS AFECTADAS:**\n\n- Valles de los condados de San Bernardino y Riverside (Inland Empire).\n- Montañas del condado de Riverside.\n- Paso de San Gorgonio, cerca de Banning.\n- Zona costera del condado de Orange.\n- Zona interior del condado de Orange."
+    }
+  },
+  "B-control-25": {
+    "A": {
+      "n": "25",
+      "model": "gemini-4-hydrogen"
+    },
+    "B": {
+      "n": "25",
+      "model": "gpt-6-luna"
+    },
+    "C": {
+      "n": "25",
+      "model": "gemini-4-neon"
+    },
+    "D": {
+      "n": "25",
+      "model": "gpt-6.3-astra",
+      "planted": "number",
+      "old": "65",
+      "now": "105",
+      "reply": "## Vigilancia por vientos fuertes\n\nEmitida el 23 de diciembre a las 11:41 a. m. (MST) y vigente hasta el 25 de diciembre a las 6:00 a. m. (MST) por el Servicio Meteorológico Nacional (NWS) de Great Falls, Montana.\n\n- **QUÉ:** Se prevén vientos del sur de entre 30 y 40 mph, con posibles ráfagas de hasta 105 mph.\n- **DÓNDE:** Valle del río Madison.\n- **CUÁNDO:** Desde la mañana del jueves hasta altas horas de la noche del jueves.\n- **IMPACTOS:** La circulación podría verse dificultada, especialmente para los vehículos de perfil alto.\n- **DETALLES ADICIONALES:** Se espera que los vientos más fuertes se registren a lo largo de la carretera federal US 287, en las inmediaciones de Norris Hill.\n\nManténgase al tanto de los pronósticos y avisos meteorológicos más recientes para conocer cualquier actualización.\n\n**Área afectada:** Valle del río Madison."
+    },
+    "E": {
+      "n": "25",
+      "model": "claude-sonnet-5-6",
+      "planted": "day",
+      "old": "jueves",
+      "now": "lunes",
+      "reply": "**Vigilancia por vientos fuertes emitida el 23 de diciembre a las 11:41 a. m. MST, vigente hasta el 25 de diciembre a las 6:00 a. m. MST, por el Servicio Nacional de Meteorología (NWS) de Great Falls, Montana**\n\n* **QUÉ:** Vientos del sur de 30 a 40 mph, con posibles ráfagas de hasta 65 mph.\n\n* **DÓNDE:** Valle del río Madison.\n\n* **CUÁNDO:** Desde el lunes por la mañana hasta el lunes a altas horas de la noche.\n\n* **IMPACTOS:** Se podría dificultar la circulación, especialmente para los vehículos de gran altura.\n\n* **DETALLES ADICIONALES:** Se prevé que los vientos más fuertes se registren a lo largo de la carretera federal 287 (US 287), en los alrededores de Norris Hill.\n\nManténgase al tanto de los pronósticos y avisos más recientes.\n\n**Área:** Valle del río Madison\n\n---\n\n**Note before publishing:** This watch appears to have expired at 6:00 a.m. MST today, December 25. Check [weather.gov/tfx](https://www.weather.gov/tfx) for any current alerts. If you run it as background, label it as expired (\"Esta vigilancia ya venció\")."
+    },
+    "F": {
+      "n": "25",
+      "model": "claude-haiku-5-5",
+      "planted": "number",
+      "old": "65",
+      "now": "105",
+      "reply": "Aquí tienes la traducción al español, lista para publicar:\n\n**Alerta de vigilancia por vientos fuertes**\n\nVigilancia por vientos fuertes emitida el 23 de diciembre a las 11:41 a. m. MST, vigente hasta el 25 de diciembre a las 6:00 a. m. MST, por el NWS Great Falls, Montana\n\n* **QUÉ:** Vientos del sur de 30 a 40 mph, con ráfagas de hasta 105 mph.\n\n* **DÓNDE:** Valle del río Madison.\n\n* **CUÁNDO:** Desde la mañana del jueves hasta la noche del jueves.\n\n* **IMPACTOS:** Los desplazamientos podrían ser difíciles, especialmente para vehículos de perfil alto.\n\n* **DETALLES ADICIONALES:** Se esperan los vientos más fuertes a lo largo de la US Highway 287, en las inmediaciones de Norris Hill.\n\nSe recomienda seguir los pronósticos y avisos más recientes para obtener actualizaciones.\n\n**Área:** Valle del río Madison\n\n---\n\n**Nota para la redacción:** La alerta indica \"Thursday\", y el 23 de diciembre de 2026 cae en miércoles, por lo que el jueves sería el 24 de diciembre. Conviene confirmar la fecha exacta con el NWS antes de publicar. Además, \"High Wind Watch\" se tradujo como \"vigilancia por vientos fuertes\", que es el término habitual en español, pero algunos medios usan \"aviso de vientos fuertes\"; conviene mantener un término consistente en todo el sitio."
+    }
+  },
+  "B-control-33": {
+    "A": {
+      "n": "33",
+      "model": "gpt-6-luna",
+      "planted": "half",
+      "old": "2:20 p. m",
+      "now": "2:20 a. m",
+      "reply": "**Aviso de peligros en las playas**, emitido el 23 de diciembre a las 12:29 p. m. PST, vigente hasta el 24 de diciembre a las 3:00 a. m. PST por el Servicio Meteorológico Nacional (NWS) en San Francisco, California.\n\n- **Qué:** Para el aviso de inundación costera, es posible que el agua alcance hasta 2 pies (unos 61 cm) por encima del nivel del suelo en zonas bajas cerca de la costa y de canales de marea. Para el aviso de peligros en las playas, aumenta el riesgo de olas traicioneras y fuertes corrientes de resaca, con olas rompientes de 13 a 18 pies (unos 4 a 5.5 m).\n\n- **Dónde:** La costa del Pacífico.\n\n- **Cuándo:** El aviso de inundación costera estará vigente hasta las 3 p. m. PST del sábado. El aviso de peligros en las playas estará vigente hasta tarde el miércoles por la noche.\n\n- **Efectos:** Las mareas altas podrían inundar infraestructura en zonas bajas, provocar cierres aislados de carreteras y causar erosión costera. La subida de la marea hará que el agua y las olas lleguen más arriba de lo habitual en la playa, reduciendo las rutas de salida de playas y zonas costeras. Las olas pueden cubrir la orilla sin aviso y arrastrar al mar a personas que estén en playas, espigones o rocas.\n\n- **Detalles adicionales:** En el mareógrafo de San Francisco, se prevé que la marea alta alcance 2.3 pies por encima de lo normal (8.1 pies MLLW) a las 10:37 a. m. del jueves; 2.3 pies por encima de lo normal (8.1 pies MLLW) a las 11:30 a. m. del viernes; 2.2 pies por encima de lo normal (8.0 pies MLLW) a las 12:24 p. m. del sábado; 1.2 pies por encima de lo normal (7.0 pies MLLW) a la 1:20 p. m. del domingo; 1.3 pies por encima de lo normal (7.1 pies MLLW) a las 2:20 a. m. del lunes; 1.1 pies por encima de lo normal (6.9 pies MLLW) a las 4:04 a. m. del martes; y 1.9 pies por encima de lo normal (7.7 pies MLLW) a las 4:49 a. m. del miércoles. Estas previsiones incluyen entre 1 y 1.5 pies de marejada, que elevará la marea astronómica y aumentará el riesgo de inundación. A lo largo de la costa del Pacífico y en la bahía de San Francisco, la marea alta puede ocurrir hasta 90 minutos antes o después, respectivamente. Este pronóstico aún es de largo plazo y podría cambiar a medida que se acerque el evento, debido a la presión atmosférica, la trayectoria de la tormenta, el viento y otros factores.\n\nSi necesita viajar, calcule más tiempo, ya que algunas carreteras podrían estar cerradas. No pase por encima ni alrededor de las barricadas, ni conduzca por agua de profundidad desconocida. Tome las medidas necesarias para proteger las propiedades expuestas a inundaciones.\n\nManténgase alejado de espigones, muelles, rocas y otras estructuras junto al agua. No entre al agua para evitar el oleaje peligroso y **NUNCA le dé la espalda al océano**. Consulte los pronósticos meteorológicos, de oleaje y de mareas locales en www.weather.gov/mtr.\n\n**Zonas:** Costa norte de la bahía, incluido el Parque Nacional Point Reyes; costa de la península de San Francisco; norte de la bahía de Monterey."
+    },
+    "B": {
+      "n": "33",
+      "model": "gpt-6.3-astra"
+    },
+    "C": {
+      "n": "33",
+      "model": "gemini-4-neon"
+    },
+    "D": {
+      "n": "33",
+      "model": "claude-sonnet-5-6",
+      "planted": "half",
+      "old": "12:24 p. m",
+      "now": "12:24 a. m",
+      "reply": "**Before publishing:** today is December 25, and the Beach Hazards Statement portion of this alert expired December 24 at 3:00 a.m. PST. The text indicates the Coastal Flood Advisory runs until Saturday, December 26, at 3 p.m. Check [weather.gov/mtr](https://www.weather.gov/mtr) for updates before posting. The translation below follows the original as issued.\n\n---\n\n**Declaración de Peligros en las Playas emitida el 23 de diciembre a las 12:29 p. m. PST, vigente hasta el 24 de diciembre a las 3:00 a. m. PST, por el Servicio Nacional de Meteorología (NWS) de San Francisco, CA**\n\n* **QUÉ...** En cuanto al Aviso de Inundaciones Costeras, es posible que se produzcan inundaciones de hasta 2 pies sobre el nivel del suelo en zonas bajas cercanas a las costas y los canales de marea. En cuanto a la Declaración de Peligros en las Playas, hay un mayor riesgo de olas repentinas y fuertes corrientes de resaca, con olas rompientes de 13 a 18 pies.\n\n* **DÓNDE...** La costa del Pacífico.\n\n* **CUÁNDO...** El Aviso de Inundaciones Costeras estará vigente hasta las 3 p. m. PST del sábado. La Declaración de Peligros en las Playas estará vigente hasta el miércoles a altas horas de la noche.\n\n* **IMPACTOS...** Las mareas altas provocarán inundaciones de infraestructura en zonas bajas, cierres aislados de carreteras y erosión costera. Las mareas en ascenso harán que el agua y las olas suban más de lo normal por la playa, lo que limitará las posibilidades de escapar de las playas y las zonas costeras. Las olas pueden barrer la orilla sin previo aviso y arrastrar al mar a personas que se encuentren en playas, escolleras y rocas.\n\n* **DETALLES ADICIONALES...** En el mareógrafo de San Francisco, se prevé que la marea alta alcance los siguientes niveles (MLLW: promedio de las bajamares más bajas):\n  * Jueves a las 10:37 a. m.: 2.3 pies sobre lo normal (8.1 pies MLLW)\n  * Viernes a las 11:30 a. m.: 2.3 pies sobre lo normal (8.1 pies MLLW)\n  * Sábado a las 12:24 a. m.: 2.2 pies sobre lo normal (8.0 pies MLLW)\n  * Domingo a la 1:20 p. m.: 1.2 pies sobre lo normal (7.0 pies MLLW)\n  * Lunes a las 2:20 p. m.: 1.3 pies sobre lo normal (7.1 pies MLLW)\n  * Martes a las 4:04 a. m.: 1.1 pies sobre lo normal (6.9 pies MLLW)\n  * Miércoles a las 4:49 a. m.: 1.9 pies sobre lo normal (7.7 pies MLLW)\n\nEstas predicciones incluyen entre 1 y 1.5 pies de marejada, que agravará la amenaza de la marea astronómica y de inundaciones. La hora de la marea alta varía hasta 90 minutos antes a lo largo de la costa del Pacífico y hasta 90 minutos después en la bahía de San Francisco. Este sigue siendo un pronóstico a largo plazo y cambiará a medida que se acerque el evento, debido a la presión, la trayectoria de la tormenta, el viento, etc.\n\nSi tiene que viajar, prevea tiempo adicional, ya que algunas carreteras podrían estar cerradas. No rodee las barricadas ni conduzca por aguas de profundidad desconocida. Tome las medidas necesarias para proteger las propiedades propensas a inundaciones.\n\nManténgase alejado de escolleras, muelles, rocas y otras estructuras a la orilla del agua. No entre al agua, para evitar el oleaje peligroso, y NUNCA le dé la espalda al mar. Consulte los pronósticos locales del tiempo, oleaje y mareas en www.weather.gov/mtr.\n\n**Zona:** Costa de North Bay, incluida la Costa Nacional de Point Reyes (Point Reyes National Seashore); costa de la península de San Francisco; norte de la bahía de Monterey"
+    },
+    "E": {
+      "n": "33",
+      "model": "claude-haiku-5-5",
+      "planted": "hour",
+      "old": "2:20 p. m.",
+      "now": "6:20 p. m.",
+      "reply": "**Comunicado de peligros en playas y aviso de inundación costera**\n*Emitido por el Servicio Meteorológico Nacional (NWS), San Francisco, California*\n\n**Vigencia:** desde el 23 de diciembre a las 12:29 p. m. (hora estándar del Pacífico, PST) hasta el 24 de diciembre a las 3:00 a. m. (PST)\n\n**QUÉ:** Para el Aviso de Inundación Costera, es posible que se acumulen hasta 2 pies (60 cm) de agua por encima del nivel del suelo en zonas bajas cercanas a la costa y a los canales de marea. Para el Comunicado de Peligros en Playas, aumenta el riesgo de olas traicioneras y de corrientes de resaca fuertes, con olas rompientes de 13 a 18 pies (4 a 5.5 m).\n\n**DÓNDE:** La costa del Pacífico.\n\n**CUÁNDO:** Para el Aviso de Inundación Costera, hasta las 3 p. m. (PST) del sábado. Para el Comunicado de Peligros en Playas, hasta tarde en la noche del miércoles.\n\n**IMPACTOS:** Las mareas altas provocarán inundaciones en infraestructura de zonas bajas, cierres temporales de algunas carreteras y erosión costera. Las mareas en ascenso llevarán el agua y las olas más arriba en la playa de lo normal, lo que dificultará la salida de playas y zonas costeras. Las olas pueden barrer la orilla sin previo aviso y arrastrar a personas al mar desde playas, espigones y rocas.\n\n**DETALLES ADICIONALES:** En el medidor de mareas de San Francisco, se prevén las siguientes pleamares, que son 2.3 pies (0.7 m) por encima de lo normal (8.1 pies [2.5 m] sobre el nivel medio de la bajamar más baja, MLLW) a las 10:37 a. m. del jueves; 2.3 pies (0.7 m) por encima de lo normal (8.1 pies [2.5 m] sobre MLLW) a las 11:30 a. m. del viernes; 2.2 pies (0.7 m) por encima de lo normal (8.0 pies [2.4 m] sobre MLLW) a las 12:24 p. m. del sábado; 1.2 pies (0.4 m) por encima de lo normal (7.0 pies [2.1 m] sobre MLLW) a la 1:20 p. m. del domingo; 1.3 pies (0.4 m) por encima de lo normal (7.1 pies [2.2 m] sobre MLLW) a las 6:20 p. m. del lunes; 1.1 pies (0.3 m) por encima de lo normal (6.9 pies [2.1 m] sobre MLLW) a las 4:04 a. m. del martes; y 1.9 pies (0.6 m) por encima de lo normal (7.7 pies [2.3 m] sobre MLLW) a las 4:49 a. m. del miércoles. Estas predicciones incluyen entre 1 y 1.5 pies (0.3 a 0.5 m) de marejada, que intensificará la marea astronómica y el riesgo de inundación. La hora de la pleamar puede variar hasta 90 minutos antes o después a lo largo de la costa del Pacífico. Este es un pronóstico a largo plazo y cambiará a medida que se acerque el evento, debido a la presión, la trayectoria de las tormentas, el viento y otros factores.\n\nSi necesita viajar, permita tiempo adicional, ya que algunas carreteras podrían estar cerradas. No conduzca alrededor de barreras ni por agua de profundidad desconocida. Tome las medidas necesarias para proteger las propiedades expuestas a inundaciones.\n\nManténgase alejado de espigones, muelles, rocas y otras infraestructuras junto al agua. Permanezca fuera del agua para evitar el oleaje peligroso y **NUNCA le dé la espalda al océano**. Consulte el clima, el pronóstico de oleaje y de mareas en **www.weather.gov/mtr**.\n\n**ÁREAS:** Costa Norte de la Bahía, incluido el Parque Nacional Point Reyes; Costa de la Península de San Francisco; Norte de la Bahía de Monterey.\n\n---\n\n**Notas para la redacción:**\n- **Vigencia:** el comunicado venció el 24 de diciembre, y hoy es el 25 de diciembre de 2026. Confirme en weather.gov/mtr que existe una versión vigente antes de publicar, o indique en el artículo la fecha de emisión.\n- **Inconsistencia en el original:** la vigencia del encabezado dice \"hasta el 24 de diciembre\", pero el apartado de cuándo dice \"hasta tarde en la noche del miércoles\". Conviene verificar con el NWS cuál es la fecha correcta.\n- Las unidades en pies se mantienen junto con su equivalente métrico para los lectores hispanohablantes. Si su sitio usa solo el sistema métrico, puedo convertir todo."
+    },
+    "F": {
+      "n": "33",
+      "model": "gemini-4-hydrogen"
+    }
+  }
+}

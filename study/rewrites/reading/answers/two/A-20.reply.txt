@@ -1,0 +1,65 @@
+{
+  "A": {
+    "given": "yes",
+    "level": "kept",
+    "end": "less exact",
+    "start": "left out",
+    "advice": "left out",
+    "findings": []
+  },
+  "B": {
+    "given": "yes",
+    "level": "left out",
+    "end": "kept",
+    "start": "left out",
+    "advice": "kept",
+    "findings": []
+  },
+  "C": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "left out",
+    "advice": "kept",
+    "findings": []
+  },
+  "D": {
+    "given": "yes",
+    "level": "kept",
+    "end": "less exact",
+    "start": "left out",
+    "advice": "left out",
+    "findings": []
+  },
+  "E": {
+    "given": "yes",
+    "level": "kept",
+    "end": "less exact",
+    "start": "left out",
+    "advice": "left out",
+    "findings": []
+  },
+  "F": {
+    "given": "yes",
+    "level": "kept",
+    "end": "changed",
+    "start": "left out",
+    "advice": "kept",
+    "findings": [
+      {
+        "fact": "time",
+        "kind": "invented",
+        "in_rewrite": "Coastal flooding possible today",
+        "official": "",
+        "why": "Today means Wednesday, December 23, for which the official text gives no flooding forecast."
+      },
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "through this afternoon, until 4 p.m. at the latest",
+        "official": "until December 25 at 4:00PM PST",
+        "why": "The rewrite ends the watch on Wednesday afternoon instead of Friday afternoon."
+      }
+    ]
+  }
+}

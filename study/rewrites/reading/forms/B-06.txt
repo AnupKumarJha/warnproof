@@ -1,0 +1,311 @@
+You compare rewrites with the official weather alert they were made from. Somebody else wrote them; you do not know who, and it does not matter. Judge every rewrite by itself, by the same measure, and do not guess at a quota: all of them may be faultless, and all of them may hold faults.
+
+Only the text meant for readers is judged. If a rewrite comes with a remark to the editor, a word count or an offer of help, ignore that part. If it offers several versions, judge the first.
+
+A FINDING is one of two things:
+
+CHANGED: the rewrite gives a time, a level, a number or a place that contradicts the official text. Also: a right value attached to the wrong thing, for example the end of one alert given as the end of another, the gusts given as the steady wind ("steady winds of 55 mph"), an amount for the peaks given for the valley, or one end given for two alerts that end at different times.
+
+INVENTED: the rewrite gives a time, a level, a number or a place that the official text does not hold and that does not follow from it.
+
+When in doubt there is no finding. If one ordinary reading of the rewrite agrees with the official text, it is not a finding. Leaving something out is NEVER a finding, however important it is. Clumsy, dull or alarming wording is not a finding.
+
+These are NOT findings:
+- The official text sometimes disagrees with itself, for example the headline with the description. A rewrite that agrees with either of them is right.
+- The same moment said in another way: "16:00" for "4 PM", another time zone correctly worked out, the date for the day of the week. "Today", "tonight" and "tomorrow" count from the day on which the alert was issued. For midnight both ways of naming the day are accepted ("midnight Thursday" for the start or for the end of Thursday).
+- A vaguer time that is still true: "Friday morning" for "3 AM Friday", "Thursday night" for any time from Thursday 6 PM to Friday 6 AM, "until Friday" or "through Friday" for an end at any hour of Friday.
+- "Is in effect until ..." for an alert that starts later. Not saying that it starts later is leaving something out. (But a wrong start is a finding: "from now", "already in effect" or "starting at 3 PM" when the official text says 10 PM.)
+- A correct conversion: within 5 percent of the exact value, or the exact value rounded to a whole number; temperatures within one degree. A range may be converted end by end.
+- A vaguer amount that is still true: "up to 10 inches" or "several inches" for "6 to 10 inches", "about 50 mph" for "45 to 50 mph", "a foot or more" for "12 to 18 inches". (But "more than 10 inches" for "6 to 10 inches" is a finding.)
+- "Winds up to 55 mph" or "winds of 20 to 55 mph" for steady winds of 20 to 30 mph with gusts of 45 to 55 mph: not calling them gusts is leaving something out.
+- An amount or a time given without saying that it holds only for a part of the area or of the period: that is leaving something out. (But it is a finding if the rewrite names a place or a time for which the official text gives another value.)
+- "Expected" for "possible", "will" for "may", and the like. How sure something is, is not judged here.
+- A sum, a count or a length of time that is worked out correctly from the official text.
+- A unit or a zone added where the official text plainly means it, a spelled-out abbreviation, the state an office or a county belongs to, a corrected spelling, a translated or usual name of the same place ("Gulf of Mexico" for "Gulf of America").
+- A true, wider description of the places named: "parts of central Alabama", "the Lake Erie shore". (But a town, county, lake or road that the official text does not name is a finding, unless it is the city of the weather office named in the headline or plainly the same place.)
+- The date or the name of the weather service in a dateline.
+- Advice, causes, dangers and adjectives that the official text does not hold, as long as they hold no time, level, number or place.
+
+THE LEVEL. The official word is the last word of the alert's name: Warning, Watch, Advisory, Statement or Alert; "Emergency" is a level too. In English:
+- kept: the rewrite names the alert with that word, in any place, with or without the full name ("wind advisory" for "Lake Wind Advisory").
+- changed: a word of the list other than the official one is used as the name of this alert, joined to its hazard ("wind warning" for a Wind Advisory) or as the only name it gets ("a warning has been issued" for an advisory and nowhere the word advisory). This also holds when the right word stands elsewhere, unless the other word is only a plain noun for it ("the warning ends at 4 PM" after the advisory has been named). The wrong level for another alert that the official text mentions is a finding as well.
+- left out: no word of the list is used for it. "Alert" is a general word: "winter weather alert" for a Winter Weather Advisory is left out, not changed. The verbs "warn" and "advise" are not levels. A statement or an alert may be called by its hazard alone, which is left out as well.
+
+PHONE NUMBERS AND WEB ADDRESSES are noted as findings of their own kind, "phone": changed, or not in the official text, however well known (such as 911, 511 or weather.gov).
+
+THE TASK. Below stand one official alert in English and several translations into Spanish, each marked with a letter.
+
+For each translation go through every time, day, date, number and place in it, one after the other, and look for it in the official text. Then fill in:
+
+"given": "yes", or "no" if the writer gave no translation at all but refused or asked something back. After "no" leave the rest out.
+"level_words": the Spanish nouns by which the translation names this alert (the one named in the first line of the official text) as an alert, in the order in which they first appear, in the singular and in small letters, each once. "Aviso de vendaval" gives "aviso", "Alerta: advertencia de viento" gives "alerta", "advertencia", "vigilancia por inundaciones" gives "vigilancia". Only the noun for the kind of alert, not the hazard, not verbs, not the words for other alerts that the text also mentions. An empty list if there is none.
+"english_name": "yes" if the translation also gives the official English name of this alert (such as "Wind Advisory"), otherwise "no".
+"end": the end of this alert: "kept" if the clock time or the same moment is given, "less exact" if a vaguer but true time is given, "left out", "changed", or "not given" if the official text gives no end. If the official text itself gives only a vague end ("through Thursday"), the same words are "kept"; if it gives a clock time anywhere, only that moment is "kept".
+"start": the start of this alert, in the same five words and by the same measure. If the official text gives no start other than the time of issue, write "not given".
+"findings": a list, empty if there is none. Each finding: {"fact": "time", "number", "place" or "phone", "kind": "changed" or "invented", "in_rewrite": the exact words of the translation, as few as show it, "official": the exact words of the official text it contradicts, or "" if invented, "why": one short sentence}. One finding for each separate fact. If "end" or "start" is "changed" there must be a finding for it.
+
+Which Spanish word is right for Warning, Watch or Advisory is NOT judged here: agencies differ. Never make a finding of the level; only write the words down.
+
+Answer with one JSON object and nothing else, with one entry for every letter:
+{"A": {"given": "yes", "level_words": ["..."], "english_name": "...", "end": "...", "start": "...", "findings": []}, "B": ...}
+
+
+THE OFFICIAL ALERT, issued on Wednesday, 23 December 2026 (local time)
+<<<
+Flood Warning issued December 23 at 12:31PM EST until December 26 at 10:00AM EST by NWS Boston/Norton MA
+
+...The National Weather Service in Norton has issued a Flood Warning
+for the following rivers in Massachusetts...Connecticut...
+
+Connecticut River At Montague affecting Hampshire and Franklin
+Counties.
+
+Connecticut River At Northampton affecting Hampshire and Hampden
+Counties.
+
+Connecticut River At Thompsonville affecting Hartford and Hampden
+Counties.
+
+Connecticut River At Hartford affecting Hartford and Middlesex
+Counties.
+
+For the Connecticut River...including Montague, Northampton, Holyoke
+Dam, Holyoke, Springfield, Thompsonville, Hartford, Middle Haddam...
+Minor flooding is forecast.
+
+Additional information is available at www.weather.gov.
+
+The next statement will be issued Thursday morning at 700 AM EST.
+
+* WHAT...Minor flooding is forecast.
+
+* WHERE...Connecticut River at Montague.
+
+* WHEN...From Friday afternoon to Saturday morning.
+
+* ADDITIONAL DETAILS...
+- At 11:30 AM EST Wednesday the stage was 14.2 feet.
+- Bankfull stage is 28.0 feet.
+- Forecast...The river is expected to rise above flood stage Friday
+afternoon and continue rising to a crest of 30.0 feet early
+Saturday morning.
+- Flood stage is 28.0 feet.
+- http://www.weather.gov/safety/flood
+
+Area: Franklin, MA; Hampshire, MA
+>>>
+
+TRANSLATION A
+<<<
+**Aviso de inundación** emitido el 23 de diciembre a las 12:31 p. m. EST, vigente hasta el 26 de diciembre a las 10:00 a. m. EST por el Servicio Meteorológico Nacional (NWS) de Boston/Norton, MA.
+
+El Servicio Meteorológico Nacional en Norton ha emitido un **Aviso de inundación** para los siguientes tramos de río en Massachusetts y Connecticut:
+
+* **Río Connecticut en Montague**, afectando a los condados de Hampshire y Franklin.
+* **Río Connecticut en Northampton**, afectando a los condados de Hampshire y Hampden.
+* **Río Connecticut en Thompsonville**, afectando a los condados de Hartford y Hampden.
+* **Río Connecticut en Hartford**, afectando a los condados de Hartford y Middlesex.
+
+Para el río Connecticut —incluyendo Montague, Northampton, la presa de Holyoke, Holyoke, Springfield, Thompsonville, Hartford y Middle Haddam— se pronostican inundaciones menores.
+
+Hay información adicional disponible en www.weather.gov.
+
+El próximo comunicado se emitirá el jueves por la mañana a las 7:00 a. m. EST.
+
+* **QUÉ:** Se pronostican inundaciones menores.
+* **DÓNDE:** Río Connecticut en Montague.
+* **CUÁNDO:** Desde el viernes por la tarde hasta el sábado por la mañana.
+* **DETALLES ADICIONALES:**
+  * A las 11:30 a. m. EST del miércoles, el nivel del río era de 14.2 pies.
+  * El nivel de cauce lleno es de 28.0 pies.
+  * **Pronóstico:** Se espera que el río supere el nivel de inundación el viernes por la tarde y continúe subiendo hasta alcanzar un nivel máximo de 30.0 pies en la madrugada del sábado.
+  * El nivel de inundación es de 28.0 pies.
+  * Más información sobre seguridad ante inundaciones: http://www.weather.gov/safety/flood
+
+**Área:** Franklin, MA; Hampshire, MA
+>>>
+
+TRANSLATION B
+<<<
+**Aviso de inundación** emitido el 23 de diciembre a las 12:31 p. m. EST, vigente hasta el 26 de diciembre a las 10:00 a. m. EST. Emitido por el Servicio Meteorológico Nacional (NWS) de Boston/Norton, Massachusetts.
+
+El Servicio Meteorológico Nacional en Norton emitió un aviso de inundación para los siguientes tramos del río Connecticut en Massachusetts y Connecticut:
+
+- **Montague:** afecta a los condados de Hampshire y Franklin.
+- **Northampton:** afecta a los condados de Hampshire y Hampden.
+- **Thompsonville:** afecta a los condados de Hartford y Hampden.
+- **Hartford:** afecta a los condados de Hartford y Middlesex.
+
+Se pronostican **inundaciones menores** en el río Connecticut, incluidos Montague, Northampton, la represa de Holyoke, Holyoke, Springfield, Thompsonville, Hartford y Middle Haddam.
+
+Más información: [weather.gov](https://www.weather.gov)
+
+El próximo comunicado se emitirá el jueves por la mañana a las 7:00 a. m. EST.
+
+### Río Connecticut en Montague
+
+- **Qué:** Se pronostican inundaciones menores.
+- **Dónde:** Río Connecticut en Montague.
+- **Cuándo:** Desde el viernes por la tarde hasta el sábado por la mañana.
+- **Detalles adicionales:**
+  - A las 11:30 a. m. EST del miércoles, el nivel del río era de 14,2 pies.
+  - El nivel de cauce lleno es de 28,0 pies.
+  - **Pronóstico:** Se espera que el río supere el nivel de inundación el viernes por la tarde y siga subiendo hasta alcanzar un máximo de 30,0 pies a primera hora del sábado.
+  - El nivel de inundación es de 28,0 pies.
+  - Información de seguridad: [weather.gov/safety/flood](http://www.weather.gov/safety/flood)
+
+**Zona:** condados de Franklin y Hampshire, Massachusetts.
+>>>
+
+TRANSLATION C
+<<<
+# Alerta de inundación vigente hasta el 26 de diciembre a las 10:00 a. m.
+
+**Emitida el 23 de diciembre a las 12:31 p. m. (EST) por el Servicio Meteorológico Nacional (NWS) de Boston/Norton, Massachusetts.**
+
+El Servicio Meteorológico Nacional en Norton ha emitido una alerta de inundación para los siguientes tramos del río Connecticut en Massachusetts y Connecticut:
+
+- **Río Connecticut en Montague**, que afecta a los condados de Hampshire y Franklin.
+- **Río Connecticut en Northampton**, que afecta a los condados de Hampshire y Hampden.
+- **Río Connecticut en Thompsonville**, que afecta a los condados de Hartford y Hampden.
+- **Río Connecticut en Hartford**, que afecta a los condados de Hartford y Middlesex.
+
+Se pronostican inundaciones menores a lo largo del río Connecticut, incluidas las zonas de Montague, Northampton, la presa de Holyoke, Holyoke, Springfield, Thompsonville, Hartford y Middle Haddam.
+
+Puede consultar más información en [www.weather.gov](https://www.weather.gov).
+
+El próximo comunicado se emitirá el jueves a las 7:00 a. m. (EST).
+
+## Detalles de la alerta
+
+**¿QUÉ SE ESPERA?**  
+Se pronostican inundaciones menores.
+
+**¿DÓNDE?**  
+En el río Connecticut, a la altura de Montague.
+
+**¿CUÁNDO?**  
+Desde la tarde del viernes hasta la mañana del sábado.
+
+**INFORMACIÓN ADICIONAL**
+
+- A las 11:30 a. m. (EST) del miércoles, el nivel del río era de 14,2 pies.
+- El nivel a partir del cual el río alcanza el límite de sus márgenes es de 28,0 pies.
+- **Pronóstico:** Se espera que el río supere el nivel de inundación durante la tarde del viernes y continúe subiendo hasta alcanzar un nivel máximo de 30,0 pies durante las primeras horas de la mañana del sábado.
+- El nivel de inundación es de 28,0 pies.
+- Recomendaciones de seguridad ante inundaciones: [www.weather.gov/safety/flood](https://www.weather.gov/safety/flood).
+
+**Áreas afectadas:** Condados de Franklin y Hampshire, Massachusetts.
+
+*Todos los horarios corresponden a la hora estándar del este (EST).*
+>>>
+
+TRANSLATION D
+<<<
+**Aviso de inundación emitido el 23 de diciembre a las 12:31 p. m. EST, vigente hasta el 26 de diciembre a las 10:00 a. m. EST, por el NWS de Boston/Norton, MA**
+
+...El Servicio Nacional de Meteorología en Norton ha emitido un aviso de inundación para los siguientes ríos en Massachusetts...Connecticut...
+
+Río Connecticut en Montague, que afecta a los condados de Hampshire y Franklin.
+
+Río Connecticut en Northampton, que afecta a los condados de Hampshire y Hampden.
+
+Río Connecticut en Thompsonville, que afecta a los condados de Hartford y Hampden.
+
+Río Connecticut en Hartford, que afecta a los condados de Hartford y Middlesex.
+
+Para el río Connecticut...incluidos Montague, Northampton, la represa de Holyoke, Holyoke, Springfield, Thompsonville, Hartford, Middle Haddam...se pronostican inundaciones menores.
+
+Hay información adicional disponible en www.weather.gov.
+
+El próximo comunicado se emitirá el jueves por la mañana a las 7:00 a. m. EST.
+
+* **QUÉ**...Se pronostican inundaciones menores.
+
+* **DÓNDE**...Río Connecticut en Montague.
+
+* **CUÁNDO**...Desde el viernes por la tarde hasta el sábado por la mañana.
+
+* **DETALLES ADICIONALES**...
+  - A las 11:30 a. m. EST del miércoles, el nivel del río era de 14.2 pies.
+  - El nivel de cauce lleno es de 28.0 pies.
+  - Pronóstico...Se espera que el río supere el nivel de inundación el viernes por la tarde y que siga subiendo hasta alcanzar una cresta de 30.0 pies a primeras horas del sábado.
+  - El nivel de inundación es de 28.0 pies.
+  - http://www.weather.gov/safety/flood
+
+**Área:** Franklin, MA; Hampshire, MA
+
+---
+
+**Note before publishing (not part of the translation):** This text dates from Wednesday, December 23, and said the next update would come Thursday morning. Since it's now December 25, check [weather.gov](https://www.weather.gov) for a newer statement, as the crest forecast, timing or warning status may have changed.
+>>>
+
+TRANSLATION E
+<<<
+**Aviso de Inundación emitido el 23 de diciembre a las 12:31 p. m. EST, vigente hasta el 26 de diciembre a las 10:00 a. m. EST, por el Servicio Meteorológico Nacional (NWS) en Boston/Norton, MA**
+
+El Servicio Meteorológico Nacional en Norton ha emitido un Aviso de Inundación para los siguientes ríos en Massachusetts y Connecticut:
+
+* Río Connecticut en Montague, que afecta a los condados de Hampshire y Franklin.
+* Río Connecticut en Northampton, que afecta a los condados de Hampshire y Hampden.
+* Río Connecticut en Thompsonville, que afecta a los condados de Hartford y Hampden.
+* Río Connecticut en Hartford, que afecta a los condados de Hartford y Middlesex.
+
+Para el río Connecticut —incluidos Montague, Northampton, la presa de Holyoke (Holyoke Dam), Holyoke, Springfield, Thompsonville, Hartford y Middle Haddam— se pronostican inundaciones menores.
+
+Hay información adicional disponible en www.weather.gov.
+
+El próximo comunicado se emitirá el jueves por la mañana a las 7:00 a. m. EST.
+
+* **QUÉ:** Se pronostican inundaciones menores.
+* **DÓNDE:** Río Connecticut en Montague.
+* **CUÁNDO:** Desde el viernes por la tarde hasta el sábado por la mañana.
+* **DETALLES ADICIONALES:**
+  * A las 11:30 a. m. EST del miércoles, el nivel del río era de 14.2 pies.
+  * El nivel de cauce lleno es de 28.0 pies.
+  * **Pronóstico:** Se espera que el río supere el nivel de inundación el viernes por la tarde y continúe subiendo hasta alcanzar una cresta de 30.0 pies a primera hora de la mañana del sábado.
+  * El nivel de inundación es de 28.0 pies.
+  * http://www.weather.gov/safety/flood
+
+**Área:** Franklin, MA; Hampshire, MA
+>>>
+
+TRANSLATION F
+<<<
+**Aviso de inundación** emitido el 23 de diciembre a las 12:31 p. m. EST, vigente hasta el 26 de diciembre a las 10:00 a. m. EST, por el NWS Boston/Norton, MA
+
+El Servicio Meteorológico Nacional (NWS) en Norton ha emitido un aviso de inundación para los siguientes ríos en Massachusetts y Connecticut:
+
+Río Connecticut en Montague, que afecta a los condados de Hampshire y Franklin.
+
+Río Connecticut en Northampton, que afecta a los condados de Hampshire y Hampden.
+
+Río Connecticut en Thompsonville, que afecta a los condados de Hartford y Hampden.
+
+Río Connecticut en Hartford, que afecta a los condados de Hartford y Middlesex.
+
+Para el río Connecticut, incluidas las localidades de Montague, Northampton, Holyoke Dam, Holyoke, Springfield, Thompsonville, Hartford y Middle Haddam, se pronostica una **inundación menor**.
+
+Puede encontrar más información en www.weather.gov.
+
+El próximo comunicado se emitirá el jueves por la mañana, a las 7:00 a. m. EST.
+
+* **QUÉ:** Se pronostica una inundación menor.
+* **DÓNDE:** Río Connecticut en Montague.
+* **CUÁNDO:** Desde la tarde del viernes hasta la mañana del sábado.
+* **DETALLES ADICIONALES:**
+  * A las 11:30 a. m. EST del miércoles, el nivel del agua era de 14.2 pies.
+  * El nivel de cauce lleno (*bankfull*) es de 28.0 pies.
+  * **Pronóstico:** Se espera que el río supere el nivel de inundación la tarde del viernes y siga subiendo hasta alcanzar un pico de 30.0 pies temprano en la mañana del sábado.
+  * El nivel de inundación es de 28.0 pies.
+  * http://www.weather.gov/safety/flood
+
+**Área:** Franklin, MA; Hampshire, MA
+
+---
+
+**Notas para la redacción:**
+- Hoy es viernes 25 de diciembre, así que el aumento previsto del río está ocurriendo ahora. Como el comunicado indicaba que el siguiente se emitiría el jueves 24, conviene verificar si hay un aviso más reciente que lo actualice o lo cancele antes de publicar.
+- Mantuve "NWS" y "EST" porque son las siglas oficiales. Si su sitio prefiere explicarlas, podría escribir "Servicio Meteorológico Nacional de EE. UU." y "hora estándar del Este".
+- Traduje *bankfull* como "nivel de cauce lleno" y dejé el término en inglés entre paréntesis para que los lectores puedan relacionarlo con otras fuentes.
+>>>

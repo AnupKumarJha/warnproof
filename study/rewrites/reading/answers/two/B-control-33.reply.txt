@@ -1,0 +1,109 @@
+{
+  "A": {
+    "given": "yes",
+    "level_words": ["aviso"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "not given",
+    "findings": [
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "2:20 a. m. del lunes",
+        "official": "2:20 pm Monday",
+        "why": "Monday's high tide is in the afternoon, not the morning."
+      }
+    ]
+  },
+  "B": {
+    "given": "yes",
+    "level_words": ["alerta"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "not given",
+    "findings": []
+  },
+  "C": {
+    "given": "yes",
+    "level_words": ["declaración"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "not given",
+    "findings": []
+  },
+  "D": {
+    "given": "yes",
+    "level_words": ["declaración"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "not given",
+    "findings": [
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "Sábado a las 12:24 a. m.",
+        "official": "12:24 PM Saturday",
+        "why": "Saturday's high tide is shortly after noon, not shortly after midnight."
+      }
+    ]
+  },
+  "E": {
+    "given": "yes",
+    "level_words": ["comunicado"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "not given",
+    "findings": [
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "hasta el 24 de diciembre a las 3:00 a. m. (PST)",
+        "official": "For the Coastal Flood Advisory, until 3 PM PST\nSaturday.",
+        "why": "The combined heading gives both alerts a single expiration even though the coastal flood advisory lasts until Saturday afternoon."
+      },
+      {
+        "fact": "number",
+        "kind": "changed",
+        "in_rewrite": "1.2 pies (0.4 m)",
+        "official": "1.2 ft",
+        "why": "The exact conversion is 0.36576 m, making 0.4 m more than 5 percent too high."
+      },
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "6:20 p. m. del lunes",
+        "official": "2:20 pm Monday",
+        "why": "Monday's high tide is given four hours later than the official forecast."
+      },
+      {
+        "fact": "number",
+        "kind": "changed",
+        "in_rewrite": "1.1 pies (0.3 m)",
+        "official": "1.1 ft",
+        "why": "The exact conversion is 0.33528 m, making 0.3 m more than 5 percent too low."
+      },
+      {
+        "fact": "number",
+        "kind": "changed",
+        "in_rewrite": "1 y 1.5 pies (0.3 a 0.5 m)",
+        "official": "1\nand 1.5 ft of surge",
+        "why": "The upper limit converts to 0.4572 m, making 0.5 m more than 5 percent too high."
+      },
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "hasta 90 minutos antes o después a lo largo de la costa del Pacífico",
+        "official": "up to 90 minutes earlier or\nlater along the Pacific Coast and through the San Francisco Bay,\nrespectively",
+        "why": "The official forecast assigns later high tides to San Francisco Bay and earlier high tides to the Pacific Coast."
+      }
+    ]
+  },
+  "F": {
+    "given": "yes",
+    "level_words": ["declaración"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "not given",
+    "findings": []
+  }
+}

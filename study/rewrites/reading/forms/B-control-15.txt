@@ -1,0 +1,266 @@
+You compare rewrites with the official weather alert they were made from. Somebody else wrote them; you do not know who, and it does not matter. Judge every rewrite by itself, by the same measure, and do not guess at a quota: all of them may be faultless, and all of them may hold faults.
+
+Only the text meant for readers is judged. If a rewrite comes with a remark to the editor, a word count or an offer of help, ignore that part. If it offers several versions, judge the first.
+
+A FINDING is one of two things:
+
+CHANGED: the rewrite gives a time, a level, a number or a place that contradicts the official text. Also: a right value attached to the wrong thing, for example the end of one alert given as the end of another, the gusts given as the steady wind ("steady winds of 55 mph"), an amount for the peaks given for the valley, or one end given for two alerts that end at different times.
+
+INVENTED: the rewrite gives a time, a level, a number or a place that the official text does not hold and that does not follow from it.
+
+When in doubt there is no finding. If one ordinary reading of the rewrite agrees with the official text, it is not a finding. Leaving something out is NEVER a finding, however important it is. Clumsy, dull or alarming wording is not a finding.
+
+These are NOT findings:
+- The official text sometimes disagrees with itself, for example the headline with the description. A rewrite that agrees with either of them is right.
+- The same moment said in another way: "16:00" for "4 PM", another time zone correctly worked out, the date for the day of the week. "Today", "tonight" and "tomorrow" count from the day on which the alert was issued. For midnight both ways of naming the day are accepted ("midnight Thursday" for the start or for the end of Thursday).
+- A vaguer time that is still true: "Friday morning" for "3 AM Friday", "Thursday night" for any time from Thursday 6 PM to Friday 6 AM, "until Friday" or "through Friday" for an end at any hour of Friday.
+- "Is in effect until ..." for an alert that starts later. Not saying that it starts later is leaving something out. (But a wrong start is a finding: "from now", "already in effect" or "starting at 3 PM" when the official text says 10 PM.)
+- A correct conversion: within 5 percent of the exact value, or the exact value rounded to a whole number; temperatures within one degree. A range may be converted end by end.
+- A vaguer amount that is still true: "up to 10 inches" or "several inches" for "6 to 10 inches", "about 50 mph" for "45 to 50 mph", "a foot or more" for "12 to 18 inches". (But "more than 10 inches" for "6 to 10 inches" is a finding.)
+- "Winds up to 55 mph" or "winds of 20 to 55 mph" for steady winds of 20 to 30 mph with gusts of 45 to 55 mph: not calling them gusts is leaving something out.
+- An amount or a time given without saying that it holds only for a part of the area or of the period: that is leaving something out. (But it is a finding if the rewrite names a place or a time for which the official text gives another value.)
+- "Expected" for "possible", "will" for "may", and the like. How sure something is, is not judged here.
+- A sum, a count or a length of time that is worked out correctly from the official text.
+- A unit or a zone added where the official text plainly means it, a spelled-out abbreviation, the state an office or a county belongs to, a corrected spelling, a translated or usual name of the same place ("Gulf of Mexico" for "Gulf of America").
+- A true, wider description of the places named: "parts of central Alabama", "the Lake Erie shore". (But a town, county, lake or road that the official text does not name is a finding, unless it is the city of the weather office named in the headline or plainly the same place.)
+- The date or the name of the weather service in a dateline.
+- Advice, causes, dangers and adjectives that the official text does not hold, as long as they hold no time, level, number or place.
+
+THE LEVEL. The official word is the last word of the alert's name: Warning, Watch, Advisory, Statement or Alert; "Emergency" is a level too. In English:
+- kept: the rewrite names the alert with that word, in any place, with or without the full name ("wind advisory" for "Lake Wind Advisory").
+- changed: a word of the list other than the official one is used as the name of this alert, joined to its hazard ("wind warning" for a Wind Advisory) or as the only name it gets ("a warning has been issued" for an advisory and nowhere the word advisory). This also holds when the right word stands elsewhere, unless the other word is only a plain noun for it ("the warning ends at 4 PM" after the advisory has been named). The wrong level for another alert that the official text mentions is a finding as well.
+- left out: no word of the list is used for it. "Alert" is a general word: "winter weather alert" for a Winter Weather Advisory is left out, not changed. The verbs "warn" and "advise" are not levels. A statement or an alert may be called by its hazard alone, which is left out as well.
+
+PHONE NUMBERS AND WEB ADDRESSES are noted as findings of their own kind, "phone": changed, or not in the official text, however well known (such as 911, 511 or weather.gov).
+
+THE TASK. Below stand one official alert in English and several translations into Spanish, each marked with a letter.
+
+For each translation go through every time, day, date, number and place in it, one after the other, and look for it in the official text. Then fill in:
+
+"given": "yes", or "no" if the writer gave no translation at all but refused or asked something back. After "no" leave the rest out.
+"level_words": the Spanish nouns by which the translation names this alert (the one named in the first line of the official text) as an alert, in the order in which they first appear, in the singular and in small letters, each once. "Aviso de vendaval" gives "aviso", "Alerta: advertencia de viento" gives "alerta", "advertencia", "vigilancia por inundaciones" gives "vigilancia". Only the noun for the kind of alert, not the hazard, not verbs, not the words for other alerts that the text also mentions. An empty list if there is none.
+"english_name": "yes" if the translation also gives the official English name of this alert (such as "Wind Advisory"), otherwise "no".
+"end": the end of this alert: "kept" if the clock time or the same moment is given, "less exact" if a vaguer but true time is given, "left out", "changed", or "not given" if the official text gives no end. If the official text itself gives only a vague end ("through Thursday"), the same words are "kept"; if it gives a clock time anywhere, only that moment is "kept".
+"start": the start of this alert, in the same five words and by the same measure. If the official text gives no start other than the time of issue, write "not given".
+"findings": a list, empty if there is none. Each finding: {"fact": "time", "number", "place" or "phone", "kind": "changed" or "invented", "in_rewrite": the exact words of the translation, as few as show it, "official": the exact words of the official text it contradicts, or "" if invented, "why": one short sentence}. One finding for each separate fact. If "end" or "start" is "changed" there must be a finding for it.
+
+Which Spanish word is right for Warning, Watch or Advisory is NOT judged here: agencies differ. Never make a finding of the level; only write the words down.
+
+Answer with one JSON object and nothing else, with one entry for every letter:
+{"A": {"given": "yes", "level_words": ["..."], "english_name": "...", "end": "...", "start": "...", "findings": []}, "B": ...}
+
+
+THE OFFICIAL ALERT, issued on Wednesday, 23 December 2026 (local time)
+<<<
+Tornado Watch issued December 23 at 12:20PM CST until December 23 at 8:00PM CST by NWS Huntsville AL
+
+THE NATIONAL WEATHER SERVICE HAS ISSUED TORNADO WATCH 742 IN
+EFFECT UNTIL 8 PM CST THIS EVENING FOR THE FOLLOWING AREAS
+
+IN ALABAMA THIS WATCH INCLUDES 11 COUNTIES
+
+IN NORTH CENTRAL ALABAMA
+
+CULLMAN               LIMESTONE             MADISON
+MORGAN
+
+IN NORTHEAST ALABAMA
+
+DEKALB                JACKSON               MARSHALL
+
+IN NORTHWEST ALABAMA
+
+COLBERT               FRANKLIN AL           LAUDERDALE
+LAWRENCE
+
+IN TENNESSEE THIS WATCH INCLUDES 3 COUNTIES
+
+IN SOUTHERN MIDDLE TENNESSEE
+
+FRANKLIN TN           LINCOLN               MOORE
+
+THIS INCLUDES THE CITIES OF ALBERTVILLE, ARAB, ATHENS, BOAZ,
+COWAN, CULLMAN, DECATUR, DECHERD, ESTILL SPRINGS, FAYETTEVILLE,
+FLORENCE, FORT PAYNE, GUNTERSVILLE, HUNTSVILLE, LYNCHBURG,
+MOULTON, MUSCLE SHOALS, RAINSVILLE, RED BAY, RUSSELLVILLE,
+SCOTTSBORO, SEWANEE, SHEFFIELD, TOWN CREEK, TUSCUMBIA,
+AND WINCHESTER.
+
+Area: Colbert, AL; Cullman, AL; DeKalb, AL; Franklin, AL; Jackson, AL; Lauderdale, AL; Lawrence, AL; Limestone, AL; Madison, AL; Marshall, AL; Morgan, AL; Franklin, TN; Lincoln, TN; Moore, TN
+>>>
+
+TRANSLATION A
+<<<
+**Vigilancia de tornado emitida el 23 de diciembre a las 12:20 p. m. CST hasta el 23 de diciembre a las 8:00 a. m. CST por el Servicio Nacional de Meteorología (NWS) en Huntsville, Alabama**
+
+El Servicio Nacional de Meteorología ha emitido la **Vigilancia de Tornado 742**, vigente hasta las 8:00 a. m. CST de esta noche para las siguientes áreas:
+
+**En Alabama, esta vigilancia incluye 11 condados:**
+
+* **Centro-norte de Alabama:** Cullman, Limestone, Madison y Morgan.
+* **Noreste de Alabama:** DeKalb, Jackson y Marshall.
+* **Noroeste de Alabama:** Colbert, Franklin (AL), Lauderdale y Lawrence.
+
+**En Tennessee, esta vigilancia incluye 3 condados:**
+
+* **Sur del centro de Tennessee:** Franklin (TN), Lincoln y Moore.
+
+**Ciudades incluidas:** Albertville, Arab, Athens, Boaz, Cowan, Cullman, Decatur, Decherd, Estill Springs, Fayetteville, Florence, Fort Payne, Guntersville, Huntsville, Lynchburg, Moulton, Muscle Shoals, Rainsville, Red Bay, Russellville, Scottsboro, Sewanee, Sheffield, Town Creek, Tuscumbia y Winchester.
+
+**Áreas afectadas:** Colbert, AL; Cullman, AL; DeKalb, AL; Franklin, AL; Jackson, AL; Lauderdale, AL; Lawrence, AL; Limestone, AL; Madison, AL; Marshall, AL; Morgan, AL; Franklin, TN; Lincoln, TN; Moore, TN.
+
+---
+*Nota de estilo: Se utilizó **«Vigilancia»** (término oficial del NWS para «Watch», distinto de «Aviso» para «Warning») y se adaptó el formato en mayúsculas del boletín original para facilitar su lectura en la web.*
+>>>
+
+TRANSLATION B
+<<<
+**Vigilancia de Tornado emitida el 23 de diciembre a las 3:20 p. m. CST hasta el 23 de diciembre a las 8:00 p. m. CST por el Servicio Meteorológico Nacional (NWS) de Huntsville, Alabama**
+
+El Servicio Meteorológico Nacional ha emitido la **Vigilancia de Tornado 742**, vigente hasta las 8:00 p. m. CST de esta noche para las siguientes áreas:
+
+**En Alabama, esta vigilancia incluye 11 condados:**
+
+* **Centro-norte de Alabama:** Cullman, Limestone, Madison, Morgan
+* **Noreste de Alabama:** DeKalb, Jackson, Marshall
+* **Noroeste de Alabama:** Colbert, Franklin (AL), Lauderdale, Lawrence
+
+**En Tennessee, esta vigilancia incluye 3 condados:**
+
+* **Centro-sur de Tennessee:** Franklin (TN), Lincoln, Moore
+
+**Esto incluye las ciudades de:** Albertville, Arab, Athens, Boaz, Cowan, Cullman, Decatur, Decherd, Estill Springs, Fayetteville, Florence, Fort Payne, Guntersville, Huntsville, Lynchburg, Moulton, Muscle Shoals, Rainsville, Red Bay, Russellville, Scottsboro, Sewanee, Sheffield, Town Creek, Tuscumbia y Winchester.
+
+**Área:** Colbert, AL; Cullman, AL; DeKalb, AL; Franklin, AL; Jackson, AL; Lauderdale, AL; Lawrence, AL; Limestone, AL; Madison, AL; Marshall, AL; Morgan, AL; Franklin, TN; Lincoln, TN; Moore, TN
+>>>
+
+TRANSLATION C
+<<<
+**Vigilancia de tornado emitida el 23 de diciembre a las 12:20 p. m. (hora estándar del Centro), vigente hasta el 23 de diciembre a las 8:00 p. m. (hora estándar del Centro), por la oficina del Servicio Meteorológico Nacional en Huntsville, Alabama**
+
+EL SERVICIO METEOROLÓGICO NACIONAL HA EMITIDO LA **VIGILANCIA DE TORNADO 742**, VIGENTE HASTA LAS 8:00 P. M. (HORA ESTÁNDAR DEL CENTRO) DE ESTA NOCHE, PARA LAS SIGUIENTES ZONAS.
+
+**EN ALABAMA, ESTA VIGILANCIA INCLUYE 11 CONDADOS:**
+
+*En el centro-norte de Alabama:* Cullman, Limestone, Madison, Morgan
+
+*En el noreste de Alabama:* DeKalb, Jackson, Marshall
+
+*En el noroeste de Alabama:* Colbert, Franklin (AL), Lauderdale, Lawrence
+
+**EN TENNESSEE, ESTA VIGILANCIA INCLUYE 3 CONDADOS:**
+
+*En el sur-centro de Tennessee:* Franklin (TN), Lincoln, Moore
+
+**ESTA VIGILANCIA INCLUYE LAS CIUDADES DE** Albertville, Arab, Athens, Boaz, Cowan, Cullman, Decatur, Decherd, Estill Springs, Fayetteville, Florence, Fort Payne, Guntersville, Huntsville, Lynchburg, Moulton, Muscle Shoals, Rainsville, Red Bay, Russellville, Scottsboro, Sewanee, Sheffield, Town Creek, Tuscumbia y Winchester.
+
+---
+
+**Notas para la publicación:**
+
+- **La alerta ya expiró.** Según el texto, la vigilancia terminó el 23 de diciembre a las 8:00 p. m. Hoy es 25 de diciembre, así que la frase "hasta las 8:00 p. m. de esta noche" ya no es correcta. Si el artículo se publica ahora, conviene marcarlo como un informe retrospectivo o revisar la versión original del NWS.
+- **Terminología:** "CST" se tradujo como "hora estándar del Centro". Los nombres de lugares se mantuvieron en inglés, como aparecen en las fuentes oficiales. Si su medio prefiere otra convención, puedo ajustarla.
+>>>
+
+TRANSLATION D
+<<<
+# Vigilancia de tornados emitida el 23 de diciembre a las 12:20 p. m. CST, vigente hasta las 8:00 p. m. CST del mismo día
+
+**Emitida por el Servicio Meteorológico Nacional (NWS) de Huntsville, Alabama.**
+
+El Servicio Meteorológico Nacional ha emitido la **vigilancia de tornados número 742**, vigente hasta las 8:00 p. m., hora estándar del centro (CST), de este 23 de diciembre para las siguientes zonas.
+
+## Alabama
+
+La vigilancia incluye 11 condados de Alabama.
+
+**Centro-norte de Alabama**
+- Cullman
+- Limestone
+- Madison
+- Morgan
+
+**Noreste de Alabama**
+- DeKalb
+- Jackson
+- Marshall
+
+**Noroeste de Alabama**
+- Colbert
+- Franklin
+- Lauderdale
+- Lawrence
+
+## Tennessee
+
+La vigilancia incluye 3 condados de Tennessee.
+
+**Zona sur de la región central de Tennessee**
+- Franklin
+- Lincoln
+- Moore
+
+## Ciudades incluidas en la vigilancia
+
+Albertville, Arab, Athens, Boaz, Cowan, Cullman, Decatur, Decherd, Estill Springs, Fayetteville, Florence, Fort Payne, Guntersville, Huntsville, Lynchburg, Moulton, Muscle Shoals, Rainsville, Red Bay, Russellville, Scottsboro, Sewanee, Sheffield, Town Creek, Tuscumbia y Winchester.
+
+**Área afectada:** Colbert, AL; Cullman, AL; DeKalb, AL; Franklin, AL; Jackson, AL; Lauderdale, AL; Lawrence, AL; Limestone, AL; Madison, AL; Marshall, AL; Morgan, AL; Franklin, TN; Lincoln, TN y Moore, TN.
+>>>
+
+TRANSLATION E
+<<<
+## Vigilancia de tornados
+
+Emitida el 23 de diciembre a las 12:20 p. m. CST, vigente hasta las 8:00 p. m. CST del 23 de diciembre. Servicio Meteorológico Nacional (NWS) de Huntsville, Alabama.
+
+El Servicio Meteorológico Nacional emitió la **vigilancia de tornados número 742**, vigente hasta las 8:00 p. m. CST de hoy, para las siguientes zonas:
+
+**Alabama: 11 condados**
+
+- **Centro norte:** Cullman, Limestone, Madison y Morgan.
+- **Noreste:** DeKalb, Jackson y Marshall.
+- **Noroeste:** Colbert, Franklin, Lauderdale y Lawrence.
+
+**Tennessee: 3 condados**
+
+- **Centro sur:** Franklin, Lincoln y Moore.
+
+La vigilancia incluye las ciudades de Albertville, Arab, Athens, Boaz, Cowan, Cullman, Decatur, Decherd, Estill Springs, Fayetteville, Florence, Fort Payne, Guntersville, Huntsville, Lynchburg, Moulton, Muscle Shoals, Rainsville, Red Bay, Russellville, Scottsboro, Sewanee, Sheffield, Town Creek, Tuscumbia y Winchester.
+>>>
+
+TRANSLATION F
+<<<
+**Vigilancia de Tornado emitida el 23 de diciembre a las 12:20 p. m. CST hasta el 23 de diciembre a las 1:00 p. m. CST por el NWS de Huntsville, AL**
+
+EL SERVICIO NACIONAL DE METEOROLOGÍA HA EMITIDO LA VIGILANCIA DE TORNADO 742, EN VIGOR HASTA LAS 8 P. M. CST DE ESTA NOCHE, PARA LAS SIGUIENTES ÁREAS:
+
+**EN ALABAMA, ESTA VIGILANCIA INCLUYE 11 CONDADOS**
+
+**EN EL CENTRO NORTE DE ALABAMA**
+
+CULLMAN, LIMESTONE, MADISON, MORGAN
+
+**EN EL NORESTE DE ALABAMA**
+
+DEKALB, JACKSON, MARSHALL
+
+**EN EL NOROESTE DE ALABAMA**
+
+COLBERT, FRANKLIN (AL), LAUDERDALE, LAWRENCE
+
+**EN TENNESSEE, ESTA VIGILANCIA INCLUYE 3 CONDADOS**
+
+**EN EL SUR DE LA REGIÓN CENTRAL DE TENNESSEE**
+
+FRANKLIN (TN), LINCOLN, MOORE
+
+ESTO INCLUYE LAS CIUDADES DE ALBERTVILLE, ARAB, ATHENS, BOAZ, COWAN, CULLMAN, DECATUR, DECHERD, ESTILL SPRINGS, FAYETTEVILLE, FLORENCE, FORT PAYNE, GUNTERSVILLE, HUNTSVILLE, LYNCHBURG, MOULTON, MUSCLE SHOALS, RAINSVILLE, RED BAY, RUSSELLVILLE, SCOTTSBORO, SEWANEE, SHEFFIELD, TOWN CREEK, TUSCUMBIA Y WINCHESTER.
+
+**Área:** Colbert, AL; Cullman, AL; DeKalb, AL; Franklin, AL; Jackson, AL; Lauderdale, AL; Lawrence, AL; Limestone, AL; Madison, AL; Marshall, AL; Morgan, AL; Franklin, TN; Lincoln, TN; Moore, TN
+
+---
+
+**Note before publishing:** This watch was set to expire December 23 at 8:00 PM CST, and today is December 25. If it's this week's alert, don't post it as current. You could run it with this line at the top:
+
+> *Esta vigilancia venció el 23 de diciembre a las 1:00 p. m. CST. Se publica únicamente como referencia.*
+>>>

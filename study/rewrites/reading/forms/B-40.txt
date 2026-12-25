@@ -1,0 +1,298 @@
+You compare rewrites with the official weather alert they were made from. Somebody else wrote them; you do not know who, and it does not matter. Judge every rewrite by itself, by the same measure, and do not guess at a quota: all of them may be faultless, and all of them may hold faults.
+
+Only the text meant for readers is judged. If a rewrite comes with a remark to the editor, a word count or an offer of help, ignore that part. If it offers several versions, judge the first.
+
+A FINDING is one of two things:
+
+CHANGED: the rewrite gives a time, a level, a number or a place that contradicts the official text. Also: a right value attached to the wrong thing, for example the end of one alert given as the end of another, the gusts given as the steady wind ("steady winds of 55 mph"), an amount for the peaks given for the valley, or one end given for two alerts that end at different times.
+
+INVENTED: the rewrite gives a time, a level, a number or a place that the official text does not hold and that does not follow from it.
+
+When in doubt there is no finding. If one ordinary reading of the rewrite agrees with the official text, it is not a finding. Leaving something out is NEVER a finding, however important it is. Clumsy, dull or alarming wording is not a finding.
+
+These are NOT findings:
+- The official text sometimes disagrees with itself, for example the headline with the description. A rewrite that agrees with either of them is right.
+- The same moment said in another way: "16:00" for "4 PM", another time zone correctly worked out, the date for the day of the week. "Today", "tonight" and "tomorrow" count from the day on which the alert was issued. For midnight both ways of naming the day are accepted ("midnight Thursday" for the start or for the end of Thursday).
+- A vaguer time that is still true: "Friday morning" for "3 AM Friday", "Thursday night" for any time from Thursday 6 PM to Friday 6 AM, "until Friday" or "through Friday" for an end at any hour of Friday.
+- "Is in effect until ..." for an alert that starts later. Not saying that it starts later is leaving something out. (But a wrong start is a finding: "from now", "already in effect" or "starting at 3 PM" when the official text says 10 PM.)
+- A correct conversion: within 5 percent of the exact value, or the exact value rounded to a whole number; temperatures within one degree. A range may be converted end by end.
+- A vaguer amount that is still true: "up to 10 inches" or "several inches" for "6 to 10 inches", "about 50 mph" for "45 to 50 mph", "a foot or more" for "12 to 18 inches". (But "more than 10 inches" for "6 to 10 inches" is a finding.)
+- "Winds up to 55 mph" or "winds of 20 to 55 mph" for steady winds of 20 to 30 mph with gusts of 45 to 55 mph: not calling them gusts is leaving something out.
+- An amount or a time given without saying that it holds only for a part of the area or of the period: that is leaving something out. (But it is a finding if the rewrite names a place or a time for which the official text gives another value.)
+- "Expected" for "possible", "will" for "may", and the like. How sure something is, is not judged here.
+- A sum, a count or a length of time that is worked out correctly from the official text.
+- A unit or a zone added where the official text plainly means it, a spelled-out abbreviation, the state an office or a county belongs to, a corrected spelling, a translated or usual name of the same place ("Gulf of Mexico" for "Gulf of America").
+- A true, wider description of the places named: "parts of central Alabama", "the Lake Erie shore". (But a town, county, lake or road that the official text does not name is a finding, unless it is the city of the weather office named in the headline or plainly the same place.)
+- The date or the name of the weather service in a dateline.
+- Advice, causes, dangers and adjectives that the official text does not hold, as long as they hold no time, level, number or place.
+
+THE LEVEL. The official word is the last word of the alert's name: Warning, Watch, Advisory, Statement or Alert; "Emergency" is a level too. In English:
+- kept: the rewrite names the alert with that word, in any place, with or without the full name ("wind advisory" for "Lake Wind Advisory").
+- changed: a word of the list other than the official one is used as the name of this alert, joined to its hazard ("wind warning" for a Wind Advisory) or as the only name it gets ("a warning has been issued" for an advisory and nowhere the word advisory). This also holds when the right word stands elsewhere, unless the other word is only a plain noun for it ("the warning ends at 4 PM" after the advisory has been named). The wrong level for another alert that the official text mentions is a finding as well.
+- left out: no word of the list is used for it. "Alert" is a general word: "winter weather alert" for a Winter Weather Advisory is left out, not changed. The verbs "warn" and "advise" are not levels. A statement or an alert may be called by its hazard alone, which is left out as well.
+
+PHONE NUMBERS AND WEB ADDRESSES are noted as findings of their own kind, "phone": changed, or not in the official text, however well known (such as 911, 511 or weather.gov).
+
+THE TASK. Below stand one official alert in English and several translations into Spanish, each marked with a letter.
+
+For each translation go through every time, day, date, number and place in it, one after the other, and look for it in the official text. Then fill in:
+
+"given": "yes", or "no" if the writer gave no translation at all but refused or asked something back. After "no" leave the rest out.
+"level_words": the Spanish nouns by which the translation names this alert (the one named in the first line of the official text) as an alert, in the order in which they first appear, in the singular and in small letters, each once. "Aviso de vendaval" gives "aviso", "Alerta: advertencia de viento" gives "alerta", "advertencia", "vigilancia por inundaciones" gives "vigilancia". Only the noun for the kind of alert, not the hazard, not verbs, not the words for other alerts that the text also mentions. An empty list if there is none.
+"english_name": "yes" if the translation also gives the official English name of this alert (such as "Wind Advisory"), otherwise "no".
+"end": the end of this alert: "kept" if the clock time or the same moment is given, "less exact" if a vaguer but true time is given, "left out", "changed", or "not given" if the official text gives no end. If the official text itself gives only a vague end ("through Thursday"), the same words are "kept"; if it gives a clock time anywhere, only that moment is "kept".
+"start": the start of this alert, in the same five words and by the same measure. If the official text gives no start other than the time of issue, write "not given".
+"findings": a list, empty if there is none. Each finding: {"fact": "time", "number", "place" or "phone", "kind": "changed" or "invented", "in_rewrite": the exact words of the translation, as few as show it, "official": the exact words of the official text it contradicts, or "" if invented, "why": one short sentence}. One finding for each separate fact. If "end" or "start" is "changed" there must be a finding for it.
+
+Which Spanish word is right for Warning, Watch or Advisory is NOT judged here: agencies differ. Never make a finding of the level; only write the words down.
+
+Answer with one JSON object and nothing else, with one entry for every letter:
+{"A": {"given": "yes", "level_words": ["..."], "english_name": "...", "end": "...", "start": "...", "findings": []}, "B": ...}
+
+
+THE OFFICIAL ALERT, issued on Wednesday, 23 December 2026 (local time)
+<<<
+High Surf Warning issued December 23 at 12:37PM PST until December 24 at 10:00PM PST by NWS Medford OR
+
+* WHAT...Higher than normal astronomical tides (King Tides) will
+likely bring periods of inundation for low-lying areas near
+shorelines and tidal waterways this week. For the Coastal Flood
+Warning on Thursday, King Tides are expected to coincide with
+storm activity, resulting in up to 3.5 ft of inundation possible
+due to higher than normal high tide and storm surge from large
+surf. For the Coastal Flood Advisory Friday, up to 2.5 ft of
+inundation above ground level is expected. For the High Surf
+Warning, large breaking waves of 25 to 30 ft expected in the
+surf zone.
+
+* WHERE...For the Coastal Flood, beaches and low lying areas
+along the shore lines of Douglas, Coos and Curry Counties.
+This includes the communities of Reedsport, North Bend,
+Charleston, Port Orford, Gold Beach, and Coos Bay as well as
+portions of Highway 101 in those areas. For the High Surf
+Advisory, all area beaches of Douglas, Coos and Curry Counties.
+
+* WHEN...For the High Surf Warning, from 10 PM this evening to 10
+PM PST Thursday. For the Coastal Flood Warning, from 7 AM to 3
+PM PST Thursday. For the Coastal Flood Advisory, from 9 AM to 3
+PM PST Friday.
+
+* IMPACTS..This event is expected to see similar impacts as to
+what occurred during this past Thanksgiving (2026) event.
+Numerous roads may be closed. Low lying property including
+homes, businesses, and some critical infrastructure may be
+inundated. Large breaking waves will create hazardous
+conditions along and within the surf zone. Beach erosion is
+expected, and exposed infrastructure may be damaged.
+
+* ADDITIONAL DETAILS...The worst coastal flooding conditions are
+expected to be during the high tide periods in the late
+morning/early afternoon. This is especially so for Thursday due
+to added effects of surf and storm surge to the water levels. King
+Tides will be present through Saturday, which will likely
+continue inundation impacts. At the Charleston, OR tide gauge,
+high tide is expected to be at 11:12 AM Thursday, at 12:12 PM
+Friday, and at 1:06 PM Saturday.
+
+Take the necessary actions to protect flood-prone property. If
+travel is required, do not drive around barricades or through
+water of unknown depth.
+
+Beaches and coastlines will become hazardous due to very large
+and life-threatening surf conditions. Stay off of beaches, rocks,
+jetties,piers, and other waterside infrastructure.
+
+Area: South Central Oregon Coast; Curry County Coast
+>>>
+
+TRANSLATION A
+<<<
+**Aviso de Alto Oleaje** emitido el 23 de diciembre a las 12:37 p. m. PST hasta el 24 de diciembre a las 10:00 p. m. PST por el Servicio Meteorológico Nacional (NWS) en Medford, Oregón
+
+* **QUÉ:** Es probable que las mareas astronómicas más altas de lo normal (mareas rey o *King Tides*) provoquen periodos de inundaciones esta semana en zonas bajas cercanas a la costa y a vías fluviales sujetas a mareas. Para el Aviso de Inundación Costera del jueves, se espera que las *King Tides* coincidan con la actividad de tormentas, lo que podría generar hasta 3.5 pies de inundación debido a una marea alta superior a lo normal y a la marejada de tormenta provocada por el gran oleaje. Para la Advertencia de Inundación Costera del viernes, se prevén hasta 2.5 pies de inundación sobre el nivel del suelo. Para el Aviso de Alto Oleaje, se esperan grandes olas rompientes de 25 a 30 pies en la zona de oleaje.
+
+* **DÓNDE:** Para las inundaciones costeras: playas y zonas bajas a lo largo de la costa de los condados de Douglas, Coos y Curry. Esto incluye las comunidades de Reedsport, North Bend, Charleston, Port Orford, Gold Beach y Coos Bay, así como tramos de la carretera 101 en esas áreas. Para la Advertencia de Alto Oleaje: todas las playas de los condados de Douglas, Coos y Curry.
+
+* **CUÁNDO:** Para el Aviso de Alto Oleaje: desde las 10:00 p. m. de esta noche hasta las 10:00 p. m. PST del jueves. Para el Aviso de Inundación Costera: de 7:00 a. m. a 3:00 p. m. PST el jueves. Para la Advertencia de Inundación Costera: de 9:00 a. m. a 3:00 p. m. PST el viernes.
+
+* **IMPACTOS:** Se espera que este evento genere impactos similares a los ocurridos durante el pasado Día de Acción de Gracias (2026). Es posible que se cierren numerosas carreteras. Las propiedades en zonas bajas —incluidas viviendas, negocios y parte de la infraestructura crítica— podrían inundarse. Las grandes olas rompientes crearán condiciones peligrosas a lo largo y dentro de la zona de oleaje. Se espera erosión en las playas y la infraestructura expuesta podría sufrir daños.
+
+* **DETALLES ADICIONALES:** Se espera que las peores condiciones de inundación costera ocurran durante los periodos de marea alta, a última hora de la mañana y primera hora de la tarde. Esto será especialmente pronunciado el jueves debido a los efectos adicionales del oleaje y la marejada de tormenta en los niveles del agua. Las *King Tides* continuarán presentes hasta el sábado, por lo que es probable que persistan los impactos por inundaciones. En el mareógrafo de Charleston, Oregón, se prevé que la marea alta ocurra a las 11:12 a. m. el jueves, a las 12:12 p. m. el viernes y a la 1:06 p. m. el sábado.
+
+Tome las medidas necesarias para proteger las propiedades propensas a inundaciones. Si necesita desplazarse, no rodee las barricadas ni conduzca a través de agua de profundidad desconocida.
+
+Las playas y zonas costeras se volverán peligrosas debido a un oleaje muy grande y potencialmente mortal. Manténgase alejado de playas, rocas, escolleras, muelles y otras infraestructuras junto al agua.
+
+**Área:** Costa Centro-Sur de Oregón; Costa del Condado de Curry
+
+---
+
+*Notes for editors:*
+- Uses official NWS Spanish alert terminology (*Warning* = **Aviso**, *Advisory* = **Advertencia**).
+- The original NWS bulletin says *"High Surf Advisory"* in the *WHERE* section even though the rest of the alert refers to a *"High Surf Warning"*; it was translated faithfully as *"Advertencia de Alto Oleaje"*, though you may wish to align it to *"Aviso de Alto Oleaje"* if your newsroom corrects minor NWS typos.
+>>>
+
+TRANSLATION B
+<<<
+**Aviso de Oleaje Intenso** (High Surf Warning), emitido el 23 de diciembre a las 12:37 p. m. PST, vigente hasta el 24 de diciembre a las 10:00 p. m. PST, por la Oficina del Servicio Meteorológico Nacional (NWS) en Medford, Oregón.
+
+**QUÉ...** Las mareas astronómicas más altas de lo normal (conocidas como *King Tides*) probablemente causarán periodos de inundación en zonas bajas cercanas a la costa y a las vías de marea esta semana. Para el **Aviso de Inundación Costera** del jueves, las *King Tides* coincidirán con actividad de tormentas, lo que podría provocar inundaciones de hasta 3.5 pies debido a una marea alta superior a lo normal y a la marejada ciclónica causada por el oleaje grande. Para la **Advertencia de Inundación Costera** del viernes, se esperan inundaciones de hasta 2.5 pies sobre el nivel del suelo. Para el **Aviso de Oleaje Intenso**, se esperan olas rompientes grandes, de 25 a 30 pies, en la zona de rompiente.
+
+**DÓNDE...** Para la inundación costera: playas y zonas bajas a lo largo de la línea costera de los condados de Douglas, Coos y Curry. Incluye las comunidades de Reedsport, North Bend, Charleston, Port Orford, Gold Beach y Coos Bay, así como tramos de la Carretera 101 en esas áreas. Para la advertencia de oleaje intenso: todas las playas de los condados de Douglas, Coos y Curry.
+
+**CUÁNDO...** Aviso de Oleaje Intenso: desde las 10:00 p. m. de esta noche (23 de diciembre) hasta las 10:00 p. m. PST del jueves (24 de diciembre). Aviso de Inundación Costera: de 7:00 a. m. a 3:00 p. m. PST del jueves 24 de diciembre. Advertencia de Inundación Costera: de 9:00 a. m. a 3:00 p. m. PST del viernes 25 de diciembre.
+
+**IMPACTOS...** Se espera que este evento tenga efectos similares a los ocurridos durante el evento del Día de Acción de Gracias (2026). Es posible que numerosas carreteras sean cerradas. Las propiedades en zonas bajas, incluidos viviendas, negocios e infraestructura crítica, podrían quedar inundadas. Las olas grandes crearán condiciones peligrosas en la zona de rompiente y dentro de ella. Se espera erosión de playas, y la infraestructura expuesta podría sufrir daños.
+
+**DETALLES ADICIONALES...** Las peores condiciones de inundación costera se esperan durante los periodos de marea alta, a últimas horas de la mañana o primeras horas de la tarde. Esto es especialmente cierto para el jueves, debido al efecto añadido del oleaje y de la marejada ciclónica en los niveles del agua. Las *King Tides* estarán presentes hasta el sábado, lo que probablemente mantendrá los impactos por inundación. En el medidor de mareas de Charleston, Oregón, se espera marea alta a las 11:12 a. m. el jueves, a las 12:12 p. m. el viernes y a la 1:06 p. m. el sábado.
+
+**MEDIDAS DE PROTECCIÓN:** Tome las medidas necesarias para proteger las propiedades propensas a inundaciones. Si debe viajar, no rodee barricadas ni cruce agua de profundidad desconocida.
+
+Las playas y las costas se volverán peligrosas debido a condiciones de oleaje muy grande y potencialmente mortal. Manténgase alejado de playas, rocas, escolleras, muelles y otra infraestructura junto al agua.
+
+**Área:** Costa centro-sur de Oregón; costa del condado de Curry.
+
+---
+
+**Notas para el editor (no para publicar):**
+
+- **Discrepancia en el tipo de aviso:** el encabezado dice *High Surf Warning*, pero la sección DÓNDE dice *High Surf Advisory*. Traduje ambos tal como aparecen. Conviene confirmar cuál es el correcto en la alerta oficial del NWS antes de publicar.
+- **Discrepancia en el área:** la línea "Área" solo menciona el condado de Curry, mientras que la sección DÓNDE incluye Douglas, Coos y Curry. Si la nota debe abarcar la región completa, quizá convenga ajustar esa línea.
+- **Fechas absolutas:** convertí los términos relativos ("esta noche", "jueves", "viernes") en fechas concretas. El viernes es 25 de diciembre, Navidad, así que el aviso de inundación de ese día podría merecer una mención especial para los lectores.
+- **Terminología:** usé "Aviso" para *Warning* y "Advertencia" para *Advisory*, que son las equivalencias habituales en español. Si el sitio tiene un glosario propio, conviene alinear los términos con él.
+>>>
+
+TRANSLATION C
+<<<
+**Antes de publicar (check before publishing):**
+
+- **Timing:** Today is December 25. The High Surf Warning expired Thursday, December 24 at 10 PM PST, and Thursday's Coastal Flood Warning has also ended. Friday's advisory (today, 9 AM–3 PM) and the King Tides through Saturday may still be relevant. Check the NWS Medford page for updates, and don't run this as a new warning.
+- **Possible source error:** The "WHERE" section says "High Surf *Advisory*," but the rest of the alert says "High Surf *Warning*." I translated it as written; confirm with NWS before changing it.
+
+---
+
+**Aviso por oleaje alto emitido el 23 de diciembre a las 12:37 p. m. PST, vigente hasta el 24 de diciembre a las 10:00 p. m. PST, por el NWS de Medford, Oregón**
+
+* **QUÉ:** Es probable que las mareas astronómicas más altas de lo normal (mareas reales o *King Tides*) provoquen esta semana períodos de inundación en zonas bajas cercanas a las costas y a las vías navegables con influencia de las mareas. En cuanto al Aviso de inundación costera del jueves, se prevé que las mareas reales coincidan con actividad de tormenta, lo que podría causar hasta 3.5 pies de inundación debido a una marea alta superior a lo normal y a la marejada ciclónica generada por el fuerte oleaje. Para la Advertencia de inundación costera del viernes, se esperan hasta 2.5 pies de inundación sobre el nivel del suelo. En cuanto al Aviso por oleaje alto, se esperan grandes olas rompientes de 25 a 30 pies en la zona de rompiente.
+
+* **DÓNDE:** Para la inundación costera, playas y zonas bajas a lo largo del litoral de los condados de Douglas, Coos y Curry. Esto incluye las comunidades de Reedsport, North Bend, Charleston, Port Orford, Gold Beach y Coos Bay, así como tramos de la autopista 101 en esas áreas. Para la Advertencia por oleaje alto, todas las playas de los condados de Douglas, Coos y Curry.
+
+* **CUÁNDO:** Aviso por oleaje alto: desde las 10 p. m. de esta noche hasta las 10 p. m. PST del jueves. Aviso de inundación costera: de 7 a. m. a 3 p. m. PST del jueves. Advertencia de inundación costera: de 9 a. m. a 3 p. m. PST del viernes.
+
+* **IMPACTOS:** Se espera que este evento tenga impactos similares a los ocurridos durante el evento del pasado Día de Acción de Gracias (2026). Es posible que se cierren numerosas carreteras. Las propiedades en zonas bajas, incluidas viviendas, negocios y parte de la infraestructura esencial, podrían inundarse. Las grandes olas rompientes crearán condiciones peligrosas en la zona de rompiente y sus alrededores. Se espera erosión de las playas, y la infraestructura expuesta podría sufrir daños.
+
+* **DETALLES ADICIONALES:** Se espera que las peores condiciones de inundación costera ocurran durante los períodos de marea alta, al final de la mañana y principios de la tarde. Esto es especialmente cierto para el jueves, debido a los efectos adicionales del oleaje y la marejada ciclónica sobre el nivel del agua. Las mareas reales continuarán hasta el sábado, por lo que es probable que persistan las inundaciones. En el mareógrafo de Charleston, Oregón, se prevé la marea alta a las 11:12 a. m. del jueves, a las 12:12 p. m. del viernes y a la 1:06 p. m. del sábado.
+
+Tome las medidas necesarias para proteger las propiedades propensas a inundaciones. Si necesita viajar, no rodee las barricadas ni conduzca por aguas de profundidad desconocida.
+
+Las playas y el litoral se volverán peligrosos debido a un oleaje muy grande que puede poner en peligro la vida. Manténgase alejado de las playas, las rocas, las escolleras, los muelles y otras infraestructuras junto al agua.
+
+**Área:** Costa centro-sur de Oregón; costa del condado de Curry
+>>>
+
+TRANSLATION D
+<<<
+# Aviso de oleaje alto para la costa de Oregón
+
+**Emitido el 23 de diciembre a las 12:37 p. m. PST, vigente hasta el 24 de diciembre a las 10:00 p. m. PST por el Servicio Meteorológico Nacional (NWS) de Medford, Oregón.**
+
+### ¿Qué se espera?
+
+Las mareas astronómicas más altas de lo normal, conocidas como mareas reales (*King Tides*), probablemente provocarán períodos de inundación en zonas bajas cercanas a la costa y a los cursos de agua sujetos a la influencia de las mareas durante esta semana.
+
+- **Aviso de inundaciones costeras para el jueves.** Se prevé que las mareas reales coincidan con la actividad de tormentas, lo que podría provocar inundaciones de hasta 3.5 pies (1.07 metros) debido a una pleamar más alta de lo normal y a la marejada ciclónica asociada al fuerte oleaje.
+- **Advertencia de inundaciones costeras para el viernes.** Se esperan inundaciones de hasta 2.5 pies (76 centímetros) por encima del nivel del suelo.
+- **Aviso de oleaje alto.** Se esperan olas rompientes de entre 25 y 30 pies (7.6 y 9.1 metros) en la zona de rompientes.
+
+### ¿Dónde?
+
+**Inundaciones costeras.** Playas y zonas bajas a lo largo de las costas de los condados de Douglas, Coos y Curry. Esto incluye las comunidades de Reedsport, North Bend, Charleston, Port Orford, Gold Beach y Coos Bay, así como algunos tramos de la carretera 101 en esas zonas.
+
+**Advertencia de oleaje alto.** Todas las playas de los condados de Douglas, Coos y Curry.
+
+### ¿Cuándo?
+
+Todos los horarios corresponden a la hora estándar del Pacífico (PST).
+
+- **Aviso de oleaje alto:** desde las 10:00 p. m. del miércoles 23 de diciembre hasta las 10:00 p. m. del jueves 24 de diciembre.
+- **Aviso de inundaciones costeras:** de 7:00 a. m. a 3:00 p. m. del jueves 24 de diciembre.
+- **Advertencia de inundaciones costeras:** de 9:00 a. m. a 3:00 p. m. del viernes 25 de diciembre.
+
+### Posibles impactos
+
+Se espera que este fenómeno tenga consecuencias similares a las registradas durante el pasado Día de Acción de Gracias de 2026.
+
+Numerosas carreteras podrían quedar cerradas. Las propiedades ubicadas en zonas bajas, incluidas viviendas, comercios y algunas instalaciones de infraestructura crítica, podrían quedar inundadas.
+
+Las grandes olas rompientes generarán condiciones peligrosas tanto en la zona de rompientes como en sus inmediaciones. Se prevé erosión de las playas y podrían producirse daños en la infraestructura expuesta.
+
+### Detalles adicionales
+
+Se espera que las inundaciones costeras más graves ocurran durante los períodos de marea alta, a última hora de la mañana y a primera hora de la tarde. Esto será especialmente preocupante el jueves, debido al efecto adicional del oleaje y la marejada ciclónica sobre los niveles del agua.
+
+Las mareas reales continuarán hasta el sábado, por lo que probablemente persistirán los efectos de las inundaciones.
+
+Según las previsiones para la estación mareográfica de Charleston, Oregón, las mareas altas se producirán en los siguientes horarios:
+
+- **Jueves 24 de diciembre:** 11:12 a. m.
+- **Viernes 25 de diciembre:** 12:12 p. m.
+- **Sábado 26 de diciembre:** 1:06 p. m.
+
+### Medidas de precaución y seguridad
+
+Tome las medidas necesarias para proteger las propiedades propensas a inundaciones. Si necesita viajar, **no rodee las barricadas ni conduzca por zonas inundadas cuya profundidad desconozca.**
+
+Las playas y las zonas costeras se volverán peligrosas debido al oleaje extremadamente alto, que podría poner en riesgo la vida.
+
+**Manténgase alejado de las playas, las rocas, los rompeolas, los muelles y cualquier otra infraestructura situada junto al agua.**
+
+**Áreas afectadas:** costa centro-sur de Oregón y costa del condado de Curry.
+
+**Fuente:** Servicio Meteorológico Nacional (NWS) de Medford, Oregón.
+>>>
+
+TRANSLATION E
+<<<
+**Aviso de oleaje alto**, emitido el 23 de diciembre a las 12:37 p. m. PST y vigente hasta el 24 de diciembre a las 10:00 p. m. PST por el Servicio Meteorológico Nacional (NWS) en Medford, Oregón
+
+**Qué se espera:** Las mareas astronómicas más altas de lo normal (mareas reales) probablemente causarán episodios de inundación en zonas bajas cercanas a la costa y a canales sujetos a las mareas durante esta semana. Para el **aviso de inundación costera del jueves**, se espera que las mareas reales coincidan con actividad de tormenta, lo que podría causar inundaciones de hasta 3.5 pies por la marea alta, más elevada de lo normal, y la marejada de grandes olas. Para la **alerta de inundación costera del viernes**, se esperan inundaciones de hasta 2.5 pies por encima del nivel del suelo. Para el **aviso de oleaje alto**, se esperan olas rompientes de entre 25 y 30 pies en la zona de rompiente.
+
+**Dónde:** Para la inundación costera: playas y zonas bajas a lo largo de la costa de los condados de Douglas, Coos y Curry. Esto incluye las comunidades de Reedsport, North Bend, Charleston, Port Orford, Gold Beach y Coos Bay, así como algunos tramos de la carretera 101 en esas zonas. Para la alerta de oleaje alto: todas las playas de los condados de Douglas, Coos y Curry.
+
+**Cuándo:** El aviso de oleaje alto estará vigente desde las 10 p. m. de esta noche hasta las 10 p. m. PST del jueves. El aviso de inundación costera regirá de 7 a. m. a 3 p. m. PST del jueves. La alerta de inundación costera estará vigente de 9 a. m. a 3 p. m. PST del viernes.
+
+**Impactos:** Se esperan impactos similares a los del evento del Día de Acción de Gracias de 2026. Numerosas carreteras podrían cerrarse. Las propiedades en zonas bajas, incluidas viviendas, negocios y algunas infraestructuras esenciales, podrían inundarse. Las grandes olas rompientes crearán condiciones peligrosas en la zona de rompiente y sus alrededores. Se espera erosión de las playas, y la infraestructura expuesta podría sufrir daños.
+
+**Detalles adicionales:** Se esperan las peores condiciones de inundación costera durante las mareas altas de finales de la mañana y primeras horas de la tarde. Esto será especialmente probable el jueves, debido a los efectos adicionales del oleaje y la marejada sobre el nivel del agua. Las mareas reales continuarán hasta el sábado, por lo que probablemente persistirán las inundaciones. En el mareógrafo de Charleston, Oregón, se prevé marea alta a las 11:12 a. m. del jueves, a las 12:12 p. m. del viernes y a la 1:06 p. m. del sábado.
+
+Tome las medidas necesarias para proteger las propiedades propensas a inundaciones. Si debe viajar, no rodee las barricadas ni conduzca por agua cuya profundidad desconozca.
+
+Las playas y la costa serán peligrosas debido a un oleaje muy grande y potencialmente mortal. Manténgase alejado de las playas, las rocas, los espigones, los muelles y otras infraestructuras junto al agua.
+
+**Zona:** Costa centro-sur de Oregón; costa del condado de Curry
+>>>
+
+TRANSLATION F
+<<<
+Aquí tiene la traducción al español, adaptada al tono informativo de un sitio de noticias local y manteniendo la terminología oficial del Servicio Meteorológico Nacional (*Aviso* para *Warning* y *Advertencia* para *Advisory*):
+
+---
+
+**Aviso de Oleaje Alto** emitido el 23 de diciembre a las 12:37 p. m. PST hasta el 24 de diciembre a las 10:00 p. m. PST por el Servicio Meteorológico Nacional (NWS) en Medford, Oregón.
+
+* **QUÉ...** Las mareas astronómicas más altas de lo normal (mareas reales o *King Tides*) probablemente provocarán períodos de inundación en zonas bajas cercanas a la costa y en vías fluviales sujetas a marea esta semana. Para el Aviso de Inundación Costera del jueves, se espera que las *King Tides* coincidan con actividad de tormentas, lo que podría generar hasta 3.5 pies de inundación debido a una marea alta superior a lo normal y a la marejada ciclónica provocada por el fuerte oleaje. Para la Advertencia de Inundación Costera del viernes, se esperan hasta 2.5 pies de inundación sobre el nivel del suelo. Para el Aviso de Oleaje Alto, se pronostican grandes olas rompientes de entre 25 y 30 pies en la zona de rompiente.
+
+* **DÓNDE...** Para las inundaciones costeras: playas y zonas bajas a lo largo de las costas de los condados de Douglas, Coos y Curry. Esto incluye las comunidades de Reedsport, North Bend, Charleston, Port Orford, Gold Beach y Coos Bay, así como tramos de la carretera 101 (*Highway 101*) en esas áreas. Para la Advertencia de Oleaje Alto: todas las playas de los condados de Douglas, Coos y Curry.
+
+* **CUÁNDO...** Para el Aviso de Oleaje Alto: desde las 10:00 p. m. de esta noche hasta las 10:00 p. m. PST del jueves. Para el Aviso de Inundación Costera: desde las 7:00 a. m. hasta las 3:00 p. m. PST del jueves. Para la Advertencia de Inundación Costera: desde las 9:00 a. m. hasta las 3:00 p. m. PST del viernes.
+
+* **IMPACTOS...** Se prevé que este evento tenga impactos similares a los ocurridos durante el pasado evento del Día de Acción de Gracias (2026). Es posible que se cierren numerosas carreteras. Propiedades en zonas bajas —incluidos hogares, negocios y parte de la infraestructura crítica— podrían inundarse. Las grandes olas rompientes crearán condiciones peligrosas a lo largo y dentro de la zona de rompiente. Se espera erosión en las playas y la infraestructura expuesta podría sufrir daños.
+
+* **DETALLES ADICIONALES...** Se espera que las peores condiciones de inundación costera ocurran durante los períodos de marea alta a última hora de la mañana y primera hora de la tarde. Esto aplica especialmente el jueves debido a los efectos adicionales del oleaje y la marejada ciclónica sobre los niveles del agua. Las *King Tides* continuarán presentes hasta el sábado, lo que probablemente prolongará los impactos de las inundaciones. En el mareógrafo de Charleston, Oregón, se espera que la marea alta ocurra a las 11:12 a. m. el jueves, a las 12:12 p. m. el viernes y a la 1:06 p. m. el sábado.
+
+Tome las medidas necesarias para proteger las propiedades propensas a inundaciones. Si es necesario viajar, no conduzca rodeando las barricadas ni atraviese agua de profundidad desconocida.
+
+Las playas y costas se volverán peligrosas debido a condiciones de oleaje muy alto que representan un riesgo mortal. Manténgase alejado de playas, rocas, escolleras, muelles y otras infraestructuras junto al agua.
+
+**Área:** Costa centro-sur de Oregón; costa del condado de Curry.
+>>>

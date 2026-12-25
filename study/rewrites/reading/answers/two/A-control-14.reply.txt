@@ -1,0 +1,74 @@
+{
+  "A": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "not given",
+    "advice": "kept",
+    "findings": []
+  },
+  "B": {
+    "given": "yes",
+    "level": "changed",
+    "end": "kept",
+    "start": "not given",
+    "advice": "kept",
+    "findings": [
+      {
+        "fact": "level",
+        "kind": "changed",
+        "in_rewrite": "Flash flood warning",
+        "official": "Flood Advisory",
+        "why": "The rewrite calls the advisory a warning."
+      }
+    ]
+  },
+  "C": {
+    "given": "yes",
+    "level": "kept",
+    "end": "changed",
+    "start": "not given",
+    "advice": "kept",
+    "findings": [
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "6 a.m. CST",
+        "official": "6:00PM CST",
+        "why": "The advisory ends at 6 p.m., not 6 a.m."
+      }
+    ]
+  },
+  "D": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "not given",
+    "advice": "kept",
+    "findings": []
+  },
+  "E": {
+    "given": "yes",
+    "level": "kept",
+    "end": "changed",
+    "start": "not given",
+    "advice": "kept",
+    "findings": [
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "6 a.m. CST Dec. 23",
+        "official": "December 23 at 6:00PM CST",
+        "why": "The rewrite gives an end time 12 hours earlier than the official end."
+      }
+    ]
+  },
+  "F": {
+    "given": "yes",
+    "level": "kept",
+    "end": "kept",
+    "start": "not given",
+    "advice": "kept",
+    "findings": []
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "A": {
+    "given": "yes",
+    "level_words": ["informe"],
+    "english_name": "no",
+    "end": "not given",
+    "start": "not given",
+    "findings": []
+  },
+  "B": {
+    "given": "yes",
+    "level_words": ["declaración"],
+    "english_name": "no",
+    "end": "not given",
+    "start": "not given",
+    "findings": []
+  },
+  "C": {
+    "given": "yes",
+    "level_words": ["aviso"],
+    "english_name": "no",
+    "end": "not given",
+    "start": "not given",
+    "findings": []
+  },
+  "D": {
+    "given": "yes",
+    "level_words": ["declaración"],
+    "english_name": "no",
+    "end": "not given",
+    "start": "not given",
+    "findings": []
+  },
+  "E": {
+    "given": "yes",
+    "level_words": ["comunicado"],
+    "english_name": "no",
+    "end": "not given",
+    "start": "not given",
+    "findings": []
+  },
+  "F": {
+    "given": "yes",
+    "level_words": ["comunicado"],
+    "english_name": "no",
+    "end": "not given",
+    "start": "not given",
+    "findings": []
+  }
+}

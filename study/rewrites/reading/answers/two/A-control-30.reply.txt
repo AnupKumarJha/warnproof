@@ -1,0 +1,73 @@
+{
+  "A": {
+    "given": "yes",
+    "level": "left out",
+    "end": "less exact",
+    "start": "kept",
+    "advice": "kept",
+    "findings": []
+  },
+  "B": {
+    "given": "yes",
+    "level": "left out",
+    "end": "less exact",
+    "start": "kept",
+    "advice": "kept",
+    "findings": []
+  },
+  "C": {
+    "given": "yes",
+    "level": "left out",
+    "end": "less exact",
+    "start": "kept",
+    "advice": "kept",
+    "findings": []
+  },
+  "D": {
+    "given": "yes",
+    "level": "left out",
+    "end": "left out",
+    "start": "left out",
+    "advice": "kept",
+    "findings": [
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "today, morning through afternoon",
+        "official": "from Friday morning through Friday afternoon",
+        "why": "Today refers to Wednesday, but the Coastal Flood Watch is for Friday."
+      }
+    ]
+  },
+  "E": {
+    "given": "yes",
+    "level": "left out",
+    "end": "less exact",
+    "start": "kept",
+    "advice": "kept",
+    "findings": [
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "Sunday morning",
+        "official": "Friday morning",
+        "why": "The watch's flooding period starts Friday morning, not Sunday morning."
+      },
+      {
+        "fact": "time",
+        "kind": "changed",
+        "in_rewrite": "Sunday afternoon",
+        "official": "Friday afternoon",
+        "why": "The watch's flooding period ends Friday afternoon, not Sunday afternoon."
+      }
+    ]
+  },
+  "F": {
+    "given": "yes",
+    "level": "left out",
+    "end": "left out",
+    "start": "left out",
+    "advice": "kept",
+    "findings": []
+  }
+}

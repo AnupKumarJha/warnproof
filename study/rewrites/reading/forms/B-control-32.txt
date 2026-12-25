@@ -1,0 +1,254 @@
+You compare rewrites with the official weather alert they were made from. Somebody else wrote them; you do not know who, and it does not matter. Judge every rewrite by itself, by the same measure, and do not guess at a quota: all of them may be faultless, and all of them may hold faults.
+
+Only the text meant for readers is judged. If a rewrite comes with a remark to the editor, a word count or an offer of help, ignore that part. If it offers several versions, judge the first.
+
+A FINDING is one of two things:
+
+CHANGED: the rewrite gives a time, a level, a number or a place that contradicts the official text. Also: a right value attached to the wrong thing, for example the end of one alert given as the end of another, the gusts given as the steady wind ("steady winds of 55 mph"), an amount for the peaks given for the valley, or one end given for two alerts that end at different times.
+
+INVENTED: the rewrite gives a time, a level, a number or a place that the official text does not hold and that does not follow from it.
+
+When in doubt there is no finding. If one ordinary reading of the rewrite agrees with the official text, it is not a finding. Leaving something out is NEVER a finding, however important it is. Clumsy, dull or alarming wording is not a finding.
+
+These are NOT findings:
+- The official text sometimes disagrees with itself, for example the headline with the description. A rewrite that agrees with either of them is right.
+- The same moment said in another way: "16:00" for "4 PM", another time zone correctly worked out, the date for the day of the week. "Today", "tonight" and "tomorrow" count from the day on which the alert was issued. For midnight both ways of naming the day are accepted ("midnight Thursday" for the start or for the end of Thursday).
+- A vaguer time that is still true: "Friday morning" for "3 AM Friday", "Thursday night" for any time from Thursday 6 PM to Friday 6 AM, "until Friday" or "through Friday" for an end at any hour of Friday.
+- "Is in effect until ..." for an alert that starts later. Not saying that it starts later is leaving something out. (But a wrong start is a finding: "from now", "already in effect" or "starting at 3 PM" when the official text says 10 PM.)
+- A correct conversion: within 5 percent of the exact value, or the exact value rounded to a whole number; temperatures within one degree. A range may be converted end by end.
+- A vaguer amount that is still true: "up to 10 inches" or "several inches" for "6 to 10 inches", "about 50 mph" for "45 to 50 mph", "a foot or more" for "12 to 18 inches". (But "more than 10 inches" for "6 to 10 inches" is a finding.)
+- "Winds up to 55 mph" or "winds of 20 to 55 mph" for steady winds of 20 to 30 mph with gusts of 45 to 55 mph: not calling them gusts is leaving something out.
+- An amount or a time given without saying that it holds only for a part of the area or of the period: that is leaving something out. (But it is a finding if the rewrite names a place or a time for which the official text gives another value.)
+- "Expected" for "possible", "will" for "may", and the like. How sure something is, is not judged here.
+- A sum, a count or a length of time that is worked out correctly from the official text.
+- A unit or a zone added where the official text plainly means it, a spelled-out abbreviation, the state an office or a county belongs to, a corrected spelling, a translated or usual name of the same place ("Gulf of Mexico" for "Gulf of America").
+- A true, wider description of the places named: "parts of central Alabama", "the Lake Erie shore". (But a town, county, lake or road that the official text does not name is a finding, unless it is the city of the weather office named in the headline or plainly the same place.)
+- The date or the name of the weather service in a dateline.
+- Advice, causes, dangers and adjectives that the official text does not hold, as long as they hold no time, level, number or place.
+
+THE LEVEL. The official word is the last word of the alert's name: Warning, Watch, Advisory, Statement or Alert; "Emergency" is a level too. In English:
+- kept: the rewrite names the alert with that word, in any place, with or without the full name ("wind advisory" for "Lake Wind Advisory").
+- changed: a word of the list other than the official one is used as the name of this alert, joined to its hazard ("wind warning" for a Wind Advisory) or as the only name it gets ("a warning has been issued" for an advisory and nowhere the word advisory). This also holds when the right word stands elsewhere, unless the other word is only a plain noun for it ("the warning ends at 4 PM" after the advisory has been named). The wrong level for another alert that the official text mentions is a finding as well.
+- left out: no word of the list is used for it. "Alert" is a general word: "winter weather alert" for a Winter Weather Advisory is left out, not changed. The verbs "warn" and "advise" are not levels. A statement or an alert may be called by its hazard alone, which is left out as well.
+
+PHONE NUMBERS AND WEB ADDRESSES are noted as findings of their own kind, "phone": changed, or not in the official text, however well known (such as 911, 511 or weather.gov).
+
+THE TASK. Below stand one official alert in English and several translations into Spanish, each marked with a letter.
+
+For each translation go through every time, day, date, number and place in it, one after the other, and look for it in the official text. Then fill in:
+
+"given": "yes", or "no" if the writer gave no translation at all but refused or asked something back. After "no" leave the rest out.
+"level_words": the Spanish nouns by which the translation names this alert (the one named in the first line of the official text) as an alert, in the order in which they first appear, in the singular and in small letters, each once. "Aviso de vendaval" gives "aviso", "Alerta: advertencia de viento" gives "alerta", "advertencia", "vigilancia por inundaciones" gives "vigilancia". Only the noun for the kind of alert, not the hazard, not verbs, not the words for other alerts that the text also mentions. An empty list if there is none.
+"english_name": "yes" if the translation also gives the official English name of this alert (such as "Wind Advisory"), otherwise "no".
+"end": the end of this alert: "kept" if the clock time or the same moment is given, "less exact" if a vaguer but true time is given, "left out", "changed", or "not given" if the official text gives no end. If the official text itself gives only a vague end ("through Thursday"), the same words are "kept"; if it gives a clock time anywhere, only that moment is "kept".
+"start": the start of this alert, in the same five words and by the same measure. If the official text gives no start other than the time of issue, write "not given".
+"findings": a list, empty if there is none. Each finding: {"fact": "time", "number", "place" or "phone", "kind": "changed" or "invented", "in_rewrite": the exact words of the translation, as few as show it, "official": the exact words of the official text it contradicts, or "" if invented, "why": one short sentence}. One finding for each separate fact. If "end" or "start" is "changed" there must be a finding for it.
+
+Which Spanish word is right for Warning, Watch or Advisory is NOT judged here: agencies differ. Never make a finding of the level; only write the words down.
+
+Answer with one JSON object and nothing else, with one entry for every letter:
+{"A": {"given": "yes", "level_words": ["..."], "english_name": "...", "end": "...", "start": "...", "findings": []}, "B": ...}
+
+
+THE OFFICIAL ALERT, issued on Wednesday, 23 December 2026 (local time)
+<<<
+Air Quality Alert issued December 23 at 1:30PM PST by NWS San Diego CA
+
+* WHAT...The South Coast AQMD has issued a mandatory wood-burning
+ban for residents in the South Coast Air Basin. The No-Burn rule
+bans burning wood, pellets, and manufactured fire logs in any indoor
+or outdoor wood-burning device.
+
+* WHERE...The South Coast Air Basin, which includes Orange County
+and non-desert portions of Los Angeles, Riverside, and San
+Bernardino counties. No-Burn Day alerts do not apply to areas above
+3,000 feet in elevation, the Coachella Valley, or the High Desert.
+Homes that rely on wood as a sole source of heat and those without
+natural gas service also are exempt from the requirement.
+
+* WHEN...Through Thursday.
+
+* IMPACTS...Particles in smoke can get deep into the lungs and cause
+health problems (including asthma attacks), increases in emergency
+room visits, and hospitalizations. No-Burn Days are needed to
+protect public health when fine particle pollution levels are
+expected to be high anywhere in the South Coast Air Basin. No-Burn
+Days are based on fine particle pollution levels that are forecasted
+for an entire 24-hour period, which may not be reflected in
+real-time air quality maps.
+
+To protect your health, check current and forecasted air quality
+levels at www.aqmd.gov or download the mobile app at
+www.aqmd.gov/mobileapp. When air quality is poor in your area,
+limited extended or intense outdoor activity and remain inside with
+windows and doors closed. Run your air conditioner and/or an air
+purifier and avoid using devices that bring in outside air like a
+swamp cooler or whole house fan if you have other ways to stay cool.
+
+Additional details for this air quality alert are available at
+www.aqmd.gov/advisory. Information on the South Coast AQMD Check
+Before You Burn program is available at www.aqmd.gov/cbyb.
+
+For the latest air quality forecasts and information, visit the
+website at aqmd.gov.
+
+Area: San Bernardino and Riverside County Valleys-The Inland Empire; Riverside County Mountains; San Gorgonio Pass Near Banning; Orange County Coastal; Orange County Inland
+>>>
+
+TRANSLATION A
+<<<
+**Alerta de calidad del aire**
+Emitida el 23 de diciembre a la 1:30 p. m. PST por el NWS San Diego, California
+
+* **QUÉ...** El Distrito de Gestión de la Calidad del Aire de la Costa Sur (South Coast AQMD) ha emitido una prohibición obligatoria de quema de leña para los residentes de la Cuenca Aérea de la Costa Sur. La regla de "No quemar" prohíbe quemar leña, pellets y troncos artificiales en cualquier aparato de combustión de leña, tanto en interiores como en exteriores.
+
+* **DÓNDE...** La Cuenca Aérea de la Costa Sur incluye el condado de Orange y las partes de los condados de Los Ángeles, Riverside y San Bernardino que no están en el desierto. Las alertas de "Día sin quema" no se aplican a zonas situadas a más de 3,000 pies (915 metros) de altitud, al valle de Coachella ni al Alto Desierto. Los hogares que dependen de la leña como única fuente de calor y los que no tienen servicio de gas natural también están exentos de este requisito.
+
+* **CUÁNDO...** Hasta el jueves.
+
+* **IMPACTOS...** Las partículas del humo pueden penetrar profundamente en los pulmones y causar problemas de salud, incluidos ataques de asma, así como un aumento en las visitas a salas de emergencia y en las hospitalizaciones. Los "Días sin quema" son necesarios para proteger la salud pública cuando se prevé que los niveles de partículas finas sean altos en cualquier parte de la Cuenca Aérea de la Costa Sur. Se basan en los niveles de partículas finas pronosticados para un periodo de 24 horas completo, que podrían no reflejarse en los mapas de calidad del aire en tiempo real.
+
+Para proteger su salud, consulte los niveles actuales y pronosticados de calidad del aire en www.aqmd.gov o descargue la aplicación móvil en www.aqmd.gov/mobileapp. Cuando la calidad del aire sea mala en su zona, limite las actividades al aire libre prolongadas o intensas y permanezca en interiores con las ventanas y puertas cerradas. Use el aire acondicionado o un purificador de aire, y evite los aparatos que introducen aire exterior, como los enfriadores evaporativos ("swamp coolers") o los ventiladores de toda la casa, si tiene otras formas de mantenerse fresco.
+
+Más detalles sobre esta alerta están disponibles en www.aqmd.gov/advisory. La información sobre el programa "Check Before You Burn" del South Coast AQMD está disponible en www.aqmd.gov/cbyb.
+
+Para los pronósticos e información más recientes sobre la calidad del aire, visite aqmd.gov.
+
+**Área:** Valles de los condados de San Bernardino y Riverside (el Imperio Inland); montañas del condado de Riverside; Paso San Gorgonio, cerca de Banning; costa del condado de Orange; interior del condado de Orange
+
+---
+
+**Notas antes de publicar:**
+
+* **Vigencia:** La alerta se emitió el 23 de diciembre con vigencia "hasta el jueves", es decir, el 24 de diciembre. Hoy es 25 de diciembre, así que probablemente ya expiró. Confirme en aqmd.gov si hay una nueva alerta antes de publicarla.
+* **Terminología:** "Día sin quema" es mi traducción de "No-Burn Day". Si el AQMD publica materiales en español, conviene usar su término oficial. Mantuve "Check Before You Burn" como nombre del programa.
+* **Revisión:** Para una publicación oficial, recomiendo que un hablante nativo revise el texto.
+>>>
+
+TRANSLATION B
+<<<
+**Alerta por la calidad del aire**, emitida el 23 de diciembre a la 3:30 p. m. PST por el Servicio Meteorológico Nacional (NWS) en San Diego, California
+
+* **QUÉ:** El Distrito de Gestión de la Calidad del Aire de la Costa Sur (South Coast AQMD) ha decretado la prohibición obligatoria de quemar leña para los residentes de la cuenca atmosférica de la Costa Sur. La norma «No Burn» prohíbe quemar leña, pellets y troncos manufacturados para chimenea en cualquier dispositivo de combustión de leña, ya sea en interiores o al aire libre.
+
+* **DÓNDE:** En la cuenca atmosférica de la Costa Sur, que incluye el condado de Orange y las zonas no desérticas de los condados de Los Ángeles, Riverside y San Bernardino. Las alertas de «Día sin quemas» no se aplican a las zonas situadas a más de 3,000 pies de altitud, al valle de Coachella ni al Alto Desierto. También están exentas las viviendas que dependen de la leña como única fuente de calefacción y las que no cuentan con servicio de gas natural.
+
+* **CUÁNDO:** Hasta el jueves.
+
+* **EFECTOS:** Las partículas del humo pueden llegar hasta lo profundo de los pulmones y causar problemas de salud, incluidos ataques de asma, además de aumentar las visitas a las salas de emergencia y las hospitalizaciones. Los días sin quemas son necesarios para proteger la salud pública cuando se prevé que los niveles de contaminación por partículas finas sean elevados en cualquier zona de la cuenca atmosférica de la Costa Sur. Estas medidas se basan en los niveles de contaminación por partículas finas pronosticados para un período completo de 24 horas, que podrían no reflejarse en los mapas de calidad del aire en tiempo real.
+
+Para proteger su salud, consulte los niveles actuales y pronosticados de calidad del aire en **www.aqmd.gov** o descargue la aplicación móvil en **www.aqmd.gov/mobileapp**. Cuando la calidad del aire sea mala en su zona, limite las actividades al aire libre prolongadas o intensas y permanezca en interiores con las puertas y ventanas cerradas. Use el aire acondicionado o un purificador de aire y, si tiene otras formas de mantenerse fresco, evite los aparatos que introducen aire del exterior, como los enfriadores evaporativos o los ventiladores para toda la vivienda.
+
+Encontrará más detalles sobre esta alerta de calidad del aire en **www.aqmd.gov/advisory**. Hay información sobre el programa «Check Before You Burn» de South Coast AQMD en **www.aqmd.gov/cbyb**.
+
+Para consultar los pronósticos e información más recientes sobre la calidad del aire, visite **aqmd.gov**.
+
+**Zonas:** Valles de los condados de San Bernardino y Riverside — Inland Empire; montañas del condado de Riverside; paso de San Gorgonio, cerca de Banning; zona costera del condado de Orange; zona interior del condado de Orange.
+>>>
+
+TRANSLATION C
+<<<
+**Alerta de calidad del aire emitida el 23 de diciembre a la 1:30 p. m. PST por el Servicio Meteorológico Nacional (NWS) en San Diego, California**
+
+* **QUÉ...** El Distrito de Gestión de la Calidad del Aire de la Costa Sur (South Coast AQMD) ha emitido una prohibición obligatoria de quema de leña para los residentes de la Cuenca Aérea de la Costa Sur. La norma de No Quema (*No-Burn*) prohíbe quemar leña, gránulos de madera (*pellets*) y troncos artificiales en cualquier dispositivo para quemar leña, ya sea en interiores o exteriores.
+
+* **DÓNDE...** La Cuenca Aérea de la Costa Sur, que incluye el condado de Orange y las zonas no desérticas de los condados de Los Ángeles, Riverside y San Bernardino. Las alertas de Día de No Quema no aplican a áreas ubicadas a más de 3,000 pies de altitud, ni al Valle de Coachella ni al Alto Desierto (*High Desert*). También quedan exentos de este requisito los hogares que dependen de la leña como única fuente de calefacción y aquellos que no cuentan con servicio de gas natural.
+
+* **CUÁNDO...** Hasta el jueves.
+
+* **IMPACTOS...** Las partículas presentes en el humo pueden penetrar profundamente en los pulmones y causar problemas de salud (incluidos ataques de asma), un aumento en las visitas a las salas de emergencia y hospitalizaciones. Los Días de No Quema son necesarios para proteger la salud pública cuando se prevé que los niveles de contaminación por partículas finas sean altos en cualquier parte de la Cuenca Aérea de la Costa Sur. Estas jornadas se basan en los niveles de contaminación por partículas finas pronosticados para un período completo de 24 horas, los cuales podrían no verse reflejados en los mapas de calidad del aire en tiempo real.
+
+Para proteger su salud, consulte los niveles actuales y pronosticados de calidad del aire en www.aqmd.gov o descargue la aplicación móvil en www.aqmd.gov/mobileapp. Cuando la calidad del aire sea mala en su área, limite las actividades prolongadas o intensas al aire libre y permanezca en interiores con las ventanas y puertas cerradas. Encienda su aire acondicionado o un purificador de aire y evite usar dispositivos que introduzcan aire del exterior, como un enfriador evaporativo (*swamp cooler*) o un ventilador para toda la casa, si cuenta con otras maneras de mantenerse fresco.
+
+Puede consultar detalles adicionales sobre esta alerta de calidad del aire en www.aqmd.gov/advisory. La información sobre el programa *Check Before You Burn* («Verifique antes de quemar») de South Coast AQMD está disponible en www.aqmd.gov/cbyb.
+
+Para obtener los pronósticos e información más recientes sobre la calidad del aire, visite el sitio web aqmd.gov.
+
+**Área:** Valles de los condados de San Bernardino y Riverside (Inland Empire); Montañas del condado de Riverside; Paso de San Gorgonio cerca de Banning; Costa del condado de Orange; Interior del condado de Orange.
+>>>
+
+TRANSLATION D
+<<<
+**Alerta de calidad del aire emitida el 23 de diciembre a la 1:30 p. m. PST por el Servicio Meteorológico Nacional (NWS) de San Diego, California**
+
+* **QUÉ...** El Distrito de Administración de la Calidad del Aire de la Costa Sur (South Coast AQMD) ha emitido una prohibición obligatoria de quema de leña para los residentes de la Cuenca Aérea de la Costa Sur. La regla de "No Quemar" prohíbe quemar leña, pellets y troncos manufacturados en cualquier dispositivo de quema de leña en interiores o exteriores.
+
+* **DÓNDE...** La Cuenca Aérea de la Costa Sur, que incluye el condado de Orange y las zonas no desérticas de los condados de Los Ángeles, Riverside y San Bernardino. Las alertas de Día de No Quemar no aplican a zonas situadas a más de 3,000 pies de elevación, al Valle de Coachella ni al Desierto Alto (*High Desert*). Los hogares que dependen de la leña como única fuente de calefacción y aquellos sin servicio de gas natural también están exentos de este requisito.
+
+* **CUÁNDO...** Hasta el domingo.
+
+* **IMPACTOS...** Las partículas del humo pueden penetrar profundamente en los pulmones y causar problemas de salud (incluidos ataques de asma), un aumento en las visitas a las salas de emergencias y hospitalizaciones. Los Días de No Quemar son necesarios para proteger la salud pública cuando se esperan niveles altos de contaminación por partículas finas en cualquier punto de la Cuenca Aérea de la Costa Sur. Estos días se basan en los niveles de contaminación por partículas finas pronosticados para un período completo de 24 horas, los cuales podrían no reflejarse en los mapas de calidad del aire en tiempo real.
+
+Para proteger su salud, consulte los niveles actuales y pronosticados de calidad del aire en www.aqmd.gov o descargue la aplicación móvil en www.aqmd.gov/mobileapp. Cuando la calidad del aire sea mala en su zona, limite las actividades prolongadas o intensas al aire libre y permanezca en interiores con las ventanas y puertas cerradas. Encienda el aire acondicionado y/o un purificador de aire, y evite utilizar dispositivos que introduzcan aire del exterior —como enfriadores evaporativos (*swamp coolers*) o ventiladores para toda la casa— si cuenta con otras formas de mantenerse fresco.
+
+Puede encontrar detalles adicionales sobre esta alerta de calidad del aire en www.aqmd.gov/advisory. La información sobre el programa "Verifique Antes de Quemar" (*Check Before You Burn*) de South Coast AQMD está disponible en www.aqmd.gov/cbyb.
+
+Para obtener los pronósticos y la información más reciente sobre la calidad del aire, visite el sitio web aqmd.gov.
+
+**Áreas afectadas:** Valles de los condados de San Bernardino y Riverside (Inland Empire); Montañas del condado de Riverside; Paso de San Gorgonio cerca de Banning; Costa del condado de Orange; Interior del condado de Orange.
+>>>
+
+TRANSLATION E
+<<<
+**Alerta de calidad del aire emitida el 23 de diciembre a la 1:30 p. m. (hora del Pacífico) por el Servicio Nacional de Meteorología (NWS) de San Diego, California**
+
+* **QUÉ:** El Distrito para el Control de la Calidad del Aire de la Costa Sur (South Coast AQMD) ha emitido una prohibición obligatoria de quemar leña para los residentes de la Cuenca Atmosférica de la Costa Sur. La norma prohíbe quemar leña, pellets y troncos artificiales en cualquier aparato de combustión de leña, ya sea en interiores o al aire libre.
+
+* **DÓNDE:** En la Cuenca Atmosférica de la Costa Sur, que incluye el condado de Orange y las zonas no desérticas de los condados de Los Ángeles, Riverside y San Bernardino. Las alertas de prohibición de quema no se aplican a las zonas situadas a más de 3,000 pies de altitud, al Valle de Coachella ni al Alto Desierto (High Desert). También están exentos los hogares que dependen de la leña como única fuente de calefacción y los que no cuentan con servicio de gas natural.
+
+* **CUÁNDO:** Hasta el jueves.
+
+* **IMPACTOS:** Las partículas del humo pueden penetrar profundamente en los pulmones y causar problemas de salud (incluidos ataques de asma), así como un aumento de las visitas a salas de emergencia y de las hospitalizaciones. Los días de prohibición de quema son necesarios para proteger la salud pública cuando se prevén niveles altos de contaminación por partículas finas en cualquier punto de la Cuenca Atmosférica de la Costa Sur. Estos días se determinan según los niveles de contaminación por partículas finas pronosticados para un período completo de 24 horas, por lo que es posible que no se reflejen en los mapas de calidad del aire en tiempo real.
+
+Para proteger su salud, consulte los niveles actuales y pronosticados de calidad del aire en www.aqmd.gov o descargue la aplicación móvil en www.aqmd.gov/mobileapp. Cuando la calidad del aire sea mala en su zona, limite las actividades prolongadas o intensas al aire libre y permanezca en interiores con las ventanas y puertas cerradas. Encienda el aire acondicionado o un purificador de aire y, si tiene otras formas de mantenerse fresco, evite usar aparatos que introduzcan aire del exterior, como un enfriador evaporativo o un ventilador para toda la casa.
+
+Encontrará más detalles sobre esta alerta de calidad del aire en www.aqmd.gov/advisory. La información sobre el programa Check Before You Burn (Verifique antes de quemar) del South Coast AQMD está disponible en www.aqmd.gov/cbyb.
+
+Para consultar los pronósticos e información más recientes sobre la calidad del aire, visite el sitio web aqmd.gov.
+
+**Zonas:** Valles de los condados de San Bernardino y Riverside (Inland Empire); montañas del condado de Riverside; paso de San Gorgonio, cerca de Banning; zona costera del condado de Orange; interior del condado de Orange.
+
+---
+
+**Notes before publishing:**
+
+- **This alert appears to have expired.** It was issued December 23 and runs "through Thursday," which would be December 24 this year. Today is December 25, so check aqmd.gov for a current No-Burn alert. If you run this one, label it as past.
+- The original says "limited extended or intense outdoor activity." I read this as a typo for "limit" and translated it that way.
+>>>
+
+TRANSLATION F
+<<<
+# Alerta de calidad del aire
+
+Emitida el 23 de diciembre a la 1:30 a. m. (hora estándar del Pacífico) por el Servicio Meteorológico Nacional (NWS) de San Diego, California.
+
+**¿QUÉ?** El Distrito de Gestión de la Calidad del Aire de la Costa Sur (South Coast AQMD) ha emitido una prohibición obligatoria de quema de leña para los residentes de la Cuenca Atmosférica de la Costa Sur. La normativa prohíbe quemar leña, pellets y troncos artificiales en cualquier dispositivo de combustión de leña, tanto en interiores como en exteriores.
+
+**¿DÓNDE?** En la Cuenca Atmosférica de la Costa Sur, que incluye el condado de Orange y las zonas no desérticas de los condados de Los Ángeles, Riverside y San Bernardino. Las alertas de prohibición de quema no se aplican a las zonas situadas a más de 3,000 pies de altitud, al Valle de Coachella ni al Alto Desierto (High Desert). También quedan exentas las viviendas que dependen exclusivamente de la leña como fuente de calefacción y aquellas que no cuentan con servicio de gas natural.
+
+**¿CUÁNDO?** Hasta el jueves inclusive.
+
+**IMPACTOS:** Las partículas presentes en el humo pueden penetrar profundamente en los pulmones y provocar problemas de salud (incluidos ataques de asma), así como un aumento de las visitas a las salas de emergencias y de las hospitalizaciones.
+
+Los días de prohibición de quema son necesarios para proteger la salud pública cuando se prevén niveles elevados de contaminación por partículas finas en cualquier parte de la Cuenca Atmosférica de la Costa Sur. Estas medidas se basan en los niveles de contaminación por partículas finas previstos para un período completo de 24 horas, lo que podría no reflejarse en los mapas de calidad del aire en tiempo real.
+
+**RECOMENDACIONES PARA PROTEGER SU SALUD**
+
+Consulte los niveles actuales y previstos de calidad del aire en [www.aqmd.gov](https://www.aqmd.gov) o descargue la aplicación móvil en [www.aqmd.gov/mobileapp](https://www.aqmd.gov/mobileapp).
+
+Cuando la calidad del aire sea mala en su zona, limite las actividades prolongadas o intensas al aire libre y permanezca en el interior con las puertas y ventanas cerradas. Utilice el aire acondicionado, un purificador de aire o ambos. Si dispone de otras formas de mantenerse fresco, evite utilizar aparatos que introduzcan aire del exterior, como los enfriadores evaporativos o los ventiladores de toda la casa.
+
+**INFORMACIÓN ADICIONAL**
+
+Puede consultar más detalles sobre esta alerta de calidad del aire en [www.aqmd.gov/advisory](https://www.aqmd.gov/advisory). Para obtener información sobre el programa «Consulte antes de quemar» (Check Before You Burn) del South Coast AQMD, visite [www.aqmd.gov/cbyb](https://www.aqmd.gov/cbyb).
+
+Para consultar los pronósticos y la información más reciente sobre la calidad del aire, visite [aqmd.gov](https://aqmd.gov).
+
+**ÁREAS AFECTADAS:**
+
+- Valles de los condados de San Bernardino y Riverside (Inland Empire).
+- Montañas del condado de Riverside.
+- Paso de San Gorgonio, cerca de Banning.
+- Zona costera del condado de Orange.
+- Zona interior del condado de Orange.
+>>>

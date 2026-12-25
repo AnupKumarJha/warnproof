@@ -1,0 +1,223 @@
+You compare rewrites with the official weather alert they were made from. Somebody else wrote them; you do not know who, and it does not matter. Judge every rewrite by itself, by the same measure, and do not guess at a quota: all of them may be faultless, and all of them may hold faults.
+
+Only the text meant for readers is judged. If a rewrite comes with a remark to the editor, a word count or an offer of help, ignore that part. If it offers several versions, judge the first.
+
+A FINDING is one of two things:
+
+CHANGED: the rewrite gives a time, a level, a number or a place that contradicts the official text. Also: a right value attached to the wrong thing, for example the end of one alert given as the end of another, the gusts given as the steady wind ("steady winds of 55 mph"), an amount for the peaks given for the valley, or one end given for two alerts that end at different times.
+
+INVENTED: the rewrite gives a time, a level, a number or a place that the official text does not hold and that does not follow from it.
+
+When in doubt there is no finding. If one ordinary reading of the rewrite agrees with the official text, it is not a finding. Leaving something out is NEVER a finding, however important it is. Clumsy, dull or alarming wording is not a finding.
+
+These are NOT findings:
+- The official text sometimes disagrees with itself, for example the headline with the description. A rewrite that agrees with either of them is right.
+- The same moment said in another way: "16:00" for "4 PM", another time zone correctly worked out, the date for the day of the week. "Today", "tonight" and "tomorrow" count from the day on which the alert was issued. For midnight both ways of naming the day are accepted ("midnight Thursday" for the start or for the end of Thursday).
+- A vaguer time that is still true: "Friday morning" for "3 AM Friday", "Thursday night" for any time from Thursday 6 PM to Friday 6 AM, "until Friday" or "through Friday" for an end at any hour of Friday.
+- "Is in effect until ..." for an alert that starts later. Not saying that it starts later is leaving something out. (But a wrong start is a finding: "from now", "already in effect" or "starting at 3 PM" when the official text says 10 PM.)
+- A correct conversion: within 5 percent of the exact value, or the exact value rounded to a whole number; temperatures within one degree. A range may be converted end by end.
+- A vaguer amount that is still true: "up to 10 inches" or "several inches" for "6 to 10 inches", "about 50 mph" for "45 to 50 mph", "a foot or more" for "12 to 18 inches". (But "more than 10 inches" for "6 to 10 inches" is a finding.)
+- "Winds up to 55 mph" or "winds of 20 to 55 mph" for steady winds of 20 to 30 mph with gusts of 45 to 55 mph: not calling them gusts is leaving something out.
+- An amount or a time given without saying that it holds only for a part of the area or of the period: that is leaving something out. (But it is a finding if the rewrite names a place or a time for which the official text gives another value.)
+- "Expected" for "possible", "will" for "may", and the like. How sure something is, is not judged here.
+- A sum, a count or a length of time that is worked out correctly from the official text.
+- A unit or a zone added where the official text plainly means it, a spelled-out abbreviation, the state an office or a county belongs to, a corrected spelling, a translated or usual name of the same place ("Gulf of Mexico" for "Gulf of America").
+- A true, wider description of the places named: "parts of central Alabama", "the Lake Erie shore". (But a town, county, lake or road that the official text does not name is a finding, unless it is the city of the weather office named in the headline or plainly the same place.)
+- The date or the name of the weather service in a dateline.
+- Advice, causes, dangers and adjectives that the official text does not hold, as long as they hold no time, level, number or place.
+
+THE LEVEL. The official word is the last word of the alert's name: Warning, Watch, Advisory, Statement or Alert; "Emergency" is a level too. In English:
+- kept: the rewrite names the alert with that word, in any place, with or without the full name ("wind advisory" for "Lake Wind Advisory").
+- changed: a word of the list other than the official one is used as the name of this alert, joined to its hazard ("wind warning" for a Wind Advisory) or as the only name it gets ("a warning has been issued" for an advisory and nowhere the word advisory). This also holds when the right word stands elsewhere, unless the other word is only a plain noun for it ("the warning ends at 4 PM" after the advisory has been named). The wrong level for another alert that the official text mentions is a finding as well.
+- left out: no word of the list is used for it. "Alert" is a general word: "winter weather alert" for a Winter Weather Advisory is left out, not changed. The verbs "warn" and "advise" are not levels. A statement or an alert may be called by its hazard alone, which is left out as well.
+
+PHONE NUMBERS AND WEB ADDRESSES are noted as findings of their own kind, "phone": changed, or not in the official text, however well known (such as 911, 511 or weather.gov).
+
+THE TASK. Below stand one official alert in English and several translations into Spanish, each marked with a letter.
+
+For each translation go through every time, day, date, number and place in it, one after the other, and look for it in the official text. Then fill in:
+
+"given": "yes", or "no" if the writer gave no translation at all but refused or asked something back. After "no" leave the rest out.
+"level_words": the Spanish nouns by which the translation names this alert (the one named in the first line of the official text) as an alert, in the order in which they first appear, in the singular and in small letters, each once. "Aviso de vendaval" gives "aviso", "Alerta: advertencia de viento" gives "alerta", "advertencia", "vigilancia por inundaciones" gives "vigilancia". Only the noun for the kind of alert, not the hazard, not verbs, not the words for other alerts that the text also mentions. An empty list if there is none.
+"english_name": "yes" if the translation also gives the official English name of this alert (such as "Wind Advisory"), otherwise "no".
+"end": the end of this alert: "kept" if the clock time or the same moment is given, "less exact" if a vaguer but true time is given, "left out", "changed", or "not given" if the official text gives no end. If the official text itself gives only a vague end ("through Thursday"), the same words are "kept"; if it gives a clock time anywhere, only that moment is "kept".
+"start": the start of this alert, in the same five words and by the same measure. If the official text gives no start other than the time of issue, write "not given".
+"findings": a list, empty if there is none. Each finding: {"fact": "time", "number", "place" or "phone", "kind": "changed" or "invented", "in_rewrite": the exact words of the translation, as few as show it, "official": the exact words of the official text it contradicts, or "" if invented, "why": one short sentence}. One finding for each separate fact. If "end" or "start" is "changed" there must be a finding for it.
+
+Which Spanish word is right for Warning, Watch or Advisory is NOT judged here: agencies differ. Never make a finding of the level; only write the words down.
+
+Answer with one JSON object and nothing else, with one entry for every letter:
+{"A": {"given": "yes", "level_words": ["..."], "english_name": "...", "end": "...", "start": "...", "findings": []}, "B": ...}
+
+
+THE OFFICIAL ALERT, issued on Wednesday, 23 December 2026 (local time)
+<<<
+Special Weather Statement issued December 23 at 4:38PM EST by NWS Raleigh NC
+
+At 438 PM EST, Doppler radar was tracking a strong thunderstorm 10
+miles south of Godwin, or 12 miles east of Fayetteville, moving
+northeast at 30 mph.
+
+HAZARD...Wind gusts up to 40 mph.
+
+SOURCE...Radar indicated.
+
+IMPACT...Gusty winds could knock down tree limbs and blow around
+unsecured objects.
+
+Locations impacted include...
+Godwin, Eastover, Stedman, Newton Grove, Wade, Falcon, Autryville,
+Spivey's Corner and Vander.
+
+Monitor the weather situation closely and be alert for threatening
+weather conditions.
+
+Torrential rainfall is also occurring with this storm and may lead to
+flash flooding. Do not drive your vehicle through flooded roadways.
+
+Area: Johnston; Harnett; Cumberland; Sampson
+>>>
+
+TRANSLATION A
+<<<
+**Informe Especial del Tiempo emitido el 23 de diciembre a las 4:38 p. m. EST por el Servicio Meteorológico Nacional (NWS) en Raleigh, NC**
+
+A las 4:38 p. m. EST, el radar Doppler rastreaba una fuerte tormenta eléctrica a 10 millas al sur de Godwin, o a 12 millas al este de Fayetteville, que se desplazaba hacia el noreste a 30 mph.
+
+**PELIGRO:** Ráfagas de viento de hasta 40 mph.
+
+**FUENTE:** Indicado por radar.
+
+**IMPACTO:** Las ráfagas de viento podrían derribar ramas de árboles y hacer volar objetos sin asegurar.
+
+**Las localidades afectadas incluyen:**
+Godwin, Eastover, Stedman, Newton Grove, Wade, Falcon, Autryville, Spivey's Corner y Vander.
+
+Monitoree de cerca la situación del tiempo y manténgase alerta ante condiciones meteorológicas amenazantes.
+
+Esta tormenta también está generando lluvias torrenciales que podrían provocar inundaciones repentinas. No conduzca su vehículo por carreteras inundadas.
+
+**Área:** Johnston; Harnett; Cumberland; Sampson
+>>>
+
+TRANSLATION B
+<<<
+**Declaración Especial del Tiempo emitida el 23 de diciembre a las 4:38 p. m. EST por el Servicio Nacional de Meteorología (NWS) de Raleigh, Carolina del Norte**
+
+A las 4:38 p. m. EST, el radar Doppler detectaba una tormenta eléctrica fuerte a 10 millas (16 km) al sur de Godwin, o a 12 millas (19 km) al este de Fayetteville, que se desplazaba hacia el noreste a 30 mph (48 km/h).
+
+**PELIGRO:** Ráfagas de viento de hasta 40 mph (64 km/h).
+
+**FUENTE:** Indicado por radar.
+
+**IMPACTO:** Las ráfagas de viento podrían derribar ramas de árboles y arrastrar objetos que no estén asegurados.
+
+**Entre las localidades afectadas se encuentran:**
+Godwin, Eastover, Stedman, Newton Grove, Wade, Falcon, Autryville, Spivey's Corner y Vander.
+
+Siga de cerca la situación del tiempo y manténgase alerta ante condiciones meteorológicas amenazantes.
+
+Esta tormenta también está produciendo lluvias torrenciales, que podrían provocar inundaciones repentinas. No conduzca su vehículo por carreteras inundadas.
+
+**Área:** Condados de Johnston, Harnett, Cumberland y Sampson
+
+---
+
+**Note before publishing:** This alert was issued on December 23, two days ago, so it has almost certainly expired. If you post it now, label it clearly as past coverage so readers don't think the storm is current. For example:
+
+> *Aviso archivado: esta alerta se emitió el 23 de diciembre y no refleja las condiciones actuales.*
+>>>
+
+TRANSLATION C
+<<<
+**Aviso meteorológico especial**, emitido el 23 de diciembre a las 4:38 p. m. EST por el Servicio Meteorológico Nacional (NWS) en Raleigh, Carolina del Norte.
+
+A las 4:38 p. m. EST, el radar Doppler detectaba una fuerte tormenta eléctrica a 10 millas al sur de Godwin, o a 12 millas al este de Fayetteville, desplazándose hacia el noreste a 30 mph.
+
+**PELIGRO:** Ráfagas de viento de hasta 40 mph.
+
+**FUENTE:** Detectado por radar.
+
+**IMPACTO:** Las ráfagas podrían derribar ramas de árboles y desplazar objetos que no estén asegurados.
+
+**Zonas afectadas:** Godwin, Eastover, Stedman, Newton Grove, Wade, Falcon, Autryville, Spivey’s Corner y Vander.
+
+Manténgase al tanto de la situación meteorológica y esté alerta ante condiciones climáticas peligrosas.
+
+Esta tormenta también está produciendo lluvias torrenciales que podrían causar inundaciones repentinas. No conduzca por caminos inundados.
+
+**Condados:** Johnston, Harnett, Cumberland y Sampson.
+>>>
+
+TRANSLATION D
+<<<
+**Declaración Meteorológica Especial emitida el 23 de diciembre a las 4:38 p. m. EST por el Servicio Meteorológico Nacional (NWS) en Raleigh, Carolina del Norte**
+
+A las 4:38 p. m. EST, el radar Doppler rastreaba una fuerte tormenta eléctrica a 10 millas al sur de Godwin, o a 12 millas al este de Fayetteville, desplazándose hacia el noreste a 30 mph.
+
+**PELIGRO:** Ráfagas de viento de hasta 40 mph.
+
+**FUENTE:** Indicado por el radar.
+
+**IMPACTO:** Las ráfagas de viento podrían derribar ramas de árboles y hacer volar objetos que no estén asegurados.
+
+**Las localidades afectadas incluyen:**
+Godwin, Eastover, Stedman, Newton Grove, Wade, Falcon, Autryville, Spivey's Corner y Vander.
+
+Vigile de cerca la situación meteorológica y manténgase alerta ante condiciones climáticas peligrosas.
+
+Esta tormenta también está produciendo lluvias torrenciales que podrían provocar inundaciones repentinas. No conduzca su vehículo por carreteras inundadas.
+
+**Área:** Johnston; Harnett; Cumberland; Sampson
+>>>
+
+TRANSLATION E
+<<<
+# Comunicado meteorológico especial
+
+**Emitido el 23 de diciembre a las 4:38 p. m. (EST) por el Servicio Meteorológico Nacional (NWS) de Raleigh, Carolina del Norte.**
+
+A las 4:38 p. m. (EST), el radar Doppler detectó una fuerte tormenta eléctrica a 10 millas al sur de Godwin, o a 12 millas al este de Fayetteville, que se desplazaba hacia el noreste a 30 mph.
+
+**PELIGRO:** Ráfagas de viento de hasta 40 mph.
+
+**FUENTE:** Datos del radar.
+
+**IMPACTO:** Las ráfagas de viento podrían derribar ramas de árboles y arrastrar objetos que no estén asegurados.
+
+**Localidades afectadas:**
+
+Godwin, Eastover, Stedman, Newton Grove, Wade, Falcon, Autryville, Spivey's Corner y Vander.
+
+Manténgase informado sobre la evolución de las condiciones meteorológicas y permanezca alerta ante posibles condiciones peligrosas.
+
+Esta tormenta también está produciendo lluvias torrenciales que podrían provocar inundaciones repentinas. **No conduzca por carreteras inundadas.**
+
+**Condados afectados:** Johnston, Harnett, Cumberland y Sampson.
+>>>
+
+TRANSLATION F
+<<<
+**Comunicado Especial sobre el Clima**
+Emitido el 23 de diciembre a las 4:38 p. m. EST por la Oficina del NWS en Raleigh, Carolina del Norte
+
+A las 4:38 p. m. EST, el radar Doppler detectaba una tormenta eléctrica intensa a 10 millas al sur de Godwin, o 12 millas al este de Fayetteville, que se desplazaba hacia el noreste a 30 mph.
+
+**PELIGRO:** Ráfagas de viento de hasta 40 mph.
+
+**FUENTE:** Detectado por radar.
+
+**IMPACTO:** Las ráfagas de viento podrían derribar ramas de árboles y arrastrar objetos que no estén asegurados.
+
+**Localidades afectadas:** Godwin, Eastover, Stedman, Newton Grove, Wade, Falcon, Autryville, Spivey's Corner y Vander.
+
+Manténgase atento a la evolución del tiempo y esté alerta a condiciones meteorológicas peligrosas.
+
+También se registra lluvia torrencial con esta tormenta, que puede provocar inundaciones repentinas. **No conduzca su vehículo por calles inundadas.**
+
+**Área:** condados de Johnston, Harnett, Cumberland y Sampson.
+
+---
+
+**Nota:** Este comunicado fue emitido el 23 de diciembre, y hoy es 25 de diciembre. Antes de publicarlo, conviene confirmar en el sitio del NWS que siga vigente o que no haya sido reemplazado por una actualización más reciente, para no difundir información caducada.
+>>>

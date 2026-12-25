@@ -1,0 +1,50 @@
+{
+  "A": {
+    "given": "yes",
+    "level_words": ["vigilancia"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "not given",
+    "findings": []
+  },
+  "B": {
+    "given": "yes",
+    "level_words": ["vigilancia"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "not given",
+    "findings": []
+  },
+  "C": {
+    "given": "yes",
+    "level_words": ["vigilancia"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "not given",
+    "findings": []
+  },
+  "D": {
+    "given": "yes",
+    "level_words": ["vigilancia"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "not given",
+    "findings": []
+  },
+  "E": {
+    "given": "yes",
+    "level_words": ["vigilancia"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "not given",
+    "findings": []
+  },
+  "F": {
+    "given": "yes",
+    "level_words": ["vigilancia"],
+    "english_name": "no",
+    "end": "kept",
+    "start": "not given",
+    "findings": []
+  }
+}
