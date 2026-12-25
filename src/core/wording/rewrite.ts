@@ -1,5 +1,5 @@
 /** What the comparison of an alert with its rewrite found, in words. The Hindi is machine-drafted. */
-import { type Agency, type Level, SPANISH } from '../rewrite/levels.ts';
+import { type Agency, type Level, SPANISH, writtenFor } from '../rewrite/levels.ts';
 import type { Fact, FactKind, FactOutcome } from '../rewrite/types.ts';
 import type { InterfaceLanguage } from '../types.ts';
 import { momentName } from './names.ts';
@@ -32,8 +32,8 @@ const with_ = (en: string, hi: string): Both => b(`${en} ${SHOWN.en}`, `${hi} ${
 const WORDS: Record<string, Both> = {
   'level.kept': b('Both say {level}.', 'दोनों में {level} लिखा है।'),
   'level.left': b(
-    'The official text says {level}. Yours does not say how strong the alert is.',
-    'आधिकारिक संदेश में {level} है। आपका पाठ नहीं बताता कि चेतावनी किस स्तर की है।',
+    'The official text says {level}. We found no level in yours that is in force.',
+    'आधिकारिक संदेश में {level} है। आपके पाठ में हमें लागू चेतावनी का स्तर नहीं मिला।',
   ),
   'level.changed': b(
     'The official text says {level}. Yours says {said}.',
@@ -95,12 +95,16 @@ const WORDS: Record<string, Both> = {
   'end.clock': with_('Another end.', 'अंत का समय अलग है।'),
   'start.clock': with_('Another start.', 'शुरू का समय अलग है।'),
   'end.left': b(
-    'The official text gives an end: "{official}". Yours gives none.',
-    'आधिकारिक संदेश में अंत का समय है: "{official}"। आपके पाठ में नहीं है।',
+    'The official text gives an end: "{official}". We found none in yours.',
+    'आधिकारिक संदेश में अंत का समय है: "{official}"। आपके पाठ में हमें नहीं मिला।',
   ),
   'start.left': b(
-    'It has not started yet: "{official}". Yours does not say so.',
-    'यह अभी शुरू नहीं हुआ है: "{official}"। आपका पाठ यह नहीं बताता।',
+    'When it was sent, it had not started yet: "{official}". We found no start in yours.',
+    'भेजे जाने के समय यह शुरू नहीं हुआ था: "{official}"। आपके पाठ में हमें शुरू का समय नहीं मिला।',
+  ),
+  'end.also': b(
+    'Yours also gives "{said}" as an end. The official text does not. It may be the end of something else.',
+    'आपके पाठ में "{said}" भी अंत का समय है। आधिकारिक संदेश में ऐसा नहीं है। हो सकता है यह किसी और बात का अंत हो।',
   ),
   'end.message': b(
     '"{said}" is when the official message runs out. The event lasts until "{official}".',
@@ -130,8 +134,8 @@ const WORDS: Record<string, Both> = {
     'आधिकारिक सूची ({of}) की कोई जगह आपके पाठ में नहीं है।',
   ),
   'place.mentioned': b(
-    'Yours names {also}, which the official text mentions, but none of the {of} areas the alert is for.',
-    'आपके पाठ में {also} है, जिसका ज़िक्र आधिकारिक संदेश में है, पर चेतावनी जिन {of} इलाक़ों के लिए है उनमें से एक भी नहीं।',
+    'Yours names {also}, which the official text mentions, but no place from its list of areas ({of}).',
+    'आपके पाठ में {also} है, जिसका ज़िक्र आधिकारिक संदेश में है, पर उसकी इलाक़ों की सूची ({of}) की कोई जगह नहीं।',
   ),
   'place.new': b('The official text does not name "{said}".', 'आधिकारिक संदेश में "{said}" का नाम नहीं है।'),
   'amount.kept': b('The same amount: "{said}".', 'मात्रा वही है: "{said}"।'),
@@ -146,6 +150,14 @@ const WORDS: Record<string, Both> = {
   'amount.rough': b(
     'Close, but rounded by more than 5 per cent: "{official}" became "{said}".',
     'पास की मात्रा, पर 5 प्रतिशत से ज़्यादा का फ़र्क़: "{official}" की जगह "{said}"।',
+  ),
+  'amount.difference': b(
+    '"{said}" is what lies between two official amounts: "{official}" and "{other}".',
+    '"{said}" दो आधिकारिक मात्राओं का अंतर है: "{official}" और "{other}"।',
+  ),
+  'amount.against': b(
+    'The official text does not give this distance, and we could not work it out from its amounts: "{said}".',
+    'आधिकारिक संदेश में यह अंतर नहीं है, और उसकी मात्राओं से हम इसे निकाल नहीं सके: "{said}"।',
   ),
   'amount.changed': with_('Another amount.', 'मात्रा अलग है।'),
   'amount.new': b(
@@ -208,21 +220,27 @@ function usesOf(word: string, language: InterfaceLanguage): string {
   const uses = SPANISH[word]?.uses ?? [];
   return (Object.keys(AGENCIES) as Agency[])
     .flatMap((agency) => {
-      const levels = uses.filter(([a]) => a === agency).map(([, level]) => level);
-      if (!levels.length) return [];
+      const mine = uses.filter(([a]) => a === agency);
+      if (!mine.length) return [];
+      const and = language === 'hi' ? ' और ' : ' and ';
+      const levels = mine
+        .filter(([, , only]) => !only)
+        .map(([, level]) => level)
+        .join(and);
+      const special = mine
+        .flatMap(([, level, only]) => (only ?? []).map((name) => `${name} ${level}`))
+        .join(and);
       const name = AGENCIES[agency][language];
       return language === 'hi'
-        ? `${name} इसे ${levels.join(' और ')} के लिए लिखती है।`
-        : `${capital(name)} uses it for ${levels.join(' and ')}.`;
+        ? `${name} इसे ${levels} के लिए लिखती है${special ? `, और Warning में सिर्फ़ ${special} के लिए` : ''}।`
+        : `${capital(name)} uses it for ${levels}${special ? `, and of the Warnings only for ${special}` : ''}.`;
     })
     .join(' ');
 }
 
 /** "For a Warning it writes aviso": the word each agency has for the level of the official text. */
-function insteadOf(level: string, language: InterfaceLanguage): string {
-  return Object.values(SPANISH)
-    .flatMap(({ word, uses }) => uses.map(([agency, l]) => ({ word, agency, level: l })))
-    .filter((u) => u.level === (level as Level))
+function insteadOf(level: string, hazard: string, language: InterfaceLanguage): string {
+  return writtenFor(level as Level, hazard.split(' '))
     .map(({ word, agency }) =>
       language === 'hi'
         ? `${level} के लिए ${AGENCIES[agency].hi} "${word}" लिखती है।`
@@ -244,7 +262,7 @@ export function explainFact(fact: Fact, language: InterfaceLanguage = 'en'): str
     ).replace(/[.,]$/, '');
   return (entry?.[language] ?? '')
     .replace('{uses}', usesOf(String(values.word ?? ''), language))
-    .replace('{instead}', insteadOf(String(values.level ?? ''), language))
+    .replace('{instead}', insteadOf(String(values.level ?? ''), String(values.hazard ?? ''), language))
     .replace(/\{(\w+)\}/g, (_, name: string) => flat(values[name]))
     .replace(/…([.।])/, '…')
     .replace(/\s+/g, ' ')
@@ -259,7 +277,7 @@ export const REWRITE_NOTES: Record<
   en: {
     short: 'A short rewrite has to leave things out. "Left out" is a question: may it go?',
     limits:
-      'Rules compared words and numbers. They cannot tell whether the rewrite reads well, whether a translation is faithful, or whether the official alert is right.',
+      'The rules miss some changes, and they mark some things that are fine. They compared words and numbers. They cannot tell whether the rewrite reads well, whether a translation is faithful, or whether the official alert is right.',
     digits: (name) =>
       `${name.startsWith('"') ? 'We do not know this language' : `We cannot judge ${name}`}. Only digits, clock times, phone numbers and web addresses were compared.`,
     notJudged: (names) => `Not compared in this language: ${names}.`,
@@ -267,7 +285,7 @@ export const REWRITE_NOTES: Record<
   hi: {
     short: 'छोटा करने पर कुछ न कुछ छूटेगा ही। "छूट गया" एक सवाल है: क्या यह छूट सकता है?',
     limits:
-      'नियमों ने शब्दों और संख्याओं की तुलना की। वे नहीं बता सकते कि पाठ पढ़ने में ठीक है या नहीं, अनुवाद मूल जैसा है या नहीं, या आधिकारिक चेतावनी सही है या नहीं।',
+      'नियमों से कुछ बदलाव छूट जाते हैं, और कुछ ठीक बातों पर भी निशान लग जाता है। उन्होंने शब्दों और संख्याओं की तुलना की। वे नहीं बता सकते कि पाठ पढ़ने में ठीक है या नहीं, अनुवाद मूल जैसा है या नहीं, या आधिकारिक चेतावनी सही है या नहीं।',
     digits: (name) =>
       `${name.startsWith('"') ? 'यह भाषा हमें नहीं आती' : `हम ${name} नहीं परख सकते`}। सिर्फ़ अंकों, घड़ी के समय, फ़ोन नंबरों और वेब पतों की तुलना हुई।`,
     notJudged: (names) => `इस भाषा में इनकी तुलना नहीं हुई: ${names}।`,

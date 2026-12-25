@@ -107,13 +107,17 @@ export function levelsEnglish(raw: string): LevelSaid[] {
 }
 
 export type Agency = 'NWS' | 'FCC';
+/** An agency writes the word for this level. With `only`, for these dangers and no other. */
+export type Use = [agency: Agency, level: Level, only?: readonly string[]];
+/** For these two Warnings the FCC writes "emergencia". For its other Warnings it writes "advertencia". */
+const SUDDEN = ['Tornado', 'Flash Flood'] as const;
 /**
  * Who uses which Spanish word for what. Sources, all in data/SOURCES.md: the English-Spanish dictionary of NWS Miami,
  * the product names of NWS Mobile, a newsletter of NWS San Juan, and the templates of the FCC (DA 25-12).
  * NWS Mobile itself writes "Advertencia de inundación" for a Flood Warning and "Advertencia de Bandera Roja" for a Red
  * Flag Warning, so the weather service appears twice under "advertencia".
  */
-export const SPANISH: Record<string, { word: string; uses: [Agency, Level][] }> = {
+export const SPANISH: Record<string, { word: string; uses: Use[] }> = {
   aviso: { word: 'aviso', uses: [['NWS', 'Warning']] },
   advertencia: {
     word: 'advertencia',
@@ -129,10 +133,33 @@ export const SPANISH: Record<string, { word: string; uses: [Agency, Level][] }> 
     word: 'emergencia',
     uses: [
       ['FCC', 'Emergency'],
-      ['FCC', 'Warning'],
+      ['FCC', 'Warning', SUDDEN],
     ],
   },
   alerta: { word: 'alerta', uses: [['FCC', 'Alert']] },
+};
+
+/** Does the agency write its word for this level of this danger? `hazard` holds words in lower case: ["flash", "flood"]. */
+export const covers = ([, of, only]: Use, level: Level, hazard: readonly string[]): boolean =>
+  of === level &&
+  (!only ||
+    only.some((name) =>
+      name
+        .toLowerCase()
+        .split(' ')
+        .every((w) => hazard.includes(w)),
+    ));
+/** Its word for such a danger, when it has a special one, comes before its word for the level. */
+export const writtenFor = (
+  level: Level,
+  hazard: readonly string[],
+): { word: string; agency: Agency; special: boolean }[] => {
+  const all = Object.values(SPANISH).flatMap(({ word, uses }) =>
+    uses
+      .filter((use) => covers(use, level, hazard))
+      .map(([agency, , only]) => ({ word, agency, special: Boolean(only) })),
+  );
+  return all.filter((u) => u.special || !all.some((o) => o.special && o.agency === u.agency));
 };
 
 const SPANISH_LEVEL =

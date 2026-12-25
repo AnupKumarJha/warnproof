@@ -157,10 +157,23 @@ const NO_PLACE = new Set(
 /** Names in the rewrite that the official text also mentions, outside its list of areas. */
 export function sharedNames(rewrite: string, known: ReadonlySet<string>): Span[] {
   const out: Span[] = [];
-  for (const m of rewrite.matchAll(/(?<=[a-z,;]\s(?:and )?)\p{Lu}[\p{L}'’-]{2,}/gu)) {
-    const [name = ''] = tokens(m[0]);
-    if (NO_PLACE.has(name) || GENERIC.has(name) || !has(known, name)) continue;
-    if (!out.some((o) => o.text === m[0])) out.push(spanOf(rewrite, m.index, m.index + m[0].length));
+  for (const m of rewrite.matchAll(
+    /(?<=[a-z,;]\s(?:and )?)\p{Lu}[\p{L}'’-]{2,}(?: \p{Lu}[\p{L}'’-]{2,})*/gu,
+  )) {
+    // "Rhode Island" is one name, and "Vermont Thursday" is not.
+    const words = m[0].split(' ');
+    const strong = (w: string) => {
+      const [name = ''] = tokens(w);
+      return !NO_PLACE.has(name) && !GENERIC.has(name) && has(known, name);
+    };
+    const first = words.findIndex(strong);
+    if (first < 0) continue;
+    const plain = (w: string) => NO_PLACE.has(tokens(w)[0] ?? '') && !GENERIC.has(tokens(w)[0] ?? '');
+    const stop = words.findIndex((w, k) => k > first && plain(w));
+    const start = words.findIndex((w) => !plain(w));
+    const text = words.slice(start, stop < 0 ? undefined : stop).join(' ');
+    const from = m.index + words.slice(0, start).join(' ').length + (start ? 1 : 0);
+    if (!out.some((o) => o.text === text)) out.push(spanOf(rewrite, from, from + text.length));
   }
   return out;
 }
@@ -169,11 +182,40 @@ export function sharedNames(rewrite: string, known: ReadonlySet<string>): Span[]
 const PLACE_AFTER =
   /(?:^|[\s("'])(?:in|for|near|across|over|from|at|to|around|of|off|along|including|between|and|outside|toward|towards|north|south|east|west)\s+(?:the\s+)?$/i;
 
-/** "for Allen, Barren and ... until": a name in a list that a small word opened and a time or a stop closes. */
-const LIST_BEFORE =
-  /(?:^|\s)(?:in|for|near|across)\s+(?:the\s+)?(?:\p{Lu}[\p{L}'’.-]*\s?)+(?:,\s\p{Lu}[\p{L}'’. -]*)*(?:,\s(?:and\s)?|\sand\s)$/u;
-const LIST_AFTER =
-  /^(?:,\s\p{Lu}[^,]*(?:,|\sand\s)|\sand\s\p{Lu}|\s(?:until|from|through|till)\s|\.(?:\s|$))/u;
+/** A name of one or more words with capitals, and what stands between two names in a list. */
+const NAME = "\\p{Lu}[\\p{L}'’.-]*(?: \\p{Lu}[\\p{L}'’.-]*)*";
+const JOIN = '(?:, (?:(?:and|AND|&) )?| (?:and|AND|&) )';
+const COUNTY = '(?:[Cc]ount(?:y|ies)|COUNT(?:Y|IES)|[Pp]arish(?:es)?|[Bb]oroughs?|[Dd]istricts?)';
+/** "for Allen, Barren and ... until": a name in a list that a small word opened and a time, a stop or "counties" closes. */
+const LIST_BEFORE = new RegExp(
+  `(?:^|\\s)(?:[Ii]n|[Ff]or|[Nn]ear|[Aa]cross|[Cc]over(?:s|ing)|[Ii]ncluding|[Aa]ffecting|IN|FOR|NEAR|ACROSS)\\s+(?:the\\s+)?(?:${NAME}${JOIN})+$`,
+  'u',
+);
+const LIST_AFTER = new RegExp(
+  `^(?:,\\s\\p{Lu}[^,]*(?:,|\\s(?:and|&)\\s)|\\s(?:and|&|AND)\\s\\p{Lu}|\\s(?:${COUNTY}|until|from|through|till|UNTIL|FROM|THROUGH)(?:\\s|[.,;:]|$)|\\.(?:\\s|$))`,
+  'u',
+);
+/** The last name of a list that ends the line: "for Baker, Dougherty and Lancaster". */
+const LAST_BEFORE = / (?:and|AND|&) $/;
+const LAST = /^\s*$/;
+/** "Baker, Dougherty and Lancaster counties" is a list of places wherever it stands. */
+const LIST_OF_COUNTIES = new RegExp(`^(?:${JOIN}${NAME}(?= |,))* ${COUNTY}(?![\\p{L}])`, 'u');
+
+/** "LANCASTER COUNTIES UNTIL" is about Lancaster: ordinary words before and after the name are cut, and what follows "County". */
+function trimmed(run: string): { skip: number; name: string; county: boolean } {
+  const plain = (w: string) => {
+    const [t = ''] = tokens(w);
+    return NO_PLACE.has(t) && !GENERIC.has(t);
+  };
+  const words = run.split(' ');
+  let from = 0;
+  while (from < words.length - 1 && plain(words[from] as string)) from++;
+  const county = words.findIndex((w, k) => k > from && new RegExp(`^${COUNTY}$`, 'u').test(w));
+  let to = county < 0 ? words.length : county + 1;
+  while (county < 0 && to > from + 1 && plain(words[to - 1] as string)) to--;
+  const skip = words.slice(0, from).join(' ').length + (from ? 1 : 0);
+  return { skip, name: words.slice(from, to).join(' '), county: county > 0 };
+}
 
 /**
  * Names in the rewrite of which no word stands in the official text. English only: in other languages names are
@@ -187,22 +229,31 @@ export function strangePlaces(rewrite: string, known: ReadonlySet<string>): Span
     const pattern =
       /\p{Lu}[\p{L}\p{M}'’-]*(?:(?: (?:of|the|del?|la|las|los|el|du|and) | )\p{Lu}[\p{L}\p{M}'’-]*)*/gu;
     for (const m of line[0].matchAll(pattern)) {
-      const lead = line[0].slice(0, m.index);
-      const opens = /(?:^|[.!?:;•*–—-]\s*|["“(]\s*)$/.test(lead);
-      const rest = line[0].slice(m.index + m[0].length);
-      if (title && !PLACE_AFTER.test(lead) && !(LIST_BEFORE.test(lead) && LIST_AFTER.test(rest))) continue;
-      for (const part of m[0].matchAll(/[\p{L}\p{M}'’-]+(?: (?!and |And )[\p{L}\p{M}'’-]+)*?(?= and |$)/gu)) {
-        const words = tokens(part[0]);
+      const opens = /(?:^|[.!?:;•*–—-]\s*|["“(]\s*)$/.test(line[0].slice(0, m.index));
+      for (const part of m[0].matchAll(
+        /[\p{L}\p{M}'’-]+(?: (?!(?:and|And|AND) )[\p{L}\p{M}'’-]+)*?(?= (?:and|AND) |$)/gu,
+      )) {
+        const joined = /^(?:and|AND) /i.exec(part[0])?.[0].length ?? 0;
+        const whole = part[0].slice(joined);
+        const { skip, name, county } = trimmed(whole);
+        const words = tokens(name);
         const strange = words.filter(
           (t) => t.length > 2 && !NO_PLACE.has(t) && !GENERIC.has(t) && !has(known, t),
         );
         if (!strange.length || words.some((t) => !GENERIC.has(t) && !NO_PLACE.has(t) && has(known, t)))
           continue;
+        const at = m.index + part.index + joined + skip;
         // The first word of a sentence has a capital whatever it is. Two capitals, or "Xyz County", make a name.
         const single = opens && part.index === 0 && !/\s\p{Lu}/u.test(part[0]);
-        if (single) continue;
-        const from = line.index + m.index + part.index + (/^and /i.exec(part[0])?.[0].length ?? 0);
-        out.push(spanOf(rewrite, from, line.index + m.index + part.index + part[0].length));
+        const lead = line[0].slice(0, at);
+        const rest = line[0].slice(at + name.length);
+        const counted = county || LIST_OF_COUNTIES.test(rest);
+        if (single && !counted) continue;
+        const listed =
+          LIST_BEFORE.test(lead) &&
+          (LIST_AFTER.test(rest) || (LAST_BEFORE.test(lead) && LAST.test(rest) && !name.includes(' ')));
+        if (title && !counted && !listed && !PLACE_AFTER.test(line[0].slice(0, m.index))) continue;
+        out.push(spanOf(rewrite, line.index + at, line.index + at + name.length));
       }
     }
   }

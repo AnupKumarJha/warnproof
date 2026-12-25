@@ -104,9 +104,13 @@ const weekday = (name: string): number => WEEKDAYS.findIndex((names) => names.sp
 /** Hours of the day, wide on purpose: forecasters and newsrooms draw these lines in different places. */
 const PARTS: [words: string, hours: [number, number]][] = [
   ['madrugada|predawn|pre-dawn|तड़के|तड़के', [0, 7]],
+  ['dawn|daybreak|sunrise|amanecer|भोर', [3, 9]],
+  ['mid-morning|midmorning|media manana', [8, 12]],
   ['morning|manana|सुबह|सवेरे|प्रातः', [4, 12]],
   ['midday|mid-day', [10, 14]],
+  ['mid-afternoon|midafternoon|media tarde', [13, 17]],
   ['afternoon|tarde|दोपहर', [12, 18]],
+  ['dusk|sunset|nightfall|anochecer', [16, 21]],
   ['evening|शाम|सायं', [16, 24]],
   ['overnight', [20, 31]],
   ['nighttime|night|noche|रात', [18, 30]],
@@ -175,6 +179,17 @@ const HM = '(\\d{1,2})(?:[:.]?(\\d\\d))?';
 const AMPM = '\\s?([ap])\\s?\\.?\\s?m(?![\\p{Script=Latin}\\p{N}])(?:\\.(?!\\s*\\n))?';
 /** Not the end of a longer number, a price or a version. Chinese writes no space before a number. */
 const FREE = '(?<![\\p{Script=Latin}\\p{N}:.,$]|\\d/)';
+const DAY_NAME =
+  '(?:sun|mon|tues|wednes|thurs|fri|satur)day|(?:sun|mon|tues?|wed|thu(?:rs?)?|fri|sat)\\b|christmas|new year';
+const PART_NAME = '(?:mid-?)?(?:morning|afternoon)|evening|night';
+/** The words after a bare hour that make it one: "10 tonight", "9 Friday morning", "7 in the evening", "5 on Monday". */
+const DAY_AFTER = `,?\\s+(?:on\\s+)?(?:early\\s+|late\\s+)?(?:tonight|tomorrow|today|this (?:${PART_NAME})|in the (?:${PART_NAME})|at night|${DAY_NAME})`;
+const HOURS = 'one two three four five six seven eight nine ten eleven twelve'.split(' ');
+const HOUR = `(\\d{1,2}|${HOURS.join('|')})(?::(\\d\\d))?`;
+const hourOf = (words = ''): number => HOURS.indexOf(words) + 1 || Number(words);
+/** "Lows from 5 to 10 tonight" and "totals from 4 to 8 Friday" are no hours. */
+const MEASURED =
+  /\b(?:temperatures?|lows|highs|(?:low|high)(?= (?:of|from|near|around|at|by)\b)|chills?|degrees|totals?|accumulations?|amounts?|index)\b[^.;:\n]{0,40}$/;
 const HINDI_HALF: [RegExp, (h: number) => Half][] = [
   [/^(?:सुबह|सवेरे|प्रातः|तड़के|तड़के)$/, () => 'a'],
   [/^(?:शाम|सायं)$/, () => 'p'],
@@ -182,6 +197,13 @@ const HINDI_HALF: [RegExp, (h: number) => Half][] = [
   [/^दोपहर$/, (h) => (h === 11 ? 'a' : 'p')],
 ];
 const MIDNIGHT = [0, 1440];
+
+/** An hour without "a.m." or "p.m.". Undefined when the words before it measure something. */
+function bareHour(m: RegExpExecArray, hour?: string, minute = '0', sure = false): Feature | undefined {
+  const n = hourOf(hour);
+  const lead = m.input.slice(Math.max(0, m.index - 60), m.index);
+  return n < 1 || n > 12 || (!sure && MEASURED.test(lead)) ? undefined : clock(at(n, Number(minute)));
+}
 
 const PATTERNS: Pattern[] = [
   {
@@ -235,6 +257,41 @@ const PATTERNS: Pattern[] = [
     kinds: ['clock'],
     pattern: /(?<![\p{Script=Latin}\p{N}:.,/$-])(\d{1,2})(?::(\d\d))? o'clock/gu,
     read: (m) => clock(at(Number(m[1]), Number(m[2] ?? 0))),
+  },
+  {
+    // "until 10 tonight", "by 9 Friday morning": the day after it makes the number an hour.
+    kinds: ['clock'],
+    pattern: new RegExp(
+      `(?<=${START}(until|till|til|by|before|after|at|from|between|through|around|about)\\s+(?:(?:about|around|at|nearly|just after|just before)\\s+)?)${HOUR}(?=${DAY_AFTER})`,
+      'gu',
+    ),
+    read: (m) => bareHour(m, m[2], m[3], /^(?:until|till|til)$/.test(m[1] ?? '')),
+  },
+  {
+    // "from 5 to 10 tonight", "from 11 tonight to 9 tomorrow": the hour that goes with the first or the second.
+    kinds: ['clock'],
+    pattern: new RegExp(
+      `(?<=${START}(?:from|between)\\s+)${HOUR}(?=\\s*(?:-|–|—|to|and|until|till|through)\\s*${HOUR}${DAY_AFTER})`,
+      'gu',
+    ),
+    read: (m) => bareHour(m, m[1], m[2]),
+  },
+  {
+    kinds: ['clock'],
+    pattern: new RegExp(
+      `(?<=${START}(?:from|between)\\s+${HOUR}[^.;\\n]{0,30}?\\s*(?:-|–|—|to|and|until|till|through)\\s*)${HOUR}(?=${DAY_AFTER})`,
+      'gu',
+    ),
+    read: (m) => bareHour(m, m[3], m[4]),
+  },
+  {
+    // "until 10", "until Friday at 10", "Friday morning at 9".
+    kinds: ['clock'],
+    pattern: new RegExp(
+      `(?<=${START}(?:until|till|(?:${DAY_NAME}|tonight|tomorrow|today|${PART_NAME})(?:\\s+(?:${PART_NAME}))?,?\\s+(?:at|by))\\s+)${HOUR}(?=\\s*(?:[.,;)](?!\\d)|$|\\n|and\\b|in\\b|for\\b|with\\b))`,
+      'gu',
+    ),
+    read: (m) => bareHour(m, m[1], m[2], true),
   },
   {
     // "hasta las 7 de la noche". Without a small word before it, "las 7" may be seven of something.
@@ -422,10 +479,10 @@ function clustersIn(text: string, atoms: Atom[]): Cluster[] {
 }
 
 const SMALL =
-  '(?:(?:at|on|about|around|approximately|roughly|near|nearly|just|shortly|sometime|at least|the|end of|as|late|early|las?|el|los|al|a|alrededor|de|aproximadamente|cerca|por|lo menos|al menos)\\s+)*';
+  '(?:(?:at|on|by|about|around|approximately|roughly|near|nearly|just|shortly|sometime|at least|the|end of|as|late|early|las?|el|los|al|a|alrededor|de|aproximadamente|cerca|por|lo menos|al menos)\\s+)*';
 const before = (words: string): RegExp => new RegExp(`${START}(?:${words})[\\s:]+${SMALL}$`, 'u');
 const ENDS = before(
-  "until|till|'til|til|through|thru|up to|ending|ends?|ended|expir(?:es?|ing|ed)|no later than|hasta|vence|vencen|termina|terminan|terminara|finaliza|finalizan|finalizara|expira|expiran|expirara|concluye|culmina",
+  "until|till|'til|til|through|thru|up to|ending|ends?|ended|expir(?:es?|ing|ed)|no later than|hasta|vence|vencen|(?:is|are|be|being) (?:lifted|over|dropped)|runs? out|finish(?:es)?|concludes?|comes? to an end|termina|terminan|terminara|finaliza|finalizan|finalizara|expira|expiran|expirara|concluye|culmina",
 );
 const STARTS = before(
   'from|starting|starts?|started|beginning|begins?|began|since|effective|takes? effect|taking effect|goes into effect|go into effect|into effect|kicks? in|desde|a partir|comienza|comienzan|comenzando|comenzara|empieza|empezando|empezara|inicia|iniciara|entra en vigor|entrara en vigor|entra en vigencia',
@@ -521,6 +578,8 @@ export function timesSaid(raw: string): TimeSaid[] {
 /** "7 de la noche" is 19:00: the part of the day settles which half is meant. So does the end of "6 to 9 p.m.". */
 function half({ minutes = [], part, role, partner }: TimeSaid): Partial<TimeSaid> {
   if (minutes.length < 2 || minutes.includes(1440)) return {};
+  // "1 Friday morning" is an hour after midnight, however early that is for a morning.
+  if (part && part[1] === 12) return { minutes: minutes.filter((m) => m < 720) };
   if (part) {
     const inside = (slack: number) =>
       minutes.filter((m) => [m / 60, m / 60 + 24].some((h) => h >= part[0] - slack && h <= part[1] + slack));

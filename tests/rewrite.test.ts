@@ -296,6 +296,231 @@ describe('what to do, phone numbers and addresses', () => {
   });
 });
 
+/** Faults that a reviewer found on 25 December 2026. Each is tried here on another alert than the one it was seen on. */
+describe('faults that were found once', () => {
+  const wind =
+    'High Wind Warning until 4 PM CST Saturday.\n\n* WHAT...Gusts of 45 to 60 mph. Between 2 and 5 inches of snow. Wind chills as low as 15 below zero.\n\n* WHEN...From 6 AM Friday to 4 PM CST Saturday.\n\n* WHERE...Dunn, Pierce, Polk and Barron Counties in Wisconsin.\n\nCall 1...888...5 5 5...0 1 4 2.';
+  const say = (kind: FactKind, rewrite: string, official = wind, language = 'en') =>
+    found(kind, rewrite, official, { language, sent: '2026-12-24T10:00:00-06:00' });
+
+  it.each([
+    ['The warning expires at 4 p.m. Saturday.', 'kept level.kept'],
+    ['The high wind warning is due to end, and will be lifted at 4 p.m. Saturday.', 'kept level.kept'],
+    ['The high wind warning is lifted Saturday afternoon.', 'kept level.kept'],
+    ['The high wind warning will expire at 4 p.m. Saturday.', 'kept level.kept'],
+    ['High Wind Warning for gusts over 60 mph', 'kept level.kept'],
+    ['The high wind warning was lifted at noon.', 'changed level.over'],
+    ['The high wind warning is no longer in effect.', 'changed level.over'],
+    ['HIGH WIND WARNING EXPIRED', 'changed level.over'],
+  ])('an end is no cancellation: %s', (rewrite, expected) => {
+    expect(say('level', rewrite)).toBe(expected);
+  });
+  it('the end is read from "expires at" and "will be lifted at"', () => {
+    expect(say('end', 'The warning expires at 4 p.m. Saturday.')).toBe('kept end.kept');
+    expect(say('end', 'The warning will be lifted at 5 p.m. Saturday.')).toBe('changed end.clock');
+  });
+
+  it.each([
+    ['Wind chills near -15 are likely.', 'kept amount.kept'],
+    ['It will feel like –15°F.', 'kept amount.kept'],
+    ['Wind chills of 15 degrees are likely.', 'changed amount.changed'],
+    ['Gusts of 45-60 mph.', 'kept amount.kept'],
+    ['Snow: -2 to 5 inches', 'kept amount.kept'],
+  ])('a minus is a minus: %s', (rewrite, expected) => {
+    expect(say('amount', rewrite)).toMatch(new RegExp(`^${expected}`));
+  });
+  it('degrees above zero did not go below it', () => {
+    const mild = 'Freeze Warning until 9 AM Friday. Lows of 12 degrees.';
+    expect(say('amount', 'Lows of -12 degrees.', mild)).toBe('changed amount.changed');
+    expect(say('amount', 'Lows near -12.', mild)).toBe('changed amount.changed');
+  });
+
+  it.each([
+    // The end that belongs to the alert counts, not the right one that belongs to the advice.
+    ['A high wind warning runs until Friday evening. Stay home until 4 p.m. Saturday.', 'changed end.clock'],
+    [
+      'Until Friday evening, a high wind warning is in effect. Stay home until Saturday.',
+      'changed end.clock',
+    ],
+    ['It is in effect until Friday evening. Stay home until 4 p.m. Saturday.', 'changed end.clock'],
+    [
+      'A high wind warning is in effect until Friday evening, so stay home until Saturday.',
+      'changed end.clock',
+    ],
+    [
+      'A high wind warning runs until 4 p.m. Saturday. Keep off the bridge until Friday evening.',
+      'kept end.kept, not in the official text end.also',
+    ],
+    ['Rain falls until Saturday. A high wind warning runs until 4 p.m. Saturday.', 'kept end.kept'],
+  ])('two ends: %s', (rewrite, expected) => {
+    expect(say('end', rewrite)).toBe(expected);
+  });
+  it('another end is a question, and says so', () => {
+    const { facts } = compareRewrite(wind, 'Warning until 4 p.m. Saturday. Stay home until Friday evening.', {
+      sent: '2026-12-24T10:00:00-06:00',
+    });
+    const also = facts.find((f) => f.reason === 'end.also');
+    expect(also?.weight).toBe('ask');
+    expect(explainFact(also as NonNullable<typeof also>)).toBe(
+      'Yours also gives "Friday evening" as an end. The official text does not. It may be the end of something else.',
+    );
+  });
+
+  it.each([
+    ['High wind warning until 4 Saturday afternoon.', 'kept end.kept'],
+    ['High wind warning until four on Saturday.', 'kept end.kept'],
+    ['High wind warning until Saturday at 4.', 'kept end.kept'],
+    ['High wind warning until 4 in the afternoon on Saturday.', 'kept end.kept'],
+    ['High wind warning from 6 tomorrow morning until 4 Saturday afternoon.', 'kept end.kept'],
+    ['High wind warning until 5 Saturday afternoon.', 'changed end.clock'],
+    ['High wind warning until 4 Saturday morning.', 'changed end.clock'],
+    ['High wind warning until 1 Saturday morning.', 'changed end.clock'],
+    ['High wind warning until mid-afternoon Saturday.', 'less exact end.wider'],
+    ['High wind warning until dawn Saturday.', 'changed end.clock'],
+    ['High wind warning until mid-morning Saturday.', 'changed end.clock'],
+  ])('an hour without a.m. or p.m.: %s', (rewrite, expected) => {
+    expect(say('end', rewrite)).toBe(expected);
+    expect(say('amount', rewrite)).not.toContain('amount.new');
+  });
+  it('the start of "from 6 tomorrow morning" is read, and a temperature is no hour', () => {
+    const rewrite = 'High wind warning from 6 tomorrow morning until 4 Saturday afternoon.';
+    expect(say('start', rewrite)).toBe('kept start.kept');
+    expect(say('time', 'Temperatures from 5 to 10 tonight.')).toBe('');
+    expect(say('amount', 'Temperatures from 5 to 10 tonight.')).toContain('amount.new');
+  });
+  it('one in the morning is after midnight', () => {
+    const night = 'Gale Warning until 1 AM CST Saturday.';
+    expect(say('end', 'Gale warning until 1 Saturday morning.', night)).toBe('kept end.kept');
+    expect(say('end', 'Aviso de galerna hasta la 1 de la mañana del sábado.', night, 'es')).toBe(
+      'kept end.kept',
+    );
+  });
+
+  it.each([
+    ['Nieve de 5 a 13 cm.', 'es', 'kept amount.converted'],
+    ['Nieve de 2 a 5 pulgadas.', 'es', 'kept amount.kept'],
+    ['Between 5 and 13 cm of snow.', 'en', 'kept amount.converted'],
+    ['Nieve de 60 a 5 pulgadas.', 'es', 'changed amount.changed'],
+    ['Nieve de 5 a 40 cm.', 'es', 'changed amount.changed'],
+  ])('both ends of a range have the unit: %s', (rewrite, language, expected) => {
+    expect(say('amount', rewrite, wind, language)).toMatch(new RegExp(`^${expected}`));
+  });
+
+  it('a strange county in a line like a headline', () => {
+    const names = (text: string) =>
+      compareRewrite(wind, text)
+        .facts.filter((f) => f.reason === 'place.new')
+        .map((f) => f.values.said);
+    const until = 'until 4 p.m. Saturday';
+    expect(names(`High Wind Warning for Dunn, Pierce and Sauk counties ${until}`)).toEqual(['Sauk']);
+    expect(names(`High Wind Warning for Dunn, Sauk and Polk Counties ${until}`)).toEqual(['Sauk']);
+    expect(names('High Wind Warning: Sauk, Dunn and Polk Counties')).toEqual(['Sauk']);
+    expect(names('HIGH WIND WARNING FOR DUNN, PIERCE AND SAUK COUNTIES UNTIL SATURDAY')).toEqual([
+      'SAUK COUNTIES',
+    ]);
+    expect(names('High Wind Warning for Dunn, Pierce & Sauk')).toEqual(['Sauk']);
+    expect(names('Sauk County Under High Wind Warning')).toEqual(['Sauk County']);
+    expect(names(`High Wind Warning for Dunn, Pierce and Polk counties ${until}`)).toEqual([]);
+    expect(names('High Wind Warning for Dunn, Pierce and Polk, Schools Closed')).toEqual([]);
+  });
+  it('a state of two words is named whole', () => {
+    const flood = alert({ description: 'Rivers in New Jersey and Rhode Island will rise.' });
+    const [fact] = compareRewrite(flood, 'Rivers will rise in Rhode Island on Friday.').facts.filter(
+      (f) => f.reason === 'place.mentioned',
+    );
+    expect(fact?.values.also).toBe('Rhode Island');
+  });
+
+  it.each([
+    ['one and one half feet', 'a foot and a half', 'kept amount.kept'],
+    ['2.5 miles', 'two miles and a half', 'kept amount.kept'],
+    ['3.5 inches', '3 and a half inches', 'kept amount.kept'],
+    ['2.75 inches', 'two and three quarters inches', 'kept amount.kept'],
+    ['1.5 inches', 'pulgada y media', 'kept amount.kept'],
+    ['3.5 inches', 'साढ़े तीन इंच', 'kept amount.kept'],
+    ['1 inch', 'an inch and a half', 'changed amount.changed'],
+  ])('halves: %s is %s', (official, rewrite, expected) => {
+    // "Pulgada y media" without "una" has no number to read, which is said nowhere as a difference.
+    const facts = say(
+      'amount',
+      `Expect ${rewrite} of rain.`,
+      `Flood Watch until Friday. Expect ${official}.`,
+    );
+    if (rewrite === 'pulgada y media') expect(facts).not.toContain('changed');
+    else expect(facts).toBe(expected);
+  });
+
+  it('"emergencia" is offered for a tornado and a flash flood only', () => {
+    const first = (official: string, rewrite: string) => {
+      const [fact] = compareRewrite(official, rewrite, { language: 'es' }).facts;
+      return `${fact?.outcome} ${fact ? explainFact(fact) : ''}`;
+    };
+    expect(first('Blizzard Warning until Friday.', 'Vigilancia de ventisca')).toMatch(
+      /^changed .*FCC, in its alert templates, writes "advertencia"\.$/,
+    );
+    expect(first('Flash Flood Warning until Friday.', 'Vigilancia de inundación')).toMatch(
+      /^changed .*FCC, in its alert templates, writes "emergencia"\.$/,
+    );
+    expect(first('Flash Flood Warning until Friday.', 'Emergencia por inundación repentina')).toMatch(
+      /^kept/,
+    );
+    expect(first('Blizzard Warning until Friday.', 'Emergencia por ventisca')).toMatch(
+      /^changed .*of the Warnings only for Tornado Warning and Flash Flood Warning/,
+    );
+  });
+
+  it('a phone number spelled for the radio is the same number', () => {
+    expect(say('contact', 'Call 1-888-555-0142.')).toBe('kept contact.kept');
+    expect(say('contact', 'Call 888-555-0143.')).toBe('changed contact.changed');
+  });
+
+  it.each([
+    ['Roads turn bad when a high wind warning goes into effect Friday.', 'kept level.kept'],
+    ['Get home before the high wind warning starts at 6 a.m. Friday.', 'kept level.kept'],
+    ['Roads could close as a high wind warning covers Dunn County.', 'kept level.kept'],
+    ['Know what to do when a warning is issued.', 'left out level.left'],
+    ['Listen for possible warnings.', 'left out level.left'],
+  ])('a level after "when": %s', (rewrite, expected) => {
+    expect(say('level', rewrite)).toBe(expected);
+  });
+
+  it('a height above flood stage is worked out, and never more than a question', () => {
+    const flood = 'Flood Warning until Friday. The crest will be 18.2 feet. Flood stage is 15.0 feet.';
+    const facts = (rewrite: string) =>
+      compareRewrite(flood, rewrite)
+        .facts.filter((f) => f.kind === 'amount' && f.reason !== 'amount.some')
+        .map((f) => `${f.reason} ${f.weight ?? '-'}`);
+    expect(facts('A crest 3.2 feet above flood stage.')).toEqual(['amount.difference -']);
+    expect(facts('A crest 4.2 feet above flood stage.')).toContain('amount.against ask');
+    expect(facts('A crest of 4.2 feet.')).toContain('amount.changed mend');
+    // When the official text gives such a height itself, another one is a changed amount.
+    const given = 'Flood Warning until Friday. The crest will be 3 feet above flood stage.';
+    expect(found('amount', 'The crest will be 5 feet above flood stage.', given)).toBe(
+      'changed amount.changed',
+    );
+    const cold = 'Freeze Warning until Friday. Lows of 20 degrees.';
+    expect(found('amount', '12 degrees below freezing', cold)).toBe('kept amount.difference');
+  });
+
+  it('what had not started is told in the words of the alert, and as of its sending', () => {
+    const [fact] = compareRewrite(
+      alert({ headline: 'Winter Storm Warning', description: '* WHEN...From Thursday afternoon to Friday.' }),
+      'Winter storm warning until Friday.',
+    ).facts.filter((f) => f.kind === 'start');
+    expect(explainFact(fact as NonNullable<typeof fact>)).toBe(
+      'When it was sent, it had not started yet: "Thursday afternoon". We found no start in yours.',
+    );
+  });
+
+  it('counts one place without a wrong plural', () => {
+    const one = alert({ areaDesc: 'Lassen', description: 'Heavy snow in Truckee.' });
+    const [fact] = compareRewrite(one, 'Snow falls in Truckee.').facts.filter((f) => f.kind === 'place');
+    expect(explainFact(fact as NonNullable<typeof fact>)).toBe(
+      'Yours names Truckee, which the official text mentions, but no place from its list of areas (1).',
+    );
+  });
+});
+
 describe('the six examples of the page', () => {
   const of = (id: string) => {
     const text = examples.rewrites.find((r) => r.id === id)?.text ?? '';

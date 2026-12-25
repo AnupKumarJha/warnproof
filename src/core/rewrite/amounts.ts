@@ -14,6 +14,8 @@ export interface AmountSaid extends Span {
   decimals: number;
   /** True for "15" in "15 to 25 mph": the next number belongs to it. */
   joined?: boolean;
+  /** Measured from something else: "2.5 feet above flood stage", "9 degrees below freezing". */
+  against?: 'freezing' | 'other';
 }
 
 /** Each unit in the base unit of its dimension: km/h, metres, degrees Celsius, percent, hours. */
@@ -103,6 +105,9 @@ const WORDS: Record<string, number> = {
   veinte: 20,
 };
 for (const [name, value] of NUMBER_WORDS) if (/\p{Script=Devanagari}/u.test(name)) WORDS[name] = value;
+// "डेढ़" and "ढाई" are one and a half and two and a half. The first has two spellings in Unicode.
+for (const name of ['डे\u0922\u093c', 'डे\u095d']) WORDS[name] = 1.5;
+WORDS.ढाई = 2.5;
 const FRACTIONS: Record<string, number> = {
   half: 0.5,
   quarter: 0.25,
@@ -119,10 +124,18 @@ const FRACTIONS: Record<string, number> = {
   आधे: 0.5,
 };
 const partOf = (word: string): number => FRACTIONS[word] ?? FRACTIONS[word.replace(/s$/, '')] ?? 0;
-const NAMES = Object.keys(WORDS)
-  .sort((a, b) => b.length - a.length)
-  .join('|');
-const PART = `(?:${Object.keys(FRACTIONS).join('|')})s?`;
+/** Chinese and Japanese write no space between a word and a number, so their letters are no edge. */
+const LETTERS = '\\p{Script=Latin}\\p{Script=Devanagari}\\p{M}';
+const WORD_END = `(?![${LETTERS}])`;
+const UNIT = `(?:${UNITS.map(([, , , words]) => words).join('|')})(?![${LETTERS}\\p{N}/])`;
+/** "A" and "un" count as one only before a unit or a fraction. In "de 8 a 15 cm" and "3 and 6 inches" they are no number. */
+const ARTICLES = ['a', 'an', 'un', 'una'];
+const byLength = (names: string[]): string => names.sort((a, b) => b.length - a.length).join('|');
+const NAMES = byLength(Object.keys(WORDS));
+const COUNTED = byLength(Object.keys(WORDS).filter((name) => !ARTICLES.includes(name)));
+const PART = `(?:${Object.keys(FRACTIONS).join('|')})s?${WORD_END}`;
+/** "and a half", "and three quarters", "y media": what follows a whole number, or its unit in "an inch and a half". */
+const AND_PART = `\\s+(?:and|y)\\s+(?:(?:${NAMES})[\\s-]+${PART}|(?:half|media|medio)${WORD_END})`;
 const GLYPHS: Record<string, number> = { '½': 0.5, '¼': 0.25, '¾': 0.75, '⅓': 1 / 3, '⅔': 2 / 3, '⅛': 0.125 };
 const GLYPH = `[${Object.keys(GLYPHS).join('')}]`;
 
@@ -132,12 +145,21 @@ const NUMBER = [
   `\\d+\\s?${GLYPH}`,
   GLYPH,
   `\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?`,
+  `\\d+${AND_PART}`,
   `\\d+(?:[.,]\\d+)?`,
   `\\.\\d+`,
-  `(?:${NAMES})\\s+(?:and|y)\\s+(?:a |one |un |una )?${PART}`,
+  `साढ़े\\s+(?:\\d+|${COUNTED})${WORD_END}`,
+  `(?:${NAMES})${AND_PART}`,
   `(?:(?:${NAMES})[\\s-]+)?${PART}`,
-  `(?:${NAMES})`,
+  `(?:${COUNTED})${WORD_END}`,
+  `(?:${ARTICLES.join('|')})(?=[\\s-]+${UNIT})`,
 ].join('|');
+
+const PART_ONLY = new RegExp(`^(?:(${NAMES})[\\s-]+)?(${PART})$`, 'u');
+const partIn = (words: string): number | undefined => {
+  const m = PART_ONLY.exec(words);
+  return m ? (m[1] ? (WORDS[m[1]] ?? 1) : 1) * partOf(m[2] as string) : undefined;
+};
 
 function numberIn(words: string): { value: number; decimals: number } | undefined {
   const text = words.trim();
@@ -153,23 +175,28 @@ function numberIn(words: string): { value: number; decimals: number } | undefine
     const plain = /^\d{1,3}(?:,\d{3})+/.test(text) ? text.replace(/,/g, '') : text.replace(',', '.');
     return { value: Number(plain), decimals: plain.split('.')[1]?.length ?? 0 };
   }
-  const mixed = new RegExp(`^(${NAMES})\\s+(?:and|y)\\s+(?:a |one |un |una )?(${PART})$`, 'u').exec(text);
-  if (mixed) return { value: (WORDS[mixed[1] as string] ?? 0) + partOf(mixed[2] as string), decimals: 2 };
-  const part = new RegExp(`^(?:(${NAMES})[\\s-]+)?(${PART})$`, 'u').exec(text);
-  if (part) return { value: (part[1] ? (WORDS[part[1]] ?? 1) : 1) * partOf(part[2] as string), decimals: 2 };
+  const whole = (name = ''): number => WORDS[name] ?? (Number(name) || 0);
+  const mixed = /^(\S+)\s+(?:and|y)\s+(.+)$/u.exec(text);
+  if (mixed) return { value: whole(mixed[1]) + (partIn(mixed[2] as string) ?? 0), decimals: 2 };
+  // "साढ़े तीन" is three and a half.
+  const hindi = /^साढ़े\s+(\S+)$/u.exec(text);
+  if (hindi) return { value: whole(hindi[1]) + 0.5, decimals: 1 };
+  const part = partIn(text);
+  if (part !== undefined) return { value: part, decimals: 2 };
   const value = WORDS[text];
-  return value === undefined ? undefined : { value, decimals: 0 };
+  return value === undefined ? undefined : { value, decimals: value % 1 ? 1 : 0 };
 }
 
 /** What joins the two ends of "15 to 25 kt", "one to two inches" and "2-4 ft". The unit then counts for both. */
 const LINK =
   /^\s*(?:-|–|—|to|and|or|a|y|o|e|से|या|और|up to|to locally|to around|to near|to as much as|to as high as|hasta)\s*(?:locally |around |near |about |up to )?$/u;
-/** Chinese and Japanese write no space between a word and a number, so their letters are no edge. */
-const LETTERS = '\\p{Script=Latin}\\p{Script=Devanagari}\\p{M}';
 const NUMBER_AND_UNIT = new RegExp(
-  `(?<![${LETTERS}\\p{N}.,/])(?<sign>-|minus |negative |menos )?(?<number>${NUMBER})(?:(?:(?<=[\\d½¼¾⅓⅔⅛])\\s*-?\\s*|[\\s-]+)(?:of an? |of a |an? |de )?(?<unit>${UNITS.map(([, , , words]) => words).join('|')})(?![${LETTERS}\\p{N}/]))?`,
+  `(?<![${LETTERS}\\p{N}.,/])(?<sign>[-–]|minus |negative |menos )?(?<number>${NUMBER})(?:(?:(?<=[\\d½¼¾⅓⅔⅛])\\s*-?\\s*|[\\s-]+)(?:of an? |of a |an? |de )?(?<unit>${UNIT})(?<more>${AND_PART}(?![\\s-]+(?:${UNIT}|of an? |size)))?)?`,
   'gu',
 );
+/** The number is a distance from something and no reading of its own. "Above sea level" is a height like any other. */
+const AGAINST =
+  /^\s*(?:(?:above|below|over|under)\s+(?:(?:the|its|their|minor|moderate|major)\s+)*(?:(?:flood|action|record)\s+stage|normal|average|the usual|usual|(?<freezing>freezing)|(?:the |its )?(?:record|crest))|(?:higher|lower|deeper|warmer|colder|cooler)\s+than)\b/u;
 const BELOW =
   /^\s*(?:degrees? |grados? )?(?:below(?=\s*(?:zero|[,.;)]|$|in |expected|with |could|or |and |to ))|bajo cero)|^\s*(?:डिग्री )?शून्य से नीचे/u;
 
@@ -179,6 +206,7 @@ const TEMPERATURE =
 
 interface Piece extends Omit<AmountSaid, 'unit' | 'dimension'> {
   unit?: string;
+  minus: boolean;
   below: boolean;
   spelled: boolean;
 }
@@ -187,17 +215,23 @@ interface Piece extends Omit<AmountSaid, 'unit' | 'dimension'> {
 export function amountsSaid(raw: string, text = fold(raw)): AmountSaid[] {
   const pieces: Piece[] = [];
   for (const m of text.matchAll(NUMBER_AND_UNIT)) {
-    const { sign, number = '', unit } = m.groups ?? {};
+    const { sign, number = '', unit, more = '' } = m.groups ?? {};
     const read = numberIn(number);
     if (!read) continue;
-    const from = m.index;
-    const to = from + m[0].trimEnd().length;
-    // "2-4 feet" is a range, "gusts -10" is cold: a dash straight after a number or a letter joins.
-    const negative = Boolean(sign) && !(sign === '-' && /[\p{L}\p{N}]\s?$/u.test(text.slice(0, from)));
+    const to = m.index + m[0].trimEnd().length;
+    // "2-4 feet" and "2 -4 feet" are ranges, "as low as -10" is cold: a dash after a number or straight after a letter joins.
+    const dash = /^[-–]$/.test(sign ?? '');
+    const minus = Boolean(sign) && !(dash && /\p{L}$|\p{N}\s?$/u.test(text.slice(0, m.index)));
+    const from = m.index + (dash && !minus ? 1 : 0);
+    const against = AGAINST.exec(text.slice(to, to + 60).replace(/\n/g, ' '));
     pieces.push({
       ...spanOf(raw, from, to),
       ...read,
-      value: negative ? -read.value : read.value,
+      ...(more
+        ? { value: read.value + (partIn(more.replace(/^\s+(?:and|y)\s+/, '')) ?? 0), decimals: 2 }
+        : {}),
+      ...(against ? { against: against.groups?.freezing ? 'freezing' : 'other' } : {}),
+      minus,
       below: BELOW.test(text.slice(to, to + 24)),
       spelled: !/[\d½¼¾⅓⅔⅛]/.test(number),
       ...(unit
@@ -213,16 +247,17 @@ export function amountsSaid(raw: string, text = fold(raw)): AmountSaid[] {
     if (b.below) a.below = true;
     if (a.unit !== undefined) a.joined = true;
   }
-  return pieces.flatMap(({ below, spelled, unit, ...p }): AmountSaid[] => {
+  return pieces.flatMap(({ below, spelled, unit, minus, ...p }): AmountSaid[] => {
     const bare = unit === undefined && !spelled && p.decimals === 0 && p.value <= 135;
     const lead = text.slice(Math.max(0, p.from - 60), p.from).replace(/\n(?!\n)/g, ' ');
     const named = UNITS.find(([u]) => u === (bare && TEMPERATURE.test(lead) ? '°' : unit));
     if (!named && !below && spelled) return [];
-    const cold = below && (!named || named[1] === 'temperature');
+    // Only degrees go below zero. The dash of "- 10 inches" in a list is no minus.
+    const cold = (below || minus) && (!named || named[1] === 'temperature');
     return [
       {
         ...p,
-        value: cold ? -Math.abs(p.value) : p.value,
+        value: cold ? -p.value : p.value,
         unit: named?.[0] ?? (below ? '°' : ''),
         dimension: named?.[1] ?? (below ? 'temperature' : 'count'),
       },

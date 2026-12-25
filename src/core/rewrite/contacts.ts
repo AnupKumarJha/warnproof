@@ -12,8 +12,12 @@ const LINK =
   /(?:https?:\/\/|www\.)[^\s<>"'()]+|(?<![\p{L}\p{N}@.])[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:gov|org|com|net|edu|us|mil|info|int|in)(?![\p{L}\p{N}])(?:\/[^\s<>"'()]*)?/gu;
 const LONG =
   /(?<![\p{N}.,/-])(?:\+?1[\s.-]?)?(?:\(\d{3}\)\s?|\d{3}[\s.-])\d{3}[\s.-]\d{4}(?!\d)|(?<![\p{N}.,/-])1[\s.-]?8(?:00|33|44|55|66|77|88)[\s.-][a-z0-9-]{7,9}/gu;
+/** "1...800...2 6 7...8 1 0 1": forecasters spell a number for the voice that reads it out on the radio. */
+const READ_OUT =
+  /(?<![\p{N},/-]|(?<!\.)\.)(?:\+?1(?:\.{2,3}|\s?-\s?))?\d\s?\d\s?\d(?:\.{2,3}|\s?-\s?)\d\s?\d\s?\d(?:\.{2,3}|\s?-\s?)\d\s?\d\s?\d\s?\d(?!\s?\d)/gu;
 /** Numbers of three digits that are services in North America. Others count when somebody is told to call them. */
-const SERVICE = /(?<![\p{N}.,/:$-])([2-9])([ -]?)1\2?1(?![\p{N}]|[.,/:]\d|-\d)|(?<![\p{N}.,/:$-])988(?!\d)/gu;
+const SERVICE =
+  /(?<![\p{N},/:$-]|(?<!\.)\.)([2-9])([ -]?|\.{2,3})1\2?1(?![\p{N}]|[.,/:]\d|-\d)|(?<![\p{N}.,/:$-])988(?!\d)/gu;
 const ROAD_BEFORE =
   /(?:highway|hwy|route|road|rd|sr|us|cr|fm|interstate|exit|i|mile marker|carretera|ruta)[\s.-]*$/u;
 const CALL =
@@ -40,8 +44,9 @@ export function contactsSaid(raw: string): ContactSaid[] {
         .replace(/\/+$/, ''),
     );
   }
-  for (const m of text.matchAll(LONG))
-    add('phone', m.index, m[0], m[0].replace(/[^\da-z]/g, '').replace(/^1(?=[\da-z]{10}$)/, ''));
+  for (const pattern of [LONG, READ_OUT])
+    for (const m of text.matchAll(pattern))
+      add('phone', m.index, m[0], m[0].replace(/[^\da-z]/g, '').replace(/^1(?=[\da-z]{10}$)/, ''));
   for (const m of text.matchAll(SERVICE))
     if (
       !ROAD_BEFORE.test(text.slice(Math.max(0, m.index - 14), m.index)) &&
