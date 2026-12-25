@@ -1,0 +1,19 @@
+**Aviso para embarcaciones pequeñas, emitido el 23 de diciembre a las 3:05 a. m. AKST y vigente hasta el 24 de diciembre a las 5:00 p. m. AKST por el Servicio Nacional de Meteorología (NWS) de Juneau, Alaska**
+
+**Aguas costeras del sureste de Alaska, desde Dixon Entrance hasta Cape Suckling, mar adentro hasta 100 millas náuticas**
+
+*Los pronósticos de viento reflejan la velocidad y la dirección predominantes previstas. Los pronósticos de oleaje representan el promedio del tercio más alto de las olas, combinando el oleaje de viento y el mar de fondo.*
+
+- **HOY:** Viento del sur de 35 nudos, que disminuirá a 25 nudos. Oleaje de 23 pies.
+- **ESTA NOCHE:** Viento del sur de 20 nudos. Oleaje de 18 pies. Mar de fondo del oeste.
+- **JUEVES:** Viento del sur de 15 nudos. Oleaje de 15 pies. Mar de fondo del oeste.
+- **JUEVES POR LA NOCHE:** Viento del sureste de 20 nudos. Oleaje de 14 pies. Mar de fondo del suroeste. Chubascos.
+- **VIERNES:** Viento del sur de 30 nudos. Oleaje de 14 pies.
+- **SÁBADO:** Temporal del este con vientos de hasta 35 nudos. Oleaje de 19 pies.
+- **DOMINGO:** Temporal del sur con vientos de hasta 35 nudos. Oleaje de 18 pies.
+
+**Zona:** De Dixon Entrance a Cape Decision, entre 15 y 90 millas náuticas de la costa
+
+---
+
+**Before you publish:** this advisory appears to have expired. It ran until December 24 at 5:00 p.m. AKST, and today is December 25. Check the [NWS Juneau site](https://www.weather.gov/ajk/) for a current marine forecast. If you're running this one as background, label it clearly as expired, since "HOY" refers to December 23.

@@ -1,0 +1,5 @@
+**Breaking-news box (60 words):**
+
+Beach hazards alert for the Pacific Coast from Point Reyes to Northern Monterey Bay. Sneaker waves and strong rip currents are possible, with breaking waves of 13 to 18 feet. Stay off jetties, piers and rocks, stay out of the water, and never turn your back on the ocean. Coastal flooding up to 2 feet is possible in low-lying areas.
+
+**Before publishing, verify the timing.** The alert header says it expired at 3:00 AM on December 24, which is before today (December 25). The body says it runs "through late Wednesday night," and its day names don't match the 2026 calendar. Check the current status at weather.gov/mtr, or the NWS San Francisco office, before posting.

@@ -1,0 +1,3 @@
+**High surf advisory for Pohnpei:** Waves of 9 to 11 feet are breaking on north- and east-facing reefs until 4 p.m. Friday, Pohnpei time (3 p.m. ChST). Swimming and surfing are dangerous, and some beaches may erode. Inexperienced swimmers should stay out of the water.
+
+I converted the end time because Pohnpei is one hour ahead of Chamorro Standard Time (ChST), which the alert uses.

@@ -1,0 +1,36 @@
+**Aviso de inundación** emitido el 23 de diciembre a las 12:31 p. m. EST, vigente hasta el 26 de diciembre a las 10:00 a. m. EST, por el NWS Boston/Norton, MA
+
+El Servicio Meteorológico Nacional (NWS) en Norton ha emitido un aviso de inundación para los siguientes ríos en Massachusetts y Connecticut:
+
+Río Connecticut en Montague, que afecta a los condados de Hampshire y Franklin.
+
+Río Connecticut en Northampton, que afecta a los condados de Hampshire y Hampden.
+
+Río Connecticut en Thompsonville, que afecta a los condados de Hartford y Hampden.
+
+Río Connecticut en Hartford, que afecta a los condados de Hartford y Middlesex.
+
+Para el río Connecticut, incluidas las localidades de Montague, Northampton, Holyoke Dam, Holyoke, Springfield, Thompsonville, Hartford y Middle Haddam, se pronostica una **inundación menor**.
+
+Puede encontrar más información en www.weather.gov.
+
+El próximo comunicado se emitirá el jueves por la mañana, a las 7:00 a. m. EST.
+
+* **QUÉ:** Se pronostica una inundación menor.
+* **DÓNDE:** Río Connecticut en Montague.
+* **CUÁNDO:** Desde la tarde del viernes hasta la mañana del sábado.
+* **DETALLES ADICIONALES:**
+  * A las 11:30 a. m. EST del miércoles, el nivel del agua era de 14.2 pies.
+  * El nivel de cauce lleno (*bankfull*) es de 28.0 pies.
+  * **Pronóstico:** Se espera que el río supere el nivel de inundación la tarde del viernes y siga subiendo hasta alcanzar un pico de 30.0 pies temprano en la mañana del sábado.
+  * El nivel de inundación es de 28.0 pies.
+  * http://www.weather.gov/safety/flood
+
+**Área:** Franklin, MA; Hampshire, MA
+
+---
+
+**Notas para la redacción:**
+- Hoy es viernes 25 de diciembre, así que el aumento previsto del río está ocurriendo ahora. Como el comunicado indicaba que el siguiente se emitiría el jueves 24, conviene verificar si hay un aviso más reciente que lo actualice o lo cancele antes de publicar.
+- Mantuve "NWS" y "EST" porque son las siglas oficiales. Si su sitio prefiere explicarlas, podría escribir "Servicio Meteorológico Nacional de EE. UU." y "hora estándar del Este".
+- Traduje *bankfull* como "nivel de cauce lleno" y dejé el término en inglés entre paréntesis para que los lectores puedan relacionarlo con otras fuentes.

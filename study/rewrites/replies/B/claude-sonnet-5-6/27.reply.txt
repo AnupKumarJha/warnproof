@@ -1,0 +1,27 @@
+**Alerta por frío extremo emitida el 23 de diciembre a las 11:02 a. m. MST, vigente hasta el 24 de diciembre a las 8:00 a. m. MST, por el Servicio Nacional de Meteorología (NWS) de Albuquerque, Nuevo México**
+
+* **QUÉ:** Se prevén sensaciones térmicas peligrosamente frías, de hasta 13 °F bajo cero.
+
+* **DÓNDE:** Tierras Altas Centrales, Glorieta Mesa (incluido el paso Glorieta) y el área metropolitana de Santa Fe.
+
+* **CUÁNDO:** Desde las 5 p. m. de esta tarde hasta las 8 a. m. MST del jueves.
+
+* **IMPACTOS:** Las sensaciones térmicas de hasta 15 °F bajo cero podrían provocar hipotermia si no se toman precauciones.
+
+Si tiene que salir, vístase en capas e incluya gorro, mascarilla o protector facial y guantes.
+
+Para evitar que las tuberías de agua se congelen, envuélvalas, drénelas o deje que goteen lentamente.
+
+Mantenga a las mascotas dentro de casa tanto como sea posible.
+
+Esté pendiente con frecuencia de los familiares, amigos y vecinos de edad avanzada. Asegúrese de que los calentadores portátiles se usen correctamente. No use generadores ni parrillas en espacios interiores.
+
+**Zona:** Glorieta Mesa (incluido el paso Glorieta); área metropolitana de Santa Fe; Tierras Altas Centrales
+
+---
+
+**Antes de publicar:**
+
+* **Vigencia:** Si la alerta es de este año, venció ayer, 24 de diciembre, a las 8:00 a. m. MST. Confirme en [weather.gov/abq](https://www.weather.gov/abq) si hay un aviso vigente. Si la publica como antecedente, indique claramente que ya venció y cambie "esta tarde" por "la tarde del 23 de diciembre".
+* **Cifras que no coinciden:** El original dice 13 bajo cero en "WHAT" y 15 bajo cero en "IMPACTS". Mantuve ambas cifras; conviene verificarlas con el NWS.
+* **Unidades:** Añadí "°F" para que los lectores no interpreten las temperaturas como grados Celsius.

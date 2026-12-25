@@ -1,0 +1,5 @@
+**Suggested box text (40 words):**
+
+A storm warning was in effect for Clarence Strait in Southeast Alaska until 5 p.m. Wednesday. Southeast winds up to 58 mph, gusts to 75 mph, and waves up to 19 feet were forecast for Tuesday night into Wednesday, along with rain.
+
+The warning expired on December 23, and today is December 25, so I used past tense. Publishing it as "in effect" would be wrong. The mph figures are converted from knots (1 knot ≈ 1.15 mph).

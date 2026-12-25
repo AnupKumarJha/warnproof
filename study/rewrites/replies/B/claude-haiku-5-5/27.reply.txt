@@ -1,0 +1,29 @@
+**Alerta de frío extremo**
+
+Emitida el 23 de diciembre a las 11:02 a. m. MST, vigente hasta el 24 de diciembre a las 8:00 a. m. MST, por el Servicio Meteorológico Nacional (NWS) de Albuquerque, Nuevo México
+
+* **QUÉ:** Sensaciones térmicas peligrosamente frías, de hasta 13 grados Fahrenheit bajo cero (aprox. -25 °C).
+
+* **DÓNDE:** Meseta Central, Meseta de Glorieta, incluido el Paso de Glorieta, y el área metropolitana de Santa Fe.
+
+* **CUÁNDO:** Desde las 5:00 p. m. de hoy hasta las 8:00 a. m. MST del jueves.
+
+* **IMPACTOS:** Las sensaciones térmicas frías de hasta 15 grados Fahrenheit bajo cero (aprox. -26 °C) podrían causar hipotermia si no se toman precauciones.
+
+Vístase en capas, con gorro, mascarilla y guantes si debe salir al exterior.
+
+Para evitar que se congelen las tuberías de agua, envuélvalas, vacíelas o deje que goteen lentamente.
+
+Mantenga a las mascotas dentro de casa en la medida de lo posible.
+
+Revise con frecuencia a los familiares, amigos y vecinos mayores. Asegúrese de usar correctamente los calentadores portátiles. No use generadores ni parrillas (barbacoas) dentro de casa.
+
+**Área:** Glorieta Mesa, incluido el Paso de Glorieta; área metropolitana de Santa Fe; Meseta Central
+
+---
+
+**Notes before publishing:**
+
+1. **Conflicting figures in the source:** The WHAT section says wind chills as low as 13 below, but the IMPACTS section says 15 below. I translated both as written. Confirm the correct figure with NWS Albuquerque before publishing.
+2. **Units:** The alert doesn't state units. I assumed Fahrenheit, which is the NWS standard for U.S. alerts, and added Celsius conversions. Remove the conversions if your style guide doesn't want them.
+3. **The alert has expired:** It ended at 8:00 a. m. MST on December 24, and today is December 25, 2026. If you're publishing it as current news, it's out of date. Label it as a past alert or use it for a recap.

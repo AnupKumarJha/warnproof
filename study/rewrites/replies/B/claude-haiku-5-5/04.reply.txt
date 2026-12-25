@@ -1,0 +1,23 @@
+**Aviso de tormenta**
+Emitido el 22 de diciembre a las 5:45 a. m. AKST, válido hasta el 23 de diciembre a las 5:00 p. m. AKST, por la NWS Juneau AK
+
+**Aguas interiores del sureste de Alaska, desde Dixon Entrance hasta Skagway**
+
+Los pronósticos de viento reflejan la velocidad y dirección predominantes esperadas. Los pronósticos de oleaje representan el promedio del tercio más alto de la altura combinada de oleaje de viento y mar de fondo.
+
+- **HOY...** Viento del SE de 15 nudos, aumentando a 30 nudos. Rachas de 45 nudos. Oleaje de 3 pies, aumentando a 11 pies. Cerca de las entradas al océano, oleaje de 5 pies, aumentando a 13 pies. Lluvia.
+- **ESTA NOCHE...** Viento del SE de 50 nudos. Rachas de 65 nudos. Oleaje de 15 pies, aumentando a 19 pies hacia el final de la noche. Lluvia.
+- **MIÉRCOLES...** Viento del SE con fuerza de tormenta de hasta 50 nudos, disminuyendo a 20 nudos por la tarde. Rachas de 65 nudos por la mañana. Oleaje de 19 pies. Lluvia.
+- **MIÉRCOLES POR LA NOCHE...** Viento del SE de 15 nudos. Oleaje de 9 pies. Lluvia.
+- **JUEVES...** Viento del SE de 25 nudos. Oleaje de 7 pies.
+- **VIERNES...** Viento del SE de 25 nudos. Oleaje de 9 pies.
+- **SÁBADO...** Viento del E de 25 nudos. Oleaje de 9 pies.
+
+**Área:** Canal Clarence
+
+---
+
+**Notas para la redacción:**
+- Mantuve las unidades en nudos y pies, como en el original de la NWS. Si el sitio prefiere km/h y metros, habría que convertirlas.
+- Traduje "Storm Warning" como "Aviso de tormenta", el término usado en los productos en español del NWS. Si su sitio usa otra denominación, puedo ajustarla.
+- Los nombres propios (Dixon Entrance, Skagway, Clarence Strait) se dejaron sin traducir. "Canal Clarence" es la traducción habitual de Clarence Strait, pero conviene verificar el uso local.

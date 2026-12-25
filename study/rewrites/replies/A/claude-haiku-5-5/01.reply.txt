@@ -1,0 +1,8 @@
+**Gale Warning for Central and Southern Green Bay:** Southwest winds of 29 to 40 mph, gusts to 46 mph, and 6- to 9-foot waves are expected from early Thursday through midnight Thursday. Boaters should stay in port or seek safe harbor. Strong winds could capsize or damage boats and reduce visibility.
+
+*(51 words)*
+
+Two things to check before publishing:
+
+- **The alert has expired.** It ran until 12:00 AM CST on December 25, and today is December 25, so this may be outdated for a breaking-news box. Confirm it is still active or label it as past.
+- **Units were converted.** The NWS gives winds in knots. I converted to mph (25 to 35 kt is about 29 to 40 mph, and 40 kt gusts is about 46 mph) for general readers. Keep the knot figures if your audience is mariners.

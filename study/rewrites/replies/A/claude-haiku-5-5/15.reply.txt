@@ -1,0 +1,5 @@
+**Draft for the breaking-news box (52 words):**
+
+> A tornado watch was in effect Dec. 23 from 12:20 p.m. to 8 p.m. CST for parts of North Alabama and Middle Tennessee, including Huntsville, Cullman, Decatur, Florence, Athens, and Fayetteville. Forecasters warned that conditions could produce tornadoes. Stay alert for warnings and be ready to take shelter if one is issued.
+
+**The alert has already expired.** It ran until 8 p.m. CST on December 23, and today is December 25. Publishing this as live breaking news would mislead readers. I'd suggest running it as a recap or archived item, or dropping it. If you have a newer alert for your area, send it and I'll rewrite that instead.

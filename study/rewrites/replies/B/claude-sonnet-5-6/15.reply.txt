@@ -1,0 +1,33 @@
+**Vigilancia de Tornado emitida el 23 de diciembre a las 12:20 p. m. CST hasta el 23 de diciembre a las 8:00 p. m. CST por el NWS de Huntsville, AL**
+
+EL SERVICIO NACIONAL DE METEOROLOGÍA HA EMITIDO LA VIGILANCIA DE TORNADO 742, EN VIGOR HASTA LAS 8 P. M. CST DE ESTA NOCHE, PARA LAS SIGUIENTES ÁREAS:
+
+**EN ALABAMA, ESTA VIGILANCIA INCLUYE 11 CONDADOS**
+
+**EN EL CENTRO NORTE DE ALABAMA**
+
+CULLMAN, LIMESTONE, MADISON, MORGAN
+
+**EN EL NORESTE DE ALABAMA**
+
+DEKALB, JACKSON, MARSHALL
+
+**EN EL NOROESTE DE ALABAMA**
+
+COLBERT, FRANKLIN (AL), LAUDERDALE, LAWRENCE
+
+**EN TENNESSEE, ESTA VIGILANCIA INCLUYE 3 CONDADOS**
+
+**EN EL SUR DE LA REGIÓN CENTRAL DE TENNESSEE**
+
+FRANKLIN (TN), LINCOLN, MOORE
+
+ESTO INCLUYE LAS CIUDADES DE ALBERTVILLE, ARAB, ATHENS, BOAZ, COWAN, CULLMAN, DECATUR, DECHERD, ESTILL SPRINGS, FAYETTEVILLE, FLORENCE, FORT PAYNE, GUNTERSVILLE, HUNTSVILLE, LYNCHBURG, MOULTON, MUSCLE SHOALS, RAINSVILLE, RED BAY, RUSSELLVILLE, SCOTTSBORO, SEWANEE, SHEFFIELD, TOWN CREEK, TUSCUMBIA Y WINCHESTER.
+
+**Área:** Colbert, AL; Cullman, AL; DeKalb, AL; Franklin, AL; Jackson, AL; Lauderdale, AL; Lawrence, AL; Limestone, AL; Madison, AL; Marshall, AL; Morgan, AL; Franklin, TN; Lincoln, TN; Moore, TN
+
+---
+
+**Note before publishing:** This watch was set to expire December 23 at 8:00 PM CST, and today is December 25. If it's this week's alert, don't post it as current. You could run it with this line at the top:
+
+> *Esta vigilancia venció el 23 de diciembre a las 8:00 p. m. CST. Se publica únicamente como referencia.*

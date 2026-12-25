@@ -1,0 +1,23 @@
+**Advertencia de Bandera Roja** emitida el 23 de diciembre a las 11:43 a. m. CST, vigente hasta el 23 de diciembre a las 6:00 p. m. CST, por la NWS Corpus Christi TX
+
+...LA ADVERTENCIA DE BANDERA ROJA SIGUE VIGENTE HASTA LAS 6 P. M. CST DE ESTA TARDE DEBIDO A VIENTOS Y BAJA HUMEDAD RELATIVA EN UNA PARTE DEL SUR DE TEXAS Y UNA PARTE DEL SUR DE TEXAS...
+
+* **ÁREA AFECTADA...** Una parte del sur de Texas.
+
+* **HORARIO...** Hasta las 6 p. m. CST de esta tarde.
+
+* **VIENTOS...** Vientos del noroeste de 15 a 25 mph con ráfagas de hasta 35 mph.
+
+* **HUMEDAD RELATIVA...** La humedad relativa mínima estará entre 20 y 24 por ciento.
+
+* **IMPACTOS...** Cualquier incendio que se origine se propagará rápidamente. No se recomienda quemar al aire libre.
+
+Por favor, informe a las autoridades correspondientes y a las cuadrillas de bomberos en el campo sobre esta Advertencia de Bandera Roja.
+
+**Área:** McMullen; Duval
+
+**Notes for publication:**
+
+- **The alert has expired.** It ran until 6:00 p.m. CST on December 23, and today is December 25. The "until this evening" wording would be misleading if published as current. Consider labeling it as expired or adding a note with the date.
+- **The source text has a duplicate phrase.** The original repeats "A PORTION OF SOUTH TEXAS" twice in the headline. I kept it as written in the translation, but you may want to check the NWS original before publishing.
+- **"CST" is kept as-is** because it's the standard abbreviation in the alert. Some Spanish-language outlets write "hora estándar del Centro".

@@ -1,0 +1,24 @@
+**Antes de publicar (check before publishing):**
+
+- **Timing:** Today is December 25. The High Surf Warning expired Thursday, December 24 at 10 PM PST, and Thursday's Coastal Flood Warning has also ended. Friday's advisory (today, 9 AM–3 PM) and the King Tides through Saturday may still be relevant. Check the NWS Medford page for updates, and don't run this as a new warning.
+- **Possible source error:** The "WHERE" section says "High Surf *Advisory*," but the rest of the alert says "High Surf *Warning*." I translated it as written; confirm with NWS before changing it.
+
+---
+
+**Aviso por oleaje alto emitido el 23 de diciembre a las 12:37 p. m. PST, vigente hasta el 24 de diciembre a las 10:00 p. m. PST, por el NWS de Medford, Oregón**
+
+* **QUÉ:** Es probable que las mareas astronómicas más altas de lo normal (mareas reales o *King Tides*) provoquen esta semana períodos de inundación en zonas bajas cercanas a las costas y a las vías navegables con influencia de las mareas. En cuanto al Aviso de inundación costera del jueves, se prevé que las mareas reales coincidan con actividad de tormenta, lo que podría causar hasta 3.5 pies de inundación debido a una marea alta superior a lo normal y a la marejada ciclónica generada por el fuerte oleaje. Para la Advertencia de inundación costera del viernes, se esperan hasta 2.5 pies de inundación sobre el nivel del suelo. En cuanto al Aviso por oleaje alto, se esperan grandes olas rompientes de 25 a 30 pies en la zona de rompiente.
+
+* **DÓNDE:** Para la inundación costera, playas y zonas bajas a lo largo del litoral de los condados de Douglas, Coos y Curry. Esto incluye las comunidades de Reedsport, North Bend, Charleston, Port Orford, Gold Beach y Coos Bay, así como tramos de la autopista 101 en esas áreas. Para la Advertencia por oleaje alto, todas las playas de los condados de Douglas, Coos y Curry.
+
+* **CUÁNDO:** Aviso por oleaje alto: desde las 10 p. m. de esta noche hasta las 10 p. m. PST del jueves. Aviso de inundación costera: de 7 a. m. a 3 p. m. PST del jueves. Advertencia de inundación costera: de 9 a. m. a 3 p. m. PST del viernes.
+
+* **IMPACTOS:** Se espera que este evento tenga impactos similares a los ocurridos durante el evento del pasado Día de Acción de Gracias (2026). Es posible que se cierren numerosas carreteras. Las propiedades en zonas bajas, incluidas viviendas, negocios y parte de la infraestructura esencial, podrían inundarse. Las grandes olas rompientes crearán condiciones peligrosas en la zona de rompiente y sus alrededores. Se espera erosión de las playas, y la infraestructura expuesta podría sufrir daños.
+
+* **DETALLES ADICIONALES:** Se espera que las peores condiciones de inundación costera ocurran durante los períodos de marea alta, al final de la mañana y principios de la tarde. Esto es especialmente cierto para el jueves, debido a los efectos adicionales del oleaje y la marejada ciclónica sobre el nivel del agua. Las mareas reales continuarán hasta el sábado, por lo que es probable que persistan las inundaciones. En el mareógrafo de Charleston, Oregón, se prevé la marea alta a las 11:12 a. m. del jueves, a las 12:12 p. m. del viernes y a la 1:06 p. m. del sábado.
+
+Tome las medidas necesarias para proteger las propiedades propensas a inundaciones. Si necesita viajar, no rodee las barricadas ni conduzca por aguas de profundidad desconocida.
+
+Las playas y el litoral se volverán peligrosos debido a un oleaje muy grande que puede poner en peligro la vida. Manténgase alejado de las playas, las rocas, las escolleras, los muelles y otras infraestructuras junto al agua.
+
+**Área:** Costa centro-sur de Oregón; costa del condado de Curry

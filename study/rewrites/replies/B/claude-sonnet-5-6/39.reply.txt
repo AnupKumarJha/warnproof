@@ -1,0 +1,19 @@
+**Before you publish:**
+- **Timing:** The alert runs until 4:00 a.m. PST on December 25, which is today, so it has expired or is about to. Check [NWS Medford](https://www.weather.gov/mfr/) for a current alert. If you run this one after expiry, label it as past.
+- **Possible error in the original:** It says winds ease "Saturday afternoon," but the rest of the timeline ends Friday morning. I translated it as written, so please confirm the day with NWS.
+
+---
+
+**Aviso de Mar Peligroso emitido el 23 de diciembre a las 12:52 p. m. PST, vigente hasta el 25 de diciembre a las 4:00 a. m. PST, por el NWS de Medford, Oregón**
+
+* **QUÉ:** Vientos del sur de 30 a 40 nudos, con ráfagas de hasta 50 nudos, y oleaje muy empinado generado por el viento, de 14 a 19 pies, esta noche. Durante la noche y la madrugada, los vientos del sur aumentarán a entre 35 y 45 nudos, con ráfagas de hasta 60 nudos, y el oleaje crecerá hasta alcanzar de 20 a 23 pies. Los vientos amainarán el sábado por la tarde, pero el oleaje seguirá muy empinado y peligroso, de 16 a 21 pies con un periodo de 14 segundos.
+
+* **DÓNDE:** Todas las zonas.
+
+* **CUÁNDO:** El Aviso de Vientos de Galerna rige hasta las 10 p. m. PST de esta noche. El Aviso de Tormenta, desde las 10 p. m. de esta noche hasta las 10 a. m. PST del jueves. El Aviso de Mar Peligroso, desde las 10 a. m. del jueves hasta las 4 a. m. PST del viernes.
+
+* **IMPACTOS:** Los vientos muy fuertes y el oleaje muy empinado podrían volcar o dañar embarcaciones. Las barras (en las desembocaduras) se volverán peligrosas y la visibilidad se reducirá considerablemente.
+
+Los navegantes deben permanecer en puerto, cambiar de rumbo o asegurar la embarcación ante vientos muy fuertes y un oleaje muy empinado y peligroso.
+
+**Zona:** Aguas costeras desde Florence hasta Cape Blanco, Oregón, hasta 10 millas náuticas mar adentro; aguas costeras desde Cape Blanco, Oregón, hasta Pt. St. George, California, hasta 10 millas náuticas mar adentro; aguas desde Florence hasta Cape Blanco, Oregón, entre 10 y 60 millas náuticas de la costa; aguas desde Cape Blanco, Oregón, hasta Pt. St. George, California, entre 10 y 60 millas náuticas de la costa.
