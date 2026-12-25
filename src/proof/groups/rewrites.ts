@@ -71,8 +71,11 @@ const range = (hits: number, of: number): string =>
   `95% interval ${interval(hits, of)
     .map((share) => Math.round(share * 100))
     .join(' to ')}%`;
-/** How many are marked today, for the intervals. A test compares them with a run. */
-export const BY_HAND = { en: { of: 40, slips: 34, right: 2 }, es: { of: 20, slips: 19, right: 1 } };
+/** How many are marked today, and how many were on the first run, before the rules were mended with other texts. A test compares today's with a run. */
+export const BY_HAND = {
+  en: { of: 40, slips: 34, right: 2, first: { slips: 34, right: 2 } },
+  es: { of: 20, slips: 19, right: 0, first: { slips: 19, right: 1 } },
+};
 const HAND = (where: string): Source => ({
   title: 'Our own rewrites of US alerts, written by hand by the AI model that wrote the rules',
   where,
@@ -80,8 +83,8 @@ const HAND = (where: string): Source => ({
   own: 'sentences',
 });
 /** Two rows for one language: the slips that are found, and the right rewrites that are marked all the same. */
-const byHand = (language: 'en' | 'es', missed: string, wrongly: string): Check[] => {
-  const { of, slips, right } = BY_HAND[language];
+const byHand = (language: 'en' | 'es', missed: string, wrongly?: string): Check[] => {
+  const { of, first } = BY_HAND[language];
   const name = language === 'en' ? 'English' : 'Spanish';
   const id = language === 'en' ? '' : `-${language}`;
   return [
@@ -89,7 +92,7 @@ const byHand = (language: 'en' | 'es', missed: string, wrongly: string): Check[]
       id: `rewrite-hand-slips${id}`,
       claim: `Rewrites written by hand in ${name}, each with one slip. How many slips are marked?`,
       source: HAND(
-        `${of} alerts drawn by seed, committed before the rules had seen them, run once; ${range(slips, of)}`,
+        `${of} alerts drawn by seed, committed before the rules had seen them. The first run marked ${first.slips}; ${range(first.slips, of)}. Rules have been mended since, with other texts`,
       ),
       expected: of,
       unit: `of ${of}`,
@@ -99,10 +102,12 @@ const byHand = (language: 'en' | 'es', missed: string, wrongly: string): Check[]
     {
       id: `rewrite-hand-right${id}`,
       claim: `The same ${name} rewrites without the slip. How many are marked all the same?`,
-      source: HAND(`The same ${of}, with nothing wrong in them; ${range(right, of)}`),
+      source: HAND(
+        `The same ${of}, with nothing wrong in them. The first run marked ${first.right}; ${range(first.right, of)}`,
+      ),
       expected: 0,
       unit: `of ${of}`,
-      knownDifference: wrongly,
+      ...(wrongly ? { knownDifference: wrongly } : {}),
       run: async () => (await handRun(usAlerts, 4, language)).filter((c) => c.marked.length).length,
     },
   ];
@@ -198,7 +203,6 @@ export const rewrites: Group = {
     ...byHand(
       'es',
       'One. A wrong county. Places that the alert does not give are not looked for in Spanish.',
-      'One. "Mediodía" for the official "midday" was taken for the hour 12:00, which the alert does not give.',
     ),
   ],
 };

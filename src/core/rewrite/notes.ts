@@ -50,7 +50,7 @@ const I_IN_SPANISH =
 const OPENING =
   /^(?:(?:sure|certainly|of course|claro|por supuesto)\b.*|(?:here(?:'s| is| are)|below is|this is|if you need|aqui (?:tiene|tienes|esta|va)|a continuacion|esta es|draft|borrador|version|rewrite|translation|traduccion|plain[- ]english)\b.*|.*\(\d+ (?:words|palabras)\)):$/u;
 const COUNTED =
-  /[([]?\s*(?:word count: ?|about |approx(?:imately|\.)? |~ ?)?\d+ (?:words|palabras)\s*[)\]]|\bword count: ?\d+/gu;
+  /[([]?\s*(?:word count: ?|about |approx(?:imately|\.)? |~ ?)?\d+ (?:words|palabras)\.?\s*[)\]]|\bword count: ?\d+/gu;
 const MARKUP = /[*_`>#]+/g;
 const ITEM = /^\s*(?:[*•·–-]|\d+[.)])\s+/;
 const RULE_LINE = /^[\s>]*(?:[-*_]\s*){3,}$/;

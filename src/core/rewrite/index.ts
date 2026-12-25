@@ -457,6 +457,24 @@ function timeFacts(official: Official, text: string, language: string): Fact[] {
       );
       return;
     }
+    // One text for two alerts, and a sentence that names neither: the hours of the other alert are no wrong hours of this one.
+    const unnamed = mine.filter((t) => t.minutes || hasDay(t)).filter((t) => !tied([t], text, ours).length);
+    const theirOwn =
+      alert &&
+      best(
+        unnamed,
+        official,
+        times.filter(
+          (t) => t.role === kind && hasDay(t) && !['same', 'dayless'].includes(relate(t, main, setting)),
+        ),
+      );
+    if (found.reason !== 'zone' && theirOwn?.outcome === 'kept') {
+      used.add(theirOwn.said);
+      out.push(
+        fact(kind, 'left out', `${kind}.other`, at, [theirOwn.said], { ...values, said: theirOwn.said.text }),
+      );
+      return;
+    }
     used.add(found.said);
     out.push(fact(kind, 'changed', `${kind}.${found.reason}`, at, shownSaid, values));
   };
@@ -471,7 +489,20 @@ function timeFacts(official: Official, text: string, language: string): Fact[] {
       ? within(t, from, until, setting)
       : from === undefined || t.offset?.[0] === 0;
   /** Is the time anywhere in the official text, or, for words without a clock, inside the time the alert covers? */
+  /** Marine forecasts go by days, ".FRI NIGHT...N winds 20 kt": a day that has its line may be named. */
+  const forecast = new Set(
+    [...fold(official.text).matchAll(/(?:^|\n)\.(sun|mon|tue|wed|thu|fri|sat)[a-z]*\b/g)].map((m) =>
+      ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'].indexOf(m[1] as string),
+    ),
+  );
   const known = (t: TimeSaid): boolean => {
+    if (!t.minutes && t.weekday !== undefined && forecast.has(t.weekday)) return true;
+    // "Mediodía" is noon and midday.
+    const midday =
+      t.minutes && /^[^\d]*mediod[ií]a/iu.test(t.text)
+        ? { ...t, minutes: undefined, part: [10, 14] }
+        : undefined;
+    if (midday && known(midday as TimeSaid)) return true;
     const fits = (targets: readonly TimeSaid[]) => {
       const match = best([t], official, targets);
       return match !== undefined && match.outcome !== 'changed' && match.reason !== 'finer';
@@ -593,6 +624,9 @@ const ALIKE = [
   ['nm', 'mi', 'km'],
   ['ft', 'yd', 'm', 'in', 'cm', 'mm'],
 ];
+/** "Gusts near 40 mph" are the gusts of 34 knots, and not the storm that moves at 40 knots. */
+const ofGusts = (text: string, a: Span): boolean =>
+  /(?:gust|rafaga|झोंक)[^.;\n]{0,28}$/u.test(fold(text.slice(Math.max(0, a.from - 40), a.from)));
 const IN_BRACKETS =
   /[([]\s*(?:(?:or|about|approximately|around|roughly|some|unos|unas|cerca de|alrededor de|aprox\S*|~|≈)\s*)*$/iu;
 
@@ -618,13 +652,19 @@ function amountFacts(official: Official, text: string, theirs: AmountSaid[], our
   const shownBeside = new Set<string>();
   const key = (b: AmountSaid) => `${b.dimension} ${b.value} ${b.unit}`;
   /** "60 mph" for "60 knots": the number stayed and the unit did not. Another amount that is merely close does not excuse it. */
-  const swapped = (a: AmountSaid): AmountSaid | undefined =>
-    theirs.find(
-      (b) =>
-        b.unit !== a.unit &&
-        Math.abs(a.value - b.value) < 1e-6 &&
-        ALIKE.some((units) => units.includes(a.unit) && units.includes(b.unit)),
-    );
+  const swapped = (a: AmountSaid): AmountSaid | undefined => {
+    const gust = ofGusts(text, a);
+    const close = theirs.some((b) => ofGusts(official.text, b) === gust && gust && matches(a, b));
+    return close
+      ? undefined
+      : theirs.find(
+          (b) =>
+            b.unit !== a.unit &&
+            Math.abs(a.value - b.value) < 1e-6 &&
+            ofGusts(official.text, b) === gust &&
+            ALIKE.some((units) => units.includes(a.unit) && units.includes(b.unit)),
+        );
+  };
   for (const group of grouped(ours)) {
     const span = across(text, group);
     const found = group.map(matchOf);
@@ -1073,6 +1113,19 @@ export function compareRewrite(
     ...(advises ? adviceFacts(read, text, language) : []),
     ...contacts,
   ];
+  // "The advisory expired at 5 p.m. Thursday": with the end kept beside it, only a person can say whether it is later than that.
+  const end = facts.find((f) => f.kind === 'end' && f.outcome === 'kept');
+  const overBy = facts.findIndex((f) => f.reason === 'level.over');
+  if (end && overBy >= 0) {
+    const f = facts[overBy] as Fact;
+    facts[overBy] = {
+      ...f,
+      outcome: 'less exact',
+      weight: 'ask',
+      reason: 'level.over-by',
+      values: { ...f.values, end: String(end.values.official ?? '') },
+    };
+  }
   return report(shown, reach, inOrder(facts), [
     ...(sameLetters ? [] : (['place'] as const)),
     ...(advises ? [] : (['advice'] as const)),

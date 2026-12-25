@@ -47,6 +47,10 @@ const WORDS: Record<string, Both> = {
     'Yours says there is no {level}. The official text says there is one.',
     'आपका पाठ कहता है कि {level} नहीं है। आधिकारिक संदेश कहता है कि है।',
   ),
+  'level.over-by': b(
+    'Yours says the {level} is over. The official text gives its end as "{end}". Is it later than that now?',
+    'आपका पाठ कहता है कि {level} खत्म हो चुकी है। आधिकारिक संदेश में उसका अंत "{end}" है। क्या वह समय बीत चुका है?',
+  ),
   'level.denied-too': b(
     'Yours also says that a {level} is not in force. If that is about another place, does the reader see which?',
     'आपका पाठ यह भी कहता है कि {level} लागू नहीं है। अगर यह किसी और जगह की बात है, तो क्या पाठक को पता चलेगा कि कहाँ की?',

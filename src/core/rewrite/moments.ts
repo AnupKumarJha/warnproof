@@ -174,7 +174,8 @@ export function relate(a: TimeSaid, b: TimeSaid, setting: Setting): Relation {
       return 'dayless';
     return 'same';
   }
-  if (x.dayless && !x.exact) return 'other';
+  // A part of the day without its day agrees with nothing but another one: "early evening" and "las primeras horas de la noche".
+  if (x.dayless && !x.exact && (!y.dayless || y.exact)) return 'other';
   const meets = (slack: number) =>
     blind || x.stretches.some((p) => y.stretches.some((q) => p.lo - slack <= q.hi && q.lo <= p.hi + slack));
   if (!meets(SLACK)) return 'other';

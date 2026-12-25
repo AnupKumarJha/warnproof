@@ -44,6 +44,7 @@ const UNITS: [unit: string, dimension: Dimension, size: number, words: string][]
     0.0254,
     'inch(?:es)?|in\\.(?=\\s|$)|in(?=\\s*(?:[,;)]|$|of (?:snow|rain|ice)))|pulgadas?|pulg\\.?|इंच|"',
   ],
+  ['fathom', 'length', 1.8288, 'fathoms?|brazas?'],
   ['yd', 'length', 0.9144, 'yards?|yds?|yardas?|गज'],
   ['cm', 'length', 0.01, 'cm|cms|centimet(?:er|re)s?|centimetros?|सेमी|सेंटीमीटर'],
   ['mm', 'length', 0.001, 'mm|millimet(?:er|re)s?|milimetros?|मिमी|मिलीमीटर'],
@@ -163,7 +164,7 @@ const NUMBER = [
   `(?:(?:${NAMES})[\\s-]+)?${PART}`,
   `(?:${COUNTED})${WORD_END}`,
   // "A second danger" is no length of time, and "convertir a km/h" no speed.
-  `(?:${ARTICLES.join('|')})(?=[\\s-]+(?!(?:seconds?|k(?:m|n|p|t)\\S*|mph|m/s|nmi?|ft|cms?|mm|mi|yds?)(?![\\p{L}]))${UNIT})`,
+  `(?:${ARTICLES.join('|')})(?=[\\s-]+(?!(?:seconds?|segundos?|k(?:m|n|p|t)\\S*|mph|m/s|nmi?|ft|cms?|mm|mi|yds?)(?![\\p{L}]))${UNIT})`,
 ].join('|');
 
 const PART_ONLY = new RegExp(`^(?:(${NAMES})[\\s-]+)?(${PART})$`, 'u');
@@ -215,7 +216,7 @@ const BELOW =
 
 /** "Temperatures as low as 23": the unit is in the word before. */
 const TEMPERATURE =
-  /(?<![\p{L}])(?:temperatures?|lows?|highs?|wind chills?|heat ind(?:ex|ices)|temperaturas?|minimas?|maximas?)(?![\p{L}])[^.;:\n\d]{0,40}$/u;
+  /(?<![\p{L}])(?:temperatures?|lows?(?!\s+(?:water|tide|pressure|visibility|lying))|highs?(?!\s+(?:surf|winds?|tides?|water|seas?|waves?|risk|rip|fire|pressure))|wind chills?|heat ind(?:ex|ices)|temperaturas?|minimas?|maximas?)(?![\p{L}])[^.;:\n\d]{0,40}$/u;
 
 interface Piece extends Omit<AmountSaid, 'unit' | 'dimension'> {
   unit?: string;

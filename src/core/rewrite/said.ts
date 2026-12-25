@@ -207,7 +207,7 @@ const HORA = `(\\d{1,2}|${HORAS.join('|')})(?:[:.](\\d\\d))?(?:\\s+y\\s+(media|c
 const DE_LA_NOCHE = `\\s+(?:de|en|por)\\s+(?:la|esta)\\s+(?:manana|tarde|noche|madrugada)${END}`;
 const MIDDAY = '\\s+(?:del?\\s+)?(?:la\\s+)?(?:mediodia|medianoche)';
 /** After "hasta las 7": what would make the seven a number of things. */
-const THINGS = `(?![\\p{L}\\p{N}:]|[.,]\\d|${MIDDAY}|\\s+(?:primer|ultim|proxim|mill|kilomet|metro|pulgada|pies|nudo|grado|persona|casa|famili|condado|zona|comunidad|ciudad|isla|carretera|playa|escuela|estacion)|\\s*(?:km|mph|%|°))`;
+const THINGS = `(?![\\p{L}\\p{N}:]|[.,]\\d|${MIDDAY}|\\s+(?:braza|milla|primer|ultim|proxim|mill|kilomet|metro|pulgada|pies|nudo|grado|persona|casa|famili|condado|zona|comunidad|ciudad|isla|carretera|playa|escuela|estacion)|\\s*(?:km|mph|%|°))`;
 function hora(m: RegExpExecArray): Feature | undefined {
   const minute = m[2] ?? { media: 30, treinta: 30, cuarto: 15, quince: 15 }[m[3] ?? ''] ?? 0;
   return clock(at(hourOf(m[1]), Number(minute)));
@@ -405,7 +405,9 @@ const PATTERNS: Pattern[] = [
       'gu',
     ),
     // "Gusts may 50 mph" is no date. Nobody writes the month without its capital in English.
-    read: (m, raw) => (m[1] === 'may' && raw.startsWith('may') ? undefined : date(m[2], m[1], m[3])),
+    // "Boya de mar 2" is a buoy at sea; the month is "Mar 2" or "mar. 2".
+    read: (m, raw) =>
+      (m[1] === 'may' && raw.startsWith('may')) || /^mar\s/.test(raw) ? undefined : date(m[2], m[1], m[3]),
   },
   {
     kinds: ['date'],
@@ -629,7 +631,7 @@ const FORECAST_LINE = /(?:^|\n)\.[a-z][a-z ]{2,40}\.{2,3}/g;
 const FROM_ES = /(?<![\p{L}])(?:de|del|desde)\s+(?:las?\s+|el\s+)?$/u;
 const TO =
   /^\s*,?\s*(?:to|until|till|through|thru|-|–|—|hasta|through to)\s*(?:(?:at|about|around|the|las?|el|late|early)\s+)*$/u;
-const TO_ES = /^\s*,?\s*(?:a|al)\s*(?:las?\s+|la\s+)?$/u;
+const TO_ES = /^\s*(?:a|al)\s*(?:las?\s+|la\s+)?$/u;
 const AND = /^\s*(?:and|y)\s*(?:las?\s+)?$/u;
 const HINDI_UNTIL = /^\s*(?:तक)(?![\p{L}\p{M}])/u;
 const HINDI_FROM = /^\s*(?:से)(?![\p{L}\p{M}])/u;

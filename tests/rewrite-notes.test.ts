@@ -127,3 +127,67 @@ describe('what only looks like a fact', () => {
     ).toBe('');
   });
 });
+
+describe('one text with two alerts, and forecasts by day', () => {
+  const two =
+    'Coastal Flood Watch issued December 23 at 1:00PM CST until December 25 at 4:00PM CST\n\n* WHAT...For the Coastal Flood Warning, major coastal flooding. For the Coastal Flood Watch, minor flooding.\n\n* WHEN...For the Coastal Flood Warning, from 9 AM to 1 PM CST\nThursday. For the Coastal Flood Watch, from Thursday afternoon\nthrough Friday afternoon.\n\nArea: Dunn Bay';
+  it('the hours of the other alert are a question and no wrong hours of this one', () => {
+    const said = run(
+      two,
+      'Coastal Flood Warning for Dunn Bay\n\nMajor flooding is expected Thursday from 9 a.m. to 1 p.m.',
+    ).facts;
+    expect(said.filter((f) => ['start', 'end', 'time'].includes(f.kind) && f.weight === 'mend')).toEqual([]);
+  });
+  it('a wrong hour stays wrong', () => {
+    const said = run(
+      two,
+      'The coastal flood watch runs from Thursday afternoon through Saturday afternoon.',
+    ).facts;
+    expect(said.filter((f) => f.kind === 'end' && f.weight === 'mend')).toHaveLength(1);
+  });
+  const marine =
+    'Small Craft Advisory issued December 23 at 3:00AM CST until December 24 at 5:00PM CST\n\n.TODAY...S wind 35 kt. Seas 23 ft.\n.THU...S wind 15 kt. Seas 15 ft.\n.FRI...N winds 20 kt.\n.FRI NIGHT...N winds 20 kt.\n\nArea: Dunn Sound';
+  it('a day with its own line may be named, another may not', () => {
+    const mend = (text: string) => run(marine, text).facts.filter((f) => f.weight === 'mend').length;
+    expect(mend('Small craft advisory until 5 p.m. Thursday. Winds stay strong through Friday night.')).toBe(
+      0,
+    );
+    expect(mend('Small craft advisory until 5 p.m. Thursday. Winds stay strong through Sunday night.')).toBe(
+      1,
+    );
+  });
+  it('an alert that is said to be over is a question when its end stands there', () => {
+    expect(say('level', marine, 'The small craft advisory expired at 5 p.m. Thursday.')).toBe(
+      'less exact level.over-by',
+    );
+    expect(say('level', marine, 'The small craft advisory has expired.')).toBe('changed level.over');
+  });
+  it('gusts are compared with gusts', () => {
+    const storm =
+      'Special Marine Warning until 4 PM CST Thursday.\n\nA storm is moving northeast at 40 knots.\n\nHAZARD...Wind gusts to 34 knots.';
+    expect(say('amount', storm, 'Wind gusts near 40 mph.')).toBe('kept amount.rounded');
+    expect(say('amount', storm, 'The storm moves northeast at 40 mph.')).toBe('changed amount.unit');
+  });
+  it('fathoms, a buoy at sea and a second period', () => {
+    const reef =
+      'Gale Warning until 4 PM CST Thursday.\n\nNear buoy OS2 and sea buoy 2W.\n\nArea: Dunn Reef out to 5 Fathoms';
+    const es = (text: string) => run(reef, text, 'es').facts.filter((f) => f.weight === 'mend');
+    expect(
+      es('Aviso de vendaval hasta las 4 p. m. del jueves, desde el arrecife hasta las 5 brazas mar adentro.'),
+    ).toEqual([]);
+    expect(es('Aviso de vendaval hasta las 4 p. m. del jueves, cerca de la boya de mar 2w.')).toEqual([]);
+    expect(es('Aviso de vendaval hasta las 4 p. m. del jueves. Se espera un segundo período.')).toEqual([]);
+  });
+  it('two parts of the day without a day are compared by their hours', () => {
+    const snow =
+      'Special Weather Statement issued December 23 at 4:04PM EST\n\nThe highest risk for snow squalls will be during the midday to early evening hours.';
+    const end = (words: string) => say('end', snow, `Nieve repentina entre el mediodía y ${words}.`, 'es');
+    expect(end('las primeras horas de la noche')).toMatch(/^kept/);
+    expect(end('la madrugada')).toMatch(/^changed/);
+  });
+  it('waves of 7 to 10 are no temperatures', () => {
+    const surf =
+      'High Surf Advisory until 4 PM CST Thursday.\n\n* WHAT...For the High Surf Advisory, large breaking waves of 7 to\n10.';
+    expect(say('amount', surf, 'Large waves of 7 to 10 feet.')).toBe('kept amount.kept');
+  });
+});

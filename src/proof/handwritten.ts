@@ -2,7 +2,8 @@
  * Rewrites written by hand, sentence by sentence, and the same ones with one slip each: three rounds of forty and a fourth
  * of forty in English and twenty in Spanish, each on alerts drawn by a new seed. Each round was committed before the rules
  * had seen it, and then run once. After each of the first three, rules were mended, so those test nothing any more. After
- * the fourth nothing was changed.
+ * the fourth, rules were mended with the rewrites of six AI models (study/rewrites). That also took away the fourth round's one
+ * mark on a right Spanish text ("entre el mediodía y las primeras horas de la noche"), so its first run is given beside it.
  */
 import cases from '../../data/rewrite/hand-written.json';
 import { compareRewrite, type Fact, type FactKind } from '../core/index.ts';
