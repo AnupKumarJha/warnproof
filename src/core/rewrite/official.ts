@@ -6,7 +6,7 @@ import type { FileFault, Info } from '../types.ts';
 import { asSaid, type Setting, settingAt, settingFrom } from './moments.ts';
 import { type Place, placeOf, placesIn } from './places.ts';
 import { type TimeSaid, timesSaid } from './said.ts';
-import type { RewriteOptions } from './types.ts';
+import type { RewriteOptions, Span } from './types.ts';
 
 export interface Official {
   kind: 'cap' | 'text';
@@ -26,6 +26,8 @@ export interface Official {
   places: Place[];
   /** Where the list of areas begins in `text`. "Coastal waters out 15 NM" is a name and no amount. */
   area: number;
+  /** The words of the instruction field. A CAP file has a place of its own for advice. */
+  instruction?: Span;
   /** Web address and phone that stand in fields of the file, not in the words. */
   extra: string;
 }
@@ -150,9 +152,12 @@ export function readOfficial(
   const starts = field(info.onset, 'start');
   const sent = field(alert.sent, 'issued');
   const offset = said ? text.length - area.length : 0;
+  const advice = info.instruction.trim() ? info.instruction : '';
+  const at = advice ? text.indexOf(advice, joinParts([info.headline, info.description]).length) : -1;
   return {
     kind: 'cap',
     text,
+    ...(at >= 0 ? { instruction: { from: at, to: at + advice.length, text: advice } } : {}),
     language: primary(info.language) === 'es' && languageOf(text) !== 'es' ? languageOf(text) : info.language,
     faults: reading.faults,
     event: info.event,

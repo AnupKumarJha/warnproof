@@ -36,6 +36,25 @@ en  1 message, 109 characters, GSM-7
 The exit code is 1 when something needs mending and 2 when the input could not be read. `--json` gives the same result
 to another program, and `--hindi` explains in Hindi.
 
+**Did the warning survive the rewrite?** Give it the official alert and what you are about to publish: a short post, a
+bulletin, a translation, or what an AI made of it. There is a [page](https://warnproof.vercel.app/rewrite) for it too.
+
+```
+npx github:AnupKumarJha/warnproof rewrite alert.txt story.txt
+```
+
+```
+  kept  Level       Both say Watch.
+  mend  Until when  The same clock time in another time zone. Official: "December 25 at 8:00AM EST". Yours: "8 a.m. Central time on Friday".
+  kept  From when   The same start. Official: "late Thursday night". Yours: "late Thursday night".
+  ask   Where       Yours names 3 of 9 places. Not named: Quitman, Clay, Randolph, Calhoun …
+  kept  How much    The same amount: "23 degrees".
+  kept  What to do  Both tell people what to do. Whether it is the same advice was not compared.
+```
+
+It compares the level, the times, the places, the numbers, the phone numbers and links, and whether there is advice at
+all. The alert is a real one of the US National Weather Service. The story was written for this page.
+
 **In your own software:**
 
 ```
@@ -67,23 +86,29 @@ network carries it has to be asked and tested first. We have not sent one.
 ## How we know it is right
 
 Press one button on the [proof page](https://warnproof.vercel.app/proof) and your browser runs every check.
-84 of the 94 checks compare with a value from somebody else's publication: printed in it, or counted from it in the way
-the row says. 10 use our own labels, sentences or reading, and say so. 4 of those show stored answers from an earlier
+87 of the 109 checks compare with a value from somebody else's publication: printed in it, or counted from it in the way
+the row says. 22 use our own labels, sentences or reading, and say so. 4 of those show stored answers from an earlier
 version of the word lists. `npm run proof` prints the same list and the same counts:
 
-| Group                                                 | Checks | Match  | Differ |
-| ----------------------------------------------------- | ------ | ------ | ------ |
-| It reads the format the way the standard does         | 20     | 20     | 0      |
-| It counts messages the way phone networks do          | 28     | 28     | 0      |
-| The tables that make Indian-language messages shorter | 6      | 5      | 1      |
-| It finds blanks                                       | 11     | 11     | 0      |
-| Time and place                                        | 10     | 10     | 0      |
-| Languages                                             | 5      | 5      | 0      |
-| Does it say what to do                                | 11     | 7      | 4      |
-| A real warning with nothing to mend                   | 3      | 3      | 0      |
-| **Total**                                             | **94** | **89** | **5**  |
+| Group                                                 | Checks  | Match  | Differ |
+| ----------------------------------------------------- | ------- | ------ | ------ |
+| It reads the format the way the standard does         | 20      | 20     | 0      |
+| It counts messages the way phone networks do          | 28      | 28     | 0      |
+| The tables that make Indian-language messages shorter | 6       | 5      | 1      |
+| It finds blanks                                       | 11      | 11     | 0      |
+| Time and place                                        | 10      | 10     | 0      |
+| Languages                                             | 5       | 5      | 0      |
+| Does it say what to do                                | 11      | 7      | 4      |
+| A real warning with nothing to mend                   | 3       | 3      | 0      |
+| Did the rewrite keep it?                              | 15      | 9      | 6      |
+| **Total**                                             | **109** | **98** | **11** |
 
-The five that differ are shown with their reasons. We did not change an expected value to hide one.
+The eleven that differ are shown with their reasons. We did not change an expected value to hide one.
+
+"Did the rewrite keep it?" tests the rewrite page. In 60 short rewrites of US alerts a program moved the end to another
+hour, and 59 were marked. With another level all 60 were, with another number 57, with another place 58, and with the
+advice dropped 58. Of 60 in which nothing was changed, none was marked. **Those rewrites are plain and all built alike,
+by the author of the rules.** People and AI models write in more ways than that.
 
 "Does it say what to do" is the only judgement in the tool. On 71 alerts sealed until the rules were frozen, it found
 45 of the 46 that had an instruction, and all 45 were right. The word lists were widened after that test, so a new set

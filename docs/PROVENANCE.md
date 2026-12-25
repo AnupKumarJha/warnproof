@@ -5,8 +5,8 @@ direction of Anup Kumar Jha, who chose the problem and is responsible for the pr
 
 ## Checked by a machine
 
-- 94 checks against published standards, test files, official templates and labels (`npm run proof`): 89 match, 5 differ
-  and say why.
+- 109 checks against published standards, test files, official templates, labels and planted changes (`npm run proof`): 98
+  match, 11 differ and say why.
 - Message counts compared with a program written by someone else, and the format check compared with libxml2 and the
   official schema. The commands and results are in [VALIDATION.md](VALIDATION.md).
 - Tests for ugly input: broken files, wrong encodings, huge files, attacks through XML, right-to-left text.
@@ -18,7 +18,8 @@ direction of Anup Kumar Jha, who chose the problem and is responsible for the pr
 - No emergency manager, meteorologist or telecommunications engineer has reviewed it.
 - No person has labelled an alert. The labels behind "does it say what to do" were made by two language models in
   separate runs, and both are by the same company as the author of the code.
-- No native reader has reviewed the Hindi. It is machine-drafted.
+- No native reader has reviewed the Hindi. It is machine-drafted. So are the Spanish and Hindi examples of the rewrite page.
+- The 88 differences found in the US alerts were read and judged by the AI model that wrote the rules, not by a forecaster.
 - Nobody has tested whether a mark helps the person who receives a warning.
 - The Spanish half of the opening example is machine-drafted. The example is invented; until 25 December 2026 a real alert
   with its agency, state and codes removed stood there, and that agency has not been contacted.

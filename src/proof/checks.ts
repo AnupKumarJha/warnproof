@@ -9,6 +9,7 @@ import { languages } from './groups/languages.ts';
 import { messages } from './groups/messages.ts';
 import { nothingToMend } from './groups/nothing-to-mend.ts';
 import { placeAndTime } from './groups/place-time.ts';
+import { rewrites } from './groups/rewrites.ts';
 import { tables } from './groups/tables.ts';
 import type { Group } from './harness.ts';
 
@@ -21,4 +22,5 @@ export const groups: Group[] = [
   languages,
   actions,
   nothingToMend,
+  rewrites,
 ];

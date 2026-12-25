@@ -169,6 +169,12 @@ export function sharedNames(rewrite: string, known: ReadonlySet<string>): Span[]
 const PLACE_AFTER =
   /(?:^|[\s("'])(?:in|for|near|across|over|from|at|to|around|of|off|along|including|between|and|outside|toward|towards|north|south|east|west)\s+(?:the\s+)?$/i;
 
+/** "for Allen, Barren and ... until": a name in a list that a small word opened and a time or a stop closes. */
+const LIST_BEFORE =
+  /(?:^|\s)(?:in|for|near|across)\s+(?:the\s+)?(?:\p{Lu}[\p{L}'’.-]*\s?)+(?:,\s\p{Lu}[\p{L}'’. -]*)*(?:,\s(?:and\s)?|\sand\s)$/u;
+const LIST_AFTER =
+  /^(?:,\s\p{Lu}[^,]*(?:,|\sand\s)|\sand\s\p{Lu}|\s(?:until|from|through|till)\s|\.(?:\s|$))/u;
+
 /**
  * Names in the rewrite of which no word stands in the official text. English only: in other languages names are
  * translated, and in Hindi they are written in other letters.
@@ -183,7 +189,8 @@ export function strangePlaces(rewrite: string, known: ReadonlySet<string>): Span
     for (const m of line[0].matchAll(pattern)) {
       const lead = line[0].slice(0, m.index);
       const opens = /(?:^|[.!?:;•*–—-]\s*|["“(]\s*)$/.test(lead);
-      if (title && !PLACE_AFTER.test(lead)) continue;
+      const rest = line[0].slice(m.index + m[0].length);
+      if (title && !PLACE_AFTER.test(lead) && !(LIST_BEFORE.test(lead) && LIST_AFTER.test(rest))) continue;
       for (const part of m[0].matchAll(/[\p{L}\p{M}'’-]+(?: (?!and |And )[\p{L}\p{M}'’-]+)*?(?= and |$)/gu)) {
         const words = tokens(part[0]);
         const strange = words.filter(
@@ -194,8 +201,8 @@ export function strangePlaces(rewrite: string, known: ReadonlySet<string>): Span
         // The first word of a sentence has a capital whatever it is. Two capitals, or "Xyz County", make a name.
         const single = opens && part.index === 0 && !/\s\p{Lu}/u.test(part[0]);
         if (single) continue;
-        const from = line.index + m.index + part.index;
-        out.push(spanOf(rewrite, from, from + part[0].length));
+        const from = line.index + m.index + part.index + (/^and /i.exec(part[0])?.[0].length ?? 0);
+        out.push(spanOf(rewrite, from, line.index + m.index + part.index + part[0].length));
       }
     }
   }

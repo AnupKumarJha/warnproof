@@ -15,7 +15,7 @@ export interface LevelSaid extends Span {
 }
 
 const HAZARD =
-  /^(?:tornado|thunderstorms?|storms?|storm-force|severe|flash|floods?|flooding|coastal|lakeshore|river|areal|winter|weather|snow|squalls?|blizzard|ice|icy|freezing|spray|freeze|frost|wind|winds|chill|high|extreme|excessive|cold|heat|gale|gale-force|hurricane|hurricane-force|tropical|surge|surf|rip|current|currents|craft|small|marine|special|seas|hazardous|brisk|dense|fog|smoke|dust|fire|red|flag|air|quality|stagnation|low|water|tsunami|earthquake|avalanche|beach|hazards?|lake|effect|local|boil|landslide|volcano|ashfall|typhoon|civil|child|evacuation|heavy|rain|critical|conditions|health|lightning|wildfire|dangerous|life-threatening)$/;
+  /^(?:outage|tornado|thunderstorms?|storms?|storm-force|severe|flash|floods?|flooding|coastal|lakeshore|river|areal|winter|weather|snow|squalls?|blizzard|ice|icy|freezing|spray|freeze|frost|wind|winds|chill|high|extreme|excessive|cold|heat|gale|gale-force|hurricane|hurricane-force|tropical|surge|surf|rip|current|currents|craft|small|marine|special|seas|hazardous|brisk|dense|fog|smoke|dust|fire|red|flag|air|quality|stagnation|low|water|tsunami|earthquake|avalanche|beach|hazards?|lake|effect|local|boil|landslide|volcano|ashfall|typhoon|civil|child|evacuation|heavy|rain|critical|conditions|health|lightning|wildfire|dangerous|life-threatening)$/;
 /** Words that make "emergency", "watch" or "statement" something else. */
 const NOT_BEFORE: Partial<Record<Level, RegExp>> = {
   Emergency:

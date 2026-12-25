@@ -28,6 +28,7 @@ await esbuild.build({
     proof: 'src/proof/checks.ts',
     harness: 'src/proof/harness.ts',
     citations: 'src/proof/citations.ts',
+    planted: 'src/proof/planted.ts',
   },
   outdir: 'lib',
 });

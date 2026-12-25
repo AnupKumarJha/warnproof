@@ -1,7 +1,11 @@
 /** Did the warning survive the rewrite? One alert, many ways to say it. */
 import { describe, expect, it } from 'vitest';
 import examples from '../data/rewrite/examples.json';
+import read from '../data/rewrite/read-pairs.json';
 import { compareRewrite, explainFact, type FactKind, type RewriteOptions } from '../src/core/index.ts';
+import { MARKED } from '../src/proof/groups/rewrites.ts';
+import { changedIn, usAlerts } from '../src/proof/pairs.ts';
+import { type Plant, plantedRun } from '../src/proof/planted.ts';
 import { cap } from './helpers.ts';
 
 const alert = (fields: Partial<Record<string, string>> = {}, ends = '2026-12-25T10:00:00-08:00') =>
@@ -117,6 +121,16 @@ describe('until when', () => {
     ['Snow until further notice.', 'changed end.open'],
     ['Snow is coming.', 'left out end.left'],
   ]);
+  it('another day is no "other part" of the alert, whatever the words beside it leave open', () => {
+    const bare = alert({ description: '* WHEN...Until 1000 AM PST.' });
+    expect(found('end', 'Snow until 10 AM PST on December 26.', bare)).toBe('changed end.day');
+    const two = alert({
+      description:
+        '* WHEN...For the Winter Storm Warning, until 10 AM PST Friday. For the Gale Warning, until 10 AM PST Saturday.',
+    });
+    const mine = 'Winter Storm Warning until 10 AM PST Saturday.';
+    expect(found('end', mine, two)).toBe('changed end.day');
+  });
   it('midnight and noon count, and midnight may belong to either day', () => {
     const official = alert(
       { headline: 'Winter Storm Warning until midnight PST Thursday night' },
@@ -196,6 +210,17 @@ describe('where', () => {
     });
     expect(found('place', 'Snow in Truckee and Portola.', official)).toBe('left out place.mentioned');
   });
+  it('a list of names in a line where most words have a capital', () => {
+    const names = (text: string) =>
+      compareRewrite(alert(), text)
+        .facts.filter((f) => f.reason === 'place.new')
+        .map((f) => f.values.said);
+    expect(names('Winter Storm Warning for Plumas, Tattnall and Sierra until 4 PM Friday.')).toEqual([
+      'Tattnall',
+    ]);
+    expect(names('Winter Storm Warning for Plumas and Tattnall until 4 PM Friday.')).toEqual(['Tattnall']);
+    expect(names('Heavy Snow in Plumas, Schools Closed')).toEqual([]);
+  });
   it('says how many', () => {
     const [fact] = compareRewrite(alert(), 'Snow in Plumas, Sierra and Mono counties.').facts.filter(
       (f) => f.kind === 'place',
@@ -238,6 +263,17 @@ describe('what to do, phone numbers and addresses', () => {
     ['Stay alert.', 'less exact advice.general'],
     ['Snow is coming.', 'left out advice.left'],
   ]);
+  it('repeated from the instruction field in words the lists do not know', () => {
+    const own = 'Mariners should alter plans to avoid these hazardous conditions.';
+    const official = alert({ instruction: own });
+    expect(found('advice', `Gale at sea. ${own}`, official)).toBe('kept advice.kept');
+    expect(found('advice', 'Gale at sea.', official)).toBe('left out advice.left');
+    const about = alert({
+      instruction: 'A Gale Warning means that strong winds are expected.',
+      description: '',
+    });
+    expect(found('advice', 'Gale at sea.', about)).toBe('');
+  });
   it('is not judged in Spanish', () => {
     const report = compareRewrite(alert(), 'Aviso de tormenta invernal. No viaje.');
     expect(report.notJudged).toEqual(['advice']);
@@ -373,4 +409,25 @@ describe('the report', () => {
           if (language === 'hi') expect(words).toMatch(/[\u0900-\u097f]/);
         }
   });
+});
+
+describe('the official pairs', () => {
+  for (const pair of ['words', 'line'] as const)
+    it(`every "changed" in the ${pair} of 971 US alerts was read, and the list holds no other`, async () => {
+      const said = (await changedIn(pair)).changed.map(({ alert: a, fact }) =>
+        [a.id, fact.reason, (fact.rewrite[0]?.text ?? '').replace(/\s+/g, ' ')].join(' | '),
+      );
+      const known = read.filter((r) => r.pair === pair);
+      expect(said.sort()).toEqual(known.map((r) => [r.alert, r.reason, r.said].join(' | ')).sort());
+    });
+  it('hold no address of a sender', async () => {
+    expect(JSON.stringify(await usAlerts())).not.toMatch(/[\w.+-]+@[\w-]+\.[a-z]{2}/);
+  });
+});
+
+it('the planted changes are marked as often as the proof page says', async () => {
+  const { trials } = await plantedRun(usAlerts);
+  const marked = (plant: Plant) => trials.filter((t) => t.plant === plant && t.result === 'marked').length;
+  for (const plant of Object.keys(MARKED) as Plant[])
+    expect([plant, marked(plant)]).toEqual([plant, MARKED[plant]]);
 });

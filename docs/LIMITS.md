@@ -47,6 +47,20 @@ mechanical checks found nothing.
   it against summer time and the place of the danger, not only against this device. `+00:00` is read as UTC too, so a
   sender whose own clock is on UTC is asked as well. When a file has another offset, the tool takes that to be the
   local clock.
+- **"Did the rewrite keep it?"** compares words and numbers, not meaning. A line that says "kept" is not a judgement on the
+  sentence around it.
+  - It reads English, Spanish and Hindi. For other languages it compares digits, links and phone numbers and says so. In
+    Hindi it does not compare places. The Spanish and Hindi rules were tried on 18 official templates and a few examples only.
+  - It does not know what a number measures. If a wave height is swapped for another height in the same alert, it may say nothing.
+  - It says whether there is advice at all, never whether it is the same advice.
+  - A place made of common words, such as "Northwest Valley", can be replaced or invented without a mark.
+  - An alert that speaks of a second alert, or gives other hours for other areas, can hide a wrong level or hour, and can
+    also be marked for nothing.
+  - "Left out" is a question. A short text has to leave things out.
+  - How often it is wrong on rewrites by people or by AI models is not known from the tests in
+    [VALIDATION.md](VALIDATION.md): those were planted by a program.
+- **Names that look like a place.** An office called "Regional Warning Office" in the headline is read as a named place, so
+  "Which 4? Name them" is not asked.
 - **Vague times pass.** "When it ends" asks "Until when?" only if the phone text has no clock time, date, day or length of
   time at all. "Today", "tonight", "tomorrow", "this week", "on Sunday", आज, कल, शाम or रात are enough for it, and so is
   a start with no end, such as "from 6 pm". "Now", "immediately", तुरंत and तत्काल are not: they say how fast to act.

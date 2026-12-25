@@ -303,6 +303,12 @@ function timeFacts(official: Official, text: string, language: string): Fact[] {
     return ours.some((l) => sameAlert(l, alert)) || theirs.some((l) => sameAlert(l, about));
   };
 
+  /** A time of another part of the official alert: not the one compared in other words, and not another alert's. */
+  const elsewhere = (t: TimeSaid, main: TimeSaid): boolean => {
+    if (t === main || ['same', 'dayless'].includes(relate(t, main, setting))) return false;
+    const about = alert && alertOf(t, official.text, theirs);
+    return !alert || !about || sameAlert(about, alert);
+  };
   const compare = (kind: 'end' | 'start', main: TimeSaid, others: readonly TimeSaid[]) => {
     const mine = said.filter((t) => t.role === kind && !used.has(t) && !ofAnother(t));
     const found = best(mine, official, [main]);
@@ -373,7 +379,7 @@ function timeFacts(official: Official, text: string, language: string): Fact[] {
       'end',
       mainEnd,
       [...textEnds, ...(official.expires && official.expires !== mainEnd ? [official.expires] : [])].filter(
-        (t) => t !== mainEnd,
+        (t) => elsewhere(t, mainEnd),
       ),
     );
   else if (open.length) {
@@ -394,7 +400,7 @@ function timeFacts(official: Official, text: string, language: string): Fact[] {
     compare(
       'start',
       mainStart,
-      times.filter((t) => t.role === 'start' && t !== mainStart),
+      times.filter((t) => t.role === 'start' && elsewhere(t, mainStart)),
     );
 
   for (const t of said) {
@@ -641,11 +647,35 @@ function placeFacts(official: Official, text: string, language: string): Fact[] 
   return out;
 }
 
+/** Sentences that explain a word or give an address are no advice, wherever they stand. */
+const NO_ADVICE = /\b(?:means?|is issued when|information|visit|call|report)\b/;
+const sentencesOf = (text: string): Span[] =>
+  [...text.matchAll(/[^\s.!?।][^.!?।]*/g)].map((m) => spanOf(text, m.index, m.index + m[0].trimEnd().length));
+const tokens = (text: string): string[] => fold(text).match(/[\p{L}\p{M}\d]+/gu) ?? [];
+/** Sentences of the rewrite that repeat five words in a row from the advice of the official text. */
+function repeated(advice: readonly Span[], text: string): Span[] {
+  const runs = (s: string) => {
+    const w = tokens(s);
+    return w.slice(4).map((_, k) => w.slice(k, k + 5).join(' '));
+  };
+  const known = new Set(advice.flatMap((s) => runs(s.text)));
+  return sentencesOf(text).filter((s) => runs(s.text).some((r) => known.has(r)));
+}
+
 function adviceFacts(official: Official, text: string, language: string): Fact[] {
   const theirs = findActions(official.text, official.language) ?? [];
   const ours = findActions(text, language) ?? [];
-  const actions = theirs.filter((a) => a.kind === 'action');
-  const mine = ours.filter((a) => a.kind === 'action');
+  // The word lists do not know every way of giving advice. What stands in the instruction field is meant as advice.
+  const field = official.instruction;
+  const instructed = field
+    ? sentencesOf(field.text)
+        .map((s) => ({ ...s, from: s.from + field.from, to: s.to + field.from }))
+        .filter((s) => tokens(s.text).length > 2 && !NO_ADVICE.test(fold(s.text)))
+    : [];
+  const found = theirs.filter((a) => a.kind === 'action');
+  const actions = found.length ? found : instructed;
+  const known = ours.filter((a) => a.kind === 'action');
+  const mine = known.length ? known : repeated(instructed, text);
   if (!actions.length)
     return mine.length
       ? [fact('advice', 'not in the official text', 'advice.new', [], mine, { said: mine[0]?.text ?? '' })]
