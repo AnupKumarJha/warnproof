@@ -878,5 +878,445 @@
       "from": "Henderson County",
       "to": "Buncombe County"
     }
+  },
+  {
+    "round": 3,
+    "alert": "8ef782ec029e0a8cf636b4b0a31cc06626c69e9d.001.1",
+    "language": "en",
+    "right": "Pensacola, Fort Walton Beach, Destin: strong storms are coming with wind gusts to 60 mph. The severe thunderstorm warning lasts until 4:30 p.m. Get inside a sturdy building and keep away from windows. A tornado watch is also up until 6.",
+    "slip": {
+      "kind": "end",
+      "from": "4:30 p.m.",
+      "to": "5:30 p.m."
+    }
+  },
+  {
+    "round": 3,
+    "alert": "d359b063abbce26cc0ccf3f2eed8ef3b3e1158ad.001.1",
+    "language": "en",
+    "right": "Western Lake Superior from Saxon Harbor to the Portage Canal: small craft advisory until 10 a.m. Eastern on Thursday, then a gale warning to early Saturday. Waves are 7 to 12 feet now and may reach 16.",
+    "slip": {
+      "kind": "end",
+      "from": "10 a.m. Eastern",
+      "to": "10 a.m. Central"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "d359b063abbce26cc0ccf3f2eed8ef3b3e1158ad.006.1",
+    "language": "en",
+    "right": "Isle Royale, the Keweenaw and Marquette can expect gales starting Thursday at 10 in the morning. The gale warning does not end until Saturday at 7 a.m. Gusts 45 knots, waves 11 to 16 feet.",
+    "slip": {
+      "kind": "level",
+      "from": "gale warning",
+      "to": "gale watch"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "e09e7697f748e8b88c06c5f6b42ef14ec5e4932f.007.1",
+    "language": "en",
+    "right": "St. Lawrence River boaters, a small craft advisory kicks in at 11 tonight between Cape Vincent and St. Regis. It is over by 1 p.m. Thursday. Winds of 15 to 25 knots from the southeast.",
+    "slip": {
+      "kind": "end",
+      "from": "1 p.m. Thursday",
+      "to": "1 a.m. Thursday"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "eb0c1704b8245c2d5797934e361e61cdf2e033b4.001.1",
+    "language": "en",
+    "right": "Flash flooding is still possible across the Florida Panhandle, southeast Alabama and southwest Georgia through Thursday evening. The flood watch includes Tallahassee's Leon County, Dothan's Houston County and Dougherty County. Turn around, don't drown.",
+    "slip": {
+      "kind": "level",
+      "from": "flood watch",
+      "to": "flood warning"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "7fc9952f9c40373c32911b593079bb748adddfe9.001.1",
+    "language": "en",
+    "right": "10 to 20 inches of snow are expected in the south Washington Cascades. The winter storm warning is in effect 4 p.m. Wednesday through 4 p.m. Friday. Put off trips if you can, and stay out of the backcountry.",
+    "slip": {
+      "kind": "amount",
+      "from": "10 to 20 inches",
+      "to": "10 to 20 feet"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "d3c87230c8231da84a4e44757a7684ed28443bbb.001.1",
+    "language": "en",
+    "right": "Tonight will be dangerously cold in the south central mountains, with wind chills down to 10 below. The extreme cold warning starts at 5 p.m. and ends Thursday at 8 a.m. Keep pets inside, let taps drip and check on older neighbors.",
+    "slip": {
+      "kind": "amount",
+      "from": "10 below",
+      "to": "10 above"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "7bf0d7fce31acf590d16364083254cbbbd0f4774.001.1",
+    "language": "en",
+    "right": "Christmas Eve travelers in the Boise Mountains and the West Central Mountains should plan for 4 to 8 inches of snow. A winter weather advisory runs from late Thursday morning until 11 a.m. Friday. Check roads by calling 511.",
+    "slip": {
+      "kind": "end",
+      "from": "11 a.m. Friday",
+      "to": "11 p.m. Friday"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "327284e040ba0908f3f00033cda05fdc3ec7da00.001.1",
+    "language": "en",
+    "right": "Jersey Shore and Delaware beaches: a wind advisory covers the hours from 1 a.m. to 3 p.m. Thursday. Gusts up to 50 mph. Trucks and vans, be careful on bridges. Take in the yard decorations.",
+    "slip": {
+      "kind": "amount",
+      "from": "50 mph",
+      "to": "15 mph"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "1568243baa7e5d9b69b028e8875e4fe5a06290a5.002.1",
+    "language": "en",
+    "right": "A freeze is possible late in the week in northeast Florida and southeast Georgia. The freeze watch is for Friday evening through Saturday morning, with lows around 30. Cover tender plants and let your pipes drip.",
+    "slip": {
+      "kind": "end",
+      "from": "Saturday morning",
+      "to": "Sunday morning"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "ec8d8956aa8358f72594291d917d9ccae61ad850.007.1",
+    "language": "en",
+    "right": "Wisconsin's Rusk, Chippewa and Eau Claire counties stay under a winter storm warning until noon Thursday. Snow totals of 6 to 12 inches are likely, and some freezing rain may mix in. Road conditions are at 511wi.gov.",
+    "slip": {
+      "kind": "contact",
+      "from": "511wi.gov",
+      "to": "511mn.gov"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "fe64d60a11ab99b6d760c9e43cadb5c24fcfa978.001.1",
+    "language": "en",
+    "right": "Hang on to your hat tonight in northern Indiana, southwest Michigan and northwest Ohio. A wind advisory is in effect from 10 p.m. until 10 a.m. Thursday. Gusts may top out near 45 mph, and wind chills will fall into the teens.",
+    "slip": {
+      "kind": "amount",
+      "from": "into the teens",
+      "to": "below zero"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "50d918bac80f465a007d8854b71599b0a4f72525.004.1",
+    "language": "en",
+    "right": "Louisiana's lakes, bays and coastal waters are too rough for small boats until midnight Thursday night. A small craft advisory is in effect with gusts up to 35 knots and seas of 5 to 7 feet.",
+    "slip": {
+      "kind": "end",
+      "from": "midnight Thursday night",
+      "to": "midnight tonight"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "0cc77ee47a090f4279259e67f37c10b75fba24f1.002.1",
+    "language": "en",
+    "right": "Todd, Tripp and Mellette counties: wind advisory until 9 p.m. Central. Gusts around 45 mph out of the northwest. Hold the wheel with both hands.",
+    "slip": {
+      "kind": "place",
+      "from": "Mellette",
+      "to": "Bennett"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "d4c523790891eae901be1d9f48c93f660bde680d.002.1",
+    "language": "en",
+    "right": "Arenac, Gladwin and Iosco counties are in for a blustery Thursday. Winds will gust to about 45 mph from 1 a.m. to 10 p.m., and there's a wind advisory for that time.",
+    "slip": {
+      "kind": "end",
+      "from": "10 p.m.",
+      "to": "10 a.m."
+    }
+  },
+  {
+    "round": 3,
+    "alert": "2c5c56a011bbcf06ece969bf2125e15e66a37caa.001.1",
+    "language": "en",
+    "right": "Lake effect snow will fall on Berrien and Cass counties from early Thursday until Friday at 10 a.m. Most places get 3 to 5 inches. The winter weather advisory warns of sudden bands of heavy snow, so slow down.",
+    "slip": {
+      "kind": "amount",
+      "from": "3 to 5 inches",
+      "to": "8 to 10 inches"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "f4fe6551db87f47a99acedfeff98d20449ba956e.002.2",
+    "language": "en",
+    "right": "The coast from Point St. George to Cape Mendocino will have gale force winds from midnight until 4 p.m. Thursday. South winds 30 to 40 knots, gusts to 50, seas 14 to 19 feet. A gale warning is out. Stay in harbor.",
+    "slip": {
+      "kind": "amount",
+      "from": "seas 14 to 19 feet",
+      "to": "seas 4 to 9 feet"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "2395bb303ad401bce469a6c55a43d6f3e3faa865.002.1",
+    "language": "en",
+    "right": "Majuro: stay off the north-facing reefs. Waves of 8 to 12 feet are breaking there, and the high surf advisory goes on until 3 p.m. Friday.",
+    "slip": {
+      "kind": "place",
+      "from": "north-facing",
+      "to": "south-facing"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "d4a3a4eda5084d47f6fede389d5423e2ad33da36.002.1",
+    "language": "es",
+    "right": "Advertencia para embarcaciones pequeñas en las aguas del norte de Puerto Rico y el Pasaje de la Mona desde el mediodía del viernes hasta las 6 de la tarde del sábado. Se esperan olas de 7 a 10 pies. Los marineros sin experiencia deben evitar navegar.",
+    "slip": {
+      "kind": "end",
+      "from": "6 de la tarde del sábado",
+      "to": "6 de la tarde del domingo"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "35e2c83d8409742d9fbedcf8ec7467536175fbe0.001.1",
+    "language": "en",
+    "right": "Off the Panhandle between Destin and Apalachicola, the gale warning stays in force until midnight Central tonight. A small craft advisory comes next and lasts to 9 a.m. Friday. Seas are 6 to 9 feet.",
+    "slip": {
+      "kind": "level",
+      "from": "gale warning",
+      "to": "storm warning"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "0762df7426283d1f6556c654303af01352775e3f.001.2",
+    "language": "en",
+    "right": "Icy Cape to Cape Suckling, 15 to 80 nautical miles offshore: gale warning until 3 this afternoon. The seas are enormous, 26 to 28 feet, with gusts to 55 knots.",
+    "slip": {
+      "kind": "amount",
+      "from": "26 to 28 feet",
+      "to": "26 to 28 meters"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "d789d45d4acecc2fc32ac62ff7cbaa7022bf3bf0.002.2",
+    "language": "en",
+    "right": "Minnesota's North Shore faces a blizzard overnight. The warning runs from midnight to 9 a.m. Thursday, with winds gusting to 55 mph and 10 to 14 inches of snow. Travel only in an emergency, and stay with your car if you get stuck.",
+    "slip": {
+      "kind": "end",
+      "from": "9 a.m. Thursday",
+      "to": "9 p.m. Thursday"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "21c88c33c8d35975af4dad5cf4e71cec4f52831e.003.1",
+    "language": "en",
+    "right": "The coastal flood watch for southeast Harford County no longer applies; it was replaced this week by a newer notice. Give yourself extra time if you drive near the water.",
+    "slip": {
+      "kind": "place",
+      "from": "Harford County",
+      "to": "Baltimore County"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "cc3a389ed5b23114cd3743731c8aad37a901ab49.002.1",
+    "language": "en",
+    "right": "Ontonagon County could get buried: 8 to 17 inches of snow in the north and 4 to 8 in the south. Winter storm warning from 7 tonight until 1 a.m. Eastern on Friday. Keep a flashlight, food and water in the car.",
+    "slip": {
+      "kind": "amount",
+      "from": "4 to 8 in the south",
+      "to": "14 to 18 in the south"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "d789d45d4acecc2fc32ac62ff7cbaa7022bf3bf0.008.1",
+    "language": "en",
+    "right": "Duluth area update: another 6 to 11 inches of snow by noon Thursday, when the winter storm warning ends for Pine, Carlton and southern St. Louis counties. Gusts to 40 mph will blow it around. Call 511 for roads.",
+    "slip": {
+      "kind": "end",
+      "from": "by noon Thursday",
+      "to": "by noon Friday"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "35a1a62d83a8c44ba4aace9d2b69b1e3197b4628.001.2",
+    "language": "en",
+    "right": "Rhode Island's coast will see some water on low roads during Thursday's high tides, up to half a foot. The evening tide will be the worst. The coastal flood advisory is in effect from 5 a.m. Thursday to 1 a.m. Friday.",
+    "slip": {
+      "kind": "amount",
+      "from": "half a foot",
+      "to": "a foot and a half"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "2395bb303ad401bce469a6c55a43d6f3e3faa865.001.1",
+    "language": "en",
+    "right": "Dangerous surf at Pohnpei's north and east reefs, with breakers of 9 to 11 feet. The high surf advisory continues until Friday at 3 p.m. If you are not used to big waves, stay out.",
+    "slip": {
+      "kind": "end",
+      "from": "Friday at 3 p.m.",
+      "to": "Saturday at 3 p.m."
+    }
+  },
+  {
+    "round": 3,
+    "alert": "5c0db5a0b11c8fedc405cc8a573b1a1924a70e9f.003.1",
+    "language": "en",
+    "right": "Drivers near Kivalina, Red Dog and the Noatak Valley: go slow. Up to two inches of snow and gusts near 55 mph are expected before the winter weather advisory ends at 3 a.m. Friday.",
+    "slip": {
+      "kind": "amount",
+      "from": "55 mph",
+      "to": "35 mph"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "fafb4eb7370ad32e0ab40ed056865b9aa058cf5e.001.1",
+    "language": "en",
+    "right": "Rain could lead to flooding in much of northern and eastern Maine between Thursday afternoon and Friday evening. A flood watch is posted. It takes in Penobscot, Piscataquis, Hancock and Washington counties and southeast Aroostook. Keep checking the forecast.",
+    "slip": {
+      "kind": "end",
+      "from": "Friday evening",
+      "to": "Saturday evening"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "74187b45481931200869dcd8ad45ae28b533f640.001.2",
+    "language": "en",
+    "right": "East Glacier and the northern high plains: a ground blizzard with gusts up to 90 mph. The blizzard warning continues until 3 a.m. Friday. Only travel in an emergency, and if you are stranded, stay with your vehicle.",
+    "slip": {
+      "kind": "advice",
+      "from": "stay with your vehicle",
+      "to": "start walking to the nearest house"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "2b2274eeb49992b9332be8d558281f88ed582397.003.1",
+    "language": "en",
+    "right": "Minor flooding is forecast along the Wolf, Biloxi and Tchoutacabouffa rivers in Harrison County from late Thursday night to Friday morning. A flood warning is in effect. Don't drive around barricades.",
+    "slip": {
+      "kind": "level",
+      "from": "Minor flooding",
+      "to": "Major flooding"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "ca43c97a1b697c1835d43b3de28f64744cf3a84a.001.4",
+    "language": "en",
+    "right": "OREGON COAST: Very steep seas of 20 to 23 feet are coming overnight. The storm warning takes over from the gale warning at 10 tonight, and a hazardous seas warning follows from 10 a.m. Thursday to 4 a.m. Friday. Remain in port.",
+    "slip": {
+      "kind": "end",
+      "from": "4 a.m. Friday",
+      "to": "4 p.m. Friday"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "af8357ffca44f94f41a2f04778e8cbfc260dcddd.001.1",
+    "language": "en",
+    "right": "Coastal Hancock and Washington counties in Maine have a coastal flood watch for Friday, morning through afternoon. As much as 2 feet of water is possible right at the shore, and beaches could lose sand.",
+    "slip": {
+      "kind": "level",
+      "from": "coastal flood watch",
+      "to": "coastal flood warning"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "7c27e15aa474ce501aa7e221ae0d45b0aab534b9.001.1",
+    "language": "en",
+    "right": "Flash floods are happening now in Jackson and Washington counties, Florida, and in Seminole, Miller and Decatur counties, Georgia. The warning is until 5:45 p.m. Eastern, 4:45 Central. Up to 7 inches has fallen and up to 4 more is possible. Do not drive on flooded roads.",
+    "slip": {
+      "kind": "place",
+      "from": "Miller",
+      "to": "Mitchell"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "a95356bf21221ffd4785f506f1d479ec9142c1c9.003.3",
+    "language": "en",
+    "right": "Storm warning for Lake Superior's shore from Grand Marais to Silver Bay, 10 p.m. to noon Thursday. Before that it's a gale warning. Northwest winds could gust to 55 knots and waves reach 6 feet.",
+    "slip": {
+      "kind": "amount",
+      "from": "55 knots",
+      "to": "65 knots"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "b1c89211252387dfa395db5948d09e925075ddc2.001.1",
+    "language": "en",
+    "right": "More rain is on the way to coastal Alabama and northwest Florida. As much as 7 inches has already fallen, and 2 to 4 more could follow south of I-65. The flood watch is in effect through this evening. Be ready to move if water rises.",
+    "slip": {
+      "kind": "amount",
+      "from": "2 to 4 more",
+      "to": "6 to 8 more"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "b6031e2b80ac3d4bfccfbc01a986e9226ad4d9ac.003.1",
+    "language": "en",
+    "right": "Niagara and Orleans counties: lake snow Thursday night into Saturday. The heaviest bands could leave 4 to 8 inches, and 50 mph gusts will cause drifting. The winter weather advisory begins at 7 p.m. Thursday and ends Saturday at 7 a.m.",
+    "slip": {
+      "kind": "end",
+      "from": "Saturday at 7 a.m.",
+      "to": "Friday at 7 a.m."
+    }
+  },
+  {
+    "round": 3,
+    "alert": "307bdad3a4c9ec39c9d6120e0d798f172082d968.004.1",
+    "language": "en",
+    "right": "I-25 between Chugwater and Wheatland will be a rough ride. Gusts up to 85 mph are expected in the Bordeaux area from 2 a.m. Thursday until 2 p.m. Friday. High wind warning in effect. Light trailers should stay off the road.",
+    "slip": {
+      "kind": "place",
+      "from": "Chugwater and Wheatland",
+      "to": "Cheyenne and Laramie"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "8e1770a9de9733355a6fbc562351b20f3a9d7fda.001.2",
+    "language": "en",
+    "right": "Franklin County beaches have a high risk of rip currents through Saturday evening. Swim near a lifeguard. If a current grabs you, float, then swim along the shore. A coastal flood advisory also applies until 4 a.m. Thursday.",
+    "slip": {
+      "kind": "advice",
+      "from": "swim along the shore",
+      "to": "swim straight back to the beach"
+    }
+  },
+  {
+    "round": 3,
+    "alert": "63511ac696e1b5227fc9a11f2a6918d2b26a9091.003.1",
+    "language": "en",
+    "right": "Port Angeles and the eastern Strait of Juan de Fuca: minor flooding is expected Thursday between 10 a.m. and 4 p.m. The coastal flood advisory speaks of 2.5 to 3 feet of water above ground on low shorelines. Today's advisory ends at 3 p.m.",
+    "slip": {
+      "kind": "amount",
+      "from": "2.5 to 3 feet",
+      "to": "5 to 6 feet"
+    }
   }
 ]
