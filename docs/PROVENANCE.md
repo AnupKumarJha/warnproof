@@ -1,12 +1,12 @@
 # Who wrote this, and who has checked it
 
 **The code, the texts and the design were written by Claude, an AI model by Anthropic**, in December 2026, under the
-direction of Anup Kumar Jha, who chose the problem and is responsible for the project.
+direction of Anup Kumar Jha, who maintains the project and is responsible for it.
 
 ## Checked by a machine
 
-- 113 checks against published standards, test files, official templates, labels and planted changes (`npm run proof`): 98
-  match, 15 differ and say why.
+- 115 checks against published standards, test files, official templates, labels and planted changes (`npm run proof`): 99
+  match, 16 differ and say why.
 - Message counts compared with a program written by someone else, and the format check compared with libxml2 and the
   official schema. The commands and results are in [VALIDATION.md](VALIDATION.md).
 - Tests for ugly input: broken files, wrong encodings, huge files, attacks through XML, right-to-left text.

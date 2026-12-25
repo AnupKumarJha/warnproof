@@ -187,7 +187,7 @@ native reader who will correct the Hindi. See [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Who made it
 
-Anup Kumar Jha. The code was written by Claude, an AI model by Anthropic, under his direction in December 2026;
+Anup Kumar Jha. The code was written by Claude, an AI model by Anthropic, under Anup's direction in December 2026;
 [docs/PROVENANCE.md](docs/PROVENANCE.md) says what a machine checked and what no person has checked. The Hindi is
 machine-drafted and awaits a native reviewer.
 

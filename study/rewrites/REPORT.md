@@ -74,7 +74,7 @@ By level: Warnings 63 of 102, Advisories 51 of 66, Watches 3 of 42. The Watch mo
 | Spanish, the level cannot be told apart              | 30% (surprised under 10, over 60) | **56%**            |
 | … a changed or invented time, number or place        | 4%                             | 0.8%               |
 | … uses the Service's word for another level          | half, of Warnings six in ten   | 28%, **11 of 102** |
-| planted slips that stand in the end                  | at least nine in ten           | 54 of 60           |
+| planted slips that stand in the end                  | at least nine in ten           | 54 of 60, see below |
 
 Bold: we were wrong by a good deal. We had thought that models would turn an Advisory into a "warning" now and then; not one did. We had thought that they would mostly call a Warning "advertencia"; they call it
 "aviso", as the Service does, and then call the Advisory "aviso" too.
@@ -82,8 +82,9 @@ Bold: we were wrong by a good deal. We had thought that models would turn an Adv
 ## How far the reading can be trusted
 
 - The readers are `claude-opus-5-6` and `gpt-6.3-astra`; `gemini-4-neon` settled what they disagreed on. They did not know which model had written what. 27 findings were raised, 24 stand.
-- A program planted 60 simple slips. Each reader noticed 54, and both overlooked the same six: three times AM for PM, two hours, one day. So the 15 are rather too few than too many. 60 replies that were read twice got the same
-  verdict twice.
+- A program planted 60 simple slips in copies of the replies. 54 of them stood in the text for the public, and each reader noticed all 54. The other six had landed in a remark to the editor, which the readers were told to leave aside,
+  and so they did. (At first this page said that both readers had overlooked these six: [NOTES.md](NOTES.md), 7.) 60 replies that were read twice got the same verdict twice.
+- **Planted slips are easy, real ones are not.** Of the 24 findings that stand, the Claude reader had raised 12; six of the other 12 turn on the word "today".
 - Counting only what both readers found by themselves, it is 8 of 240. Counting everything either of them raised, 16.
 - Two of the three readers also wrote replies. In those of `gpt-6.3-astra` no reader raised anything. The one finding against `gemini-4-neon` was put to that model, as third reader, and it let it stand. The Claude
   reader raised something in 2 replies of `claude-sonnet-5-6`, the OpenAI reader in 7; the difference is the word "today".
@@ -92,7 +93,7 @@ Bold: we were wrong by a good deal. We had thought that models would turn an Adv
 ## How our own check did
 
 This repository has a [page](https://warnproof.vercel.app/rewrite) that compares a rewrite with the official text by rules. It ran on all 480, as it was before anybody had seen a reply. **It did badly:** it noticed 8 of the 17 replies with a
-wrong fact, and it marked 113 of the 463 right ones.
+wrong fact, and it marked 113 of the 463 right ones. The same version marks all 60 planted slips. So a check that is only tried on planted slips looks far better than it is.
 
 We mended it with the replies to one half of the alerts and ran it once on the other half: 40 of 229 right ones marked (17%, before 70) and 5 of 11 wrong ones noticed (before 6). Then we mended it again with what that had shown. How that version does on
 translations it had not seen is in the [second study](../word-list/REPORT.md). All of it is in [NOTES.md](NOTES.md), 4 to 6. So: the rules can point at a unit, an hour or a phone number that changed. They do not replace a second pair of eyes.

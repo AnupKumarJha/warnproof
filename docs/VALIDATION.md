@@ -325,7 +325,9 @@ time, a number, a place or, in English, a level is called changed or not in the 
   others: the end of another danger in the same text (2), "below normal" for "below low water datum" (2), a steady wind given as gusts, one
   end for two alerts. "60 mph" for 60 knots is a question, because the text also has 50 knots.
 - The first run also taught us that a model often writes notes to the editor around its text. They are set apart now and not compared.
-- The readers are AI models. They noticed 54 of 60 slips that a program had planted, and overlooked the same six.
+- The readers are AI models. Each noticed all 54 slips that a program had planted in the text for the public. Of the 24 real
+  findings that stand, one of the two had raised 12.
+- **Planted slips are an easy test.** The first version of the check marks all 60 of them, and 8 of the 17 real ones.
 
 ## 5. The other checks
 

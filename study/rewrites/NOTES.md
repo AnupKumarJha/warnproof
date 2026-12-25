@@ -22,3 +22,7 @@ What was added after the first call stands here, with the time and the reason. `
 6. **The version after the test (25 December 2026, 12:33 UTC).** Commit 3431e0a mends what the test had turned up. Today it marks 10 of the 463 replies in which the readers found nothing and 6 of the 17 with a finding, but it has now
    seen all of them, so these two numbers test nothing. On 420 new translations of the same alerts it ran once: `../word-list/NOTES.md`, 1 and 2. After that run a few more
    causes were mended; the version on the proof page marks 4 of the 463 and 6 of the 17.
+7. **A sentence of the report was wrong (25 December 2026, 12:51 UTC).** From commit 6c9bac6 (12:45 UTC) until this note the report said that both readers had overlooked the same six of the 60 planted slips, "so the 15 are rather too few
+   than too many". We then read the six in their place. All of them stand in a remark that the model wrote to the editor, before or after the text for the public, and the readers' definitions tell them to leave such remarks aside.
+   So the readers noticed 54 of the 54 slips in what they had to judge, and nothing follows for the 15. The program that planted the slips did not know the difference between text and remark; that was our mistake.
+   `planted.mjs` counts again, and shows that the check by rules marks these 54 too, the first version (which did not set remarks apart) all 60, although it noticed only 8 of the 17 replies with a real slip.
