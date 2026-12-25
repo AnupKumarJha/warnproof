@@ -1318,5 +1318,665 @@
       "from": "2.5 to 3 feet",
       "to": "5 to 6 feet"
     }
+  },
+  {
+    "round": 4,
+    "alert": "c6a9d31f9b5812335266ccf329b9fef32948852f.006.1",
+    "language": "en",
+    "right": "Gale warning for the coast from Sledge Island to Wales until 5 p.m. Wednesday. North winds blow 30 to 35 knots with snow.",
+    "slip": {
+      "kind": "level",
+      "from": "Gale warning",
+      "to": "Gale watch"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "e09e7697f748e8b88c06c5f6b42ef14ec5e4932f.003.1",
+    "language": "en",
+    "right": "Small boats should stay in port between Hamlin Beach and Mexico Bay: a small craft advisory runs until 1 a.m. Friday, and a gale warning takes over until 7 a.m. Saturday. Waves could reach 17 feet.",
+    "slip": {
+      "kind": "amount",
+      "from": "17 feet",
+      "to": "27 feet"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "e9c81b808407ca9e3dfb3e95cc8844fe92d7fbf2.001.1",
+    "language": "es",
+    "right": "Vigilancia de tornado en 22 condados de Kentucky hasta las 9 de la noche, hora del Este (8 de la noche, hora del Centro). Incluye Jefferson, Hardin y Warren.",
+    "slip": {
+      "kind": "end",
+      "from": "las 9 de la noche",
+      "to": "las 10 de la noche"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "8d2444ebc044bc03b0844f031b58f26d881bf36e.001.2",
+    "language": "en",
+    "right": "Flooding is possible on San Luis Obispo County beaches around the morning high tide each day through noon Saturday. The coastal flood advisory also covers the Central Coast beaches of Santa Barbara County. Big surf of 10 to 15 feet arrives Thursday.",
+    "slip": {
+      "kind": "end",
+      "from": "noon Saturday",
+      "to": "noon Sunday"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "74187b45481931200869dcd8ad45ae28b533f640.002.1",
+    "language": "en",
+    "right": "Blowing snow and gusts to 80 mph along Montana's Rocky Mountain Front: the winter weather advisory is good until 3 a.m. Friday. Worst spots are west of U.S. 287 and U.S. 89. Road report: 511.",
+    "slip": {
+      "kind": "amount",
+      "from": "80 mph",
+      "to": "60 mph"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "d61b9892191864558e929b644a2ba7918a2585ef.001.1",
+    "language": "es",
+    "right": "Nieve dispersa el jueves en gran parte de Indiana, con acumulaciones ligeras de hasta una pulgada. Lo más peligroso: ráfagas de nieve repentinas entre el mediodía y las primeras horas de la noche.",
+    "slip": {
+      "kind": "amount",
+      "from": "hasta una pulgada",
+      "to": "hasta ocho pulgadas"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "4f22e05463647e96f0371e0f54571d113c9bc8d0.003.1",
+    "language": "en",
+    "right": "Wind advisory, Lower Chehalis River Valley, 1 p.m. today until 4 a.m. Thursday. Gusts may hit 55 mph. Strongest tonight.",
+    "slip": {
+      "kind": "end",
+      "from": "4 a.m. Thursday",
+      "to": "4 p.m. Thursday"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "174d50a5930b345c8c5c8c6051efae11b84e5b4e.002.2",
+    "language": "en",
+    "right": "Pottawattamie, Mills and Shelby counties in Iowa: another inch of snow at most, but winds to 37 mph will make the drive home slick. The winter weather advisory ends at midnight.",
+    "slip": {
+      "kind": "place",
+      "from": "Shelby",
+      "to": "Harrison"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "230222c37f9990373c5fa3c517e5f9d7dae29724.002.1",
+    "language": "es",
+    "right": "Advertencia para embarcaciones pequeñas hasta las 6 de esta tarde entre Great Egg Inlet y Fenwick Island. Después empieza un aviso de galerna que dura hasta las 5 de la tarde del jueves, con vientos de 25 a 35 nudos y olas de 9 a 14 pies.",
+    "slip": {
+      "kind": "end",
+      "from": "las 6 de esta tarde",
+      "to": "las 8 de esta noche"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "bf8ad00f105475de93f248a5602c37d6a726773e.006.1",
+    "language": "en",
+    "right": "The open waters of Lake Huron from the Mackinac Bridge to Presque Isle are under a gale warning from Thursday at 7 a.m. until Saturday at 4 a.m. Gusts reach 40 knots. Waves build to 11 feet, a few to 16.",
+    "slip": {
+      "kind": "start",
+      "from": "7 a.m.",
+      "to": "7 p.m."
+    }
+  },
+  {
+    "round": 4,
+    "alert": "af94abc908852f0246e8cda567b6f6db7e200f3b.002.1",
+    "language": "en",
+    "right": "A gale warning covers the ocean 20 to 60 nautical miles off South Carolina, from the South Santee River to Edisto Beach, until 10 Friday morning. Seas run as high as 12 feet. Stay in port.",
+    "slip": {
+      "kind": "advice",
+      "from": "Stay in port.",
+      "to": "You can leave port."
+    }
+  },
+  {
+    "round": 4,
+    "alert": "cc3a389ed5b23114cd3743731c8aad37a901ab49.003.1",
+    "language": "es",
+    "right": "Aviso de tormenta invernal para el norte del condado de Houghton: del jueves a la 1 a. m. al viernes a las 7 a. m. Al sur del canal Portage pueden caer de 7 a 12 pulgadas de nieve; al norte, de 4 a 7.",
+    "slip": {
+      "kind": "end",
+      "from": "viernes a las 7 a. m.",
+      "to": "viernes a las 7 p. m."
+    }
+  },
+  {
+    "round": 4,
+    "alert": "591ee85ad74f0e6cdd2c641e4dc47b810d9b2ead.007.1",
+    "language": "en",
+    "right": "Resurrection Bay boaters: small craft advisory until 5 this afternoon. North wind of 25 knots this morning swings around to the south later. Seas drop from 5 feet to 3.",
+    "slip": {
+      "kind": "amount",
+      "from": "25 knots",
+      "to": "45 knots"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "6f511402c696afacd3f5ce3fa3f8933975eb5c1e.002.1",
+    "language": "en",
+    "right": "A small craft advisory holds on the Laguna Madre from Brownsville to Baffin Bay until 6 a.m. Thursday. Winds out of the north gust to 30 knots, and a second surge comes overnight. New boaters should stay off the water.",
+    "slip": {
+      "kind": "level",
+      "from": "small craft advisory",
+      "to": "gale warning"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "e09e7697f748e8b88c06c5f6b42ef14ec5e4932f.002.2",
+    "language": "es",
+    "right": "El jueves a las 10 de la mañana comienza un aviso de galerna entre el río Niágara y Hamlin Beach, y sigue hasta las 7 de la mañana del sábado. Las olas pueden alcanzar 15 pies y el viento, 40 nudos.",
+    "slip": {
+      "kind": "level",
+      "from": "aviso de galerna",
+      "to": "vigilancia de galerna"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "4613f64147d5b4a306ecca4e74fe6a033f48194b.001.1",
+    "language": "en",
+    "right": "Major flooding goes on along the St. Johns River above Lake Harney in Seminole County. The flood warning has no end date yet. The river is falling, but it will take weeks or months to drop below flood stage. Turn around at flooded roads.",
+    "slip": {
+      "kind": "level",
+      "from": "flood warning",
+      "to": "flood advisory"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "cc3a389ed5b23114cd3743731c8aad37a901ab49.001.1",
+    "language": "en",
+    "right": "Western Gogebic County could add 8 to 17 inches of snow before the winter storm warning ends at midnight Central time Thursday night. The east half gets 3 to 8. Need shelter? Call 211.",
+    "slip": {
+      "kind": "contact",
+      "from": "211",
+      "to": "311"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "935e55a53e254d94c570344b9d993af40114ddf3.005.1",
+    "language": "es",
+    "right": "Nieve en el Parque Nacional Glacier: de 4 a 8 pulgadas, con ráfagas de 40 mph en Marias Pass. La advertencia de tiempo invernal va de las 11 de la mañana del jueves a las 11 de la mañana del viernes. Reduzca la velocidad.",
+    "slip": {
+      "kind": "amount",
+      "from": "de 4 a 8 pulgadas",
+      "to": "de 14 a 18 pulgadas"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "4d0f6b3029dfc9a3b9a4ce985092e9b0fa5cb210.001.1",
+    "language": "en",
+    "right": "Christmas could start with a light freeze in Brooks, Kenedy, Jim Hogg and Zapata counties. A freeze watch is posted for Friday from 3 to 8 a.m., with lows near 30. Cover tender plants now.",
+    "slip": {
+      "kind": "end",
+      "from": "3 to 8 a.m.",
+      "to": "3 to 8 p.m."
+    }
+  },
+  {
+    "round": 4,
+    "alert": "3ed34c67c6ab621ad756567bba370ebce07c3184.002.3",
+    "language": "en",
+    "right": "Gales are possible from Sebastian Inlet to Jupiter Inlet late Thursday into Friday afternoon. The gale watch is for winds of 20 to 30 knots, gusts to 35 and seas of 7 to 10 feet. A small craft advisory is out until 7 tonight.",
+    "slip": {
+      "kind": "end",
+      "from": "Friday afternoon",
+      "to": "Saturday afternoon"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "cc3a389ed5b23114cd3743731c8aad37a901ab49.004.1",
+    "language": "es",
+    "right": "Advertencia de tiempo invernal en los condados de Baraga y Houghton (sur) desde la 1 de la madrugada del jueves hasta las 7 de la mañana del viernes. Se esperan entre 3 y 9 pulgadas de nieve y ráfagas de 45 mph.",
+    "slip": {
+      "kind": "end",
+      "from": "7 de la mañana del viernes",
+      "to": "7 de la mañana del sábado"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "84ec435a79efb49a44952f36870ad04f947ea3f5.002.2",
+    "language": "en",
+    "right": "Thursday will be blustery on the northern Humboldt coast. A wind advisory is up from 7 a.m. to 4 p.m., with gusts near 45 mph on ridges and headlands.",
+    "slip": {
+      "kind": "end",
+      "from": "Thursday",
+      "to": "Friday"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "ea6a6935c7a38508ccf27c8fc06cf9500a5219e2.001.1",
+    "language": "en",
+    "right": "The winter storm warning for Story, Boone and Hamilton counties has been replaced. Check the newest bulletin from Des Moines. Travel only in an emergency. Road conditions are at 511.",
+    "slip": {
+      "kind": "advice",
+      "from": "Travel only in an emergency",
+      "to": "Travel as you like"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "f17774ef1da4998b3b91670cc2825aad02e1a8e3.009.1",
+    "language": "es",
+    "right": "Advertencia de viento fuerte mar adentro, entre Cape Halkett y Flaxman Island, hasta las 5 de la tarde del miércoles. Viento del noreste de 25 nudos y nieve levantada por el viento.",
+    "slip": {
+      "kind": "amount",
+      "from": "25 nudos",
+      "to": "35 nudos"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "e5532e148c8e4f4667d13fcbc96657d09c026193.001.2",
+    "language": "en",
+    "right": "From 4 p.m. Wednesday to 4 p.m. Friday, a winter storm warning covers Stevens Pass, Holden Village and Stehekin. Mountains: 10 to 15 inches. Valleys: 6 to 9. Check Highway 2 before you go.",
+    "slip": {
+      "kind": "amount",
+      "from": "10 to 15 inches",
+      "to": "20 to 25 inches"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "21291b140b6822de5c6d5b548b9622a9b8a34f9d.001.1",
+    "language": "en",
+    "right": "Surf of 7 to 9 feet is pounding the north-facing reefs of Yap and Chuuk. The high surf advisory is in effect through 5 p.m. Thursday. Stay out of the water if you are not a strong swimmer.",
+    "slip": {
+      "kind": "place",
+      "from": "Yap and Chuuk",
+      "to": "Palau and Chuuk"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "2f2970d4af9017729ca0e80f6144c1c726b017f8.002.1",
+    "language": "es",
+    "right": "Aviso de tormenta en el mar frente a Maine, de Eastport a Stonington: comienza el jueves a las 2 de la tarde y termina el viernes a las 9 de la mañana. Ráfagas de hasta 60 nudos y mares de 22 a 27 pies. Quédese en puerto.",
+    "slip": {
+      "kind": "amount",
+      "from": "60 nudos",
+      "to": "80 nudos"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "84ec435a79efb49a44952f36870ad04f947ea3f5.004.1",
+    "language": "en",
+    "right": "Damaging wind is on the way for the hills of interior Del Norte County. High wind warning from midnight tonight to 4 p.m. Thursday. Gusts to 65 mph could bring down trees and power lines, so tie down anything loose.",
+    "slip": {
+      "kind": "end",
+      "from": "4 p.m. Thursday",
+      "to": "4 a.m. Thursday"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "41d02e8bf2968f24c5dfb582f2fdbe1691f2fd5b.001.1",
+    "language": "en",
+    "right": "Strong rip currents are likely at beaches in southeast Georgia and northeast Florida through late tonight. Swim near a lifeguard. If a current takes you, float and don't fight it.",
+    "slip": {
+      "kind": "end",
+      "from": "late tonight",
+      "to": "late Thursday night"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "019aafa49c2dea579c5870561b0f8e619e473e95.001.1",
+    "language": "es",
+    "right": "Hasta las 6 de esta tarde sigue la advertencia de inundación para el sur de Alabama y el noroeste de Florida, incluidos los condados de Covington y Okaloosa. Ya han caído de 3 a 6 pulgadas de lluvia y pueden caer 1 o 2 más. Si la calle está inundada, dé la vuelta.",
+    "slip": {
+      "kind": "place",
+      "from": "Covington y Okaloosa",
+      "to": "Covington y Walton"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "7adc359b75e9d011f6239d616549571ff446b2b8.013.1",
+    "language": "en",
+    "right": "Brisk wind advisory from Etolin Strait to Kwemeluk Pass until 5 a.m. Thursday. Expect 30-knot winds and blowing snow.",
+    "slip": {
+      "kind": "amount",
+      "from": "30-knot",
+      "to": "50-knot"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "657dbedd3133609012463b22a0135a223c61f4a8.001.1",
+    "language": "en",
+    "right": "A flood watch starts this afternoon for Suwannee, Hamilton and Columbia counties in Florida and much of southeast Georgia, and it lasts through Thursday morning. Three to four inches of rain will fall, up to 7 in places.",
+    "slip": {
+      "kind": "end",
+      "from": "Thursday morning",
+      "to": "Thursday night"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "6ad78d21f2944dbd6b636e4af264bd99d2a73a7f.001.1",
+    "language": "es",
+    "right": "El río Congaree crecerá en Columbia hasta unos 14 pies el viernes por la tarde. La advertencia de inundación sigue hasta la noche del domingo. Los senderos Riverwalk de Cayce y West Columbia quedarán bajo el agua.",
+    "slip": {
+      "kind": "amount",
+      "from": "14 pies",
+      "to": "24 pies"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "3686b3cc1269fabcbe52580ae0911115eb235c86.001.2",
+    "language": "en",
+    "right": "On Thursday, a coastal flood warning is in effect from 9 a.m. to 1 p.m. for Crescent City and the Del Norte coast. High tide comes at 10:35 a.m. Sections of Highway 101 may flood.",
+    "slip": {
+      "kind": "end",
+      "from": "On Thursday",
+      "to": "On Friday"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "35a1a62d83a8c44ba4aace9d2b69b1e3197b4628.002.1",
+    "language": "en",
+    "right": "Nantucket, Martha's Vineyard, Cape Cod and Block Island: coastal flood advisory from 5 a.m. Thursday to 1 a.m. Friday. The Thursday evening high tide looks worst, with water one to two feet deep in low spots.",
+    "slip": {
+      "kind": "level",
+      "from": "coastal flood advisory",
+      "to": "coastal flood warning"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "5c881243a9167ae796d76e6b169513184ad253f9.012.1",
+    "language": "es",
+    "right": "Aviso de tormenta en el golfo de Alaska, de Icy Cape a Cape Suckling, desde las 5 de la tarde de hoy hasta las 5 de la tarde del miércoles. Mares de hasta 30 pies.",
+    "slip": {
+      "kind": "end",
+      "from": "5 de la tarde del miércoles",
+      "to": "5 de la mañana del miércoles"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "c30f428a4b8cd4024f2d8cf829db7d5f778c51a3.001.1",
+    "language": "en",
+    "right": "No fires tonight: wood burning is banned in the South Coast Air Basin through Thursday. The air quality alert covers Orange County and the valleys of Riverside and San Bernardino counties. Homes above 3,000 feet are exempt.",
+    "slip": {
+      "kind": "amount",
+      "from": "3,000 feet",
+      "to": "1,000 feet"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "ca99c206459aaa0055747577f45720ec0c444a86.001.1",
+    "language": "en",
+    "right": "Sanford is still looking at major flooding. The St. Johns River is going down slowly, but a flood warning stays in place until further notice, and it will be several more weeks before the river is back under flood stage.",
+    "slip": {
+      "kind": "end",
+      "from": "until further notice",
+      "to": "until Friday morning"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "771daab0be4fb09ac06338bb0c9320b5f490d69d.002.1",
+    "language": "es",
+    "right": "Mar adentro en el golfo de Alaska rige un aviso de tormenta hasta las 5 de la tarde del miércoles. Vientos de 50 nudos y mares de hasta 28 pies.",
+    "slip": {
+      "kind": "level",
+      "from": "rige un aviso",
+      "to": "no rige ningún aviso"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "f32b3e86e360eb375cc00eba669b1957ba69a88e.001.1",
+    "language": "en",
+    "right": "Boston Harbor and Narragansett Bay are in for gusts of 50 knots. The storm warning begins Thursday at 7 a.m. and is over by 4 a.m. Friday. Keep boats tied up.",
+    "slip": {
+      "kind": "level",
+      "from": "storm warning",
+      "to": "gale warning"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "7acbf310a0528ca77a5bb5d75bf2270911061da9.001.1",
+    "language": "en",
+    "right": "Moderate flooding is forecast on the Swift River at Roxbury, Maine, from Thursday afternoon to Friday afternoon. The flood warning says water could surround homes near Houghton Road in Byron.",
+    "slip": {
+      "kind": "place",
+      "from": "Byron",
+      "to": "Bethel"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "c2f7900149ab753f6fbb96cea85daf478138504f.001.1",
+    "language": "es",
+    "right": "Aviso marítimo especial hasta las 6:15 de esta tarde en las aguas entre Edisto Beach y Altamaha Sound. Se acercan tormentas con trombas marinas y ráfagas de 34 nudos. Busque un puerto seguro.",
+    "slip": {
+      "kind": "end",
+      "from": "6:15 de esta tarde",
+      "to": "7:15 de esta noche"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "f8c1f6e0ebaf2b994fbb9b1adb33cc00df98837f.001.1",
+    "language": "en",
+    "right": "Fish River near Silverhill: flood warning until Thursday afternoon. The river was at 10.4 feet Wednesday morning and should crest at 13.2 this evening, high enough to reach houses on River Road.",
+    "slip": {
+      "kind": "amount",
+      "from": "13.2",
+      "to": "15.2"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "307bdad3a4c9ec39c9d6120e0d798f172082d968.007.1",
+    "language": "en",
+    "right": "High wind watch for the lower elevations of Converse County, Thursday evening through Friday morning. West winds could gust to 70 mph. Drivers of campers and trucks should be careful. A watch means the wind is possible, not certain.",
+    "slip": {
+      "kind": "level",
+      "from": "High wind watch",
+      "to": "High wind warning"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "4387cdd43a4c414875952e5624020ff7140870cb.001.1",
+    "language": "es",
+    "right": "En los lagos del centro de Carolina del Sur y del este de Georgia habrá viento fuerte del jueves a la 1 de la tarde al viernes a las 10 de la mañana. Ráfagas de 35 mph. La advertencia pide cuidado a las lanchas pequeñas.",
+    "slip": {
+      "kind": "end",
+      "from": "viernes a las 10 de la mañana",
+      "to": "viernes a las 10 de la noche"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "e939f022231e7435d29005529a691964f1a27592.001.1",
+    "language": "en",
+    "right": "Flood advisory until 6 p.m. in parts of Buncombe, Henderson and Rutherford counties. Up to 2 inches of rain has fallen, with another inch possible. Watch the streams between Bat Cave and Chimney Rock.",
+    "slip": {
+      "kind": "place",
+      "from": "Rutherford",
+      "to": "Polk"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "dbd1965af8bb5dac5e78f809b7384be9d90f1474.001.1",
+    "language": "en",
+    "right": "The high wind watch for the Del Norte coast is no longer in effect. A newer notice from Eureka has taken its place.",
+    "slip": {
+      "kind": "level",
+      "from": "is no longer in effect",
+      "to": "is now in effect"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "c5a0428329082fac204e854f5f617b2e047e04a2.001.1",
+    "language": "es",
+    "right": "Hay una vigilancia de tornado para el norte de Alabama y tres condados de Tennessee hasta las 8 de la noche. Huntsville, Decatur y Florence están en la zona. Tenga a mano varias formas de recibir avisos.",
+    "slip": {
+      "kind": "level",
+      "from": "vigilancia de tornado",
+      "to": "aviso de tornado"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "7adc359b75e9d011f6239d616549571ff446b2b8.005.1",
+    "language": "en",
+    "right": "Small boats between Moses Point and Sledge Island face brisk wind tonight. The advisory is from 5 p.m. until 5 a.m. Thursday, with north winds of 25 knots.",
+    "slip": {
+      "kind": "end",
+      "from": "5 a.m. Thursday",
+      "to": "5 p.m. Thursday"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "7deec9f69244d9a0a3fa9e3d2d958bdda8807840.001.1",
+    "language": "en",
+    "right": "JACKSONVILLE, Fla. - A tornado watch is in effect until 7 p.m. for 10 counties in northeast Florida and 14 in southeast Georgia, including Duval, Nassau, Clay and Glynn.",
+    "slip": {
+      "kind": "place",
+      "from": "Glynn",
+      "to": "Liberty"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "df519dbb9063046f14c9c536d012952d18c9b10d.002.2",
+    "language": "es",
+    "right": "El jueves habrá un aviso de inundación costera de 8 de la mañana a 2 de la tarde en New Castle, Delaware, y Salem, Nueva Jersey. El agua puede subir de uno a dos pies. No conduzca por calles inundadas.",
+    "slip": {
+      "kind": "end",
+      "from": "El jueves",
+      "to": "El viernes"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "83d03342c9fd238408371c733ded613470fb46a4.001.1",
+    "language": "en",
+    "right": "The severe thunderstorm warning for Davidson County is being allowed to expire at 4 p.m. because the storm has weakened. A tornado watch stays in effect until 8 p.m. for part of Middle Tennessee.",
+    "slip": {
+      "kind": "end",
+      "from": "8 p.m.",
+      "to": "10 p.m."
+    }
+  },
+  {
+    "round": 4,
+    "alert": "428314b296d57fce0a2162e9ab24bebb8acb7479.001.1",
+    "language": "en",
+    "right": "Wind advisory for Smyth and Tazewell counties in Virginia and for Mercer, Summers and western Greenbrier in West Virginia. It expires at 1 a.m. Thursday. Gusts to 50 mph may cut power here and there.",
+    "slip": {
+      "kind": "end",
+      "from": "1 a.m.",
+      "to": "11 a.m."
+    }
+  },
+  {
+    "round": 4,
+    "alert": "7795060c91ec1f3aaae5f7e9b8ba4043612b5ba0.001.1",
+    "language": "es",
+    "right": "Vientos muy fuertes en Cordova hasta las 6 de esta tarde: de 30 a 50 mph con ráfagas de hasta 80. El aviso de viento fuerte pide asegurar los objetos sueltos y prepararse para apagones.",
+    "slip": {
+      "kind": "amount",
+      "from": "hasta 80",
+      "to": "hasta 60"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "ea6d15ae689e91f0222b72985982aeac5fe1cab4.037.2",
+    "language": "en",
+    "right": "Ice will build up fast on boats near Saint Matthew Island. A heavy freezing spray warning runs from 5 p.m. Wednesday to 5 p.m. Thursday, with seas to 14 feet and north winds of 30 knots.",
+    "slip": {
+      "kind": "end",
+      "from": "to 5 p.m. Thursday",
+      "to": "to 5 p.m. Friday"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "c44c54241cf881a91d169ab1e1f0e5be64bf9788.001.1",
+    "language": "en",
+    "right": "Parts of Route 5 at Athol Springs may take on spray and water. The lakeshore flood advisory for Erie County lasts from 7 a.m. Thursday until 7 a.m. Saturday. The lake rises Thursday morning, drops in the afternoon and rises again on Christmas Day.",
+    "slip": {
+      "kind": "end",
+      "from": "7 a.m. Saturday",
+      "to": "7 a.m. Friday"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "e9126d4def55e9d60f2d030d67b41f8b5bf85ed0.002.1",
+    "language": "es",
+    "right": "Vigilancia de tornado hasta las 7 de la noche en las aguas costeras de Edisto Beach a Altamaha Sound, hasta 20 millas náuticas mar adentro.",
+    "slip": {
+      "kind": "amount",
+      "from": "20 millas",
+      "to": "60 millas"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "df519dbb9063046f14c9c536d012952d18c9b10d.006.1",
+    "language": "en",
+    "right": "Coastal flood advisory Thursday from 6 a.m. to noon: up to a foot of water on the lowest roads from Monmouth County to Atlantic County. Don't leave your car where the tide floods.",
+    "slip": {
+      "kind": "amount",
+      "from": "up to a foot",
+      "to": "up to three feet"
+    }
+  },
+  {
+    "round": 4,
+    "alert": "deddb1eb12fcd9acf15b294b222b22b261064d34.002.2",
+    "language": "en",
+    "right": "On the northern Outer Banks the coastal flood advisory runs Friday from 4 a.m. until 1 p.m. The surf comes first: waves of 5 to 9 feet from 5 this afternoon to 10 a.m. Friday. Keep out of the ocean.",
+    "slip": {
+      "kind": "end",
+      "from": "1 p.m.",
+      "to": "11 p.m."
+    }
+  },
+  {
+    "round": 4,
+    "alert": "bd789a92366e4dc27a77631702c31d689d70aaed.001.2",
+    "language": "es",
+    "right": "San Francisco tiene aviso de inundación costera desde el mediodía del miércoles hasta el mediodía del sábado. El agua puede subir hasta 2.5 pies en las zonas bajas. Manténgase lejos de muelles y rocas.",
+    "slip": {
+      "kind": "amount",
+      "from": "2.5 pies",
+      "to": "5.5 pies"
+    }
   }
 ]
