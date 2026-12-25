@@ -134,3 +134,51 @@ describe('warnproof on input from real life', () => {
     expect(stdout).not.toMatch(/npx|npm|install/);
   });
 });
+
+describe('warnproof rewrite', () => {
+  const alert = 'data/examples/flash-flood.cap';
+  const good =
+    'Flash flood warning for parts of Henry, Houston and Early counties until 6:15 p.m. Central. Turn around, do not drown.';
+
+  it('finds a changed level and hour, shows both values and exits 1', () => {
+    const story = write('bad.txt', good.replace('warning', 'watch').replace('6:15 p.m.', '7:15 p.m.'));
+    const { stdout, status } = run(['rewrite', alert, story]);
+    expect(status).toBe(1);
+    expect(stdout).toContain('mend  Level       The official text says Warning. Yours says Watch.');
+    expect(stdout).toMatch(
+      /mend {2}Until when {2}The same clock time in another time zone\..*7:15PM EST.*7:15 p\.m\. Central/,
+    );
+    expect(stdout).toContain('A short rewrite has to leave things out.');
+  });
+  it('exits 0 when only questions are left, and 1 with --strict', () => {
+    const story = write('good.txt', good);
+    const { stdout, status } = run(['rewrite', alert, story]);
+    expect(stdout).toMatch(/^0 to mend/m);
+    expect(status).toBe(0);
+    expect(run(['rewrite', '--strict', alert, story]).status).toBe(1);
+  });
+  it('gives a program the facts with their words, and reads the story from a pipe', () => {
+    const data = JSON.parse(run(['rewrite', '--json', alert, '-'], good).stdout);
+    expect(data.files).toEqual({ official: alert, rewrite: 'standard input' });
+    expect(data.facts.find((f: { kind: string }) => f.kind === 'end')).toMatchObject({
+      outcome: 'kept',
+      explanation: expect.stringContaining('The same end.'),
+    });
+  });
+  it('explains in Hindi and says when it cannot judge a language', () => {
+    expect(run(['rewrite', '--hindi', alert, '-'], good).stdout).toContain('अंत का समय वही है।');
+    const french = run(['rewrite', '--lang', 'fr', alert, '-'], 'Crues soudaines à 19 h 15');
+    expect(french.stdout).toContain('We cannot judge French. Only digits');
+  });
+  it.each([
+    [['rewrite', alert], 'Name two files'],
+    [['rewrite', '-', '-'], 'Name two files'],
+    [['rewrite', alert, 'no-such-story.txt'], 'no-such-story.txt: There is no such file.'],
+    [['rewrite', '--phone', 'headline', alert, '-'], '--phone does not go with "rewrite"'],
+    [['rewrite', alert, '-'], 'standard input: There are no words in it.'],
+  ])('%s is refused in plain words', (args, message) => {
+    const { stderr, status } = run(args as string[]);
+    expect(status).toBe(2);
+    expect(stderr).toContain(message);
+  });
+});

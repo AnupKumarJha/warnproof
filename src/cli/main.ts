@@ -1,20 +1,27 @@
-/** `warnproof [file ...] [-]`: a thin layer that reads bytes, calls the library and prints. */
+/** `warnproof [file ...] [-]` and `warnproof rewrite alert story`: a thin layer that reads bytes, calls the library and prints. */
 import { closeSync, openSync, readSync, statSync } from 'node:fs';
 import { parseArgs } from 'node:util';
-import { type PhoneSource, proofread, version } from '../core/index.ts';
+import { compareRewrite, type PhoneSource, proofread, version } from '../core/index.ts';
 import { LIMITS } from '../core/xml.ts';
 import { asData, exitCode, report } from './report.ts';
+import { rewriteData, rewriteExitCode, rewriteReport, unreadable } from './rewrite.ts';
 
 const HELP = `warnproof ${version}: proofread a disaster alert before it is sent
 
 Usage
   warnproof [options] file ...      CAP 1.2 XML or plain text
   warnproof [options] -             read standard input
+  warnproof rewrite [options] alert story
+                                    did the alert survive your rewrite? The
+                                    first file is the official alert (CAP or
+                                    text), the second what you will publish.
+                                    One of them may be -
 
 Options
   --json                            machine-readable result
   --text                            treat input as plain text
   --lang CODE                       the language of plain text, for example hi
+                                    (with "rewrite": the language of the story)
   --phone headline|headline+instruction
                                     which words go to the phone
   --hindi                           explain in Hindi (machine-drafted)
@@ -25,6 +32,7 @@ Exit codes
   0  nothing to mend
   1  something to mend, or a broken file
   2  the input could not be read, or wrong usage
+With "rewrite", 1 means that something was changed or added.
 
 A clean result is not permission to send. It does not check whether the forecast,
 the place, the advice or the translation is right.`;
@@ -103,12 +111,45 @@ function localTime(d: Date): string {
   return `${wall}${ahead > 0 ? '+' : '-'}${two(ahead / 60)}:${two(ahead % 60)}`;
 }
 
+/** `warnproof rewrite alert.cap story.txt` */
+function rewrite(names: string[], values: ReturnType<typeof options>['values']): number {
+  const [official, story] = names;
+  if (names.length !== 2 || !official || !story || (official === '-' && story === '-'))
+    throw new Unreadable('Name two files: warnproof rewrite alert.cap story.txt');
+  if (values.phone || values.text)
+    throw new Unreadable(`--${values.phone ? 'phone' : 'text'} does not go with "rewrite".`);
+  const bytes = [official, story].map((name) => {
+    try {
+      return read(name);
+    } catch (error) {
+      if (error instanceof Unreadable) throw new Unreadable(`${name}: ${error.message}`);
+      throw error;
+    }
+  }) as [Uint8Array, Uint8Array];
+  const language = values.hindi ? 'hi' : 'en';
+  const result = compareRewrite(bytes[0], new TextDecoder().decode(bytes[1]), {
+    ...(values.lang ? { language: values.lang } : {}),
+  });
+  const shown = [official, story].map((n) => (n === '-' ? 'standard input' : n)) as [string, string];
+  if (unreadable(result)) {
+    const why = result.official.text ? 'There are no words in it.' : result.official.faults[0]?.message;
+    throw new Unreadable(`${shown[result.official.text ? 1 : 0]}: ${why ?? 'There are no words in it.'}`);
+  }
+  console.log(
+    values.json
+      ? JSON.stringify(rewriteData(...shown, result, language), null, 2)
+      : rewriteReport(...shown, result, language),
+  );
+  return rewriteExitCode(result, values.strict);
+}
+
 function main(): number {
   const { values, positionals } = options();
   if (values.help || values.version) {
     console.log(values.help ? HELP : version);
     return 0;
   }
+  if (positionals[0] === 'rewrite') return rewrite(positionals.slice(1), values);
   const names = positionals.length ? positionals : process.stdin.isTTY ? [] : ['-'];
   if (!names.length) {
     console.error(HELP);
