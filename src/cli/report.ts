@@ -1,8 +1,10 @@
 /** What the command line prints. Pure, so that it can be tested without a process. */
 import {
-  checksThatApply,
   explain,
+  FOOT,
+  footingOfAlert,
   type InterfaceLanguage,
+  languageName,
   type Mark,
   marksOn,
   notChecked,
@@ -21,8 +23,6 @@ interface Words {
   more: (n: number) => string;
   line: (n: number) => string;
   counts: (mend: number, ask: number) => string;
-  clear: (checks: number) => string;
-  clearWords: string;
   rules: string;
   notChecked: string;
 }
@@ -40,8 +40,6 @@ const WORDS: Record<InterfaceLanguage, Words> = {
     more: (n) => `and ${n} more`,
     line: (n) => `line ${n}`,
     counts: (mend, ask) => `${mend} ${mend === 1 ? 'kind' : 'kinds'} of mark to mend, ${ask} to ask.`,
-    clear: (n) => `No problems found by the ${n} checks that apply here, of 14.`,
-    clearWords: 'No marks on the words. See the lines about the file above.',
     rules: 'Passes the CAP 1.2 schema, but breaks rules of the standard.',
     notChecked: 'Not checked: whether the forecast, the place, the advice or the translation is right.',
   },
@@ -58,8 +56,6 @@ const WORDS: Record<InterfaceLanguage, Words> = {
     more: (n) => `और ${n}`,
     line: (n) => `पंक्ति ${n}`,
     counts: (mend, ask) => `${mend} तरह के निशान सुधारने हैं, ${ask} पूछने हैं।`,
-    clear: (n) => `14 में से यहाँ लागू ${n} जाँचों में कोई कमी नहीं मिली।`,
-    clearWords: 'शब्दों पर कोई निशान नहीं। फ़ाइल के बारे में ऊपर लिखी पंक्तियाँ देखें।',
     rules: 'ढाँचा CAP 1.2 का है, पर मानक के नियम टूटते हैं।',
     notChecked: 'यह नहीं जाँचा गया: पूर्वानुमान, स्थान, सलाह या अनुवाद सही है या नहीं।',
   },
@@ -117,12 +113,13 @@ export function report(name: string, proof: Proof, language: InterfaceLanguage =
 
   const [mend, ask] = [kinds(marks, 'mend'), kinds(marks, 'ask')];
   const odd = reading.notices.some((n) => n.code !== 'signed');
+  const names = alert.infos.map((i) => printable(languageName(i.language, language)));
   const summary =
     mend || ask
       ? `${w.counts(mend, ask)} `
       : exitCode(proof)
         ? ''
-        : `${odd ? w.clearWords : w.clear(checksThatApply(outcomes))} `;
+        : `${footingOfAlert(proof, names, odd, FOOT[language]).join(' ')} `;
   out.push('', `${summary}${w.notChecked}`);
   return out.join('\n');
 }

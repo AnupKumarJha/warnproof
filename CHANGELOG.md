@@ -17,5 +17,8 @@ The first version.
 - A difference between two languages of one alert is marked on both sheets, and under both in the command line.
   Every language tab carries its count, and no sheet says "No problems found" while another language of the same alert
   has a mark to mend or a question.
+- The site and the command line end with the same sentence, which counts the checks that could not be made.
+- Every test name, title and passage cited on the proof page and the rules page is looked up in the cited file by
+  `scripts/check-citations.mjs`, and the tests refuse a citation that was not.
 - The line a screen reader finds under the sheet always counts the alert that is on it. It goes when the alert or the
   language tab changes, and counts again after an undo.

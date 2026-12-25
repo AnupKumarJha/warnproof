@@ -1,8 +1,9 @@
 /** Every word of the interface in both languages. What the marks say comes from the library, not from here. */
 import { useEffect, useState } from 'preact/hooks';
-import type { InterfaceLanguage } from '../core/index.ts';
+import { FOOT, type InterfaceLanguage } from '../core/index.ts';
 
 const en = {
+  ...FOOT.en,
   tagline: 'Read a disaster alert the way a cheap phone shows it, before you send it.',
   otherLanguage: 'हिन्दी',
   nav: 'Pages',
@@ -69,22 +70,8 @@ const en = {
   mended: 'Mended',
   stet: 'stet',
   stetAbout: 'Let it stand',
-  clean: (n: number) =>
-    n === 14
-      ? 'No problems found by the 14 checks.'
-      : `No problems found by the ${n} checks that apply here. The other ${14 - n} had nothing to look at.`,
-  fullStop: '.',
-  partlyHere: (n: number) => `${n} of the 14 checks could not be made here.`,
-  fileOdd: 'The file itself has something to look at, listed at the top.',
   countLeft: (n: number) => `${n} to look at`,
-  inLanguage: (n: number, name: string) => `${n} to look at in the ${name}`,
-  nothingIn: (name: string) => `Nothing in the ${name}.`,
-  nothingLeftIn: (name: string) => `Nothing left in the ${name}.`,
   goTo: (name: string) => `Go to the ${name}`,
-  letStand: (n: number) => `Nothing left to look at. You let ${n} ${n === 1 ? 'mark' : 'marks'} stand.`,
-  partlyIn: (n: number, name: string) => `In the ${name}, ${n} of the 14 checks could not be made.`,
-  cleanWords: 'No marks on the words. The file itself has something to look at, listed at the top.',
-  partly: (n: number) => `No marks, but ${n} of the 14 checks could not be made here.`,
   not: 'Not checked',
   unjudged: (names: string) => `Not judged: ${names}. Warnproof can judge these in English and Hindi only.`,
   unsure: (names: string) =>
@@ -219,6 +206,7 @@ const en = {
 export type Words = Omit<typeof en, 'unsettledText'> & { unsettledText: string[] };
 
 const hi: Words = {
+  ...FOOT.hi,
   tagline: 'चेतावनी भेजने से पहले देखें कि साधारण फ़ोन पर वह कैसी दिखेगी।',
   otherLanguage: 'English',
   nav: 'पन्ने',
@@ -284,22 +272,8 @@ const hi: Words = {
   mended: 'सुधर गया',
   stet: 'रहने दें',
   stetAbout: 'जैसा है वैसा ही',
-  clean: (n) =>
-    n === 14
-      ? '14 जाँचों में कोई कमी नहीं मिली।'
-      : `यहाँ लागू ${n} जाँचों में कोई कमी नहीं मिली। बाक़ी ${14 - n} के लिए यहाँ देखने को कुछ नहीं था।`,
-  fullStop: '।',
-  partlyHere: (n) => `14 में से ${n} जाँचें यहाँ हो नहीं सकीं।`,
-  fileOdd: 'फ़ाइल में भी कुछ देखने लायक़ है, जो सबसे ऊपर लिखा है।',
   countLeft: (n) => `${n} निशान देखने हैं`,
-  inLanguage: (n, name) => `${name} में ${n} निशान देखने हैं`,
-  nothingIn: (name) => `${name} में कोई निशान नहीं।`,
-  nothingLeftIn: (name) => `${name} में अब कोई निशान बाक़ी नहीं।`,
   goTo: (name) => `${name} पर जाएँ`,
-  letStand: (n) => `देखने को कुछ बाक़ी नहीं। आपने ${n} निशान वैसे ही रहने दिए।`,
-  partlyIn: (n, name) => `${name} में 14 में से ${n} जाँचें हो नहीं सकीं।`,
-  cleanWords: 'शब्दों पर कोई निशान नहीं। पर फ़ाइल में कुछ देखने लायक़ है, जो सबसे ऊपर लिखा है।',
-  partly: (n) => `कोई निशान नहीं, पर 14 में से ${n} जाँचें यहाँ हो नहीं सकीं।`,
   not: 'जो नहीं जाँचा गया',
   unjudged: (names) => `इनकी जाँच नहीं हुई: ${names}। ये सिर्फ़ अंग्रेज़ी और हिन्दी में जाँची जाती हैं।`,
   unsure: (names) => `इनकी जाँच नहीं हुई: ${names}। इन शब्दों से जाँचें तय नहीं कर सकीं। आप ख़ुद पढ़कर देखें।`,

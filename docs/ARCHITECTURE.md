@@ -22,7 +22,7 @@ scripts/      building, packing fixtures, fetching sources, counting a folder of
    alphabet, how many parts, where each cut falls, and cell broadcast pages.
 4. **Checks** (`checks/`, `proofread.ts`). Fourteen checks, each a function of one language block. Each ends as
    `marked`, `clear`, `not judged` or `does not apply`, so that "we cannot read this language" never looks like "fine".
-5. **Words** (`wording/`). A mark carries a machine-readable reason and values. `explain` turns it into a note, the
+5. **Words** (`wording/`, `foot.ts`). A mark carries a machine-readable reason and values. `explain` turns it into a note, the
    evidence, why it matters, a repair and the rule, in English or Hindi.
 6. **Repair** (`draft.ts`). `applyEdits` changes a copy; `draftCap` writes a new file whose status is always `Draft`.
 

@@ -37,7 +37,11 @@ describe('warnproof on the two examples', () => {
   it('finds nothing to mend in the flood warning and exits 0, or 1 when --strict finds a question', () => {
     const { stdout, status } = run(['data/examples/flash-flood.cap']);
     expect(status).toBe(0);
-    expect(stdout).toContain('No problems found by the 14 checks that apply here, of 14. Not checked:');
+    // The Spanish half of it was not judged whole, so the end may not say that no problem was found.
+    expect(stdout).toContain(
+      'Nothing in the English. In the Spanish, 2 of the 14 checks could not be made. Not checked:',
+    );
+    expect(stdout).not.toContain('No problems found');
   });
 
   it('gives a program the whole result', () => {
@@ -81,6 +85,15 @@ describe('warnproof on input from real life', () => {
     const { stdout, status } = run([write(name, content)]);
     expect(status).toBe(2);
     expect(stdout.length).toBeGreaterThan(20);
+  });
+
+  it('says no problem was found only when every check could be made', () => {
+    const { stdout, status } = run(
+      ['-'],
+      'State Disaster Authority: Flood in Supaul district until 6 pm. Move to higher ground now.',
+    );
+    expect(status).toBe(0);
+    expect(stdout).toMatch(/No problems found by the \d+ checks that apply here\. The other \d+ had nothing/);
   });
 
   it('exits 1 on a file that was cut off', () => {

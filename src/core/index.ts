@@ -9,6 +9,7 @@ export const version = '0.1.0';
 export { type Found, findActions, looksEnglish } from './actions/index.ts';
 export { hazardIn } from './checks/what.ts';
 export { applyEdits, DRAFT_LINE, DRAFT_NOTE, draftCap, draftText, type Edit } from './draft.ts';
+export { footing, footingOfAlert, type Verdict, verdictOn } from './foot.ts';
 export { findGaps, type Gap, type GapKind } from './gaps.ts';
 export { type Script, scriptsOf } from './language.ts';
 export { FIELD_LIMIT, fieldText, markOnPhone } from './message.ts';
@@ -29,6 +30,7 @@ export { validDate } from './structure.ts';
 export { addHours, clockIn, statedHours } from './time.ts';
 export * from './types.ts';
 export { type StatedEnd, statedEnds } from './until.ts';
+export { FOOT, type FootWords } from './wording/foot.ts';
 export {
   checkName,
   type Explanation,

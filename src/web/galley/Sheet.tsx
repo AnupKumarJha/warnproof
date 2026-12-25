@@ -7,6 +7,7 @@ import {
   type CheckOutcome,
   checkName,
   type Edit,
+  footing,
   hazardIn,
   type Info,
   type InterfaceLanguage,
@@ -15,13 +16,14 @@ import {
   momentName,
   type PhoneView,
   type Reading,
+  type Verdict,
 } from '../../core/index.ts';
 import type { Words } from '../i18n.ts';
 import { Repair } from '../repair/Repair.tsx';
 import { PrinterMarks } from '../Shell.tsx';
 import { type Anchor, type Drawing, draw, type Rect } from './ink.ts';
 import { type Field, Marked } from './Marked.tsx';
-import { isGap, putIn, type Spot, type Surface, spotFor, surfaceText, type Verdict } from './marks.ts';
+import { isGap, putIn, type Spot, type Surface, spotFor, surfaceText } from './marks.ts';
 import { Note, type NoteState } from './Note.tsx';
 
 /** A mark that a repair made go away. Its note stays in the margin, struck through. */
@@ -488,33 +490,6 @@ export function Sheet(props: SheetProps) {
       </p>
     </section>
   );
-}
-
-/** What the foot of a sheet with nothing left on it says. It never calls the alert clean while another language is not. */
-export function footing(
-  verdict: Verdict,
-  block: number,
-  names: readonly string[],
-  fileOdd: boolean,
-  t: Words,
-): string[] {
-  const here = names[block] ?? '';
-  const waiting = verdict.others.filter((o) => o.left > 0);
-  const blind = verdict.others.filter((o) => o.left === 0 && o.skipped > 0);
-  const lines: string[] = [];
-  if (waiting.length) {
-    const others = waiting.map((o) => t.inLanguage(o.left, names[o.info] ?? '')).join(', ');
-    lines.push(`${verdict.stood ? t.nothingLeftIn(here) : t.nothingIn(here)} ${others}${t.fullStop}`);
-    if (verdict.skipped) lines.push(t.partlyIn(verdict.skipped, here));
-  } else if (verdict.stood) {
-    lines.push(t.letStand(verdict.stood));
-    if (verdict.skipped) lines.push(t.partlyHere(verdict.skipped));
-  } else if (fileOdd) lines.push(t.cleanWords);
-  else if (verdict.skipped) lines.push(t.partly(verdict.skipped));
-  else if (blind.length) lines.push(t.nothingIn(here));
-  else lines.push(t.clean(verdict.apply));
-  if (fileOdd && !lines.includes(t.cleanWords)) lines.push(t.fileOdd);
-  return [...lines, ...blind.map((o) => t.partlyIn(o.skipped, names[o.info] ?? ''))];
 }
 
 /** The gap in the field it came from. On the phone view the positions can be shifted by the text before the field. */

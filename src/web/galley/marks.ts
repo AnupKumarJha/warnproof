@@ -1,13 +1,5 @@
 /** Which sign a mark gets, where on the sheet it stands, and what its repair is. */
-import {
-  type CheckOutcome,
-  checksThatApply,
-  concerns,
-  type Info,
-  type Mark,
-  markOnPhone,
-  type PhoneView,
-} from '../../core/index.ts';
+import { type Info, type Mark, markOnPhone, type PhoneView } from '../../core/index.ts';
 import type { Sign } from './ink.ts';
 
 /** A stretch of the sheet that can carry marks: the phone text, a field of the file, or one area. */
@@ -27,44 +19,6 @@ export interface Spot {
   from: number;
   to: number;
   sign: Sign;
-}
-
-export interface Verdict {
-  /** Marks to mend or to answer on this sheet that nobody has dealt with. */
-  left: number;
-  /** Marks a person let stand, in any language. They are settled, but the alert is not free of marks. */
-  stood: number;
-  /** The other languages, each with what is left there and how many checks could not be made. */
-  others: { info: number; left: number; skipped: number }[];
-  /** Checks that could not be made on this sheet. */
-  skipped: number;
-  /** How many of the fourteen had something to look at, in the whole alert. */
-  apply: number;
-  /** No language of the alert has a mark to mend or a question. Only then may a sheet say that no problem was found. */
-  clean: boolean;
-}
-
-/** What may be said at the foot of one sheet. An alert goes out whole, so this looks at every language in it. */
-export function verdictOn(
-  proof: { marks: readonly Mark[]; outcomes: readonly CheckOutcome[] },
-  block: number,
-  settled: (mark: Mark) => boolean = () => false,
-): Verdict {
-  const pressing = proof.marks.filter((m) => m.weight !== 'note');
-  const leftOn = (k: number) => pressing.filter((m) => concerns(m, k) && !settled(m)).length;
-  const skippedOn = (k: number) =>
-    proof.outcomes.filter((o) => o.info === k && o.outcome === 'not judged').length;
-  const blocks = [...new Set(proof.outcomes.map((o) => o.info))];
-  return {
-    left: leftOn(block),
-    stood: pressing.filter(settled).length,
-    others: blocks
-      .filter((k) => k !== block)
-      .map((k) => ({ info: k, left: leftOn(k), skipped: skippedOn(k) })),
-    skipped: skippedOn(block),
-    apply: checksThatApply(proof.outcomes),
-    clean: pressing.length === 0,
-  };
 }
 
 /** Stays the same while other words change, so that a mark put away stays away. */

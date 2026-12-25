@@ -1,16 +1,18 @@
 /** An alert goes out whole. No sheet of it may look clean while another language of it is marked. */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { report } from '../src/cli/report.ts';
 import {
   applyEdits,
+  footing,
+  footingOfAlert,
   type InterfaceLanguage,
   type Mark,
   marksOn,
   proofread,
   proofreadAlert,
+  verdictOn,
 } from '../src/core/index.ts';
-import { verdictOn } from '../src/web/galley/marks.ts';
-import { footing } from '../src/web/galley/Sheet.tsx';
 import { wordsIn } from '../src/web/i18n.ts';
 
 const names = { en: ['English', 'Hindi'], hi: ['अंग्रेज़ी', 'हिन्दी'] };
@@ -101,5 +103,39 @@ describe('two languages pasted together', () => {
   });
   it('are not said to be checked one by one only', () => {
     expect(wordsIn('en').plainTwo(2)).toContain('also compare');
+  });
+});
+
+describe('an alert in a language the word lists cannot judge', () => {
+  const tamil =
+    'தமிழ்நாடு பேரிடர் மேலாண்மை ஆணையம்: சென்னை மாவட்டத்தில் மாலை 6 மணி வரை வெள்ள அபாயம். உடனே மேடான இடத்திற்குச் செல்லவும்.';
+  const proof = proofread(tamil);
+  const blind = proof.outcomes.filter((o) => o.outcome === 'not judged').length;
+  it('gets the same sentence on the site and in the command line, which is not that no problem was found', () => {
+    const sentence = `No marks, but ${blind} of the 14 checks could not be made here.`;
+    expect(blind).toBe(5);
+    expect(foot(proof, 0)).toBe(sentence);
+    const printed = report('tamil.txt', proof);
+    expect(printed).toContain(`${sentence} Not checked:`);
+    expect(printed).not.toMatch(CLEAN.en);
+    expect(report('tamil.txt', proof, 'hi')).toContain(foot(proof, 0, undefined, 'hi'));
+    expect(report('tamil.txt', proof, 'hi')).not.toMatch(CLEAN.hi);
+  });
+  it('keeps that sentence when the file itself has something to look at', () => {
+    const lines = footing(verdictOn(proof, 0), 0, ['Tamil'], true, wordsIn('en'));
+    expect(lines.join(' ')).toContain(`${blind} of the 14 checks could not be made here.`);
+  });
+  it('names each language when an alert has several', () => {
+    const english = { check: 'WHO-1', info: 1, outcome: 'clear' } as const;
+    const two = { marks: [], outcomes: [...proof.outcomes, english] };
+    expect(footingOfAlert(two, ['Tamil', 'English'], false, wordsIn('en'))).toEqual([
+      'Nothing in the English.',
+      `In the Tamil, ${blind} of the 14 checks could not be made.`,
+    ]);
+    const urdu = { marks: [], outcomes: [...proof.outcomes, { ...english, outcome: 'not judged' as const }] };
+    expect(footingOfAlert(urdu, ['Tamil', 'Urdu'], false, wordsIn('en'))).toEqual([
+      `In the Tamil, ${blind} of the 14 checks could not be made.`,
+      'In the Urdu, 1 of the 14 checks could not be made.',
+    ]);
   });
 });
