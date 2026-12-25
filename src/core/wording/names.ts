@@ -82,6 +82,12 @@ export const kindNames = (kinds: string, language: InterfaceLanguage): string =>
     .map((k) => KINDS.get(k)?.[language] ?? k)
     .join(', ');
 
+/** "4 March 2025" for "2025-03-04". */
+export function dayName(day: string, language: InterfaceLanguage = 'en'): string {
+  const [year, month, date] = day.split('-').map(Number);
+  return `${date} ${MONTHS[language][(month ?? 0) - 1] ?? ''} ${year}`;
+}
+
 /** "UTC", or "UTC+05:30" for a clock that runs ahead of it. */
 export const zoneName = (time: string): string => (isUtc(time) ? 'UTC' : `UTC${offsetText(offsetOf(time))}`);
 

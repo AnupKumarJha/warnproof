@@ -1,8 +1,9 @@
-/** `warnproof [file ...] [-]` and `warnproof rewrite alert story`: a thin layer that reads bytes, calls the library and prints. */
+/** `warnproof [file ...] [-]`, `warnproof rewrite` and `warnproof names`: a thin layer that reads bytes, calls the library and prints. */
 import { closeSync, openSync, readSync, statSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { compareRewrite, type PhoneSource, proofread, version } from '../core/index.ts';
 import { LIMITS } from '../core/xml.ts';
+import { checkFiles, namesData, namesExitCode, namesReport } from './names.ts';
 import { asData, exitCode, report } from './report.ts';
 import { rewriteData, rewriteExitCode, rewriteReport, unreadable } from './rewrite.ts';
 
@@ -16,6 +17,10 @@ Usage
                                     first file is the official alert (CAP or
                                     text), the second what you will publish.
                                     One of them may be -
+  warnproof names [options] file ...
+                                    are the names of US weather alerts in your
+                                    program or list still in use? Files named
+                                    together count as one program
 
 Options
   --json                            machine-readable result
@@ -32,7 +37,8 @@ Exit codes
   0  nothing to mend
   1  something to mend, or a broken file
   2  the input could not be read, or wrong usage
-With "rewrite", 1 means that something was changed or added.
+With "rewrite", 1 means that something was changed or added. With "names", 1 means
+that an old name is there and the new one is not.
 
 A clean result is not permission to send. It does not check whether the forecast,
 the place, the advice or the translation is right.`;
@@ -111,26 +117,53 @@ function localTime(d: Date): string {
   return `${wall}${ahead > 0 ? '+' : '-'}${two(ahead / 60)}:${two(ahead % 60)}`;
 }
 
-/** `warnproof rewrite alert.cap story.txt` */
-function rewrite(names: string[], values: ReturnType<typeof options>['values']): number {
-  const [official, story] = names;
-  if (names.length !== 2 || !official || !story || (official === '-' && story === '-'))
-    throw new Unreadable('Name two files: warnproof rewrite alert.cap story.txt');
-  if (values.phone || values.text)
-    throw new Unreadable(`--${values.phone ? 'phone' : 'text'} does not go with "rewrite".`);
-  const bytes = [official, story].map((name) => {
+/** For the two commands that need all their files: the first that cannot be read ends them. */
+function readAll(names: string[]): Uint8Array[] {
+  return names.map((name) => {
     try {
       return read(name);
     } catch (error) {
-      if (error instanceof Unreadable) throw new Unreadable(`${name}: ${error.message}`);
+      if (error instanceof Unreadable) throw new Unreadable(`${shownAs(name)}: ${error.message}`);
       throw error;
     }
-  }) as [Uint8Array, Uint8Array];
+  });
+}
+const shownAs = (name: string) => (name === '-' ? 'standard input' : name);
+
+type Values = ReturnType<typeof options>['values'];
+function refuse(command: string, values: Values, ...given: ('phone' | 'text' | 'lang')[]) {
+  const wrong = given.find((o) => values[o]);
+  if (wrong) throw new Unreadable(`--${wrong} does not go with "${command}".`);
+}
+
+/** `warnproof names alerts.py names.txt` */
+function names(files: string[], values: Values): number {
+  if (!files.length || files.filter((f) => f === '-').length > 1)
+    throw new Unreadable('Name the files: warnproof names alerts.py');
+  refuse('names', values, 'phone', 'text', 'lang');
+  const texts = readAll(files);
+  const reports = checkFiles(
+    files.map((name, k) => ({ file: shownAs(name), text: new TextDecoder().decode(texts[k]) })),
+  );
+  const language = values.hindi ? 'hi' : 'en';
+  console.log(
+    values.json ? JSON.stringify(namesData(reports, language), null, 2) : namesReport(reports, language),
+  );
+  return namesExitCode(reports, values.strict);
+}
+
+/** `warnproof rewrite alert.cap story.txt` */
+function rewrite(files: string[], values: Values): number {
+  const [official, story] = files;
+  if (files.length !== 2 || !official || !story || (official === '-' && story === '-'))
+    throw new Unreadable('Name two files: warnproof rewrite alert.cap story.txt');
+  refuse('rewrite', values, 'phone', 'text');
+  const bytes = readAll(files) as [Uint8Array, Uint8Array];
   const language = values.hindi ? 'hi' : 'en';
   const result = compareRewrite(bytes[0], new TextDecoder().decode(bytes[1]), {
     ...(values.lang ? { language: values.lang } : {}),
   });
-  const shown = [official, story].map((n) => (n === '-' ? 'standard input' : n)) as [string, string];
+  const shown = files.map(shownAs) as [string, string];
   if (unreadable(result)) {
     const why = result.official.text ? 'There are no words in it.' : result.official.faults[0]?.message;
     throw new Unreadable(`${shown[result.official.text ? 1 : 0]}: ${why ?? 'There are no words in it.'}`);
@@ -150,8 +183,9 @@ function main(): number {
     return 0;
   }
   if (positionals[0] === 'rewrite') return rewrite(positionals.slice(1), values);
-  const names = positionals.length ? positionals : process.stdin.isTTY ? [] : ['-'];
-  if (!names.length) {
+  if (positionals[0] === 'names') return names(positionals.slice(1), values);
+  const files = positionals.length ? positionals : process.stdin.isTTY ? [] : ['-'];
+  if (!files.length) {
     console.error(HELP);
     return 2;
   }
@@ -160,8 +194,8 @@ function main(): number {
   const results: ReturnType<typeof asData>[] = [];
   let worst = 0;
   let printed = 0;
-  for (const name of names) {
-    const shown = name === '-' ? 'standard input' : name;
+  for (const name of files) {
+    const shown = shownAs(name);
     try {
       const proof = proofread(read(name), {
         ...(values.text ? { as: 'text' } : {}),
@@ -181,7 +215,7 @@ function main(): number {
     }
   }
   if (values.json && results.length)
-    console.log(JSON.stringify(names.length === 1 ? results[0] : results, null, 2));
+    console.log(JSON.stringify(files.length === 1 ? results[0] : results, null, 2));
   return worst;
 }
 

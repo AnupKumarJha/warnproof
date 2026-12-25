@@ -34,5 +34,8 @@ The first version.
 - What an AI writes to the editor around its rewrite is set apart and not compared.
 - Two studies: what six AI models do to 40 official alerts (`study/rewrites`), and one line that keeps the level in Spanish
   (`study/word-list`). The page `/rewrite` has the line to copy.
+- Does a program pick alerts by name? The command `warnproof names`, the function `checkAlertNames` and a box on `/rewrite`
+  find names that the US National Weather Service no longer uses. A third study (`study/names`) counts how many public
+  programs still wait for one.
 - A phone stores the test alerts only when the proof page is opened.
 - The site opens on an invented alert, and says so.

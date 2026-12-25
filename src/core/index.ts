@@ -3,11 +3,21 @@
  *
  * Start with `proofread(input)`. Show each mark with `explain(mark)`. Repair with `applyEdits`, check again with
  * `proofreadAlert`, and hand over with `draftCap` or `draftText`. `compareRewrite` compares an official alert with a
- * shortened or translated version of it, and `explainFact` puts each finding into words.
+ * shortened or translated version of it, and `explainFact` puts each finding into words. `checkAlertNames` looks for names of
+ * US weather alerts that are no longer in use.
  */
 export const version = '0.1.0';
 
 export { type Found, findActions, looksEnglish } from './actions/index.ts';
+export {
+  type AlertName,
+  checkAlertNames,
+  NAMES_AS_OF,
+  NAMES_TODAY,
+  type NamesReport,
+  RENAMED_ALERTS,
+  type RenamedAlert,
+} from './alert-names.ts';
 export { hazardIn } from './checks/what.ts';
 export { applyEdits, DRAFT_LINE, DRAFT_NOTE, draftCap, draftText, type Edit } from './draft.ts';
 export { footing, footingOfAlert, type Verdict, verdictOn } from './foot.ts';
@@ -42,6 +52,7 @@ export { validDate } from './structure.ts';
 export { addHours, clockIn, inZone, isUtc, offsetOf, offsetText, statedHours } from './time.ts';
 export * from './types.ts';
 export { type StatedEnd, statedEnds } from './until.ts';
+export { explainName, NAMES_NOTES } from './wording/alert-names.ts';
 export { FOOT, type FootWords } from './wording/foot.ts';
 export {
   checkName,

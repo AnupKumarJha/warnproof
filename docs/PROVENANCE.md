@@ -23,6 +23,8 @@ direction of Anup Kumar Jha, who maintains the project and is responsible for it
   The same model wrote the 180 rewrites by hand that test those rules. No newsroom or agency text was used.
 - The two studies in `study/` were planned, run and written by AI models, mostly by Claude. The 480 replies were read by models of three makers.
   No person has checked a reading, and Claude models are among the six that were measured.
+- The third study, about alert names in programs, was read by two AI models and written by Claude. No person has checked it, and
+  the people who keep those programs have not been told yet.
 - Nobody has tested whether a mark helps the person who receives a warning.
 - The Spanish half of the opening example is machine-drafted. The example is invented. It replaced a real alert, made
   anonymous, on 25 December 2026.

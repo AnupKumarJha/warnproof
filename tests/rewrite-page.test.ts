@@ -43,3 +43,14 @@ it('keeps both pasted texts when the Back button is pressed on the result', asyn
   await travel({ shown: true });
   expect(one('.tallies').textContent).toContain('1 to mend');
 });
+
+it('checks a list of alert names as it is typed, and keeps the other two boxes out of it', async () => {
+  await travel({ shown: false });
+  expect(one('.names [role="status"]').textContent).toBe('');
+  await put('#names', 'Excessive Heat Warning\nHeat Warning\nFlood Watch');
+  expect(one('.names [role="status"]').textContent).toBe('1 to mend, 1 to ask yourself, 1 in use');
+  const items = [...document.querySelectorAll('.names li')].map((li) => li.textContent);
+  expect(items).toHaveLength(2);
+  expect(items[0]).toContain('The Service now sends "Extreme Heat Warning"');
+  expect(one<HTMLTextAreaElement>('#official').value).toBe(official);
+});

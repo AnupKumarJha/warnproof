@@ -3,12 +3,15 @@ import { render } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import examples from '../../../data/rewrite/examples.json';
 import {
+  checkAlertNames,
   compareRewrite,
   explainFact,
+  explainName,
   FACT_NAMES,
   type Fact,
   type InterfaceLanguage,
   languageName,
+  NAMES_NOTES,
   OUTCOME_NAMES,
   REWRITE_NOTES,
   type RewriteReport,
@@ -292,6 +295,80 @@ function OneLine({ w, t }: { w: W; t: Words }) {
   );
 }
 
+const NAMES_STUDY = 'https://github.com/AnupKumarJha/warnproof/blob/main/study/names/REPORT.md';
+const NAMES_EXAMPLE = `Tornado Warning
+Excessive Heat Warning
+Heat Warning
+Wind Chill Advisory
+Flood Watch`;
+
+/** The names of US alerts in a list or a program: which of them does the Service still send? */
+function Names({ w, language }: { w: W; language: InterfaceLanguage }) {
+  const [text, setText] = useState('');
+  const report = useMemo(() => checkAlertNames(text), [text]);
+  const count = (weight: string | undefined) => report.names.filter((n) => n.weight === weight).length;
+  const notes = NAMES_NOTES[language];
+  return (
+    <section class="plain names">
+      <h2>{w.namesTitle}</h2>
+      <p>
+        {w.namesAbout} <a href={NAMES_STUDY}>{w.namesHow}</a>
+      </p>
+      <div class="box">
+        <label for="names">{w.namesBox}</label>
+        <textarea
+          id="names"
+          rows={6}
+          spellcheck={false}
+          value={text}
+          aria-describedby="names-private"
+          onInput={(e) => setText(e.currentTarget.value)}
+        />
+        <div class="buttons">
+          <label class="button">
+            <input
+              type="file"
+              class="vh"
+              aria-label={`${w.file}: ${w.namesBox}`}
+              onChange={async (e) => {
+                const file = e.currentTarget.files?.[0];
+                e.currentTarget.value = '';
+                if (file) setText(await file.text());
+              }}
+            />
+            {w.file}
+          </label>
+          <button type="button" onClick={() => setText(NAMES_EXAMPLE)}>
+            {w.namesExample}
+          </button>
+          <span id="names-private" class="soft">
+            {w.namesPrivate}
+          </span>
+        </div>
+      </div>
+      <p role="status" class="count">
+        {text.trim() &&
+          (report.names.length
+            ? `${w.mend(count('mend'))}, ${w.ask(count('ask'))}, ${w.namesUsed(count(undefined))}`
+            : notes.none)}
+      </p>
+      <ul>
+        {report.names
+          .filter((n) => n.state !== 'today')
+          .map((n) => (
+            <li key={n.name} class={n.weight ?? 'kept'}>
+              <strong lang="en">{n.name}</strong>{' '}
+              <span class="soft">{w.namesLines(n.lines.slice(0, 5).join(', '))}</span>
+              <br />
+              {explainName(n, language)}
+            </li>
+          ))}
+      </ul>
+      {text.trim() && <p class="soft">{notes.limits}</p>}
+    </section>
+  );
+}
+
 type Texts = [official: string, rewrite: string];
 /** What the browser keeps for its Back button: whether the result was on the screen. The texts are never put there. */
 interface Kept {
@@ -486,6 +563,7 @@ function Rewrite() {
             />
           )}
           <OneLine w={w} t={t} />
+          <Names w={w} language={language} />
           <section class="plain">
             <h2>{w.limitsTitle}</h2>
             <p>{REWRITE_NOTES[language].limits}</p>

@@ -58,6 +58,15 @@ const en = {
   lineChoose:
     'Decide on the words first, and keep to the ones your readers already get. The models follow the list, whatever it says.',
   lineHow: 'What we asked, counted and got wrong',
+  namesTitle: 'Does a program pick your alerts by name?',
+  namesAbout:
+    'In 2024 and 2025 the US National Weather Service renamed seven alerts. “Excessive Heat Warning” became “Extreme Heat Warning”. A program that waits for the old words says nothing when the new alert comes, and shows no error. We looked at the code of 138 public programs that watch the Service’s feed. 58 do not know the new name, and at least 14 of them leave the warning out.',
+  namesHow: 'How we counted',
+  namesBox: 'Your list of names, or the program itself',
+  namesPrivate: 'It stays on this device.',
+  namesExample: 'Try an example',
+  namesLines: (lines: string) => `line ${lines}`,
+  namesUsed: (n: number) => `${n} in use`,
 };
 type Words = typeof en;
 
@@ -114,6 +123,15 @@ const hi: Words = {
   lineChoose:
     'पहले शब्द तय करें, और वही रखें जो आपके पाठकों को पहले से मिलते हैं। मॉडल सूची को मानते हैं, चाहे उसमें जो भी लिखा हो।',
   lineHow: 'हमने क्या पूछा, कैसे गिना और कहाँ ग़लत निकले',
+  namesTitle: 'क्या कोई प्रोग्राम चेतावनियाँ नाम से चुनता है?',
+  namesAbout:
+    'अमेरिका की राष्ट्रीय मौसम सेवा ने 2024 और 2025 में सात चेतावनियों के नाम बदले। “Excessive Heat Warning” अब “Extreme Heat Warning” है। जो प्रोग्राम पुराने शब्दों का इंतज़ार करता है वह नई चेतावनी आने पर चुप रहता है और कोई त्रुटि नहीं दिखाता। हमने ऐसे 138 सार्वजनिक प्रोग्रामों का कोड देखा जो इस सेवा की सूची पर नज़र रखते हैं। 58 को नया नाम नहीं पता, और उनमें से कम से कम 14 यह चेतावनी छोड़ देते हैं।',
+  namesHow: 'हमने कैसे गिना',
+  namesBox: 'आपके नामों की सूची, या पूरा प्रोग्राम',
+  namesPrivate: 'यह इसी उपकरण पर रहता है।',
+  namesExample: 'एक उदाहरण देखें',
+  namesLines: (lines) => `पंक्ति ${lines}`,
+  namesUsed: (n) => `${n} इस्तेमाल में हैं`,
 };
 
 export const WORDS: Record<InterfaceLanguage, Words> = { en, hi };

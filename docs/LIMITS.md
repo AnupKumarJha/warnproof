@@ -82,6 +82,12 @@ mechanical checks found nothing.
   - "Today" is taken from the day the alert was sent. A text that means the day on which it is read may be right and marked, or wrong and not.
   - What an AI writes to the editor around its text ("Here is the rewrite", "52 words", "Before publishing") is set apart by its wording. A note in other words
     is compared like the text, and a sentence for readers that sounds like a note is not.
+- **Alert names in a program** (`warnproof names`) are compared as words, and only the names of the US National Weather Service.
+  - It does not run the program. One that looks for "heat" or "warning" inside a name may catch the new name all the same, and is
+    marked for nothing. One that holds the new name in a remark only passes.
+  - The list is of 25 December 2026. A name that the Service adds or drops later is not known. The Service's own list is at
+    https://api.weather.gov/alerts/types .
+  - "The feed has no alert with this name" is a question. The name may belong to another country or another system.
 - **Names that look like a place.** An office called "Regional Warning Office" in the headline is read as a named place, so
   "Which 4? Name them" is not asked.
 - **Vague times pass.** "When it ends" asks "Until when?" only if the phone text has no clock time, date, day or length of

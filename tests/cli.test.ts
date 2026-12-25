@@ -182,3 +182,24 @@ describe('warnproof rewrite', () => {
     expect(stderr).toContain(message);
   });
 });
+
+describe('warnproof names', () => {
+  it('finds an old alert name in a program and exits 1', () => {
+    const program = write('alerts.py', 'WATCHED = ["Excessive Heat Warning", "Flood Watch"]');
+    const { stdout, status } = run(['names', program]);
+    expect(status).toBe(1);
+    expect(stdout).toContain('The Service now sends "Extreme Heat Warning"');
+    expect(run(['names', program, '-'], 'Extreme Heat Warning').status).toBe(0);
+    expect(JSON.parse(run(['names', '--json', program]).stdout).files[0].names).toHaveLength(2);
+  });
+  it.each([
+    [['names'], 'Name the files'],
+    [['names', '-', '-'], 'Name the files'],
+    [['names', 'no-such-program.py'], 'no-such-program.py: There is no such file.'],
+    [['names', '--lang', 'es', '-'], '--lang does not go with "names"'],
+  ])('%s is refused in plain words', (args, message) => {
+    const { stderr, status } = run(args as string[]);
+    expect(status).toBe(2);
+    expect(stderr).toContain(message);
+  });
+});

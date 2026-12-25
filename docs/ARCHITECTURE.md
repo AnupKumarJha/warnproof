@@ -44,6 +44,12 @@ texts.
   `src/proof/handwritten.ts` runs the rewrites written by hand, `src/proof/ai-rewrites.ts` runs those of six AI models, which
   `scripts/ai-rewrites.mjs` packs from `study/rewrites`, and `scripts/rewrite-check.mjs` prints the results. The first page does not load any of this.
 
+## Names of alerts in a program
+
+`checkAlertNames(text, elsewhere)` in `src/core/alert-names.ts` is a third way in. It holds the 111 names of the US alert feed
+and the seven that were changed, finds them in any text in the spellings that programs use, and says which are out of use.
+`warnproof names` reads files that are named together as one program.
+
 ## The fourteen checks
 
 | Id      | Asks                            | Rule                        |

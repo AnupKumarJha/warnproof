@@ -55,6 +55,22 @@ npx github:AnupKumarJha/warnproof rewrite alert.txt story.txt
 It compares the level, the times, the places, the numbers, the phone numbers and links, and whether there is advice at
 all. The alert is a real one of the US National Weather Service. The story was written for this page.
 
+**Does a program pick your alerts by name?** The US National Weather Service renamed seven alerts in 2024 and 2025. A
+program that waits for the old words says nothing when the alert comes, and shows no error. Give it the program, or the
+list of names. There is a box for it on the same [page](https://warnproof.vercel.app/rewrite).
+
+```
+npx github:AnupKumarJha/warnproof names alerts.py
+```
+
+```
+  mend  Excessive Heat Warning  Renamed on 4 March 2025. The Service now sends "Extreme Heat Warning", and that name is not here. (line 3)
+  ask   Heat Warning            The feed of the Service has no alert with this name. It has "Extreme Heat Warning". (line 5)
+```
+
+We looked at 138 public programs that read the Service's feed. 58 do not hold the new name, and at least 14 of them leave
+the warning out, going by their code: [how we counted](study/names/REPORT.md).
+
 **In your own software:**
 
 ```
