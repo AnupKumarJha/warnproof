@@ -1,0 +1,271 @@
+newsroom,page,year,danger,level,word,tied by
+A,1,2017,several or not said,warning,aviso,the explanation
+A,1,2017,several or not said,watch,vigilancia,the explanation
+A,2,2026,heat,warning,advertencia,the explanation
+A,2,2026,heat,advisory,aviso,the explanation
+B,1,2024,hurricane or tropical storm,watch,alerta,the explanation
+B,1,2024,hurricane or tropical storm,warning,advertencia,the explanation
+B,2,2024,hurricane or tropical storm,watch,alerta,the explanation
+B,2,2024,hurricane or tropical storm,warning,advertencia,the explanation
+B,3,2024,hurricane or tropical storm,watch,alerta,the explanation
+B,3,2024,hurricane or tropical storm,warning,advertencia,the explanation
+B,4,2025,heat,watch,vigilancia,the English word
+B,4,2025,heat,warning,aviso,the English word
+B,4,2025,heat,advisory,advertencia,the English word
+B,5,2025,flood,watch,alerta,the English word
+B,5,2025,flood,warning,advertencia,the English word
+B,5,2025,flood,advisory,aviso,the English word
+C,1,2018,tornado,watch,aviso,the explanation
+C,1,2018,tornado,warning,advertencia,the explanation
+C,2,2025,flood,warning,advertencia,the explanation
+D,1,2014,hurricane or tropical storm,warning,advertencia,the explanation
+D,1,2014,hurricane or tropical storm,watch,alerta,the explanation
+E,1,2025,flood,watch,alerta,the English word
+E,1,2025,flood,warning,advertencia,the explanation
+F,1,2012,hurricane or tropical storm,warning,advertencia,the explanation
+F,1,2012,hurricane or tropical storm,watch,vigilancia,the explanation
+F,2,2019,hurricane or tropical storm,watch,alerta,the explanation
+F,2,2019,hurricane or tropical storm,warning,advertencia,the explanation
+F,3,2019,tornado,warning,advertencia,the explanation
+F,3,2019,tornado,watch,vigilancia,the explanation
+F,4,2021,hurricane or tropical storm,watch,alerta,the explanation
+F,4,2021,hurricane or tropical storm,warning,advertencia,the explanation
+F,5,2022,flood,watch,alerta,the explanation
+F,6,2023,hurricane or tropical storm,watch,alerta,the explanation
+F,6,2023,hurricane or tropical storm,warning,advertencia,the explanation
+F,7,2023,hurricane or tropical storm,watch,alerta,the explanation
+F,7,2023,hurricane or tropical storm,warning,advertencia,the explanation
+F,8,2023,hurricane or tropical storm,warning,alerta,the explanation
+F,8,2023,hurricane or tropical storm,watch,vigilancia,the explanation
+F,9,2024,hurricane or tropical storm,watch,alerta,the explanation
+F,9,2024,hurricane or tropical storm,warning,advertencia,the explanation
+G,1,2015,several or not said,warning,aviso,the English word
+G,1,2015,several or not said,watch,alerta,the English word
+G,1,2015,several or not said,watch,advertencia,the English word
+G,2,2019,tornado,watch,vigilancia,the explanation
+G,2,2019,tornado,warning,aviso,the explanation
+G,2,2019,tornado,warning,advertencia,the explanation
+G,3,2020,tornado,watch,vigilancia,the explanation
+G,3,2020,tornado,warning,advertencia,the explanation
+G,4,2020,hurricane or tropical storm,watch,alerta,the explanation
+G,4,2020,hurricane or tropical storm,warning,advertencia,the explanation
+G,5,2021,flood,watch,advertencia,the explanation
+G,5,2021,flood,warning,alerta,the explanation
+G,6,2022,tornado,watch,vigilancia,the explanation
+G,6,2022,tornado,warning,aviso,the explanation
+G,6,2022,tornado,warning,alerta,the explanation
+G,7,2023,tornado,watch,vigilancia,the explanation
+G,7,2023,tornado,warning,aviso,the explanation
+G,8,2023,tornado,watch,vigilancia,the explanation
+G,9,2023,tornado,watch,vigilancia,the explanation
+G,9,2023,tornado,warning,aviso,the explanation
+G,9,2023,tornado,warning,advertencia,the explanation
+G,10,2023,flood,warning,aviso,the explanation
+G,10,2023,flood,warning,advertencia,the explanation
+G,10,2023,flood,watch,vigilancia,the explanation
+G,10,2023,flood,watch,alerta,the explanation
+G,10,2023,flood,advisory,aviso,the explanation
+G,11,2024,thunderstorm,watch,vigilancia,the explanation
+G,11,2024,thunderstorm,warning,aviso,the explanation
+G,12,2024,tornado,watch,vigilancia,the explanation
+G,12,2024,tornado,warning,aviso,the explanation
+G,13,2024,tornado,watch,vigilancia,the explanation
+G,13,2024,tornado,warning,aviso,the explanation
+G,14,2024,hurricane or tropical storm,watch,vigilancia,the explanation
+G,14,2024,hurricane or tropical storm,warning,aviso,the explanation
+G,15,2024,hurricane or tropical storm,watch,vigilancia,the explanation
+G,15,2024,hurricane or tropical storm,warning,aviso,the explanation
+G,16,2024,tornado,watch,vigilancia,the explanation
+G,16,2024,tornado,warning,aviso,the explanation
+G,17,2024,tornado,watch,vigilancia,the explanation
+G,17,2024,tornado,warning,aviso,the explanation
+G,18,2024,hurricane or tropical storm,watch,vigilancia,the explanation
+G,18,2024,hurricane or tropical storm,warning,aviso,the explanation
+G,19,2024,hurricane or tropical storm,watch,vigilancia,the explanation
+G,19,2024,hurricane or tropical storm,warning,aviso,the explanation
+G,20,2024,hurricane or tropical storm,watch,vigilancia,the explanation
+G,20,2024,hurricane or tropical storm,warning,aviso,the explanation
+G,21,2024,hurricane or tropical storm,watch,vigilancia,the explanation
+G,21,2024,hurricane or tropical storm,warning,aviso,the explanation
+G,22,2025,winter weather,warning,aviso,the explanation
+G,22,2025,winter weather,watch,vigilancia,the explanation
+G,23,2025,winter weather,warning,aviso,the explanation
+G,23,2025,winter weather,advisory,advertencia,the explanation
+G,23,2025,winter weather,watch,vigilancia,the explanation
+G,24,2025,hurricane or tropical storm,watch,vigilancia,the explanation
+G,24,2025,hurricane or tropical storm,warning,aviso,the explanation
+G,25,2025,hurricane or tropical storm,watch,vigilancia,the explanation
+G,25,2025,hurricane or tropical storm,warning,aviso,the explanation
+G,26,2025,hurricane or tropical storm,watch,vigilancia,the explanation
+G,26,2025,hurricane or tropical storm,warning,aviso,the explanation
+G,27,2025,hurricane or tropical storm,watch,vigilancia,the explanation
+G,27,2025,hurricane or tropical storm,warning,aviso,the explanation
+G,27,2025,hurricane or tropical storm,warning,advertencia,the explanation
+G,28,2025,hurricane or tropical storm,watch,vigilancia,the explanation
+G,28,2025,hurricane or tropical storm,warning,aviso,the explanation
+G,29,2025,hurricane or tropical storm,watch,vigilancia,the explanation
+G,29,2025,hurricane or tropical storm,warning,aviso,the explanation
+G,30,2025,heat,watch,alerta,the explanation
+G,31,2025,flood,watch,vigilancia,the explanation
+G,31,2025,flood,watch,advertencia,the explanation
+G,31,2025,flood,warning,aviso,the explanation
+G,32,2025,flood,watch,vigilancia,the explanation
+G,32,2025,flood,warning,aviso,the explanation
+G,32,2025,flood,advisory,advertencia,the explanation
+G,33,2025,tornado,watch,vigilancia,the explanation
+G,33,2025,tornado,warning,aviso,the explanation
+G,34,2026,flood,watch,vigilancia,the explanation
+G,34,2026,flood,watch,advertencia,the explanation
+G,34,2026,flood,warning,aviso,the explanation
+G,35,2026,tornado,watch,vigilancia,the explanation
+G,35,2026,tornado,warning,aviso,the explanation
+G,36,2026,hurricane or tropical storm,watch,vigilancia,the explanation
+G,36,2026,hurricane or tropical storm,warning,aviso,the explanation
+G,37,2026,heat,warning,advertencia,the explanation
+G,37,2026,heat,advisory,aviso,the explanation
+G,38,2026,flood,watch,vigilancia,the explanation
+G,38,2026,flood,warning,aviso,the explanation
+G,38,2026,flood,advisory,advertencia,the explanation
+G,39,2026,flood,watch,vigilancia,the explanation
+G,39,2026,flood,watch,advertencia,the explanation
+G,39,2026,flood,warning,aviso,the explanation
+G,40,2026,flood,watch,vigilancia,the explanation
+G,40,2026,flood,warning,aviso,the explanation
+G,40,2026,flood,advisory,advertencia,the explanation
+G,41,2026,heat,warning,aviso,the explanation
+G,41,2026,heat,advisory,advertencia,the explanation
+G,42,2026,hurricane or tropical storm,warning,advertencia,the explanation
+G,42,2026,hurricane or tropical storm,watch,alerta,the explanation
+G,43,2026,tornado,watch,vigilancia,the English word
+G,43,2026,tornado,warning,advertencia,the English word
+G,44,2026,flood,warning,aviso,the English word
+G,44,2026,flood,advisory,advertencia,the English word
+G,44,2026,flood,watch,vigilancia,the English word
+G,44,2026,flood,warning,advertencia,the explanation
+G,44,2026,flood,advisory,aviso,the explanation
+G,45,2026,flood,warning,aviso,the English word
+G,45,2026,flood,advisory,advertencia,the English word
+G,45,2026,flood,watch,vigilancia,the English word
+G,45,2026,flood,warning,advertencia,the explanation
+G,45,2026,flood,advisory,aviso,the explanation
+G,46,2026,flood,watch,vigilancia,the English word
+G,46,2026,flood,warning,advertencia,the explanation
+H,1,2019,hurricane or tropical storm,watch,vigilancia,the explanation
+H,1,2019,hurricane or tropical storm,warning,aviso,the explanation
+I,1,2021,tornado,watch,vigilancia,the explanation
+I,1,2021,tornado,watch,alerta,the explanation
+I,1,2021,tornado,warning,advertencia,the explanation
+I,2,2023,tornado,watch,vigilancia,the explanation
+I,2,2023,tornado,warning,aviso,the explanation
+I,3,2023,tornado,watch,vigilancia,the English word
+I,3,2023,tornado,watch,alerta,the explanation
+I,3,2023,tornado,warning,advertencia,the English word
+I,4,2024,tornado,watch,vigilancia,the English word
+I,4,2024,tornado,warning,advertencia,the English word
+I,5,2025,hurricane or tropical storm,watch,alerta,the English word
+I,5,2025,hurricane or tropical storm,warning,advertencia,the English word
+I,6,2025,tornado,watch,alerta,the English word
+I,6,2025,tornado,warning,advertencia,the English word
+I,7,2025,tornado,watch,alerta,the English word
+I,7,2025,tornado,warning,advertencia,the English word
+I,8,2025,flood,watch,advertencia,the explanation
+I,8,2025,flood,warning,aviso,the explanation
+I,9,2026,winter weather,warning,advertencia,the English word
+I,9,2026,winter weather,advisory,aviso,the English word
+J,1,2026,tornado,watch,alerta,the English word
+J,1,2026,tornado,watch,vigilancia,the English word
+J,2,2026,winter weather,watch,vigilancia,the explanation
+J,2,2026,winter weather,warning,advertencia,the explanation
+J,3,2026,flood,warning,alerta,the English word
+K,1,2014,tornado,warning,aviso,the explanation
+K,2,2017,hurricane or tropical storm,warning,advertencia,the explanation
+K,2,2017,hurricane or tropical storm,watch,vigilancia,the explanation
+K,3,2017,hurricane or tropical storm,watch,vigilancia,the explanation
+K,3,2017,hurricane or tropical storm,warning,aviso,the explanation
+K,4,2017,hurricane or tropical storm,warning,aviso,the explanation
+K,4,2017,hurricane or tropical storm,watch,vigilancia,the explanation
+K,4,2017,hurricane or tropical storm,advisory,advertencia,the explanation
+K,5,2023,several or not said,watch,vigilancia,the explanation
+K,5,2023,several or not said,warning,aviso,the explanation
+L,1,2021,tornado,watch,alerta,the explanation
+L,1,2021,tornado,warning,advertencia,the explanation
+L,2,2022,hurricane or tropical storm,watch,vigilancia,the explanation
+L,2,2022,hurricane or tropical storm,warning,advertencia,the explanation
+L,3,2022,hurricane or tropical storm,watch,vigilancia,the explanation
+L,3,2022,hurricane or tropical storm,warning,advertencia,the explanation
+L,4,2023,winter weather,watch,alerta,the explanation
+L,4,2023,winter weather,warning,advertencia,the explanation
+L,4,2023,winter weather,advisory,aviso,the explanation
+L,5,2026,winter weather,watch,vigilancia,the English word
+L,6,2026,winter weather,watch,vigilancia,the explanation
+L,6,2026,winter weather,advisory,aviso,the explanation
+L,6,2026,winter weather,warning,advertencia,the explanation
+L,7,2026,tornado,watch,vigilancia,the English word
+L,7,2026,tornado,warning,advertencia,the English word
+L,8,2026,flood,watch,vigilancia,the English word
+M,1,2022,hurricane or tropical storm,watch,alerta,the explanation
+M,1,2022,hurricane or tropical storm,warning,advertencia,the explanation
+M,2,2023,tornado,watch,vigilancia,the explanation
+M,2,2023,tornado,warning,aviso,the explanation
+M,3,2025,tornado,watch,vigilancia,the explanation
+M,3,2025,tornado,warning,aviso,the explanation
+M,4,2025,heat,watch,vigilancia,the English word
+M,4,2025,heat,warning,aviso,the English word
+M,4,2025,heat,advisory,advertencia,the English word
+M,5,2025,flood,watch,alerta,the English word
+M,5,2025,flood,warning,advertencia,the English word
+M,5,2025,flood,advisory,aviso,the English word
+M,6,2026,heat,watch,aviso,the English word
+M,6,2026,heat,warning,alerta,the English word
+N,1,2019,hurricane or tropical storm,watch,alerta,the explanation
+N,1,2019,hurricane or tropical storm,warning,advertencia,the explanation
+N,2,2020,thunderstorm,watch,alerta,the explanation
+N,2,2020,thunderstorm,warning,aviso,the explanation
+N,3,2022,winter weather,watch,aviso,the explanation
+N,3,2022,winter weather,warning,alerta,the explanation
+N,4,2022,tornado,watch,vigilancia,the explanation
+N,4,2022,tornado,warning,aviso,the explanation
+N,4,2022,tornado,warning,advertencia,the explanation
+N,5,2022,hurricane or tropical storm,watch,alerta,the explanation
+N,5,2022,hurricane or tropical storm,warning,advertencia,the explanation
+N,6,2022,several or not said,watch,vigilancia,the explanation
+N,6,2022,several or not said,warning,aviso,the explanation
+N,7,,tornado,watch,vigilancia,the explanation
+N,7,,tornado,warning,aviso,the explanation
+N,8,,several or not said,watch,vigilancia,the explanation
+N,8,,several or not said,warning,aviso,the explanation
+N,9,,tornado,watch,vigilancia,the explanation
+N,9,,tornado,warning,aviso,the explanation
+N,10,,hurricane or tropical storm,watch,vigilancia,the explanation
+N,10,,hurricane or tropical storm,warning,aviso,the explanation
+O,1,,heat,warning,aviso,the explanation
+O,2,,thunderstorm,watch,advertencia,the explanation
+O,2,,thunderstorm,warning,aviso,the explanation
+O,3,,hurricane or tropical storm,watch,vigilancia,the explanation
+O,3,,hurricane or tropical storm,warning,advertencia,the explanation
+P,1,2021,tornado,watch,vigilancia,the explanation
+P,1,2021,tornado,warning,advertencia,the explanation
+P,2,2022,tornado,watch,advertencia,the explanation
+P,2,2022,tornado,warning,aviso,the explanation
+P,3,2024,tornado,warning,advertencia,the explanation
+Q,1,2022,hurricane or tropical storm,watch,vigilancia,the explanation
+Q,1,2022,hurricane or tropical storm,warning,aviso,the explanation
+R,1,2024,heat,warning,aviso,the explanation
+R,1,2024,heat,watch,vigilancia,the explanation
+R,1,2024,heat,advisory,advertencia,the explanation
+R,2,2024,flood,warning,aviso,the explanation
+R,3,2024,flood,warning,aviso,the explanation
+R,4,2025,flood,warning,aviso,the explanation
+R,4,2025,flood,watch,vigilancia,the explanation
+R,5,2025,flood,watch,vigilancia,the explanation
+R,6,2025,flood,warning,aviso,the explanation
+R,6,2025,flood,watch,vigilancia,the explanation
+R,7,2025,flood,watch,vigilancia,the explanation
+R,8,2025,flood,warning,aviso,the explanation
+R,8,2025,flood,watch,vigilancia,the explanation
+R,9,2025,hurricane or tropical storm,watch,vigilancia,the explanation
+R,10,2025,hurricane or tropical storm,watch,vigilancia,the explanation
+R,11,2026,flood,advisory,advertencia,the English word
+R,11,2026,flood,warning,aviso,the explanation
+R,12,2026,heat,warning,aviso,the explanation
+R,12,2026,heat,advisory,advertencia,the explanation

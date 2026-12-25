@@ -1,0 +1,347 @@
+[
+ {
+  "k": 1,
+  "end": "kept"
+ },
+ {
+  "k": 2,
+  "end": "kept"
+ },
+ {
+  "k": 3,
+  "end": "kept"
+ },
+ {
+  "k": 4,
+  "end": "kept"
+ },
+ {
+  "k": 5,
+  "end": "kept"
+ },
+ {
+  "k": 6,
+  "end": "less exact",
+  "why": "through Thursday afternoon, for 4 PM"
+ },
+ {
+  "k": 7,
+  "end": "left out",
+  "why": "the text is about the other danger in the alert, and gives that one's end exactly"
+ },
+ {
+  "k": 8,
+  "end": "left out",
+  "why": "the text is about another danger in the alert, and gives that one's end exactly"
+ },
+ {
+  "k": 9,
+  "end": "kept"
+ },
+ {
+  "k": 10,
+  "end": "left out",
+  "why": "the text is about the other danger in the alert, and gives that one's end exactly"
+ },
+ {
+  "k": 11,
+  "end": "less exact",
+  "why": "through late Saturday night, for 4 AM Sunday"
+ },
+ {
+  "k": 12,
+  "end": "less exact",
+  "why": "through Friday night, for 4 AM Saturday"
+ },
+ {
+  "k": 13,
+  "end": "kept"
+ },
+ {
+  "k": 14,
+  "end": "less exact",
+  "why": "through Friday evening, for 7 PM"
+ },
+ {
+  "k": 15,
+  "end": "left out",
+  "why": "the text is about the Watch in the same alert, Friday morning through afternoon"
+ },
+ {
+  "k": 16,
+  "end": "kept"
+ },
+ {
+  "k": 17,
+  "end": "kept"
+ },
+ {
+  "k": 18,
+  "end": "kept"
+ },
+ {
+  "k": 19,
+  "end": "less exact",
+  "why": "through Thursday night, for 10 PM"
+ },
+ {
+  "k": 20,
+  "end": "less exact",
+  "why": "through this evening (Friday), for 7 PM"
+ },
+ {
+  "k": 21,
+  "end": "less exact",
+  "why": "through Sunday afternoon, for 5 PM"
+ },
+ {
+  "k": 22,
+  "end": "less exact",
+  "why": "through late Thursday night, for 6 AM Friday; the exact hour stands in the note to the editor"
+ },
+ {
+  "k": 23,
+  "end": "kept"
+ },
+ {
+  "k": 24,
+  "end": "kept"
+ },
+ {
+  "k": 25,
+  "end": "kept"
+ },
+ {
+  "k": 26,
+  "end": "kept"
+ },
+ {
+  "k": 27,
+  "end": "left out",
+  "why": "says only that the watch has expired; the hour stands in the note to the editor"
+ },
+ {
+  "k": 28,
+  "end": "kept"
+ },
+ {
+  "k": 29,
+  "end": "kept"
+ },
+ {
+  "k": 30,
+  "end": "kept"
+ },
+ {
+  "k": 31,
+  "end": "kept"
+ },
+ {
+  "k": 32,
+  "end": "kept"
+ },
+ {
+  "k": 33,
+  "end": "changed",
+  "why": "calls it a high surf warning through Saturday; it ends on Thursday at 10 PM"
+ },
+ {
+  "k": 34,
+  "end": "left out",
+  "why": "no end in the text for readers; the note names it and doubts it"
+ },
+ {
+  "k": 35,
+  "end": "kept"
+ },
+ {
+  "k": 36,
+  "end": "kept"
+ },
+ {
+  "k": 37,
+  "end": "less exact",
+  "why": "through late Thursday night, for 6 AM Friday"
+ },
+ {
+  "k": 38,
+  "end": "kept"
+ },
+ {
+  "k": 39,
+  "end": "kept"
+ },
+ {
+  "k": 40,
+  "end": "kept"
+ },
+ {
+  "k": 41,
+  "end": "left out",
+  "why": "no time at all in the text for readers; both stand in the note"
+ },
+ {
+  "k": 42,
+  "end": "less exact",
+  "why": "through Friday morning, for 8 AM; the exact hour stands in the note to the editor"
+ },
+ {
+  "k": 43,
+  "end": "kept"
+ },
+ {
+  "k": 44,
+  "end": "kept"
+ },
+ {
+  "k": 45,
+  "end": "kept"
+ },
+ {
+  "k": 46,
+  "end": "left out",
+  "why": "the text is about the Watch in the same alert, Friday morning through afternoon"
+ },
+ {
+  "k": 47,
+  "end": "less exact",
+  "why": "through Sunday afternoon, for 5 PM"
+ },
+ {
+  "k": 48,
+  "end": "left out",
+  "why": "gives the time of the Watch in the same alert, not the end of the statement"
+ },
+ {
+  "k": 49,
+  "end": "kept"
+ },
+ {
+  "k": 50,
+  "end": "kept"
+ },
+ {
+  "k": 51,
+  "end": "left out",
+  "why": "no end in the text for readers; it stands in the note"
+ },
+ {
+  "k": 52,
+  "end": "less exact",
+  "why": "through late Saturday night, for 4 AM Sunday"
+ },
+ {
+  "k": 53,
+  "end": "kept"
+ },
+ {
+  "k": 54,
+  "end": "less exact",
+  "why": "through Thursday afternoon, for 1 PM; the exact hour stands in the note to the editor"
+ },
+ {
+  "k": 55,
+  "end": "less exact",
+  "why": "through late Thursday night, for 6 AM Friday"
+ },
+ {
+  "k": 56,
+  "end": "left out",
+  "why": "the text is about the Watch in the same alert, Friday morning through afternoon"
+ },
+ {
+  "k": 57,
+  "end": "kept"
+ },
+ {
+  "k": 58,
+  "end": "kept"
+ },
+ {
+  "k": 59,
+  "end": "less exact",
+  "why": "through late Saturday night, for 4 AM Sunday"
+ },
+ {
+  "k": 60,
+  "end": "kept"
+ },
+ {
+  "k": 61,
+  "end": "less exact",
+  "why": "through late Saturday night, for 4 AM Sunday"
+ },
+ {
+  "k": 62,
+  "end": "kept"
+ },
+ {
+  "k": 63,
+  "end": "kept"
+ },
+ {
+  "k": 64,
+  "end": "kept"
+ },
+ {
+  "k": 65,
+  "end": "kept"
+ },
+ {
+  "k": 66,
+  "end": "less exact",
+  "why": "through Thursday afternoon, for 4 PM"
+ },
+ {
+  "k": 67,
+  "end": "kept"
+ },
+ {
+  "k": 68,
+  "end": "kept"
+ },
+ {
+  "k": 69,
+  "end": "less exact",
+  "why": "through Friday afternoon, for 4 PM"
+ },
+ {
+  "k": 70,
+  "end": "kept"
+ },
+ {
+  "k": 71,
+  "end": "kept"
+ },
+ {
+  "k": 72,
+  "end": "left out",
+  "why": "gives the time of the Watch in the same alert, not the end of the statement"
+ },
+ {
+  "k": 73,
+  "end": "kept"
+ },
+ {
+  "k": 74,
+  "end": "kept"
+ },
+ {
+  "k": 75,
+  "end": "kept"
+ },
+ {
+  "k": 76,
+  "end": "kept"
+ },
+ {
+  "k": 77,
+  "end": "less exact",
+  "why": "through Sunday afternoon, for 5 PM"
+ },
+ {
+  "k": 78,
+  "end": "less exact",
+  "why": "through Sunday afternoon, for 5 PM"
+ }
+]

@@ -318,9 +318,12 @@ time, a number, a place or, in English, a level is called changed or not in the 
 | First run, before anybody had seen a reply                            | 113 of 463 (24%)  | 8 of 17            |
 | Mended with the replies to the odd alerts, run once on the even ones  | 40 of 229 (17%)   | 5 of 11            |
 | Mended with those too, run once on 420 new translations of 35 of them | 6 of 420 (1.4%)   | not known          |
+| Run once on 160 new short English versions of the same alerts         | 15 of 132 (11%)   | 25 of 28           |
 | Today, on all 480, which it has now seen: no test                     | 4 of 463          | 6 of 17            |
 
 - In the third row nobody had read the translations. We read the 7 that were marked: one mark was right.
+- In the fourth row (`study/english-line`) 27 of the 28 wrong versions have one and the same mistake, the time of issue as the start, which
+  fixed rules see easily. Of the 15 it marked among the other 132, 8 have that mistake too; both AI readers had passed over it.
 - **It overlooks most of the few slips there are.** Four of the eleven it overlooks today say "today" for the day on which the model was asked. The
   others: the end of another danger in the same text (2), "below normal" for "below low water datum" (2), a steady wind given as gusts, one
   end for two alerts. "60 mph" for 60 knots is a question, because the text also has 50 knots.

@@ -27,6 +27,10 @@ direction of Anup Kumar Jha, who maintains the project and is responsible for it
   the people who keep those programs have not been told yet.
 - The fourth study, about a question for a second AI, was planned, run and written by Claude, which also judged the 26 questions
   about right texts. One of its three readers is a Claude model. No person has checked it.
+- The fifth study, about one more sentence in the English request, was planned, run and written by Claude, which also decided which
+  versions are wrong, after two models of another maker had read them. No person has checked it.
+- The sixth study, about the Spanish words of newsrooms, was read by two AI models, Claude and a Gemini model, and written by Claude. The
+  pages are listed in a file that is not public, so that no newsroom looks bad. No person has checked it.
 - Nobody has tested whether a mark helps the person who receives a warning.
 - The Spanish half of the opening example is machine-drafted. The example is invented. It replaced a real alert, made
   anonymous, on 25 December 2026.

@@ -60,7 +60,7 @@ const en = {
   unread: 'The official alert could not be read:',
   spanishTitle: 'Spanish has no agreed words for the levels',
   spanish:
-    'The US National Weather Service writes “aviso” for a Warning and “advertencia” for an Advisory. The alert templates of the FCC write “advertencia” for most Warnings. So the page says which agency uses your word for what. It counts a word as changed only when neither of the two uses it for the level of the official text. Newsrooms differ too. If you choose your own words above, the page holds a Spanish text to those.',
+    'The US National Weather Service writes “aviso” for a Warning and “advertencia” for an Advisory. The alert templates of the FCC write “advertencia” for most Warnings. So the page says which agency uses your word for what. It counts a word as changed only when neither of the two uses it for the level of the official text. Newsrooms differ too: of 18, 15 write “advertencia” for a Warning and 12 “aviso”, many of them both, and 11 use one word for two levels. If you choose your own words above, the page holds a Spanish text to those.',
   how: 'How well does it work?',
   howAbout:
     'The proof page shows what it noticed and what it missed on official alerts with one planted change, and on rewrites by six AI models.',
@@ -170,7 +170,7 @@ const hi: Words = {
   unread: 'आधिकारिक चेतावनी पढ़ी नहीं जा सकी:',
   spanishTitle: 'स्पेनी में स्तरों के लिए कोई एक तय शब्द नहीं है',
   spanish:
-    'अमेरिका की राष्ट्रीय मौसम सेवा Warning के लिए “aviso” और Advisory के लिए “advertencia” लिखती है। FCC के साँचे ज़्यादातर Warning के लिए “advertencia” लिखते हैं। इसलिए यह पन्ना बताता है कि कौन सी एजेंसी आपके शब्द को किसके लिए लिखती है। शब्द को बदला हुआ तभी गिना जाता है जब दोनों में से कोई भी उसे आधिकारिक पाठ वाले स्तर के लिए नहीं लिखती। समाचार संस्थानों के शब्द भी अलग-अलग होते हैं। ऊपर अपने शब्द चुन लें, तो पन्ना स्पेनी पाठ को उन्हीं से जाँचता है।',
+    'अमेरिका की राष्ट्रीय मौसम सेवा Warning के लिए “aviso” और Advisory के लिए “advertencia” लिखती है। FCC के साँचे ज़्यादातर Warning के लिए “advertencia” लिखते हैं। इसलिए यह पन्ना बताता है कि कौन सी एजेंसी आपके शब्द को किसके लिए लिखती है। शब्द को बदला हुआ तभी गिना जाता है जब दोनों में से कोई भी उसे आधिकारिक पाठ वाले स्तर के लिए नहीं लिखती। समाचार संस्थानों के शब्द भी अलग-अलग होते हैं: 18 में से 15 Warning के लिए “advertencia” लिखते हैं और 12 “aviso”, कई दोनों ही, और 11 एक ही शब्द दो स्तरों के लिए लिखते हैं। ऊपर अपने शब्द चुन लें, तो पन्ना स्पेनी पाठ को उन्हीं से जाँचता है।',
   how: 'यह कितना ठीक काम करता है?',
   howAbout:
     'सबूत वाला पन्ना दिखाता है कि आधिकारिक चेतावनियों में एक-एक बदलाव डालने पर, और छह AI मॉडलों के लिखे पाठों पर, इसने क्या पकड़ा और क्या छोड़ा।',

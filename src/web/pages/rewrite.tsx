@@ -402,6 +402,7 @@ function Result({ example, report, w, t, language, asked, list, onLanguage, onCh
 const STUDY = 'https://github.com/AnupKumarJha/warnproof/blob/main/study/word-list/REPORT.md';
 /** "¿Aviso o alerta?", Trujillo-Falcón and others, 2022. */
 const SURVEY = 'https://doi.org/10.1175/BAMS-D-22-0050.1';
+const NEWSROOMS = 'https://github.com/AnupKumarJha/warnproof/blob/main/study/newsroom-words/REPORT.md';
 /** "Warning = aviso, Watch = vigilancia, Advisory = advertencia", from the three words with commas between them. */
 const listed = (list: string) => {
   const words = list.split(',');
@@ -913,7 +914,9 @@ function Rewrite() {
             <h2>{w.limitsTitle}</h2>
             <p>{REWRITE_NOTES[language].limits}</p>
             <h2>{w.spanishTitle}</h2>
-            <p>{w.spanish}</p>
+            <p>
+              {w.spanish} <a href={NEWSROOMS}>{w.namesHow}</a>
+            </p>
             <h2>{w.how}</h2>
             <p>
               {w.howAbout} <a href="./proof">{t.proof}</a>

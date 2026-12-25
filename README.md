@@ -166,6 +166,12 @@ Spanish, and had every reply read. The rule and our expectations were time-stamp
 
 The models follow the list whatever it says, so choose the words your readers already get.
 
+- **Newsrooms differ as well.** Of 18 US newsrooms, 15 write “advertencia” for a Warning and 12 “aviso”, many of them both,
+  and 11 use one word for two levels. No newsroom is named: there is no right word, only one that a newsroom keeps to.
+- **For English the same idea backfired.** We asked for the level, the start and the end. The exact end came back, in 152 of
+  156 versions instead of 122. But the models gave the time of issue as the start, and 28 of 160 versions had a wrong time or
+  number instead of 10. The comparison on the page, which had never seen them, marked 25 of the 28.
+
 - **A second AI finds the wrong ones, if somebody asks it.** Three models got one question about each text. They noticed 17,
   17 and 13 of the 17 with a wrong time or number, where the rules notice 6. They also questioned 5, 9 and 12 of 160 right
   ones, and two of these turned out to be wrong after all. The question knows the kinds of mistakes it is looking for, so
@@ -175,6 +181,7 @@ The models follow the list whatever it says, so choose the words your readers al
 sent: you put it to an AI that did not write the text.
 
 Everything is here: [what six models do](study/rewrites/REPORT.md), [one line with three words](study/word-list/REPORT.md),
+[the words of 18 newsrooms](study/newsroom-words/REPORT.md), [a sentence that made English worse](study/english-line/REPORT.md),
 [one question to a second AI](study/second-reader/REPORT.md). AI models did the reading. No person has checked it.
 
 "Does it say what to do" is the only judgement in the tool. On 71 alerts sealed until the rules were frozen, it found

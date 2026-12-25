@@ -1,0 +1,141 @@
+{
+ "pages": 127,
+ "ties": 270,
+ "tied_by": {
+  "the explanation": 223,
+  "the English word": 47
+ },
+ "years": [
+  "2012",
+  "2026"
+ ],
+ "pages_by_newsroom": {
+  "G": 46,
+  "R": 12,
+  "N": 10,
+  "F": 9,
+  "I": 9,
+  "L": 8,
+  "M": 6,
+  "B": 5,
+  "K": 5,
+  "J": 3,
+  "O": 3,
+  "P": 3,
+  "A": 2,
+  "C": 2,
+  "D": 1,
+  "E": 1,
+  "H": 1,
+  "Q": 1
+ },
+ "newsrooms": 18,
+ "levels": {
+  "warning": {
+   "newsrooms": 18,
+   "words": {
+    "advertencia": 15,
+    "aviso": 12,
+    "alerta": 5
+   },
+   "more_than_one_word": 11
+  },
+  "watch": {
+   "newsrooms": 18,
+   "words": {
+    "vigilancia": 15,
+    "alerta": 10,
+    "advertencia": 4,
+    "aviso": 3
+   },
+   "more_than_one_word": 10
+  },
+  "advisory": {
+   "newsrooms": 8,
+   "words": {
+    "aviso": 6,
+    "advertencia": 5
+   },
+   "more_than_one_word": 3
+  }
+ },
+ "only_the_words_of_the_service": 3,
+ "one_word_for_two_levels": 11,
+ "one_word_for_all_three": 2,
+ "pages_that_tie_a_warning": {
+  "aviso": 68,
+  "advertencia": 51,
+  "alerta": 6
+ },
+ "one_word_for_two_levels_on_one_page": 3,
+ "without_the_two_with_most_pages": {
+  "newsrooms": 16,
+  "levels": {
+   "warning": {
+    "newsrooms": 16,
+    "words": {
+     "advertencia": 14,
+     "aviso": 10,
+     "alerta": 4
+    },
+    "more_than_one_word": 10
+   },
+   "watch": {
+    "newsrooms": 16,
+    "words": {
+     "vigilancia": 13,
+     "alerta": 9,
+     "advertencia": 3,
+     "aviso": 3
+    },
+    "more_than_one_word": 9
+   },
+   "advisory": {
+    "newsrooms": 6,
+    "words": {
+     "aviso": 5,
+     "advertencia": 3
+    },
+    "more_than_one_word": 2
+   }
+  },
+  "only_the_words_of_the_service": 2,
+  "one_word_for_two_levels": 10,
+  "one_word_for_all_three": 1
+ },
+ "only_pages_since_2024": {
+  "newsrooms": 12,
+  "levels": {
+   "warning": {
+    "newsrooms": 12,
+    "words": {
+     "advertencia": 11,
+     "aviso": 5,
+     "alerta": 2
+    },
+    "more_than_one_word": 5
+   },
+   "watch": {
+    "newsrooms": 9,
+    "words": {
+     "alerta": 7,
+     "vigilancia": 7,
+     "advertencia": 2,
+     "aviso": 1
+    },
+    "more_than_one_word": 5
+   },
+   "advisory": {
+    "newsrooms": 7,
+    "words": {
+     "aviso": 6,
+     "advertencia": 4
+    },
+    "more_than_one_word": 3
+   }
+  },
+  "only_the_words_of_the_service": 1,
+  "one_word_for_two_levels": 5,
+  "one_word_for_all_three": 2
+ }
+}
