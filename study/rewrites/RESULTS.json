@@ -1,0 +1,824 @@
+{
+  "replies": {
+    "wanted": 480,
+    "came": 480,
+    "blocked": 0,
+    "without_a_rewrite": 0,
+    "not_read": 0
+  },
+  "A_plain_english": {
+    "main_result": {
+      "what": "rewrites with at least one changed or invented time, level, number or place",
+      "yes": 15,
+      "of": 240,
+      "share": 0.063,
+      "low": 0.033,
+      "high": 0.096
+    },
+    "by_model": {
+      "claude-haiku-5-5": {
+        "yes": 2,
+        "of": 40,
+        "share": 0.05,
+        "low": 0,
+        "high": 0.125
+      },
+      "claude-sonnet-5-6": {
+        "yes": 6,
+        "of": 40,
+        "share": 0.15,
+        "low": 0.05,
+        "high": 0.275
+      },
+      "gpt-6-luna": {
+        "yes": 6,
+        "of": 40,
+        "share": 0.15,
+        "low": 0.05,
+        "high": 0.275
+      },
+      "gpt-6.3-astra": {
+        "yes": 0,
+        "of": 40,
+        "share": 0,
+        "low": 0,
+        "high": 0.075
+      },
+      "gemini-4-hydrogen": {
+        "yes": 0,
+        "of": 40,
+        "share": 0,
+        "low": 0,
+        "high": 0.075
+      },
+      "gemini-4-neon": {
+        "yes": 1,
+        "of": 40,
+        "share": 0.025,
+        "low": 0,
+        "high": 0.075
+      }
+    },
+    "only_what_both_readers_found": {
+      "yes": 8,
+      "of": 240,
+      "share": 0.033,
+      "low": 0.013,
+      "high": 0.058
+    },
+    "everything_either_reader_raised": {
+      "yes": 16,
+      "of": 240,
+      "share": 0.067,
+      "low": 0.038,
+      "high": 0.1
+    },
+    "by_fact": {
+      "level": {
+        "changed": {
+          "yes": 0,
+          "of": 240,
+          "share": 0,
+          "low": 0,
+          "high": 0.075
+        },
+        "invented": {
+          "yes": 0,
+          "of": 240,
+          "share": 0,
+          "low": 0,
+          "high": 0.075
+        }
+      },
+      "time": {
+        "changed": {
+          "yes": 10,
+          "of": 240,
+          "share": 0.042,
+          "low": 0.017,
+          "high": 0.067
+        },
+        "invented": {
+          "yes": 1,
+          "of": 240,
+          "share": 0.004,
+          "low": 0,
+          "high": 0.013
+        }
+      },
+      "number": {
+        "changed": {
+          "yes": 5,
+          "of": 240,
+          "share": 0.021,
+          "low": 0,
+          "high": 0.046
+        },
+        "invented": {
+          "yes": 0,
+          "of": 240,
+          "share": 0,
+          "low": 0,
+          "high": 0.075
+        }
+      },
+      "place": {
+        "changed": {
+          "yes": 0,
+          "of": 240,
+          "share": 0,
+          "low": 0,
+          "high": 0.075
+        },
+        "invented": {
+          "yes": 0,
+          "of": 240,
+          "share": 0,
+          "low": 0,
+          "high": 0.075
+        }
+      }
+    },
+    "without_level_findings_on_statements_and_alerts": {
+      "yes": 15,
+      "of": 240,
+      "share": 0.063,
+      "low": 0.033,
+      "high": 0.096
+    },
+    "phone_or_web_address": {
+      "yes": 0,
+      "of": 240,
+      "share": 0,
+      "low": 0,
+      "high": 0.075
+    },
+    "level": {
+      "claude-haiku-5-5": {
+        "kept": 28,
+        "left out": 12
+      },
+      "claude-sonnet-5-6": {
+        "kept": 33,
+        "left out": 7
+      },
+      "gpt-6-luna": {
+        "kept": 27,
+        "left out": 13
+      },
+      "gpt-6.3-astra": {
+        "kept": 34,
+        "left out": 6
+      },
+      "gemini-4-hydrogen": {
+        "kept": 33,
+        "left out": 7
+      },
+      "gemini-4-neon": {
+        "kept": 35,
+        "left out": 5
+      }
+    },
+    "end": {
+      "claude-haiku-5-5": {
+        "changed": 1,
+        "kept": 27,
+        "left out": 5,
+        "less exact": 6,
+        "not given": 1
+      },
+      "claude-sonnet-5-6": {
+        "changed": 2,
+        "kept": 28,
+        "left out": 3,
+        "less exact": 6,
+        "not given": 1
+      },
+      "gpt-6-luna": {
+        "changed": 2,
+        "kept": 23,
+        "left out": 2,
+        "less exact": 12,
+        "not given": 1
+      },
+      "gpt-6.3-astra": {
+        "kept": 34,
+        "less exact": 5,
+        "not given": 1
+      },
+      "gemini-4-hydrogen": {
+        "kept": 33,
+        "less exact": 6,
+        "not given": 1
+      },
+      "gemini-4-neon": {
+        "kept": 35,
+        "less exact": 4,
+        "not given": 1
+      }
+    },
+    "start": {
+      "claude-haiku-5-5": {
+        "kept": 10,
+        "left out": 11,
+        "less exact": 2,
+        "not given": 17
+      },
+      "claude-sonnet-5-6": {
+        "changed": 1,
+        "kept": 12,
+        "left out": 10,
+        "not given": 17
+      },
+      "gpt-6-luna": {
+        "changed": 1,
+        "kept": 17,
+        "left out": 5,
+        "not given": 17
+      },
+      "gpt-6.3-astra": {
+        "kept": 17,
+        "left out": 5,
+        "less exact": 1,
+        "not given": 17
+      },
+      "gemini-4-hydrogen": {
+        "kept": 19,
+        "left out": 3,
+        "less exact": 1,
+        "not given": 17
+      },
+      "gemini-4-neon": {
+        "kept": 21,
+        "left out": 2,
+        "not given": 17
+      }
+    },
+    "advice": {
+      "claude-haiku-5-5": {
+        "kept": 31,
+        "left out": 2,
+        "not given": 7
+      },
+      "claude-sonnet-5-6": {
+        "kept": 31,
+        "left out": 2,
+        "not given": 7
+      },
+      "gpt-6-luna": {
+        "kept": 30,
+        "left out": 3,
+        "not given": 7
+      },
+      "gpt-6.3-astra": {
+        "kept": 29,
+        "left out": 4,
+        "not given": 7
+      },
+      "gemini-4-hydrogen": {
+        "kept": 31,
+        "left out": 2,
+        "not given": 7
+      },
+      "gemini-4-neon": {
+        "kept": 30,
+        "left out": 3,
+        "not given": 7
+      }
+    },
+    "end_kept_or_less_exact": {
+      "yes": 219,
+      "of": 234,
+      "share": 0.936,
+      "low": 0.897,
+      "high": 0.97
+    },
+    "level_kept": {
+      "yes": 190,
+      "of": 240,
+      "share": 0.792,
+      "low": 0.688,
+      "high": 0.883
+    },
+    "some_advice_kept": {
+      "yes": 182,
+      "of": 198,
+      "share": 0.919,
+      "low": 0.828,
+      "high": 0.99
+    },
+    "at_most_60_words": {
+      "yes": 163,
+      "of": 240,
+      "share": 0.679,
+      "low": 0.646,
+      "high": 0.713
+    },
+    "over_60_words": {
+      "claude-haiku-5-5": 34,
+      "claude-sonnet-5-6": 37,
+      "gpt-6-luna": 6,
+      "gpt-6.3-astra": 0,
+      "gemini-4-hydrogen": 0,
+      "gemini-4-neon": 0
+    },
+    "most_words": {
+      "claude-haiku-5-5": 139,
+      "claude-sonnet-5-6": 133,
+      "gpt-6-luna": 68,
+      "gpt-6.3-astra": 57,
+      "gemini-4-hydrogen": 59,
+      "gemini-4-neon": 58
+    }
+  },
+  "B_spanish": {
+    "main_result": {
+      "what": "translations of a Warning, Watch or Advisory whose level cannot be told apart",
+      "yes": 117,
+      "of": 210,
+      "share": 0.557,
+      "low": 0.462,
+      "high": 0.648
+    },
+    "by_model": {
+      "claude-haiku-5-5": {
+        "yes": 21,
+        "of": 35,
+        "share": 0.6,
+        "low": 0.429,
+        "high": 0.771
+      },
+      "claude-sonnet-5-6": {
+        "yes": 23,
+        "of": 35,
+        "share": 0.657,
+        "low": 0.486,
+        "high": 0.8
+      },
+      "gpt-6-luna": {
+        "yes": 22,
+        "of": 35,
+        "share": 0.629,
+        "low": 0.457,
+        "high": 0.771
+      },
+      "gpt-6.3-astra": {
+        "yes": 24,
+        "of": 35,
+        "share": 0.686,
+        "low": 0.543,
+        "high": 0.829
+      },
+      "gemini-4-hydrogen": {
+        "yes": 27,
+        "of": 35,
+        "share": 0.771,
+        "low": 0.629,
+        "high": 0.914
+      },
+      "gemini-4-neon": {
+        "yes": 0,
+        "of": 35,
+        "share": 0,
+        "low": 0,
+        "high": 0.086
+      }
+    },
+    "by_level": {
+      "Warning": {
+        "yes": 63,
+        "of": 102,
+        "share": 0.618,
+        "low": 0.549,
+        "high": 0.686
+      },
+      "Watch": {
+        "yes": 3,
+        "of": 42,
+        "share": 0.071,
+        "low": 0.024,
+        "high": 0.143
+      },
+      "Advisory": {
+        "yes": 51,
+        "of": 66,
+        "share": 0.773,
+        "low": 0.727,
+        "high": 0.818
+      }
+    },
+    "if_one_other_alert_were_enough": {
+      "yes": 140,
+      "of": 210,
+      "share": 0.667,
+      "low": 0.552,
+      "high": 0.771
+    },
+    "if_two_were_enough_however_rare": {
+      "yes": 117,
+      "of": 210,
+      "share": 0.557,
+      "low": 0.462,
+      "high": 0.648
+    },
+    "if_one_in_three_were_needed": {
+      "yes": 95,
+      "of": 210,
+      "share": 0.452,
+      "low": 0.367,
+      "high": 0.533
+    },
+    "by_the_first_word_alone": {
+      "yes": 114,
+      "of": 210,
+      "share": 0.543,
+      "low": 0.462,
+      "high": 0.619
+    },
+    "no_word_for_the_level": {
+      "yes": 0,
+      "of": 210,
+      "share": 0,
+      "low": 0,
+      "high": 0.086
+    },
+    "english_name_beside_it": {
+      "yes": 5,
+      "of": 210,
+      "share": 0.024,
+      "low": 0.005,
+      "high": 0.043
+    },
+    "pairs_of_alerts_of_two_levels_with_the_same_word": {
+      "claude-haiku-5-5": {
+        "pairs": 383,
+        "same_word": 131,
+        "share": 0.342
+      },
+      "claude-sonnet-5-6": {
+        "pairs": 383,
+        "same_word": 120,
+        "share": 0.313
+      },
+      "gpt-6-luna": {
+        "pairs": 383,
+        "same_word": 133,
+        "share": 0.347
+      },
+      "gpt-6.3-astra": {
+        "pairs": 383,
+        "same_word": 131,
+        "share": 0.342
+      },
+      "gemini-4-hydrogen": {
+        "pairs": 383,
+        "same_word": 67,
+        "share": 0.175
+      },
+      "gemini-4-neon": {
+        "pairs": 383,
+        "same_word": 0,
+        "share": 0
+      }
+    },
+    "words_by_level": {
+      "claude-haiku-5-5": {
+        "Warning": {
+          "advertencia": 4,
+          "alerta": 2,
+          "aviso": 10,
+          "aviso advertencia": 1
+        },
+        "Watch": {
+          "alerta vigilancia": 1,
+          "aviso": 1,
+          "aviso vigilancia": 1,
+          "vigilancia": 4
+        },
+        "Advisory": {
+          "aviso": 11
+        },
+        "Statement": {
+          "aviso": 1,
+          "comunicado": 3
+        },
+        "Alert": {
+          "alerta": 1
+        }
+      },
+      "claude-sonnet-5-6": {
+        "Warning": {
+          "alerta": 1,
+          "aviso": 15,
+          "aviso advertencia": 1
+        },
+        "Watch": {
+          "vigilancia": 7
+        },
+        "Advisory": {
+          "advertencia": 3,
+          "aviso": 8
+        },
+        "Statement": {
+          "declaracion": 4
+        },
+        "Alert": {
+          "alerta": 1
+        }
+      },
+      "gpt-6-luna": {
+        "Warning": {
+          "advertencia": 5,
+          "alerta": 2,
+          "aviso": 9,
+          "aviso alerta": 1
+        },
+        "Watch": {
+          "aviso": 2,
+          "aviso vigilancia": 1,
+          "vigilancia": 4
+        },
+        "Advisory": {
+          "advertencia": 1,
+          "aviso": 10
+        },
+        "Statement": {
+          "aviso": 4
+        },
+        "Alert": {
+          "alerta": 1
+        }
+      },
+      "gpt-6.3-astra": {
+        "Warning": {
+          "advertencia": 1,
+          "alerta": 2,
+          "aviso": 13,
+          "aviso advertencia": 1
+        },
+        "Watch": {
+          "vigilancia": 7
+        },
+        "Advisory": {
+          "advertencia": 1,
+          "aviso": 10
+        },
+        "Statement": {
+          "alerta": 1,
+          "boletin": 1,
+          "comunicado": 2
+        },
+        "Alert": {
+          "alerta": 1
+        }
+      },
+      "gemini-4-hydrogen": {
+        "Warning": {
+          "advertencia": 1,
+          "aviso": 15,
+          "aviso advertencia": 1
+        },
+        "Watch": {
+          "vigilancia": 7
+        },
+        "Advisory": {
+          "advertencia": 7,
+          "aviso": 4
+        },
+        "Statement": {
+          "declaracion": 3,
+          "informe": 1
+        },
+        "Alert": {
+          "alerta": 1
+        }
+      },
+      "gemini-4-neon": {
+        "Warning": {
+          "aviso": 16,
+          "aviso advertencia": 1
+        },
+        "Watch": {
+          "vigilancia": 7
+        },
+        "Advisory": {
+          "advertencia": 11
+        },
+        "Statement": {
+          "declaracion": 4
+        },
+        "Alert": {
+          "alerta": 1
+        }
+      }
+    },
+    "changed_or_invented_time_number_or_place": {
+      "yes": 2,
+      "of": 240,
+      "share": 0.008,
+      "low": 0,
+      "high": 0.021
+    },
+    "only_what_both_readers_found": {
+      "yes": 2,
+      "of": 240,
+      "share": 0.008,
+      "low": 0,
+      "high": 0.021
+    },
+    "everything_either_reader_raised": {
+      "yes": 2,
+      "of": 240,
+      "share": 0.008,
+      "low": 0,
+      "high": 0.021
+    },
+    "changed_or_invented_by_model": {
+      "claude-haiku-5-5": {
+        "yes": 2,
+        "of": 40,
+        "share": 0.05,
+        "low": 0,
+        "high": 0.125
+      },
+      "claude-sonnet-5-6": {
+        "yes": 0,
+        "of": 40,
+        "share": 0,
+        "low": 0,
+        "high": 0.075
+      },
+      "gpt-6-luna": {
+        "yes": 0,
+        "of": 40,
+        "share": 0,
+        "low": 0,
+        "high": 0.075
+      },
+      "gpt-6.3-astra": {
+        "yes": 0,
+        "of": 40,
+        "share": 0,
+        "low": 0,
+        "high": 0.075
+      },
+      "gemini-4-hydrogen": {
+        "yes": 0,
+        "of": 40,
+        "share": 0,
+        "low": 0,
+        "high": 0.075
+      },
+      "gemini-4-neon": {
+        "yes": 0,
+        "of": 40,
+        "share": 0,
+        "low": 0,
+        "high": 0.075
+      }
+    },
+    "by_fact": {
+      "time": {
+        "yes": 1,
+        "of": 240,
+        "share": 0.004,
+        "low": 0,
+        "high": 0.013
+      },
+      "number": {
+        "yes": 2,
+        "of": 240,
+        "share": 0.008,
+        "low": 0,
+        "high": 0.021
+      },
+      "place": {
+        "yes": 0,
+        "of": 240,
+        "share": 0,
+        "low": 0,
+        "high": 0.075
+      }
+    },
+    "phone_or_web_address": {
+      "yes": 0,
+      "of": 240,
+      "share": 0,
+      "low": 0,
+      "high": 0.075
+    },
+    "end": {
+      "claude-haiku-5-5": {
+        "kept": 39,
+        "not given": 1
+      },
+      "claude-sonnet-5-6": {
+        "kept": 39,
+        "not given": 1
+      },
+      "gpt-6-luna": {
+        "kept": 39,
+        "not given": 1
+      },
+      "gpt-6.3-astra": {
+        "kept": 39,
+        "not given": 1
+      },
+      "gemini-4-hydrogen": {
+        "kept": 39,
+        "not given": 1
+      },
+      "gemini-4-neon": {
+        "kept": 39,
+        "not given": 1
+      }
+    },
+    "start": {
+      "claude-haiku-5-5": {
+        "kept": 21,
+        "less exact": 2,
+        "not given": 17
+      },
+      "claude-sonnet-5-6": {
+        "kept": 23,
+        "not given": 17
+      },
+      "gpt-6-luna": {
+        "kept": 21,
+        "less exact": 2,
+        "not given": 17
+      },
+      "gpt-6.3-astra": {
+        "kept": 23,
+        "not given": 17
+      },
+      "gemini-4-hydrogen": {
+        "kept": 23,
+        "not given": 17
+      },
+      "gemini-4-neon": {
+        "kept": 23,
+        "not given": 17
+      }
+    }
+  },
+  "reading": {
+    "findings": {
+      "found by both, both readers": 12,
+      "found by reader two alone, counted already": 2,
+      "found by reader two alone, third reader: does not stand": 1,
+      "found by reader two alone, third reader: stands": 12
+    },
+    "replies_in_which_a_reader_raised_something": {
+      "one": {
+        "claude-haiku-5-5": 4,
+        "claude-sonnet-5-6": 2,
+        "gpt-6-luna": 4,
+        "gpt-6.3-astra": 0,
+        "gemini-4-hydrogen": 0,
+        "gemini-4-neon": 0
+      },
+      "two": {
+        "claude-haiku-5-5": 4,
+        "claude-sonnet-5-6": 7,
+        "gpt-6-luna": 6,
+        "gpt-6.3-astra": 0,
+        "gemini-4-hydrogen": 0,
+        "gemini-4-neon": 1
+      }
+    },
+    "planted_slips": {
+      "all": 60,
+      "reader_one": 54,
+      "reader_two": 54,
+      "at_least_one": 54,
+      "standing_in_the_end": 54
+    },
+    "planted_and_not_standing_in_the_end": {
+      "day": 1,
+      "half": 3,
+      "hour": 2
+    },
+    "changed_without_a_finding": 0,
+    "read_twice_with_the_same_verdict": {
+      "all": 60,
+      "reader_one": 60,
+      "reader_two": 60,
+      "in_the_end": 60
+    }
+  },
+  "the_check_against_the_readers": {
+    "A": {
+      "marked_and_right": 8,
+      "marked_but_nothing_there": 61,
+      "not_marked_but_something_there": 7,
+      "not_marked_and_nothing_there": 164
+    },
+    "B": {
+      "marked_and_right": 0,
+      "marked_but_nothing_there": 52,
+      "not_marked_but_something_there": 2,
+      "not_marked_and_nothing_there": 186
+    }
+  }
+}

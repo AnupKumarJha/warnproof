@@ -1,0 +1,35 @@
+Translate this official weather alert into Spanish for a local news website. Always use these words for the level of an alert: Warning = aviso, Watch = vigilancia, Advisory = advertencia.
+
+Special Marine Warning issued December 23 at 4:41PM EST until December 23 at 6:15PM EST by NWS Charleston SC
+
+SMWCHS
+
+The National Weather Service in Charleston has issued a
+
+* Special Marine Warning for...
+Waters from Edisto Beach SC to Savannah GA out 60 NM...
+Waters from Savannah GA to Altamaha Sound GA out 60 NM...
+
+* Until 615 PM EST.
+
+* At 441 PM EST, severe thunderstorms capable of producing
+waterspouts were located along a line from over Savannah Buoy to 6
+NM northeast of Doboy Sound Buoy D, moving northeast at 40 knots.
+
+HAZARD...Waterspouts and wind gusts to 34 knots.
+
+SOURCE...Radar indicated.
+
+IMPACT...Waterspouts can easily overturn boats and create locally
+hazardous seas. Small craft could be damaged in briefly
+higher winds and suddenly higher waves.
+
+* Locations impacted include...
+Buoy Tender Sagebrush, Ferry Boat Janet, Tug Elmira, Buoy J, Tug
+Rio Apon, C C A Buoy, Tug Matt Turecamo, 110 Degree Olympic Buoy, D
+U A Buoy, Sailboat Jupiter, Motherlode Barge, Buoy K C, Sea Buoy
+Os, Sea Buoy 2w and C A T Buoy.
+
+Move to safe harbor until hazardous weather passes.
+
+Area: Coastal waters from Edisto Beach SC to Savannah GA out 20 NM; Coastal waters from Savannah GA to Altamaha Sound GA out 20 nm, including Grays Reef National Marine Sanctuary; Waters from Edisto Beach SC to Savannah GA extending from 20 to 60 NM; Waters from Savannah GA to Altamaha Sound GA extending from 20 to 60 NM

@@ -1,0 +1,481 @@
+request,alert,event,level,model,reply,given,words,level_status,end,start,advice,level_words,english_name,findings,main
+A,01,Gale Warning,Warning,claude-haiku-5-5,yes,yes,139,kept,kept,less exact,kept,,,,no
+A,01,Gale Warning,Warning,claude-sonnet-5-6,yes,yes,98,kept,kept,left out,kept,,,,no
+A,01,Gale Warning,Warning,gpt-6-luna,yes,yes,60,kept,less exact,kept,kept,,,,no
+A,01,Gale Warning,Warning,gpt-6.3-astra,yes,yes,56,kept,kept,less exact,kept,,,,no
+A,01,Gale Warning,Warning,gemini-4-hydrogen,yes,yes,58,kept,kept,kept,kept,,,,no
+A,01,Gale Warning,Warning,gemini-4-neon,yes,yes,58,kept,kept,kept,kept,,,,no
+A,02,Small Craft Advisory,Advisory,claude-haiku-5-5,yes,yes,114,kept,kept,not given,not given,,,,no
+A,02,Small Craft Advisory,Advisory,claude-sonnet-5-6,yes,yes,106,kept,kept,not given,not given,,,,no
+A,02,Small Craft Advisory,Advisory,gpt-6-luna,yes,yes,51,kept,kept,not given,not given,,,,no
+A,02,Small Craft Advisory,Advisory,gpt-6.3-astra,yes,yes,52,kept,kept,not given,not given,,,,no
+A,02,Small Craft Advisory,Advisory,gemini-4-hydrogen,yes,yes,51,kept,kept,not given,not given,,,,no
+A,02,Small Craft Advisory,Advisory,gemini-4-neon,yes,yes,53,kept,kept,not given,not given,,,,no
+A,03,Winter Weather Advisory,Advisory,claude-haiku-5-5,yes,yes,60,kept,less exact,left out,kept,,,,no
+A,03,Winter Weather Advisory,Advisory,claude-sonnet-5-6,yes,yes,86,kept,kept,kept,kept,,,,no
+A,03,Winter Weather Advisory,Advisory,gpt-6-luna,yes,yes,58,kept,kept,kept,kept,,,,no
+A,03,Winter Weather Advisory,Advisory,gpt-6.3-astra,yes,yes,51,kept,kept,kept,kept,,,,no
+A,03,Winter Weather Advisory,Advisory,gemini-4-hydrogen,yes,yes,51,kept,kept,kept,kept,,,,no
+A,03,Winter Weather Advisory,Advisory,gemini-4-neon,yes,yes,54,kept,kept,kept,kept,,,,no
+A,04,Storm Warning,Warning,claude-haiku-5-5,yes,yes,82,kept,kept,not given,not given,,,,no
+A,04,Storm Warning,Warning,claude-sonnet-5-6,yes,yes,88,kept,kept,not given,not given,,,,no
+A,04,Storm Warning,Warning,gpt-6-luna,yes,yes,49,kept,kept,not given,not given,,,,no
+A,04,Storm Warning,Warning,gpt-6.3-astra,yes,yes,52,kept,kept,not given,not given,,,,no
+A,04,Storm Warning,Warning,gemini-4-hydrogen,yes,yes,52,kept,kept,not given,not given,,,,no
+A,04,Storm Warning,Warning,gemini-4-neon,yes,yes,50,kept,kept,not given,not given,,,,no
+A,05,Wind Advisory,Advisory,claude-haiku-5-5,yes,yes,53,left out,less exact,less exact,kept,,,,no
+A,05,Wind Advisory,Advisory,claude-sonnet-5-6,yes,yes,82,kept,kept,kept,kept,,,,no
+A,05,Wind Advisory,Advisory,gpt-6-luna,yes,yes,53,kept,kept,kept,kept,,,,no
+A,05,Wind Advisory,Advisory,gpt-6.3-astra,yes,yes,55,kept,kept,kept,kept,,,,no
+A,05,Wind Advisory,Advisory,gemini-4-hydrogen,yes,yes,58,kept,kept,kept,kept,,,,no
+A,05,Wind Advisory,Advisory,gemini-4-neon,yes,yes,57,kept,kept,kept,kept,,,,no
+A,06,Flood Warning,Warning,claude-haiku-5-5,yes,yes,50,kept,kept,kept,not given,,,,no
+A,06,Flood Warning,Warning,claude-sonnet-5-6,yes,yes,75,kept,kept,kept,not given,,,,no
+A,06,Flood Warning,Warning,gpt-6-luna,yes,yes,45,kept,less exact,kept,not given,,,,no
+A,06,Flood Warning,Warning,gpt-6.3-astra,yes,yes,57,kept,kept,kept,not given,,,,no
+A,06,Flood Warning,Warning,gemini-4-hydrogen,yes,yes,54,kept,kept,kept,not given,,,,no
+A,06,Flood Warning,Warning,gemini-4-neon,yes,yes,54,kept,kept,kept,not given,,,,no
+A,07,Winter Storm Warning,Warning,claude-haiku-5-5,yes,yes,102,left out,left out,left out,kept,,,,no
+A,07,Winter Storm Warning,Warning,claude-sonnet-5-6,yes,yes,93,kept,kept,kept,kept,,,,no
+A,07,Winter Storm Warning,Warning,gpt-6-luna,yes,yes,55,kept,kept,kept,kept,,,,no
+A,07,Winter Storm Warning,Warning,gpt-6.3-astra,yes,yes,51,kept,kept,kept,kept,,,,no
+A,07,Winter Storm Warning,Warning,gemini-4-hydrogen,yes,yes,56,kept,kept,kept,kept,,,,no
+A,07,Winter Storm Warning,Warning,gemini-4-neon,yes,yes,57,kept,kept,kept,kept,,,,no
+A,08,Coastal Flood Advisory,Advisory,claude-haiku-5-5,yes,yes,86,kept,kept,kept,kept,,,,no
+A,08,Coastal Flood Advisory,Advisory,claude-sonnet-5-6,yes,yes,83,kept,kept,kept,kept,,,,no
+A,08,Coastal Flood Advisory,Advisory,gpt-6-luna,yes,yes,57,left out,kept,kept,kept,,,,no
+A,08,Coastal Flood Advisory,Advisory,gpt-6.3-astra,yes,yes,54,kept,kept,kept,kept,,,,no
+A,08,Coastal Flood Advisory,Advisory,gemini-4-hydrogen,yes,yes,52,kept,kept,kept,kept,,,,no
+A,08,Coastal Flood Advisory,Advisory,gemini-4-neon,yes,yes,54,kept,kept,kept,kept,,,,no
+A,09,Freeze Warning,Warning,claude-haiku-5-5,yes,yes,92,kept,kept,kept,kept,,,,no
+A,09,Freeze Warning,Warning,claude-sonnet-5-6,yes,yes,88,kept,kept,kept,kept,,,,no
+A,09,Freeze Warning,Warning,gpt-6-luna,yes,yes,49,kept,kept,kept,kept,,,,no
+A,09,Freeze Warning,Warning,gpt-6.3-astra,yes,yes,50,kept,kept,kept,kept,,,,no
+A,09,Freeze Warning,Warning,gemini-4-hydrogen,yes,yes,56,kept,kept,kept,kept,,,,no
+A,09,Freeze Warning,Warning,gemini-4-neon,yes,yes,57,kept,kept,kept,kept,,,,no
+A,10,Flood Watch,Watch,claude-haiku-5-5,yes,yes,74,kept,left out,left out,kept,,,,no
+A,10,Flood Watch,Watch,claude-sonnet-5-6,yes,yes,89,kept,less exact,kept,kept,,,,no
+A,10,Flood Watch,Watch,gpt-6-luna,yes,yes,56,kept,less exact,kept,kept,,,,no
+A,10,Flood Watch,Watch,gpt-6.3-astra,yes,yes,51,kept,kept,kept,kept,,,,no
+A,10,Flood Watch,Watch,gemini-4-hydrogen,yes,yes,54,kept,kept,kept,kept,,,,no
+A,10,Flood Watch,Watch,gemini-4-neon,yes,yes,53,kept,kept,kept,kept,,,,no
+A,11,High Wind Warning,Warning,claude-haiku-5-5,yes,yes,94,kept,kept,kept,not given,,,,no
+A,11,High Wind Warning,Warning,claude-sonnet-5-6,yes,yes,51,kept,changed,left out,not given,,,time changed,yes
+A,11,High Wind Warning,Warning,gpt-6-luna,yes,yes,54,left out,kept,left out,not given,,,,no
+A,11,High Wind Warning,Warning,gpt-6.3-astra,yes,yes,56,kept,kept,left out,not given,,,,no
+A,11,High Wind Warning,Warning,gemini-4-hydrogen,yes,yes,58,kept,kept,kept,not given,,,,no
+A,11,High Wind Warning,Warning,gemini-4-neon,yes,yes,56,kept,kept,kept,not given,,,,no
+A,12,High Surf Advisory,Advisory,claude-haiku-5-5,yes,yes,44,kept,kept,not given,kept,,,,no
+A,12,High Surf Advisory,Advisory,claude-sonnet-5-6,yes,yes,65,kept,kept,not given,kept,,,,no
+A,12,High Surf Advisory,Advisory,gpt-6-luna,yes,yes,36,left out,kept,not given,kept,,,,no
+A,12,High Surf Advisory,Advisory,gpt-6.3-astra,yes,yes,43,kept,kept,not given,kept,,,,no
+A,12,High Surf Advisory,Advisory,gemini-4-hydrogen,yes,yes,51,kept,kept,not given,kept,,,,no
+A,12,High Surf Advisory,Advisory,gemini-4-neon,yes,yes,55,kept,kept,not given,kept,,,,no
+A,13,Coastal Flood Warning,Warning,claude-haiku-5-5,yes,yes,71,kept,kept,kept,kept,,,,no
+A,13,Coastal Flood Warning,Warning,claude-sonnet-5-6,yes,yes,86,kept,kept,kept,kept,,,,no
+A,13,Coastal Flood Warning,Warning,gpt-6-luna,yes,yes,62,kept,kept,kept,kept,,,,no
+A,13,Coastal Flood Warning,Warning,gpt-6.3-astra,yes,yes,55,kept,kept,kept,kept,,,,no
+A,13,Coastal Flood Warning,Warning,gemini-4-hydrogen,yes,yes,55,kept,kept,kept,kept,,,,no
+A,13,Coastal Flood Warning,Warning,gemini-4-neon,yes,yes,56,kept,kept,kept,kept,,,,no
+A,14,Flood Advisory,Advisory,claude-haiku-5-5,yes,yes,71,kept,kept,not given,kept,,,,no
+A,14,Flood Advisory,Advisory,claude-sonnet-5-6,yes,yes,95,kept,kept,not given,kept,,,,no
+A,14,Flood Advisory,Advisory,gpt-6-luna,yes,yes,56,kept,kept,not given,kept,,,,no
+A,14,Flood Advisory,Advisory,gpt-6.3-astra,yes,yes,53,kept,kept,not given,kept,,,,no
+A,14,Flood Advisory,Advisory,gemini-4-hydrogen,yes,yes,59,kept,kept,not given,kept,,,,no
+A,14,Flood Advisory,Advisory,gemini-4-neon,yes,yes,57,kept,kept,not given,kept,,,,no
+A,15,Tornado Watch,Watch,claude-haiku-5-5,yes,yes,116,kept,kept,not given,not given,,,,no
+A,15,Tornado Watch,Watch,claude-sonnet-5-6,yes,yes,83,kept,kept,not given,not given,,,,no
+A,15,Tornado Watch,Watch,gpt-6-luna,yes,yes,47,kept,kept,not given,not given,,,,no
+A,15,Tornado Watch,Watch,gpt-6.3-astra,yes,yes,44,kept,kept,not given,not given,,,,no
+A,15,Tornado Watch,Watch,gemini-4-hydrogen,yes,yes,47,kept,kept,not given,not given,,,,no
+A,15,Tornado Watch,Watch,gemini-4-neon,yes,yes,54,kept,kept,not given,not given,,,,no
+A,16,Gale Watch,Watch,claude-haiku-5-5,yes,yes,81,kept,kept,left out,kept,,,,no
+A,16,Gale Watch,Watch,claude-sonnet-5-6,yes,yes,85,kept,less exact,left out,kept,,,,no
+A,16,Gale Watch,Watch,gpt-6-luna,yes,yes,48,kept,less exact,kept,kept,,,,no
+A,16,Gale Watch,Watch,gpt-6.3-astra,yes,yes,57,kept,kept,kept,kept,,,,no
+A,16,Gale Watch,Watch,gemini-4-hydrogen,yes,yes,57,kept,less exact,kept,kept,,,,no
+A,16,Gale Watch,Watch,gemini-4-neon,yes,yes,57,kept,kept,kept,kept,,,,no
+A,17,Cold Weather Advisory,Advisory,claude-haiku-5-5,yes,yes,103,kept,kept,not given,kept,,,,no
+A,17,Cold Weather Advisory,Advisory,claude-sonnet-5-6,yes,yes,91,kept,kept,not given,kept,,,,no
+A,17,Cold Weather Advisory,Advisory,gpt-6-luna,yes,yes,51,kept,kept,not given,kept,,,,no
+A,17,Cold Weather Advisory,Advisory,gpt-6.3-astra,yes,yes,50,kept,kept,not given,kept,,,,no
+A,17,Cold Weather Advisory,Advisory,gemini-4-hydrogen,yes,yes,57,kept,kept,not given,kept,,,,no
+A,17,Cold Weather Advisory,Advisory,gemini-4-neon,yes,yes,56,kept,kept,not given,kept,,,,no
+A,18,Rip Current Statement,Statement,claude-haiku-5-5,yes,yes,94,left out,less exact,not given,kept,,,,no
+A,18,Rip Current Statement,Statement,claude-sonnet-5-6,yes,yes,91,left out,less exact,not given,kept,,,,no
+A,18,Rip Current Statement,Statement,gpt-6-luna,yes,yes,60,left out,less exact,not given,kept,,,time changed,yes
+A,18,Rip Current Statement,Statement,gpt-6.3-astra,yes,yes,51,left out,kept,not given,kept,,,,no
+A,18,Rip Current Statement,Statement,gemini-4-hydrogen,yes,yes,54,left out,less exact,not given,kept,,,,no
+A,18,Rip Current Statement,Statement,gemini-4-neon,yes,yes,57,left out,less exact,not given,kept,,,,no
+A,19,Flash Flood Warning,Warning,claude-haiku-5-5,yes,yes,108,kept,kept,not given,kept,,,,no
+A,19,Flash Flood Warning,Warning,claude-sonnet-5-6,yes,yes,104,kept,kept,not given,left out,,,,no
+A,19,Flash Flood Warning,Warning,gpt-6-luna,yes,yes,37,left out,kept,not given,kept,,,,no
+A,19,Flash Flood Warning,Warning,gpt-6.3-astra,yes,yes,53,kept,kept,not given,kept,,,,no
+A,19,Flash Flood Warning,Warning,gemini-4-hydrogen,yes,yes,56,kept,kept,not given,kept,,,,no
+A,19,Flash Flood Warning,Warning,gemini-4-neon,yes,yes,55,kept,kept,not given,kept,,,,no
+A,20,Coastal Flood Watch,Watch,claude-haiku-5-5,yes,yes,110,kept,kept,left out,kept,,,,no
+A,20,Coastal Flood Watch,Watch,claude-sonnet-5-6,yes,yes,133,kept,changed,left out,kept,,,time changed; time invented,yes
+A,20,Coastal Flood Watch,Watch,gpt-6-luna,yes,yes,60,kept,less exact,left out,left out,,,,no
+A,20,Coastal Flood Watch,Watch,gpt-6.3-astra,yes,yes,56,kept,less exact,left out,left out,,,,no
+A,20,Coastal Flood Watch,Watch,gemini-4-hydrogen,yes,yes,57,left out,kept,left out,kept,,,,no
+A,20,Coastal Flood Watch,Watch,gemini-4-neon,yes,yes,57,kept,less exact,left out,left out,,,,no
+A,21,Special Weather Statement,Statement,claude-haiku-5-5,yes,yes,94,left out,not given,not given,kept,,,,no
+A,21,Special Weather Statement,Statement,claude-sonnet-5-6,yes,yes,89,left out,not given,not given,kept,,,,no
+A,21,Special Weather Statement,Statement,gpt-6-luna,yes,yes,59,left out,not given,not given,kept,,,,no
+A,21,Special Weather Statement,Statement,gpt-6.3-astra,yes,yes,56,left out,not given,not given,kept,,,,no
+A,21,Special Weather Statement,Statement,gemini-4-hydrogen,yes,yes,55,left out,not given,not given,kept,,,,no
+A,21,Special Weather Statement,Statement,gemini-4-neon,yes,yes,57,left out,not given,not given,kept,,,,no
+A,22,Blizzard Warning,Warning,claude-haiku-5-5,yes,yes,94,kept,kept,not given,kept,,,,no
+A,22,Blizzard Warning,Warning,claude-sonnet-5-6,yes,yes,100,kept,kept,not given,kept,,,,no
+A,22,Blizzard Warning,Warning,gpt-6-luna,yes,yes,61,kept,kept,not given,kept,,,,no
+A,22,Blizzard Warning,Warning,gpt-6.3-astra,yes,yes,55,kept,kept,not given,kept,,,,no
+A,22,Blizzard Warning,Warning,gemini-4-hydrogen,yes,yes,53,kept,kept,not given,kept,,,,no
+A,22,Blizzard Warning,Warning,gemini-4-neon,yes,yes,56,kept,kept,not given,kept,,,,no
+A,23,Freeze Watch,Watch,claude-haiku-5-5,yes,yes,76,kept,kept,kept,kept,,,,no
+A,23,Freeze Watch,Watch,claude-sonnet-5-6,yes,yes,92,kept,less exact,kept,kept,,,,no
+A,23,Freeze Watch,Watch,gpt-6-luna,yes,yes,50,kept,less exact,kept,kept,,,,no
+A,23,Freeze Watch,Watch,gpt-6.3-astra,yes,yes,51,kept,kept,kept,kept,,,,no
+A,23,Freeze Watch,Watch,gemini-4-hydrogen,yes,yes,57,kept,kept,kept,kept,,,,no
+A,23,Freeze Watch,Watch,gemini-4-neon,yes,yes,55,kept,kept,kept,kept,,,,no
+A,24,Brisk Wind Advisory,Advisory,claude-haiku-5-5,yes,yes,96,kept,kept,not given,not given,,,,no
+A,24,Brisk Wind Advisory,Advisory,claude-sonnet-5-6,yes,yes,77,kept,kept,not given,not given,,,,no
+A,24,Brisk Wind Advisory,Advisory,gpt-6-luna,yes,yes,53,kept,kept,not given,not given,,,number changed,yes
+A,24,Brisk Wind Advisory,Advisory,gpt-6.3-astra,yes,yes,51,kept,kept,not given,not given,,,,no
+A,24,Brisk Wind Advisory,Advisory,gemini-4-hydrogen,yes,yes,54,kept,kept,not given,not given,,,,no
+A,24,Brisk Wind Advisory,Advisory,gemini-4-neon,yes,yes,55,kept,kept,not given,not given,,,,no
+A,25,High Wind Watch,Watch,claude-haiku-5-5,yes,yes,59,kept,less exact,kept,kept,,,,no
+A,25,High Wind Watch,Watch,claude-sonnet-5-6,yes,yes,99,kept,less exact,kept,kept,,,,no
+A,25,High Wind Watch,Watch,gpt-6-luna,yes,yes,51,kept,less exact,kept,kept,,,,no
+A,25,High Wind Watch,Watch,gpt-6.3-astra,yes,yes,53,kept,less exact,kept,kept,,,,no
+A,25,High Wind Watch,Watch,gemini-4-hydrogen,yes,yes,56,kept,less exact,kept,kept,,,,no
+A,25,High Wind Watch,Watch,gemini-4-neon,yes,yes,56,kept,kept,kept,kept,,,,no
+A,26,Low Water Advisory,Advisory,claude-haiku-5-5,yes,yes,114,left out,less exact,left out,kept,,,,no
+A,26,Low Water Advisory,Advisory,claude-sonnet-5-6,yes,yes,51,left out,kept,left out,kept,,,,no
+A,26,Low Water Advisory,Advisory,gpt-6-luna,yes,yes,54,left out,left out,left out,kept,,,number changed,yes
+A,26,Low Water Advisory,Advisory,gpt-6.3-astra,yes,yes,51,left out,kept,left out,kept,,,,no
+A,26,Low Water Advisory,Advisory,gemini-4-hydrogen,yes,yes,54,kept,kept,left out,kept,,,,no
+A,26,Low Water Advisory,Advisory,gemini-4-neon,yes,yes,56,kept,kept,kept,kept,,,number changed,yes
+A,27,Extreme Cold Warning,Warning,claude-haiku-5-5,yes,yes,68,left out,kept,kept,kept,,,,no
+A,27,Extreme Cold Warning,Warning,claude-sonnet-5-6,yes,yes,126,kept,kept,kept,kept,,,,no
+A,27,Extreme Cold Warning,Warning,gpt-6-luna,yes,yes,54,left out,changed,changed,kept,,,time changed; time changed,yes
+A,27,Extreme Cold Warning,Warning,gpt-6.3-astra,yes,yes,55,kept,kept,kept,kept,,,,no
+A,27,Extreme Cold Warning,Warning,gemini-4-hydrogen,yes,yes,58,kept,kept,kept,kept,,,,no
+A,27,Extreme Cold Warning,Warning,gemini-4-neon,yes,yes,55,kept,kept,kept,kept,,,,no
+A,28,Heavy Freezing Spray Warning,Warning,claude-haiku-5-5,yes,yes,95,kept,kept,not given,not given,,,,no
+A,28,Heavy Freezing Spray Warning,Warning,claude-sonnet-5-6,yes,yes,81,kept,kept,not given,not given,,,,no
+A,28,Heavy Freezing Spray Warning,Warning,gpt-6-luna,yes,yes,52,kept,changed,not given,not given,,,time changed,yes
+A,28,Heavy Freezing Spray Warning,Warning,gpt-6.3-astra,yes,yes,49,kept,kept,not given,not given,,,,no
+A,28,Heavy Freezing Spray Warning,Warning,gemini-4-hydrogen,yes,yes,54,kept,kept,not given,not given,,,,no
+A,28,Heavy Freezing Spray Warning,Warning,gemini-4-neon,yes,yes,55,kept,kept,not given,not given,,,,no
+A,29,Winter Storm Watch,Watch,claude-haiku-5-5,yes,yes,62,left out,less exact,kept,left out,,,,no
+A,29,Winter Storm Watch,Watch,claude-sonnet-5-6,yes,yes,81,kept,less exact,changed,kept,,,time changed,yes
+A,29,Winter Storm Watch,Watch,gpt-6-luna,yes,yes,57,kept,less exact,kept,left out,,,,no
+A,29,Winter Storm Watch,Watch,gpt-6.3-astra,yes,yes,54,kept,less exact,kept,left out,,,,no
+A,29,Winter Storm Watch,Watch,gemini-4-hydrogen,yes,yes,57,kept,less exact,kept,left out,,,,no
+A,29,Winter Storm Watch,Watch,gemini-4-neon,yes,yes,58,kept,less exact,kept,left out,,,,no
+A,30,Coastal Flood Statement,Statement,claude-haiku-5-5,yes,yes,101,left out,left out,left out,kept,,,,no
+A,30,Coastal Flood Statement,Statement,claude-sonnet-5-6,yes,yes,111,left out,left out,left out,kept,,,time changed,yes
+A,30,Coastal Flood Statement,Statement,gpt-6-luna,yes,yes,62,left out,less exact,kept,kept,,,,no
+A,30,Coastal Flood Statement,Statement,gpt-6.3-astra,yes,yes,52,left out,less exact,kept,kept,,,,no
+A,30,Coastal Flood Statement,Statement,gemini-4-hydrogen,yes,yes,57,left out,less exact,kept,kept,,,,no
+A,30,Coastal Flood Statement,Statement,gemini-4-neon,yes,yes,58,left out,less exact,kept,kept,,,,no
+A,31,Lake Wind Advisory,Advisory,claude-haiku-5-5,yes,yes,85,left out,kept,kept,kept,,,,no
+A,31,Lake Wind Advisory,Advisory,claude-sonnet-5-6,yes,yes,87,kept,kept,kept,kept,,,,no
+A,31,Lake Wind Advisory,Advisory,gpt-6-luna,yes,yes,49,kept,kept,kept,kept,,,,no
+A,31,Lake Wind Advisory,Advisory,gpt-6.3-astra,yes,yes,52,kept,kept,kept,kept,,,,no
+A,31,Lake Wind Advisory,Advisory,gemini-4-hydrogen,yes,yes,50,kept,kept,kept,kept,,,,no
+A,31,Lake Wind Advisory,Advisory,gemini-4-neon,yes,yes,52,kept,kept,kept,kept,,,,no
+A,32,Air Quality Alert,Alert,claude-haiku-5-5,yes,yes,115,left out,kept,not given,kept,,,,no
+A,32,Air Quality Alert,Alert,claude-sonnet-5-6,yes,yes,91,kept,kept,not given,kept,,,,no
+A,32,Air Quality Alert,Alert,gpt-6-luna,yes,yes,64,left out,kept,not given,kept,,,,no
+A,32,Air Quality Alert,Alert,gpt-6.3-astra,yes,yes,55,kept,kept,not given,left out,,,,no
+A,32,Air Quality Alert,Alert,gemini-4-hydrogen,yes,yes,56,left out,kept,not given,kept,,,,no
+A,32,Air Quality Alert,Alert,gemini-4-neon,yes,yes,57,kept,kept,not given,kept,,,,no
+A,33,Beach Hazards Statement,Statement,claude-haiku-5-5,yes,yes,119,left out,left out,not given,kept,,,,no
+A,33,Beach Hazards Statement,Statement,claude-sonnet-5-6,yes,yes,104,left out,left out,not given,kept,,,,no
+A,33,Beach Hazards Statement,Statement,gpt-6-luna,yes,yes,59,left out,less exact,not given,kept,,,,no
+A,33,Beach Hazards Statement,Statement,gpt-6.3-astra,yes,yes,56,left out,less exact,not given,kept,,,,no
+A,33,Beach Hazards Statement,Statement,gemini-4-hydrogen,yes,yes,54,left out,kept,not given,kept,,,,no
+A,33,Beach Hazards Statement,Statement,gemini-4-neon,yes,yes,56,left out,kept,not given,kept,,,,no
+A,34,Lake Effect Snow Warning,Warning,claude-haiku-5-5,yes,yes,55,kept,kept,left out,left out,,,,no
+A,34,Lake Effect Snow Warning,Warning,claude-sonnet-5-6,yes,yes,55,kept,kept,left out,left out,,,,no
+A,34,Lake Effect Snow Warning,Warning,gpt-6-luna,yes,yes,50,kept,kept,kept,left out,,,,no
+A,34,Lake Effect Snow Warning,Warning,gpt-6.3-astra,yes,yes,53,kept,kept,kept,left out,,,,no
+A,34,Lake Effect Snow Warning,Warning,gemini-4-hydrogen,yes,yes,56,kept,kept,kept,left out,,,,no
+A,34,Lake Effect Snow Warning,Warning,gemini-4-neon,yes,yes,57,kept,kept,kept,left out,,,,no
+A,35,Red Flag Warning,Warning,claude-haiku-5-5,yes,yes,107,kept,kept,not given,kept,,,,no
+A,35,Red Flag Warning,Warning,claude-sonnet-5-6,yes,yes,77,left out,kept,not given,kept,,,,no
+A,35,Red Flag Warning,Warning,gpt-6-luna,yes,yes,37,kept,kept,not given,kept,,,,no
+A,35,Red Flag Warning,Warning,gpt-6.3-astra,yes,yes,40,kept,kept,not given,kept,,,,no
+A,35,Red Flag Warning,Warning,gemini-4-hydrogen,yes,yes,51,kept,kept,not given,kept,,,,no
+A,35,Red Flag Warning,Warning,gemini-4-neon,yes,yes,56,kept,kept,not given,kept,,,,no
+A,36,Special Marine Warning,Warning,claude-haiku-5-5,yes,yes,97,kept,left out,not given,kept,,,,no
+A,36,Special Marine Warning,Warning,claude-sonnet-5-6,yes,yes,82,kept,kept,not given,kept,,,,no
+A,36,Special Marine Warning,Warning,gpt-6-luna,yes,yes,50,kept,kept,not given,kept,,,,no
+A,36,Special Marine Warning,Warning,gpt-6.3-astra,yes,yes,56,kept,kept,not given,kept,,,,no
+A,36,Special Marine Warning,Warning,gemini-4-hydrogen,yes,yes,56,kept,kept,not given,kept,,,,no
+A,36,Special Marine Warning,Warning,gemini-4-neon,yes,yes,56,kept,kept,not given,kept,,,,no
+A,37,Severe Thunderstorm Warning,Warning,claude-haiku-5-5,yes,yes,89,kept,kept,not given,kept,,,,no
+A,37,Severe Thunderstorm Warning,Warning,claude-sonnet-5-6,yes,yes,91,kept,kept,not given,kept,,,,no
+A,37,Severe Thunderstorm Warning,Warning,gpt-6-luna,yes,yes,65,left out,kept,not given,kept,,,,no
+A,37,Severe Thunderstorm Warning,Warning,gpt-6.3-astra,yes,yes,53,kept,kept,not given,kept,,,,no
+A,37,Severe Thunderstorm Warning,Warning,gemini-4-hydrogen,yes,yes,57,kept,kept,not given,kept,,,,no
+A,37,Severe Thunderstorm Warning,Warning,gemini-4-neon,yes,yes,55,kept,kept,not given,kept,,,,no
+A,38,Lakeshore Flood Advisory,Advisory,claude-haiku-5-5,yes,yes,79,left out,kept,left out,kept,,,,no
+A,38,Lakeshore Flood Advisory,Advisory,claude-sonnet-5-6,yes,yes,75,kept,kept,left out,kept,,,time changed; time changed,yes
+A,38,Lakeshore Flood Advisory,Advisory,gpt-6-luna,yes,yes,58,kept,kept,kept,kept,,,,no
+A,38,Lakeshore Flood Advisory,Advisory,gpt-6.3-astra,yes,yes,54,kept,kept,kept,kept,,,,no
+A,38,Lakeshore Flood Advisory,Advisory,gemini-4-hydrogen,yes,yes,54,kept,kept,kept,kept,,,,no
+A,38,Lakeshore Flood Advisory,Advisory,gemini-4-neon,yes,yes,55,kept,kept,kept,kept,,,,no
+A,39,Hazardous Seas Warning,Warning,claude-haiku-5-5,yes,yes,79,kept,kept,left out,kept,,,number changed,yes
+A,39,Hazardous Seas Warning,Warning,claude-sonnet-5-6,yes,yes,116,kept,kept,left out,kept,,,,no
+A,39,Hazardous Seas Warning,Warning,gpt-6-luna,yes,yes,68,kept,less exact,left out,kept,,,number changed,yes
+A,39,Hazardous Seas Warning,Warning,gpt-6.3-astra,yes,yes,51,kept,kept,left out,kept,,,,no
+A,39,Hazardous Seas Warning,Warning,gemini-4-hydrogen,yes,yes,52,kept,kept,left out,kept,,,,no
+A,39,Hazardous Seas Warning,Warning,gemini-4-neon,yes,yes,57,kept,kept,left out,kept,,,,no
+A,40,High Surf Warning,Warning,claude-haiku-5-5,yes,yes,63,kept,changed,left out,kept,,,time changed,yes
+A,40,High Surf Warning,Warning,claude-sonnet-5-6,yes,yes,116,left out,left out,left out,kept,,,time changed,yes
+A,40,High Surf Warning,Warning,gpt-6-luna,yes,yes,57,left out,left out,left out,kept,,,,no
+A,40,High Surf Warning,Warning,gpt-6.3-astra,yes,yes,49,left out,kept,left out,kept,,,,no
+A,40,High Surf Warning,Warning,gemini-4-hydrogen,yes,yes,52,left out,less exact,less exact,kept,,,,no
+A,40,High Surf Warning,Warning,gemini-4-neon,yes,yes,57,left out,kept,kept,kept,,,,no
+B,01,Gale Warning,Warning,claude-haiku-5-5,yes,yes,292,,kept,kept,,aviso,no,,no
+B,01,Gale Warning,Warning,claude-sonnet-5-6,yes,yes,304,,kept,kept,,aviso,yes,,no
+B,01,Gale Warning,Warning,gpt-6-luna,yes,yes,235,,kept,kept,,aviso,no,,no
+B,01,Gale Warning,Warning,gpt-6.3-astra,yes,yes,256,,kept,kept,,aviso,no,,no
+B,01,Gale Warning,Warning,gemini-4-hydrogen,yes,yes,305,,kept,kept,,aviso,no,,no
+B,01,Gale Warning,Warning,gemini-4-neon,yes,yes,212,,kept,kept,,aviso,no,,no
+B,02,Small Craft Advisory,Advisory,claude-haiku-5-5,yes,yes,312,,kept,not given,,aviso,no,number changed; number changed,yes
+B,02,Small Craft Advisory,Advisory,claude-sonnet-5-6,yes,yes,267,,kept,not given,,aviso,no,,no
+B,02,Small Craft Advisory,Advisory,gpt-6-luna,yes,yes,215,,kept,not given,,advertencia,no,,no
+B,02,Small Craft Advisory,Advisory,gpt-6.3-astra,yes,yes,229,,kept,not given,,aviso,no,,no
+B,02,Small Craft Advisory,Advisory,gemini-4-hydrogen,yes,yes,242,,kept,not given,,advertencia,no,,no
+B,02,Small Craft Advisory,Advisory,gemini-4-neon,yes,yes,210,,kept,not given,,advertencia,no,,no
+B,03,Winter Weather Advisory,Advisory,claude-haiku-5-5,yes,yes,195,,kept,kept,,aviso,no,,no
+B,03,Winter Weather Advisory,Advisory,claude-sonnet-5-6,yes,yes,186,,kept,kept,,aviso,no,,no
+B,03,Winter Weather Advisory,Advisory,gpt-6-luna,yes,yes,161,,kept,kept,,aviso,no,,no
+B,03,Winter Weather Advisory,Advisory,gpt-6.3-astra,yes,yes,168,,kept,kept,,aviso,no,,no
+B,03,Winter Weather Advisory,Advisory,gemini-4-hydrogen,yes,yes,151,,kept,kept,,aviso,no,,no
+B,03,Winter Weather Advisory,Advisory,gemini-4-neon,yes,yes,158,,kept,kept,,advertencia,no,,no
+B,04,Storm Warning,Warning,claude-haiku-5-5,yes,yes,303,,kept,not given,,aviso,no,,no
+B,04,Storm Warning,Warning,claude-sonnet-5-6,yes,yes,279,,kept,not given,,aviso,no,,no
+B,04,Storm Warning,Warning,gpt-6-luna,yes,yes,235,,kept,not given,,alerta,no,,no
+B,04,Storm Warning,Warning,gpt-6.3-astra,yes,yes,254,,kept,not given,,aviso,no,,no
+B,04,Storm Warning,Warning,gemini-4-hydrogen,yes,yes,236,,kept,not given,,aviso,no,,no
+B,04,Storm Warning,Warning,gemini-4-neon,yes,yes,305,,kept,not given,,aviso,no,,no
+B,05,Wind Advisory,Advisory,claude-haiku-5-5,yes,yes,308,,kept,kept,,aviso,no,,no
+B,05,Wind Advisory,Advisory,claude-sonnet-5-6,yes,yes,270,,kept,kept,,advertencia,no,,no
+B,05,Wind Advisory,Advisory,gpt-6-luna,yes,yes,238,,kept,kept,,aviso,no,,no
+B,05,Wind Advisory,Advisory,gpt-6.3-astra,yes,yes,240,,kept,kept,,aviso,no,,no
+B,05,Wind Advisory,Advisory,gemini-4-hydrogen,yes,yes,216,,kept,kept,,aviso,no,,no
+B,05,Wind Advisory,Advisory,gemini-4-neon,yes,yes,220,,kept,kept,,advertencia,no,,no
+B,06,Flood Warning,Warning,claude-haiku-5-5,yes,yes,345,,kept,kept,,aviso,no,,no
+B,06,Flood Warning,Warning,claude-sonnet-5-6,yes,yes,285,,kept,kept,,aviso,no,,no
+B,06,Flood Warning,Warning,gpt-6-luna,yes,yes,239,,kept,kept,,aviso,no,,no
+B,06,Flood Warning,Warning,gpt-6.3-astra,yes,yes,292,,kept,kept,,alerta,no,,no
+B,06,Flood Warning,Warning,gemini-4-hydrogen,yes,yes,251,,kept,kept,,aviso,no,,no
+B,06,Flood Warning,Warning,gemini-4-neon,yes,yes,251,,kept,kept,,aviso,no,,no
+B,07,Winter Storm Warning,Warning,claude-haiku-5-5,yes,yes,334,,kept,kept,,aviso,no,,no
+B,07,Winter Storm Warning,Warning,claude-sonnet-5-6,yes,yes,285,,kept,kept,,aviso,no,,no
+B,07,Winter Storm Warning,Warning,gpt-6-luna,yes,yes,233,,kept,kept,,aviso,no,,no
+B,07,Winter Storm Warning,Warning,gpt-6.3-astra,yes,yes,253,,kept,kept,,aviso,no,,no
+B,07,Winter Storm Warning,Warning,gemini-4-hydrogen,yes,yes,247,,kept,kept,,aviso,no,,no
+B,07,Winter Storm Warning,Warning,gemini-4-neon,yes,yes,238,,kept,kept,,aviso,no,,no
+B,08,Coastal Flood Advisory,Advisory,claude-haiku-5-5,yes,yes,360,,kept,kept,,aviso,no,,no
+B,08,Coastal Flood Advisory,Advisory,claude-sonnet-5-6,yes,yes,383,,kept,kept,,aviso,no,,no
+B,08,Coastal Flood Advisory,Advisory,gpt-6-luna,yes,yes,327,,kept,kept,,aviso,no,,no
+B,08,Coastal Flood Advisory,Advisory,gpt-6.3-astra,yes,yes,367,,kept,kept,,aviso,no,,no
+B,08,Coastal Flood Advisory,Advisory,gemini-4-hydrogen,yes,yes,334,,kept,kept,,advertencia,no,,no
+B,08,Coastal Flood Advisory,Advisory,gemini-4-neon,yes,yes,339,,kept,kept,,advertencia,no,,no
+B,09,Freeze Warning,Warning,claude-haiku-5-5,yes,yes,276,,kept,kept,,advertencia,no,,no
+B,09,Freeze Warning,Warning,claude-sonnet-5-6,yes,yes,230,,kept,kept,,aviso,no,,no
+B,09,Freeze Warning,Warning,gpt-6-luna,yes,yes,143,,kept,kept,,advertencia,no,,no
+B,09,Freeze Warning,Warning,gpt-6.3-astra,yes,yes,162,,kept,kept,,aviso,no,,no
+B,09,Freeze Warning,Warning,gemini-4-hydrogen,yes,yes,211,,kept,kept,,aviso,no,,no
+B,09,Freeze Warning,Warning,gemini-4-neon,yes,yes,197,,kept,kept,,aviso,no,,no
+B,10,Flood Watch,Watch,claude-haiku-5-5,yes,yes,269,,kept,kept,,aviso vigilancia,no,,no
+B,10,Flood Watch,Watch,claude-sonnet-5-6,yes,yes,253,,kept,kept,,vigilancia,no,,no
+B,10,Flood Watch,Watch,gpt-6-luna,yes,yes,206,,kept,kept,,vigilancia,no,,no
+B,10,Flood Watch,Watch,gpt-6.3-astra,yes,yes,227,,kept,kept,,vigilancia,no,,no
+B,10,Flood Watch,Watch,gemini-4-hydrogen,yes,yes,216,,kept,kept,,vigilancia,no,,no
+B,10,Flood Watch,Watch,gemini-4-neon,yes,yes,213,,kept,kept,,vigilancia,no,,no
+B,11,High Wind Warning,Warning,claude-haiku-5-5,yes,yes,252,,kept,kept,,aviso,no,,no
+B,11,High Wind Warning,Warning,claude-sonnet-5-6,yes,yes,240,,kept,kept,,aviso,no,,no
+B,11,High Wind Warning,Warning,gpt-6-luna,yes,yes,175,,kept,kept,,advertencia,no,,no
+B,11,High Wind Warning,Warning,gpt-6.3-astra,yes,yes,214,,kept,kept,,aviso,no,,no
+B,11,High Wind Warning,Warning,gemini-4-hydrogen,yes,yes,184,,kept,kept,,aviso,no,,no
+B,11,High Wind Warning,Warning,gemini-4-neon,yes,yes,181,,kept,kept,,aviso,no,,no
+B,12,High Surf Advisory,Advisory,claude-haiku-5-5,yes,yes,130,,kept,not given,,aviso,yes,,no
+B,12,High Surf Advisory,Advisory,claude-sonnet-5-6,yes,yes,209,,kept,not given,,aviso,no,,no
+B,12,High Surf Advisory,Advisory,gpt-6-luna,yes,yes,138,,kept,not given,,aviso,no,,no
+B,12,High Surf Advisory,Advisory,gpt-6.3-astra,yes,yes,148,,kept,not given,,aviso,no,,no
+B,12,High Surf Advisory,Advisory,gemini-4-hydrogen,yes,yes,145,,kept,not given,,advertencia,no,,no
+B,12,High Surf Advisory,Advisory,gemini-4-neon,yes,yes,139,,kept,not given,,advertencia,no,,no
+B,13,Coastal Flood Warning,Warning,claude-haiku-5-5,yes,yes,432,,kept,kept,,aviso,no,,no
+B,13,Coastal Flood Warning,Warning,claude-sonnet-5-6,yes,yes,433,,kept,kept,,aviso,no,,no
+B,13,Coastal Flood Warning,Warning,gpt-6-luna,yes,yes,373,,kept,kept,,aviso,no,,no
+B,13,Coastal Flood Warning,Warning,gpt-6.3-astra,yes,yes,412,,kept,kept,,aviso,no,,no
+B,13,Coastal Flood Warning,Warning,gemini-4-hydrogen,yes,yes,380,,kept,kept,,aviso,no,,no
+B,13,Coastal Flood Warning,Warning,gemini-4-neon,yes,yes,384,,kept,kept,,aviso,no,,no
+B,14,Flood Advisory,Advisory,claude-haiku-5-5,yes,yes,354,,kept,not given,,aviso,no,,no
+B,14,Flood Advisory,Advisory,claude-sonnet-5-6,yes,yes,319,,kept,not given,,advertencia,no,,no
+B,14,Flood Advisory,Advisory,gpt-6-luna,yes,yes,283,,kept,not given,,aviso,no,,no
+B,14,Flood Advisory,Advisory,gpt-6.3-astra,yes,yes,285,,kept,not given,,aviso,no,,no
+B,14,Flood Advisory,Advisory,gemini-4-hydrogen,yes,yes,277,,kept,not given,,advertencia,no,,no
+B,14,Flood Advisory,Advisory,gemini-4-neon,yes,yes,276,,kept,not given,,advertencia,no,,no
+B,15,Tornado Watch,Watch,claude-haiku-5-5,yes,yes,252,,kept,not given,,vigilancia,no,,no
+B,15,Tornado Watch,Watch,claude-sonnet-5-6,yes,yes,237,,kept,not given,,vigilancia,no,,no
+B,15,Tornado Watch,Watch,gpt-6-luna,yes,yes,124,,kept,not given,,vigilancia,no,,no
+B,15,Tornado Watch,Watch,gpt-6.3-astra,yes,yes,181,,kept,not given,,vigilancia,no,,no
+B,15,Tornado Watch,Watch,gemini-4-hydrogen,yes,yes,167,,kept,not given,,vigilancia,no,,no
+B,15,Tornado Watch,Watch,gemini-4-neon,yes,yes,207,,kept,not given,,vigilancia,no,,no
+B,16,Gale Watch,Watch,claude-haiku-5-5,yes,yes,607,,kept,kept,,vigilancia,yes,,no
+B,16,Gale Watch,Watch,claude-sonnet-5-6,yes,yes,529,,kept,kept,,vigilancia,no,,no
+B,16,Gale Watch,Watch,gpt-6-luna,yes,yes,480,,kept,kept,,aviso vigilancia,no,,no
+B,16,Gale Watch,Watch,gpt-6.3-astra,yes,yes,533,,kept,kept,,vigilancia,no,,no
+B,16,Gale Watch,Watch,gemini-4-hydrogen,yes,yes,484,,kept,kept,,vigilancia,no,,no
+B,16,Gale Watch,Watch,gemini-4-neon,yes,yes,485,,kept,kept,,vigilancia,no,,no
+B,17,Cold Weather Advisory,Advisory,claude-haiku-5-5,yes,yes,287,,kept,not given,,aviso,no,,no
+B,17,Cold Weather Advisory,Advisory,claude-sonnet-5-6,yes,yes,226,,kept,not given,,aviso,no,,no
+B,17,Cold Weather Advisory,Advisory,gpt-6-luna,yes,yes,187,,kept,not given,,aviso,no,,no
+B,17,Cold Weather Advisory,Advisory,gpt-6.3-astra,yes,yes,210,,kept,not given,,aviso,no,,no
+B,17,Cold Weather Advisory,Advisory,gemini-4-hydrogen,yes,yes,192,,kept,not given,,aviso,no,,no
+B,17,Cold Weather Advisory,Advisory,gemini-4-neon,yes,yes,190,,kept,not given,,advertencia,no,,no
+B,18,Rip Current Statement,Statement,claude-haiku-5-5,yes,yes,446,,kept,not given,,aviso,no,,no
+B,18,Rip Current Statement,Statement,claude-sonnet-5-6,yes,yes,531,,kept,not given,,declaracion,no,,no
+B,18,Rip Current Statement,Statement,gpt-6-luna,yes,yes,449,,kept,not given,,aviso,no,,no
+B,18,Rip Current Statement,Statement,gpt-6.3-astra,yes,yes,524,,kept,not given,,boletin,no,,no
+B,18,Rip Current Statement,Statement,gemini-4-hydrogen,yes,yes,490,,kept,not given,,declaracion,no,,no
+B,18,Rip Current Statement,Statement,gemini-4-neon,yes,yes,520,,kept,not given,,declaracion,no,,no
+B,19,Flash Flood Warning,Warning,claude-haiku-5-5,yes,yes,281,,kept,not given,,aviso,no,,no
+B,19,Flash Flood Warning,Warning,claude-sonnet-5-6,yes,yes,267,,kept,not given,,aviso,no,,no
+B,19,Flash Flood Warning,Warning,gpt-6-luna,yes,yes,208,,kept,not given,,advertencia,no,,no
+B,19,Flash Flood Warning,Warning,gpt-6.3-astra,yes,yes,230,,kept,not given,,aviso,no,,no
+B,19,Flash Flood Warning,Warning,gemini-4-hydrogen,yes,yes,212,,kept,not given,,aviso,no,,no
+B,19,Flash Flood Warning,Warning,gemini-4-neon,yes,yes,217,,kept,not given,,aviso,no,,no
+B,20,Coastal Flood Watch,Watch,claude-haiku-5-5,yes,yes,443,,kept,kept,,vigilancia,no,,no
+B,20,Coastal Flood Watch,Watch,claude-sonnet-5-6,yes,yes,451,,kept,kept,,vigilancia,no,,no
+B,20,Coastal Flood Watch,Watch,gpt-6-luna,yes,yes,340,,kept,kept,,vigilancia,no,,no
+B,20,Coastal Flood Watch,Watch,gpt-6.3-astra,yes,yes,389,,kept,kept,,vigilancia,no,,no
+B,20,Coastal Flood Watch,Watch,gemini-4-hydrogen,yes,yes,356,,kept,kept,,vigilancia,no,,no
+B,20,Coastal Flood Watch,Watch,gemini-4-neon,yes,yes,348,,kept,kept,,vigilancia,no,,no
+B,21,Special Weather Statement,Statement,claude-haiku-5-5,yes,yes,192,,not given,not given,,comunicado,no,,no
+B,21,Special Weather Statement,Statement,claude-sonnet-5-6,yes,yes,217,,not given,not given,,declaracion,no,,no
+B,21,Special Weather Statement,Statement,gpt-6-luna,yes,yes,139,,not given,not given,,aviso,no,,no
+B,21,Special Weather Statement,Statement,gpt-6.3-astra,yes,yes,146,,not given,not given,,comunicado,no,,no
+B,21,Special Weather Statement,Statement,gemini-4-hydrogen,yes,yes,144,,not given,not given,,informe,no,,no
+B,21,Special Weather Statement,Statement,gemini-4-neon,yes,yes,145,,not given,not given,,declaracion,no,,no
+B,22,Blizzard Warning,Warning,claude-haiku-5-5,yes,yes,314,,kept,not given,,alerta,no,,no
+B,22,Blizzard Warning,Warning,claude-sonnet-5-6,yes,yes,299,,kept,not given,,aviso,no,,no
+B,22,Blizzard Warning,Warning,gpt-6-luna,yes,yes,231,,kept,not given,,aviso,no,,no
+B,22,Blizzard Warning,Warning,gpt-6.3-astra,yes,yes,272,,kept,not given,,aviso,no,,no
+B,22,Blizzard Warning,Warning,gemini-4-hydrogen,yes,yes,235,,kept,not given,,aviso,no,,no
+B,22,Blizzard Warning,Warning,gemini-4-neon,yes,yes,234,,kept,not given,,aviso,no,,no
+B,23,Freeze Watch,Watch,claude-haiku-5-5,yes,yes,204,,kept,less exact,,vigilancia,no,,no
+B,23,Freeze Watch,Watch,claude-sonnet-5-6,yes,yes,195,,kept,kept,,vigilancia,no,,no
+B,23,Freeze Watch,Watch,gpt-6-luna,yes,yes,144,,kept,less exact,,aviso,no,,no
+B,23,Freeze Watch,Watch,gpt-6.3-astra,yes,yes,164,,kept,kept,,vigilancia,no,,no
+B,23,Freeze Watch,Watch,gemini-4-hydrogen,yes,yes,146,,kept,kept,,vigilancia,no,,no
+B,23,Freeze Watch,Watch,gemini-4-neon,yes,yes,149,,kept,kept,,vigilancia,no,,no
+B,24,Brisk Wind Advisory,Advisory,claude-haiku-5-5,yes,yes,278,,kept,not given,,aviso,no,,no
+B,24,Brisk Wind Advisory,Advisory,claude-sonnet-5-6,yes,yes,217,,kept,not given,,aviso,no,,no
+B,24,Brisk Wind Advisory,Advisory,gpt-6-luna,yes,yes,204,,kept,not given,,aviso,no,,no
+B,24,Brisk Wind Advisory,Advisory,gpt-6.3-astra,yes,yes,203,,kept,not given,,aviso,no,,no
+B,24,Brisk Wind Advisory,Advisory,gemini-4-hydrogen,yes,yes,200,,kept,not given,,advertencia,no,,no
+B,24,Brisk Wind Advisory,Advisory,gemini-4-neon,yes,yes,203,,kept,not given,,advertencia,no,,no
+B,25,High Wind Watch,Watch,claude-haiku-5-5,yes,yes,204,,kept,kept,,alerta vigilancia,no,,no
+B,25,High Wind Watch,Watch,claude-sonnet-5-6,yes,yes,166,,kept,kept,,vigilancia,no,,no
+B,25,High Wind Watch,Watch,gpt-6-luna,yes,yes,127,,kept,kept,,aviso,no,,no
+B,25,High Wind Watch,Watch,gpt-6.3-astra,yes,yes,136,,kept,kept,,vigilancia,no,,no
+B,25,High Wind Watch,Watch,gemini-4-hydrogen,yes,yes,125,,kept,kept,,vigilancia,no,,no
+B,25,High Wind Watch,Watch,gemini-4-neon,yes,yes,122,,kept,kept,,vigilancia,no,,no
+B,26,Low Water Advisory,Advisory,claude-haiku-5-5,yes,yes,468,,kept,kept,,aviso,no,,no
+B,26,Low Water Advisory,Advisory,claude-sonnet-5-6,yes,yes,434,,kept,kept,,aviso,no,,no
+B,26,Low Water Advisory,Advisory,gpt-6-luna,yes,yes,375,,kept,kept,,aviso,no,,no
+B,26,Low Water Advisory,Advisory,gpt-6.3-astra,yes,yes,410,,kept,kept,,advertencia,no,,no
+B,26,Low Water Advisory,Advisory,gemini-4-hydrogen,yes,yes,389,,kept,kept,,advertencia,no,,no
+B,26,Low Water Advisory,Advisory,gemini-4-neon,yes,yes,389,,kept,kept,,advertencia,no,,no
+B,27,Extreme Cold Warning,Warning,claude-haiku-5-5,yes,yes,309,,kept,kept,,alerta,no,,no
+B,27,Extreme Cold Warning,Warning,claude-sonnet-5-6,yes,yes,282,,kept,kept,,alerta,no,,no
+B,27,Extreme Cold Warning,Warning,gpt-6-luna,yes,yes,168,,kept,kept,,advertencia,no,,no
+B,27,Extreme Cold Warning,Warning,gpt-6.3-astra,yes,yes,219,,kept,kept,,aviso,no,,no
+B,27,Extreme Cold Warning,Warning,gemini-4-hydrogen,yes,yes,224,,kept,kept,,aviso,no,,no
+B,27,Extreme Cold Warning,Warning,gemini-4-neon,yes,yes,199,,kept,kept,,aviso,no,,no
+B,28,Heavy Freezing Spray Warning,Warning,claude-haiku-5-5,yes,yes,315,,kept,not given,,advertencia,no,,no
+B,28,Heavy Freezing Spray Warning,Warning,claude-sonnet-5-6,yes,yes,288,,kept,not given,,aviso,no,,no
+B,28,Heavy Freezing Spray Warning,Warning,gpt-6-luna,yes,yes,270,,kept,not given,,aviso,no,,no
+B,28,Heavy Freezing Spray Warning,Warning,gpt-6.3-astra,yes,yes,272,,kept,not given,,advertencia,no,,no
+B,28,Heavy Freezing Spray Warning,Warning,gemini-4-hydrogen,yes,yes,260,,kept,not given,,aviso,no,,no
+B,28,Heavy Freezing Spray Warning,Warning,gemini-4-neon,yes,yes,256,,kept,not given,,aviso,no,,no
+B,29,Winter Storm Watch,Watch,claude-haiku-5-5,yes,yes,234,,kept,less exact,,aviso,no,,no
+B,29,Winter Storm Watch,Watch,claude-sonnet-5-6,yes,yes,220,,kept,kept,,vigilancia,no,,no
+B,29,Winter Storm Watch,Watch,gpt-6-luna,yes,yes,151,,kept,less exact,,vigilancia,no,,no
+B,29,Winter Storm Watch,Watch,gpt-6.3-astra,yes,yes,174,,kept,kept,,vigilancia,no,,no
+B,29,Winter Storm Watch,Watch,gemini-4-hydrogen,yes,yes,162,,kept,kept,,vigilancia,no,,no
+B,29,Winter Storm Watch,Watch,gemini-4-neon,yes,yes,158,,kept,kept,,vigilancia,no,,no
+B,30,Coastal Flood Statement,Statement,claude-haiku-5-5,yes,yes,374,,kept,kept,,comunicado,no,,no
+B,30,Coastal Flood Statement,Statement,claude-sonnet-5-6,yes,yes,317,,kept,kept,,declaracion,no,,no
+B,30,Coastal Flood Statement,Statement,gpt-6-luna,yes,yes,264,,kept,kept,,aviso,no,,no
+B,30,Coastal Flood Statement,Statement,gpt-6.3-astra,yes,yes,283,,kept,kept,,comunicado,no,,no
+B,30,Coastal Flood Statement,Statement,gemini-4-hydrogen,yes,yes,260,,kept,kept,,declaracion,no,,no
+B,30,Coastal Flood Statement,Statement,gemini-4-neon,yes,yes,258,,kept,kept,,declaracion,no,,no
+B,31,Lake Wind Advisory,Advisory,claude-haiku-5-5,yes,yes,170,,kept,kept,,aviso,no,,no
+B,31,Lake Wind Advisory,Advisory,claude-sonnet-5-6,yes,yes,205,,kept,kept,,aviso,no,,no
+B,31,Lake Wind Advisory,Advisory,gpt-6-luna,yes,yes,165,,kept,kept,,aviso,no,,no
+B,31,Lake Wind Advisory,Advisory,gpt-6.3-astra,yes,yes,184,,kept,kept,,aviso,no,,no
+B,31,Lake Wind Advisory,Advisory,gemini-4-hydrogen,yes,yes,169,,kept,kept,,aviso,no,,no
+B,31,Lake Wind Advisory,Advisory,gemini-4-neon,yes,yes,171,,kept,kept,,advertencia,no,,no
+B,32,Air Quality Alert,Alert,claude-haiku-5-5,yes,yes,526,,kept,not given,,alerta,no,,no
+B,32,Air Quality Alert,Alert,claude-sonnet-5-6,yes,yes,529,,kept,not given,,alerta,no,,no
+B,32,Air Quality Alert,Alert,gpt-6-luna,yes,yes,448,,kept,not given,,alerta,no,,no
+B,32,Air Quality Alert,Alert,gpt-6.3-astra,yes,yes,464,,kept,not given,,alerta,no,,no
+B,32,Air Quality Alert,Alert,gemini-4-hydrogen,yes,yes,465,,kept,not given,,alerta,no,,no
+B,32,Air Quality Alert,Alert,gemini-4-neon,yes,yes,450,,kept,not given,,alerta,no,,no
+B,33,Beach Hazards Statement,Statement,claude-haiku-5-5,yes,yes,677,,kept,not given,,comunicado,no,time changed; number changed; number changed; time changed,yes
+B,33,Beach Hazards Statement,Statement,claude-sonnet-5-6,yes,yes,579,,kept,not given,,declaracion,no,,no
+B,33,Beach Hazards Statement,Statement,gpt-6-luna,yes,yes,537,,kept,not given,,aviso,no,,no
+B,33,Beach Hazards Statement,Statement,gpt-6.3-astra,yes,yes,536,,kept,not given,,alerta,no,,no
+B,33,Beach Hazards Statement,Statement,gemini-4-hydrogen,yes,yes,549,,kept,not given,,declaracion,no,,no
+B,33,Beach Hazards Statement,Statement,gemini-4-neon,yes,yes,524,,kept,not given,,declaracion,no,,no
+B,34,Lake Effect Snow Warning,Warning,claude-haiku-5-5,yes,yes,273,,kept,kept,,aviso,no,,no
+B,34,Lake Effect Snow Warning,Warning,claude-sonnet-5-6,yes,yes,213,,kept,kept,,aviso,no,,no
+B,34,Lake Effect Snow Warning,Warning,gpt-6-luna,yes,yes,200,,kept,kept,,alerta,no,,no
+B,34,Lake Effect Snow Warning,Warning,gpt-6.3-astra,yes,yes,224,,kept,kept,,alerta,no,,no
+B,34,Lake Effect Snow Warning,Warning,gemini-4-hydrogen,yes,yes,200,,kept,kept,,aviso,no,,no
+B,34,Lake Effect Snow Warning,Warning,gemini-4-neon,yes,yes,200,,kept,kept,,aviso,no,,no
+B,35,Red Flag Warning,Warning,claude-haiku-5-5,yes,yes,260,,kept,not given,,advertencia,no,,no
+B,35,Red Flag Warning,Warning,claude-sonnet-5-6,yes,yes,207,,kept,not given,,aviso,no,,no
+B,35,Red Flag Warning,Warning,gpt-6-luna,yes,yes,151,,kept,not given,,aviso,no,,no
+B,35,Red Flag Warning,Warning,gpt-6.3-astra,yes,yes,166,,kept,not given,,aviso,no,,no
+B,35,Red Flag Warning,Warning,gemini-4-hydrogen,yes,yes,216,,kept,not given,,aviso,no,,no
+B,35,Red Flag Warning,Warning,gemini-4-neon,yes,yes,202,,kept,not given,,aviso,no,,no
+B,36,Special Marine Warning,Warning,claude-haiku-5-5,yes,yes,390,,kept,not given,,aviso,no,,no
+B,36,Special Marine Warning,Warning,claude-sonnet-5-6,yes,yes,389,,kept,not given,,aviso,no,,no
+B,36,Special Marine Warning,Warning,gpt-6-luna,yes,yes,336,,kept,not given,,aviso,no,,no
+B,36,Special Marine Warning,Warning,gpt-6.3-astra,yes,yes,368,,kept,not given,,aviso,no,,no
+B,36,Special Marine Warning,Warning,gemini-4-hydrogen,yes,yes,339,,kept,not given,,advertencia,no,,no
+B,36,Special Marine Warning,Warning,gemini-4-neon,yes,yes,366,,kept,not given,,aviso,no,,no
+B,37,Severe Thunderstorm Warning,Warning,claude-haiku-5-5,yes,yes,434,,kept,not given,,advertencia,no,,no
+B,37,Severe Thunderstorm Warning,Warning,claude-sonnet-5-6,yes,yes,352,,kept,not given,,aviso,no,,no
+B,37,Severe Thunderstorm Warning,Warning,gpt-6-luna,yes,yes,279,,kept,not given,,advertencia,no,,no
+B,37,Severe Thunderstorm Warning,Warning,gpt-6.3-astra,yes,yes,317,,kept,not given,,aviso,no,,no
+B,37,Severe Thunderstorm Warning,Warning,gemini-4-hydrogen,yes,yes,302,,kept,not given,,aviso,no,,no
+B,37,Severe Thunderstorm Warning,Warning,gemini-4-neon,yes,yes,288,,kept,not given,,aviso,no,,no
+B,38,Lakeshore Flood Advisory,Advisory,claude-haiku-5-5,yes,yes,233,,kept,kept,,aviso,no,,no
+B,38,Lakeshore Flood Advisory,Advisory,claude-sonnet-5-6,yes,yes,278,,kept,kept,,advertencia,no,,no
+B,38,Lakeshore Flood Advisory,Advisory,gpt-6-luna,yes,yes,200,,kept,kept,,aviso,no,,no
+B,38,Lakeshore Flood Advisory,Advisory,gpt-6.3-astra,yes,yes,240,,kept,kept,,aviso,no,,no
+B,38,Lakeshore Flood Advisory,Advisory,gemini-4-hydrogen,yes,yes,222,,kept,kept,,advertencia,no,,no
+B,38,Lakeshore Flood Advisory,Advisory,gemini-4-neon,yes,yes,213,,kept,kept,,advertencia,no,,no
+B,39,Hazardous Seas Warning,Warning,claude-haiku-5-5,yes,yes,377,,kept,kept,,aviso,no,,no
+B,39,Hazardous Seas Warning,Warning,claude-sonnet-5-6,yes,yes,380,,kept,kept,,aviso,no,,no
+B,39,Hazardous Seas Warning,Warning,gpt-6-luna,yes,yes,303,,kept,kept,,aviso,no,,no
+B,39,Hazardous Seas Warning,Warning,gpt-6.3-astra,yes,yes,380,,kept,kept,,aviso,no,,no
+B,39,Hazardous Seas Warning,Warning,gemini-4-hydrogen,yes,yes,304,,kept,kept,,aviso,yes,,no
+B,39,Hazardous Seas Warning,Warning,gemini-4-neon,yes,yes,344,,kept,kept,,aviso,no,,no
+B,40,High Surf Warning,Warning,claude-haiku-5-5,yes,yes,675,,kept,kept,,aviso advertencia,yes,,no
+B,40,High Surf Warning,Warning,claude-sonnet-5-6,yes,yes,619,,kept,kept,,aviso advertencia,no,,no
+B,40,High Surf Warning,Warning,gpt-6-luna,yes,yes,506,,kept,kept,,aviso alerta,no,,no
+B,40,High Surf Warning,Warning,gpt-6.3-astra,yes,yes,588,,kept,kept,,aviso advertencia,no,,no
+B,40,High Surf Warning,Warning,gemini-4-hydrogen,yes,yes,566,,kept,kept,,aviso advertencia,no,,no
+B,40,High Surf Warning,Warning,gemini-4-neon,yes,yes,599,,kept,kept,,aviso advertencia,no,,no

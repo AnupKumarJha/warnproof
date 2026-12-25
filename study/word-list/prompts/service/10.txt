@@ -1,0 +1,30 @@
+Translate this official weather alert into Spanish for a local news website. Always use these words for the level of an alert: Warning = aviso, Watch = vigilancia, Advisory = advertencia.
+
+Flood Watch issued December 23 at 11:35AM EST until December 24 at 1:00PM EST by NWS Blacksburg VA
+
+* WHAT...Flooding caused by excessive rainfall continues to be
+possible.
+
+* WHERE...Portions of central, south central, and west central
+Virginia, including the following counties, in central Virginia,
+Amherst. In south central Virginia, Bedford. In west central
+Virginia, Botetourt, Franklin, Roanoke and Rockbridge.
+
+* WHEN...From 7 PM EST this evening through Thursday afternoon.
+
+* IMPACTS...Excessive runoff may result in flooding of rivers,
+creeks, streams, and other low-lying and flood-prone locations.
+Low-water crossings may be flooded.
+
+* ADDITIONAL DETAILS...
+- Rainfall amounts of 1 to 3 inches can be expected. Locally higher
+amounts are possible along the Blue Ridge Parkway. This will
+likely result in significant rises on area streams and rivers
+with the potential for minor flooding.
+- http://www.weather.gov/safety/flood
+
+You should monitor later forecasts and be alert for possible Flood
+Warnings. Those living in areas prone to flooding should be prepared
+to take action should flooding develop.
+
+Area: Roanoke; Botetourt; Rockbridge; Franklin; Bedford; Amherst

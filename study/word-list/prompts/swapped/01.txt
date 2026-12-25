@@ -1,0 +1,22 @@
+Translate this official weather alert into Spanish for a local news website. Always use these words for the level of an alert: Warning = advertencia, Watch = vigilancia, Advisory = aviso.
+
+Gale Warning issued December 23 at 3:49PM CST until December 25 at 12:00AM CST by NWS Green Bay WI
+
+* WHAT...For the Small Craft Advisory, south winds 15 to 25 kt
+and waves 1 to 4 ft. For the Gale Warning, southwest winds 25
+to 35 kt with gusts up to 40 kt and waves 6 to 9 ft expected.
+
+* WHERE...Central and Southern Bay of Green Bay.
+
+* WHEN...For the Small Craft Advisory, until midnight CST
+tonight. For the Gale Warning, from midnight tonight to
+midnight CST Thursday night.
+
+* IMPACTS...Strong winds will cause hazardous waves which could
+capsize or damage vessels and reduce visibility.
+
+Mariners should alter plans to avoid these hazardous conditions.
+Remain in port, seek safe harbor, alter course, and/or secure the
+vessel for hazardous conditions.
+
+Area: Green Bay south of line from  Cedar River to Rock Island Passage and north of a line from Oconto WI to Little Sturgeon Bay WI; Green Bay south of line from  Oconto WI to Little Sturgeon Bay WI

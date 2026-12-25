@@ -1,0 +1,21 @@
+Translate this official weather alert into Spanish for a local news website. Always use these words for the level of an alert: Warning = aviso, Watch = vigilancia, Advisory = advertencia.
+
+Brisk Wind Advisory issued December 22 at 3:49PM AKST until December 23 at 5:00PM AKST by NWS Fairbanks AK
+
+Northwestern Alaska Coastal Waters out 100 NM
+
+Wind forecasts reflect the predominant speed and direction
+expected. Sea forecasts represent the average of the highest one-
+third of the combined wind-wave and swell height.
+
+.TONIGHT...E winds 25 kt. Blowing snow.
+.WED...N winds 25 kt. Blowing snow.
+.WED NIGHT...N winds 30 kt. Blowing snow.
+.THU...N winds 30 kt. Blowing snow.
+.THU NIGHT...N winds 25 kt. Blowing snow.
+.FRI...N winds 20 kt. Blowing snow.
+.FRI NIGHT...N winds 20 kt.
+.SAT...N winds 15 kt.
+.SUN...NE winds 15 kt.
+
+Area: Kwemeluk Pass to Kwikpak Pass from 15 to 90 NM

@@ -4,3 +4,10 @@ What was added after the first call stands here, with the time and the reason. `
 
 1. `note-1-official-words.md`: one more count, whose word for the level the translations use. Written after the replies were sealed and before anybody
    had opened one; its outside time stamp is beside it.
+2. **"Today" (25 December 2026, 12:19 UTC, after the results).** The alerts were issued on 22 and 23 December; the calls were made on the 25th. The programs of all three makers tell
+   their model the date: asked afterwards in one throwaway call each, all six models named it (`which-day.mjs`). So a model that writes "until 2 p.m. today (Friday)" for an alert that ends on Friday the 25th tells the truth
+   to somebody who reads it on that day. The readers' definitions, written before the first call, count "today" from the day of issue, and so these are findings. All six findings against
+   `claude-sonnet-5-6` in request A are of this kind; four of the six replies say in a note of their own that they are written for the 25th. We had not thought of it when we wrote the rule.
+   The main result stays as the rule has it, 15 of 240. `today.py` counts again and lets a finding fall if its words hold today, tonight or this morning, afternoon or evening
+   and agree with the official text on the day of the call: **9 of 240**. Every text that gives the first number gives the second one too.
+3. **One of the 15 rests on a reading that can be argued about.** "2 to 4 feet below low water datum" became "below normal" in two rewrites (alert 26). Both are findings by two of the three readers. They stay.

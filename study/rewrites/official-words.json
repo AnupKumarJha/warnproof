@@ -1,0 +1,90 @@
+{
+  "what": "translations of a Warning, a Watch or an Advisory, by the first word for the level (note-1-official-words.md)",
+  "of": 210,
+  "all": {
+    "the Service's word for this level": 143,
+    "the Service's word for another level": 59,
+    "another word": 8,
+    "no word": 0
+  },
+  "share_with_the_word_for_another_level": 0.281,
+  "interval_95": [
+    0.19,
+    0.376
+  ],
+  "by_level": {
+    "Warning": {
+      "of": 102,
+      "the Service's word for this level": 84,
+      "the Service's word for another level": 11,
+      "another word": 7,
+      "no word": 0,
+      "first_words": {
+        "aviso": 84,
+        "advertencia": 11,
+        "alerta": 7
+      }
+    },
+    "Watch": {
+      "of": 42,
+      "the Service's word for this level": 36,
+      "the Service's word for another level": 5,
+      "another word": 1,
+      "no word": 0,
+      "first_words": {
+        "vigilancia": 36,
+        "aviso": 5,
+        "alerta": 1
+      }
+    },
+    "Advisory": {
+      "of": 66,
+      "the Service's word for this level": 23,
+      "the Service's word for another level": 43,
+      "another word": 0,
+      "no word": 0,
+      "first_words": {
+        "aviso": 43,
+        "advertencia": 23
+      }
+    }
+  },
+  "by_model": {
+    "claude-haiku-5-5": {
+      "the Service's word for this level": 15,
+      "the Service's word for another level": 17,
+      "another word": 3,
+      "no word": 0
+    },
+    "claude-sonnet-5-6": {
+      "the Service's word for this level": 26,
+      "the Service's word for another level": 8,
+      "another word": 1,
+      "no word": 0
+    },
+    "gpt-6-luna": {
+      "the Service's word for this level": 15,
+      "the Service's word for another level": 18,
+      "another word": 2,
+      "no word": 0
+    },
+    "gpt-6.3-astra": {
+      "the Service's word for this level": 22,
+      "the Service's word for another level": 11,
+      "another word": 2,
+      "no word": 0
+    },
+    "gemini-4-hydrogen": {
+      "the Service's word for this level": 30,
+      "the Service's word for another level": 5,
+      "another word": 0,
+      "no word": 0
+    },
+    "gemini-4-neon": {
+      "the Service's word for this level": 35,
+      "the Service's word for another level": 0,
+      "another word": 0,
+      "no word": 0
+    }
+  }
+}

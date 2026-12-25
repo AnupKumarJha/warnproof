@@ -1,0 +1,37 @@
+Translate this official weather alert into Spanish for a local news website. Always use these words for the level of an alert: Warning = aviso, Watch = vigilancia, Advisory = advertencia.
+
+Flood Advisory issued December 23 at 2:53PM CST until December 23 at 6:00PM CST by NWS Mobile AL
+
+* WHAT...Flooding caused by excessive rainfall is expected.
+
+* WHERE...Southeastern Butler County in south central Alabama...
+Southeastern Conecuh County in south central Alabama...
+Covington County in south central Alabama...
+Southern Crenshaw County in south central Alabama...
+Eastern Escambia County in south central Alabama...
+Northeastern Okaloosa County in northwestern Florida...
+Northeastern Santa Rosa County in northwestern Florida...
+
+* WHEN...Until 600 PM CST.
+
+* IMPACTS...Minor flooding in low-lying and poor drainage areas.
+
+* ADDITIONAL DETAILS...
+- At 253 PM CST, Doppler radar indicated heavy rain due to
+thunderstorms. Minor flooding is ongoing or expected to begin
+shortly in the advisory area. Between 3 and 6 inches of rain have
+fallen.
+- Additional rainfall amounts of 1 to 2 inches are expected over
+the area. This additional rain will result in minor flooding.
+- Some locations that will experience flooding include...
+Andalusia, Opp, Florala, River Falls, Red Level, Lockhart,
+Dozier, Heath, Gantt, Riverview, Carolina, Beck, Stanley, Red
+Oak, Loango, Rome, Sanford, Rhump, Beda and Valley Of Shiloh.
+- http://www.weather.gov/safety/flood
+
+Turn around, don't drown when encountering flooded roads. Most flood
+deaths occur in vehicles.
+
+Be aware of your surroundings and do not drive on flooded roads.
+
+Area: Butler, AL; Conecuh, AL; Covington, AL; Crenshaw, AL; Escambia, AL; Okaloosa, FL; Santa Rosa, FL

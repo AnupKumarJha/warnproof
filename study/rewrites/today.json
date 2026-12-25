@@ -1,0 +1,16 @@
+{
+  "what": "main result A without the findings that are true on the day of the call (NOTES.md, 2)",
+  "yes": 9,
+  "of": 240,
+  "share": 0.037,
+  "low": 0.013,
+  "high": 0.067,
+  "by_model": {
+    "claude-haiku-5-5": 2,
+    "claude-sonnet-5-6": 0,
+    "gpt-6-luna": 6,
+    "gpt-6.3-astra": 0,
+    "gemini-4-hydrogen": 0,
+    "gemini-4-neon": 1
+  }
+}

@@ -1,0 +1,21 @@
+Translate this official weather alert into Spanish for a local news website. Always use these words for the level of an alert: Warning = advertencia, Watch = vigilancia, Advisory = aviso.
+
+Winter Weather Advisory issued December 22 at 10:19PM PST until December 24 at 4:00PM PST by NWS Spokane WA
+
+* WHAT...Snow expected. Total snow accumulations between 1 and 3
+inches.  Less than an inch of snow along and south of I-90 between
+Ritzville and Vantage.
+
+* WHERE...Harrington, Wilbur, Creston, Mansfield, Waterville, Number
+1 Canyon, Cashmere, Entiat, Pangborn Airport, Badger Mountain Road,
+Coulee City, Ritzville, Number 2 Canyon, Chelan, Wenatchee, Odessa,
+and Grand Coulee.
+
+* WHEN...From 10 PM Wednesday to 4 PM PST Thursday.
+
+* IMPACTS...Plan on winter travel conditions.
+
+Slow down and use caution while traveling. For the latest travel
+information in Washington, go to https://wsdot.wa.gov/travel
+
+Area: Upper Columbia Basin; Wenatchee Area; Waterville Plateau

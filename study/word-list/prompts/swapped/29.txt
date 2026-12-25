@@ -1,0 +1,21 @@
+Translate this official weather alert into Spanish for a local news website. Always use these words for the level of an alert: Warning = advertencia, Watch = vigilancia, Advisory = aviso.
+
+Winter Storm Watch issued December 23 at 10:31AM PST until December 27 at 4:00AM PST by NWS Reno NV
+
+...TWO QUICK MOVING STORMS BRING SNOW, GUSTY WINDS AND TRAVEL IMPACTS
+FOR THE CHRISTMAS HOLIDAY WEEKEND...
+
+* WHAT...Heavy snow. Snow accumulations 3 to 8 inches mainly west of
+Highway 395, with up to 12 inches near the Sierra crest. Winds
+gusting as high as 55 mph, with ridge top gusts to 85 mph.
+
+* WHERE...Mono County.
+
+* WHEN...From late Friday night through late Saturday night.
+
+* IMPACTS...Travel could be very difficult on Saturday. Strong winds
+could cause damage to trees and power lines.
+
+Monitor the latest forecasts for updates on this situation.
+
+Area: Mono

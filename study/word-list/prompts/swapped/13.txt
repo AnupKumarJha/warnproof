@@ -1,0 +1,41 @@
+Translate this official weather alert into Spanish for a local news website. Always use these words for the level of an alert: Warning = advertencia, Watch = vigilancia, Advisory = aviso.
+
+Coastal Flood Warning issued December 23 at 3:06PM EST until December 24 at 1:00PM EST by NWS Upton NY
+
+* WHAT...1 to 2 ft of inundation above ground level expected in
+vulnerable areas near the waterfront and shoreline.
+
+* WHERE...In Connecticut, Southern Fairfield, Southern New
+Haven, Southern Middlesex and Southern New London Counties. In
+New York, Southern Westchester and Bronx Counties.
+
+* WHEN...From 7 AM to 1 PM EST Thursday.
+
+* COASTAL FLOOD IMPACTS...Widespread moderate flooding of
+vulnerable areas near the waterfront and shoreline, including
+roads, parking lots, parks, lawns, and homes and businesses with
+basements near the waterfront. Numerous road closures expected,
+and vehicles parked in vulnerable areas near the waterfront
+will become become flooded. Flooding will also extend inland
+from the waterfront along tidal rivers and bays. There is an
+elevated threat of property damage.
+
+* SHORELINE IMPACTS...Breaking waves of 3 to 6 ft along the
+shoreline will result in widespread beach flooding and dune
+erosion during the times of high tide. Scattered areas of wave
+splashover are likely along the shoreline, resulting in some
+flooding of roadways and properties behind protective
+structures. Damage to a few shoreline structures is possible.
+
+* ADDITIONAL DETAILS...Heavy rainfall during the Thursday morning
+and evening high tides will likely exacerbate road and property
+flooding for coastal communities. Minor flooding is possible
+during the Thursday evening high tide. This forecast has been
+leaned towards higher surge guidance, due to the compound flood
+risks, and to provide a margin of safety.
+
+Take the necessary actions to protect flood-prone property. If
+travel is required, do not drive around barricades or through
+water of unknown depth.
+
+Area: Southern Fairfield; Southern New Haven; Southern Middlesex; Southern New London; Southern Westchester; Bronx

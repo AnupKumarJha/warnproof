@@ -1,0 +1,24 @@
+Translate this official weather alert into Spanish for a local news website. Always use these words for the level of an alert: Warning = aviso, Watch = vigilancia, Advisory = advertencia.
+
+Red Flag Warning issued December 23 at 11:43AM CST until December 23 at 6:00PM CST by NWS Corpus Christi TX
+
+...RED FLAG WARNING REMAINS IN EFFECT UNTIL 6 PM CST THIS EVENING DUE
+TO WIND AND LOW RELATIVE HUMIDITY FOR A PORTION OF SOUTH TEXAS AND A
+PORTION OF SOUTH TEXAS...
+
+* AFFECTED AREA...A portion of south Texas.
+
+* TIMING...Until 6 PM CST this evening.
+
+* WINDS...Northwest winds 15 to 25 mph with gusts up to 35 mph.
+
+* RELATIVE HUMIDITY...Minimum Relative Humidity between 20 to 24
+percent.
+
+* IMPACTS...Any fires that develop will spread rapidly. Outdoor
+burning is not recommended.
+
+Please advise the appropriate officials or fire crews in the field of
+this Red Flag Warning.
+
+Area: McMullen; Duval

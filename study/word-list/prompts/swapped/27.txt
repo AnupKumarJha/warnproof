@@ -1,0 +1,27 @@
+Translate this official weather alert into Spanish for a local news website. Always use these words for the level of an alert: Warning = advertencia, Watch = vigilancia, Advisory = aviso.
+
+Extreme Cold Warning issued December 23 at 11:02AM MST until December 24 at 8:00AM MST by NWS Albuquerque NM
+
+* WHAT...Dangerously cold wind chills as low as 13 below expected.
+
+* WHERE...Central Highlands, Glorieta Mesa Including Glorieta Pass,
+and Santa Fe Metro Area.
+
+* WHEN...From 5 PM this afternoon to 8 AM MST Thursday.
+
+* IMPACTS...The cold wind chills as low as 15 below zero could result
+in hypothermia if precautions are not taken.
+
+Dress in layers including a hat, face mask, and gloves if you must go
+outside.
+
+To prevent water pipes from freezing, wrap, drain or allow them to
+drip slowly.
+
+Keep pets indoors as much as possible.
+
+Make frequent checks on older family, friends, and neighbors. Ensure
+portable heaters are used correctly. Do not use generators or grills
+inside.
+
+Area: Glorieta Mesa Including Glorieta Pass; Santa Fe Metro Area; Central Highlands

@@ -1,0 +1,19 @@
+Translate this official weather alert into Spanish for a local news website. Always use these words for the level of an alert: Warning = advertencia, Watch = vigilancia, Advisory = aviso.
+
+High Wind Watch issued December 23 at 11:41AM MST until December 25 at 6:00AM MST by NWS Great Falls MT
+
+* WHAT...South winds 30 to 40 mph with gusts up to 65 mph possible.
+
+* WHERE...Madison River Valley.
+
+* WHEN...From Thursday morning through late Thursday night.
+
+* IMPACTS...Travel could be difficult, especially for high profile
+vehicles.
+
+* ADDITIONAL DETAILS...The strongest winds are expected along US
+Highway 287 around the vicinity of Norris Hill.
+
+Monitor the latest forecasts and warnings for updates.
+
+Area: Madison River Valley

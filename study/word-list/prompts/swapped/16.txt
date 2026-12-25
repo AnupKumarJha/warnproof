@@ -1,0 +1,24 @@
+Translate this official weather alert into Spanish for a local news website. Always use these words for the level of an alert: Warning = advertencia, Watch = vigilancia, Advisory = aviso.
+
+Gale Watch issued December 23 at 4:03PM EST until December 25 at 7:00PM EST by NWS Key West FL
+
+* WHAT...Northwest to north winds 25 to 30 kt with frequent gusts
+up to 35 kt and seas 7 to 11 ft possible.
+
+* WHERE...Straits of Florida, Hawk Channel, Gulf waters
+including the Dry Tortugas, and Florida Bay.
+
+* WHEN...From Thursday evening to Friday evening.
+
+* IMPACTS...A Gale Watch means that sustained winds or frequent
+gusts of 34 to 47 knots are possible within the next 12 to 48
+hours. Operating a vessel in gale conditions requires
+experience and properly equipped vessels.
+
+A Gale Watch is issued when the risk of gale force winds of 34 to
+47 knots has significantly increased, but the specific timing
+and/or location is still uncertain. It is intended to provide
+additional lead time for mariners who may wish to consider
+altering their plans.
+
+Area: Florida Bay including Barnes Sound, Blackwater Sound, and Buttonwood Sound; Bayside and Gulfside from Craig Key to West End of Seven Mile Bridge; Gulf of America from East Cape Sable to Chokoloskee 20 to 60 NM out and beyond 5 fathoms; Gulf of America including Dry Tortugas and Rebecca Shoal Channel; Gulf of America from West End of Seven Mile Bridge to Halfmoon Shoal out to 5 Fathoms; Hawk Channel from Ocean Reef to Craig Key out to the reef; Hawk Channel from Craig Key to west end of Seven Mile Bridge out to the reef; Hawk Channel from west end of Seven Mile Bridge to Halfmoon Shoal out to the reef; Straits of Florida from Ocean Reef to Craig Key out 20 NM; Straits of Florida from Craig Key to west end of Seven Mile Bridge out 20 NM; Straits of Florida from west end of Seven Mile Bridge to south of Halfmoon Shoal out 20 NM; Straits of Florida from Halfmoon Shoal to 20 NM west of Dry Tortugas out 20 NM; Straits of Florida from Ocean Reef to Craig Key 20 to 60 NM out; Straits of Florida from Craig Key to west end of Seven Mile Bridge 20 to 60 NM out; Straits of Florida from west end of Seven Mile Bridge to south of Halfmoon Shoal 20 to 60 NM out; Straits of Florida from Halfmoon Shoal to 20 NM west of Dry Tortugas 20 to 60 NM out
